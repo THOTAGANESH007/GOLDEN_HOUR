@@ -303,7 +303,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Edit Emergency Profile'),
+        title: const Text('Edit Patient Profile'),
         actions: [
           TextButton(
             onPressed: isSaving ? null : _saveProfile,
@@ -405,7 +405,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
 
                 // Critical Medical Data
                 _buildSectionHeader(
-                    'Emergency Safety Info', Icons.shield_rounded),
+                    'Emergency Medical Info', Icons.medical_services_rounded),
                 const SizedBox(height: 12),
                 Card(
                   child: Padding(
@@ -535,7 +535,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                         const SizedBox(height: 16),
                         const Divider(),
                         const SizedBox(height: 8),
-                        Text('Implants / Devices',
+                        Text('Medical Implants / Devices',
                             style: theme.textTheme.labelLarge),
                         const SizedBox(height: 8),
                         Row(

@@ -121,7 +121,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                             fit: BoxFit.cover,
                             errorBuilder: (_, __, ___) => const Center(
                               child: Icon(
-                                Icons.shield_rounded,
+                                Icons.medical_services_rounded,
                                 size: 48,
                                 color: AppColors.primary,
                               ),
@@ -144,7 +144,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Universal Emergency Safety ID',
+                  'Universal Emergency Medical ID',
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.9),
                     fontSize: 14,

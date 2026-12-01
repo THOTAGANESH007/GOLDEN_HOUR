@@ -203,7 +203,7 @@ class ProfileHomeScreen extends ConsumerWidget {
                       _buildContactsSection(context, ref, contacts),
                       const SizedBox(height: 16),
 
-                      // Emergency Documents Vault Card
+                      // Medical Documents Vault Card
                       Card(
                         child: ListTile(
                           leading: const CircleAvatar(
@@ -211,11 +211,11 @@ class ProfileHomeScreen extends ConsumerWidget {
                             child: Icon(Icons.folder_shared_rounded,
                                 color: AppColors.info),
                           ),
-                          title: const Text('Emergency Records & Vault',
+                          title: const Text('Medical Records & Vault',
                               style: TextStyle(
                                   fontWeight: FontWeight.bold, fontSize: 14)),
                           subtitle: const Text(
-                              'Emergency Cards, ID Files, Insurance Documents',
+                              'Prescriptions, Lab Reports, Insurance Cards',
                               style: TextStyle(fontSize: 12)),
                           trailing: const Icon(Icons.arrow_forward_ios_rounded,
                               size: 14),
@@ -314,7 +314,7 @@ class ProfileHomeScreen extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Emergency Setup Incomplete',
+                  'Medical Setup Incomplete',
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
                     fontSize: 15,
@@ -323,7 +323,7 @@ class ProfileHomeScreen extends ConsumerWidget {
                 ),
                 SizedBox(height: 2),
                 Text(
-                  'Complete the emergency safety checklist so first responders have your lifesaving data.',
+                  'Complete the emergency medical checklist so first responders have your lifesaving data.',
                   style: TextStyle(fontSize: 12),
                 ),
               ],
@@ -390,14 +390,14 @@ class ProfileHomeScreen extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        profile?.fullName ?? 'Emergency Profile',
+                        profile?.fullName ?? 'Patient Profile',
                         style: theme.textTheme.titleMedium?.copyWith(
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        phone ?? 'Registered User',
+                        phone ?? 'Registered Patient',
                         style: TextStyle(
                           fontSize: 13,
                           color: theme.colorScheme.onSurface
@@ -502,7 +502,7 @@ class ProfileHomeScreen extends ConsumerWidget {
                     ),
                     const SizedBox(width: 8),
                     Text(
-                      isQrActive ? 'QR Safety Tag Active' : 'QR Tag Deactivated',
+                      isQrActive ? 'QR Medical Tag Active' : 'QR Tag Deactivated',
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
@@ -599,8 +599,8 @@ class ProfileHomeScreen extends ConsumerWidget {
                 icon: const Icon(Icons.checklist_rounded, size: 18),
                 label: Text(
                   score >= 100
-                      ? 'Review Emergency Setup Checklist'
-                      : 'Complete Emergency Setup Checklist',
+                      ? 'Review Medical Setup Checklist'
+                      : 'Complete Medical Setup Checklist',
                   style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
                 ),
               ),
@@ -624,7 +624,7 @@ class ProfileHomeScreen extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Critical Emergency Summary',
+              'Critical Medical Summary',
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.bold,
               ),
@@ -671,7 +671,7 @@ class ProfileHomeScreen extends ConsumerWidget {
 
             // Conditions
             Text(
-              'Health Conditions:',
+              'Chronic Conditions:',
               style: TextStyle(
                 fontWeight: FontWeight.w600,
                 fontSize: 13,
@@ -824,7 +824,7 @@ class ProfileHomeScreen extends ConsumerWidget {
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'When responders scan your QR, these contacts receive instant GPS location and emergency alerts.',
+                    'When responders scan your QR, these contacts receive instant GPS location and hospital alerts.',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
@@ -1181,7 +1181,7 @@ class ProfileHomeScreen extends ConsumerWidget {
                       title: const Text('WhatsApp Notifications',
                           style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
                       subtitle: const Text(
-                        'Send location & emergency alerts via WhatsApp',
+                        'Send location & hospital alerts via WhatsApp',
                         style: TextStyle(fontSize: 12),
                       ),
                       value: whatsappEnabled,

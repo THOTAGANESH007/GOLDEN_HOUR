@@ -171,7 +171,7 @@ void main() {
         ),
       );
 
-      expect(find.text('Health Conditions'), findsOneWidget);
+      expect(find.text('Chronic Conditions'), findsOneWidget);
       expect(find.text('Hypertension'), findsOneWidget);
 
       await tester.tap(find.text('Hypertension'));

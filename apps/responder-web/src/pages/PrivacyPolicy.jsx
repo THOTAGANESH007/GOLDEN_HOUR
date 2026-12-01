@@ -13,7 +13,7 @@ export default function PrivacyPolicy() {
       <section style={{ marginBottom: '30px' }}>
         <h2 style={{ fontSize: '1.4rem', color: '#2d3748' }}>1. Introduction & Overview</h2>
         <p>
-          Golden Hour ("we", "our", or "us") provides a universal medical emergency QR code platform designed to deliver critical, lifesaving health information to first responders and bystanders during the critical "Golden Hour" of a medical emergency.
+          Golden Hour, operated by <strong>GANESH MAGIC SPACE</strong> ("we", "our", or "us"), provides a universal medical emergency QR code platform designed to deliver critical, lifesaving health information to first responders and bystanders during the critical "Golden Hour" of a medical emergency.
         </p>
         <p>
           We are committed to safeguarding your personal and sensitive health data in strict compliance with India's <strong>Digital Personal Data Protection Act (DPDPA 2023)</strong> and Google Play’s User Data Policies.
@@ -72,9 +72,10 @@ export default function PrivacyPolicy() {
           Under the Information Technology Act and DPDPA 2023, for any privacy inquiries, complaints, or rights requests, contact our designated Grievance Officer:
         </p>
         <p style={{ margin: '10px 0 0 0' }}>
-          <strong>Email:</strong> <a href="mailto:privacy@goldenhr.in" style={{ color: '#b7791f' }}>privacy@goldenhr.in</a><br />
-          <strong>Grievance Officer:</strong> Data Protection Officer, Golden Hour Healthcare<br />
-          <strong>Location:</strong> Hyderabad, Telangana, India
+          <strong>Organization:</strong> GANESH MAGIC SPACE (Udyam Reg: UDYAM-AP-02-0128045)<br />
+          <strong>Email:</strong> <a href="mailto:ganeshthota656@gmail.com" style={{ color: '#b7791f' }}>ganeshthota656@gmail.com</a><br />
+          <strong>Grievance Officer:</strong> Thota Ganesh, Proprietor — GANESH MAGIC SPACE<br />
+          <strong>Location:</strong> Punganur, Chittoor District, Andhra Pradesh, India
         </p>
       </section>
     </div>

@@ -26,7 +26,7 @@ class _Step3ConditionsState extends State<Step3Conditions> {
     'Asthma / COPD',
     'Epilepsy / Seizures',
     'Coronary Artery Disease',
-    'Kidney Disease',
+    'Chronic Kidney Disease',
     'Bleeding Disorder',
     'Pacemaker / ICD Implant',
     'Thyroid Disorder',
@@ -97,14 +97,14 @@ class _Step3ConditionsState extends State<Step3Conditions> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Health Conditions',
+                      'Chronic Conditions',
                       style: theme.textTheme.titleLarge?.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      'Helps responders understand health conditions in emergencies',
+                      'Helps emergency doctors rule out hypoglycemic or cardiac shock',
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
                       ),
@@ -138,7 +138,7 @@ class _Step3ConditionsState extends State<Step3Conditions> {
                       : null,
                 ),
                 label: Text(
-                  'No Pre-existing Health Conditions',
+                  'No Pre-existing Chronic Conditions',
                   style: TextStyle(
                     color: hasNone ? activeText : null,
                     fontWeight: hasNone ? FontWeight.bold : FontWeight.w500,
@@ -186,7 +186,7 @@ class _Step3ConditionsState extends State<Step3Conditions> {
           const SizedBox(height: 24),
 
           Text(
-            'Common Health Conditions:',
+            'Common Chronic Medical Conditions:',
             style: theme.textTheme.labelLarge?.copyWith(
               fontWeight: FontWeight.w600,
             ),

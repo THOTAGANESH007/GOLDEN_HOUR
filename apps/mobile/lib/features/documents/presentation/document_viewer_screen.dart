@@ -50,7 +50,7 @@ class _DocumentViewerScreenState extends State<DocumentViewerScreen> {
     final url = widget.document.publicUrl;
     if (url != null && url.isNotEmpty) {
       await Share.share(
-        'Emergency Document: ${widget.document.fileName}\n$url',
+        'Medical Document: ${widget.document.fileName}\n$url',
         subject: widget.document.fileName,
       );
     }

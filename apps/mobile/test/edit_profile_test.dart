@@ -92,7 +92,7 @@ void main() {
       await tester.pumpWidget(buildTestApp(notifier: mockNotifier));
       await tester.pumpAndSettle();
 
-      expect(find.text('Edit Emergency Profile'), findsOneWidget);
+      expect(find.text('Edit Patient Profile'), findsOneWidget);
       expect(find.text('Ananya Verma'), findsOneWidget);
       expect(find.text('B+'), findsWidgets);
       expect(find.text('Female'), findsWidgets);

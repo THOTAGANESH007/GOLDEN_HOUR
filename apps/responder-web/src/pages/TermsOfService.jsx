@@ -13,7 +13,7 @@ export default function TermsOfService() {
       <section style={{ marginBottom: '30px' }}>
         <h2 style={{ fontSize: '1.4rem', color: '#2d3748' }}>1. Acceptance of Terms</h2>
         <p>
-          By creating an account, downloading the Golden Hour mobile application, or scanning a Golden Hour QR code, you agree to be bound by these Terms of Service.
+          By creating an account, downloading the Golden Hour mobile application (operated by <strong>GANESH MAGIC SPACE</strong>), or scanning a Golden Hour QR code, you agree to be bound by these Terms of Service.
         </p>
       </section>
 
@@ -55,7 +55,7 @@ export default function TermsOfService() {
       <section style={{ marginBottom: '30px', background: '#f7fafc', padding: '20px', borderRadius: '8px' }}>
         <h2 style={{ fontSize: '1.2rem', color: '#2d3748', margin: '0 0 10px 0' }}>6. Contact & Support</h2>
         <p style={{ margin: 0 }}>
-          For inquiries regarding these Terms of Service, contact: <a href="mailto:support@goldenhr.in" style={{ color: '#b7791f' }}>support@goldenhr.in</a>
+          Operated by <strong>GANESH MAGIC SPACE</strong> (Punganur, Chittoor District, Andhra Pradesh, India). For inquiries regarding these Terms of Service, contact: <a href="mailto:ganeshthota656@gmail.com" style={{ color: '#b7791f' }}>ganeshthota656@gmail.com</a>
         </p>
       </section>
     </div>
