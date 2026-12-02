@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/theme_provider.dart';
+import '../../../core/widgets/sync_status_badge.dart';
 import '../../auth/domain/auth_provider.dart';
 import '../data/profile_models.dart';
 import '../domain/profile_provider.dart';
@@ -78,11 +79,20 @@ class ProfileHomeScreen extends ConsumerWidget {
                 fit: BoxFit.cover,
               ),
             ),
-            const SizedBox(width: 10),
-            const Text('Golden Hour'),
+            const SizedBox(width: 8),
+            const Flexible(
+              child: Text(
+                'Golden Hour',
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
           ],
         ),
         actions: [
+          const Padding(
+            padding: EdgeInsets.only(right: 2),
+            child: Center(child: SyncStatusBadge()),
+          ),
           IconButton(
             icon: const Icon(Icons.shield_outlined),
             tooltip: 'Privacy Settings',

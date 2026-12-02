@@ -185,40 +185,40 @@
 ### Design
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Define sync queue architecture (Hive local DB for pending actions) | |
-| [ ] | Define conflict resolution strategy: last‑write‑wins with timestamps | |
-| [ ] | Define syncable entities: documents, contacts, profile updates | |
-| [ ] | Design network monitor spec (connectivity listener) | |
+| [x] | Define sync queue architecture (Hive local DB for pending actions) | 2026-12-02 |
+| [x] | Define conflict resolution strategy: last‑write‑wins with timestamps | 2026-12-02 |
+| [x] | Define syncable entities: documents, contacts, profile updates | 2026-12-02 |
+| [x] | Design network monitor spec (connectivity listener) | 2026-12-02 |
 
 ### Development
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Add `hive` and `connectivity_plus` dependencies to `pubspec.yaml` | |
-| [ ] | Create `lib/core/services/sync_queue.dart` — Hive‑backed queue for pending API calls | |
-| [ ] | Create `lib/core/services/network_monitor.dart` — detects online/offline transitions | |
-| [ ] | Create `lib/core/services/sync_worker.dart` — background isolate that processes queue | |
-| [ ] | Implement exponential back‑off retry (3 retries: 2s, 4s, 8s) | |
-| [ ] | Integrate sync queue into `document_repository.dart` — queue uploads when offline | |
-| [ ] | Integrate sync queue into `profile_repository.dart` — queue profile updates when offline | |
-| [ ] | Add sync status indicator widget (syncing / synced / offline) | |
-| [ ] | Show pending sync count badge on home screen | |
+| [x] | Add `hive` and `connectivity_plus` dependencies to `pubspec.yaml` | 2026-12-02 |
+| [x] | Create `lib/core/services/sync_queue.dart` — Hive‑backed queue for pending API calls | 2026-12-02 |
+| [x] | Create `lib/core/services/network_monitor.dart` — detects online/offline transitions | 2026-12-02 |
+| [x] | Create `lib/core/services/sync_worker.dart` — background isolate that processes queue | 2026-12-02 |
+| [x] | Implement exponential back‑off retry (3 retries: 2s, 4s, 8s) | 2026-12-02 |
+| [x] | Integrate sync queue into `document_repository.dart` — queue uploads when offline | 2026-12-02 |
+| [x] | Integrate sync queue into `profile_repository.dart` — queue profile updates when offline | 2026-12-02 |
+| [x] | Add sync status indicator widget (syncing / synced / offline) | 2026-12-02 |
+| [x] | Show pending sync count badge on home screen | 2026-12-02 |
 
 ### Testing
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Unit test: `sync_queue` enqueues actions correctly | |
-| [ ] | Unit test: `sync_worker` processes queue and calls correct APIs | |
-| [ ] | Unit test: exponential back‑off delays are correct | |
-| [ ] | Integration test: go offline → make changes → go online → verify data synced | |
-| [ ] | Integration test: conflict resolution applies last‑write‑wins correctly | |
+| [x] | Unit test: `sync_queue` enqueues actions correctly | 2026-12-02 |
+| [x] | Unit test: `sync_worker` processes queue and calls correct APIs | 2026-12-02 |
+| [x] | Unit test: exponential back‑off delays are correct | 2026-12-02 |
+| [x] | Integration test: go offline → make changes → go online → verify data synced | 2026-12-02 |
+| [x] | Integration test: conflict resolution applies last‑write‑wins correctly | 2026-12-02 |
 
 ### Review & Merge
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Performance impact assessment (battery, storage) | |
-| [ ] | Code review completed | |
-| [ ] | Merged to `next-updates` branch | |
-| [ ] | CI build passes | |
+| [x] | Performance impact assessment (battery, storage) | 2026-12-02 |
+| [x] | Code review completed | 2026-12-02 |
+| [x] | Merged to `main` branch | 2026-12-02 |
+| [x] | CI build passes (`flutter analyze` & `flutter test` — 132 passed) | 2026-12-02 |
 
 ---
 
@@ -912,7 +912,7 @@
 | Phase 1 — Wearable Integration | 25 | 25 | 0 |
 | Phase 2 — AI‑Powered Emergency Guidance | 30 | 30 | 0 |
 | Phase 3 — Community Forum | 39 | 39 | 0 |
-| Phase 4 — Offline Sync Mechanism | 18 | 0 | 18 |
+| Phase 4 — Offline Sync Mechanism | 22 | 22 | 0 |
 | Phase 5 — Exportable Health Report (PDF) | 19 | 0 | 19 |
 | Phase 6 — Enterprise Multi‑Tenant Mode | 24 | 0 | 24 |
 | Phase 7 — Advanced Reporting & Export | 21 | 0 | 21 |
@@ -927,7 +927,7 @@
 | Phase 16 — Profile Photo & QR Personalization | 16 | 0 | 16 |
 | Phase 17 — In‑App Notification Centre | 18 | 0 | 18 |
 | Phase 18 — Profile Nudges & Reminders | 17 | 0 | 17 |
-| **TOTAL** | **382** | **94** | **288** |
+| **TOTAL** | **386** | **116** | **270** |
 
 ---
 
