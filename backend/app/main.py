@@ -21,6 +21,8 @@ from app.api.v1.contacts import router as contacts_router
 from app.api.v1.location import router as location_router, handle_location_websocket
 from app.api.v1.wearable import router as wearable_router
 from app.api.v1.ai import router as ai_router
+from app.api.v1.forum import router as forum_router, handle_forum_websocket
+from app.api.v1.admin.forum import router as admin_forum_router
 
 settings = get_settings()
 
@@ -78,9 +80,12 @@ app.include_router(contacts_router, prefix=API_PREFIX)
 app.include_router(location_router, prefix=API_PREFIX)
 app.include_router(wearable_router, prefix=API_PREFIX)
 app.include_router(ai_router, prefix=API_PREFIX)
+app.include_router(forum_router, prefix=API_PREFIX)
+app.include_router(admin_forum_router, prefix=API_PREFIX)
 
 # ── WebSockets ─────────────────────────────────────────────────────────────────
 app.websocket("/ws/location")(handle_location_websocket)
+app.websocket("/ws/forum")(handle_forum_websocket)
 
 
 # ── Health check ───────────────────────────────────────────────────────────────

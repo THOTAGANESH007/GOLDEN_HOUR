@@ -24,6 +24,8 @@ import '../../features/scan_history/presentation/scan_history_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
 import '../../features/wearable/presentation/wearable_watch_screen.dart';
 import '../../features/ai_guidance/presentation/ai_guidance_screen.dart';
+import '../../features/forum/presentation/forum_screen.dart';
+import '../../features/forum/presentation/thread_detail_screen.dart';
 
 CustomTransitionPage<void> _buildSmoothTransition({
   required GoRouterState state,
@@ -216,6 +218,23 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           state: state,
           child: const AiGuidanceScreen(),
         ),
+      ),
+      GoRoute(
+        path: '/forum',
+        pageBuilder: (context, state) => _buildSmoothTransition(
+          state: state,
+          child: const ForumScreen(),
+        ),
+      ),
+      GoRoute(
+        path: '/forum/:id',
+        pageBuilder: (context, state) {
+          final threadId = state.pathParameters['id'] ?? '';
+          return _buildSmoothTransition(
+            state: state,
+            child: ThreadDetailScreen(threadId: threadId),
+          );
+        },
       ),
     ],
   );

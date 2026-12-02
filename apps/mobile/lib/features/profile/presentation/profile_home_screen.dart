@@ -306,6 +306,27 @@ class ProfileHomeScreen extends ConsumerWidget {
                           onTap: () => context.push('/location/map'),
                         ),
                       ),
+                      const SizedBox(height: 12),
+
+                      // Community Safety Forum Card
+                      Card(
+                        child: ListTile(
+                          leading: const CircleAvatar(
+                            backgroundColor: AppColors.secondaryLight,
+                            child: Icon(Icons.forum_rounded,
+                                color: AppColors.secondary),
+                          ),
+                          title: const Text('Community Forum',
+                              style: TextStyle(
+                                  fontWeight: FontWeight.bold, fontSize: 14)),
+                          subtitle: const Text(
+                              'Share preparedness tips & first-aid discussions',
+                              style: TextStyle(fontSize: 12)),
+                          trailing: const Icon(Icons.arrow_forward_ios_rounded,
+                              size: 14),
+                          onTap: () => context.push('/forum'),
+                        ),
+                      ),
                       const SizedBox(height: 20),
 
                       const SizedBox(height: 24),

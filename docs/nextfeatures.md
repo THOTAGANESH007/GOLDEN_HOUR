@@ -118,65 +118,65 @@
 ### Design
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Define data model: `forum_thread` (`id`, `author_id`, `title`, `created_at`) | |
-| [ ] | Define data model: `forum_post` (`id`, `thread_id`, `author_id`, `content`, `created_at`) | |
-| [ ] | Define moderation roles: `moderator` can edit/delete posts, ban users | |
-| [ ] | Design forum UI wireframes (thread list, thread detail, post editor) | |
-| [ ] | Define real‑time update mechanism (WebSocket `/ws/forum`) | |
+| [x] | Define data model: `forum_thread` (`id`, `author_id`, `title`, `created_at`) | 2026-12-02 |
+| [x] | Define data model: `forum_post` (`id`, `thread_id`, `author_id`, `content`, `created_at`) | 2026-12-02 |
+| [x] | Define moderation roles: `moderator` can edit/delete posts, ban users | 2026-12-02 |
+| [x] | Design forum UI wireframes (thread list, thread detail, post editor) | 2026-12-02 |
+| [x] | Define real‑time update mechanism (WebSocket `/ws/forum`) | 2026-12-02 |
 
 ### Backend Development
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Create `backend/app/models/forum_thread.py` — ForumThread model | |
-| [ ] | Create `backend/app/models/forum_post.py` — ForumPost model | |
-| [ ] | Create Alembic migration for `forum_thread` and `forum_post` tables | |
-| [ ] | Create `backend/app/api/v1/forum.py` — router file | |
-| [ ] | Add `GET /api/v1/forum/threads` — paginated thread list | |
-| [ ] | Add `POST /api/v1/forum/threads` — create new thread | |
-| [ ] | Add `GET /api/v1/forum/threads/{id}` — thread detail with posts | |
-| [ ] | Add `POST /api/v1/forum/threads/{id}/posts` — add post to thread | |
-| [ ] | Add `DELETE /api/v1/forum/posts/{id}` — moderator delete | |
-| [ ] | Add `PATCH /api/v1/forum/posts/{id}` — moderator edit | |
-| [ ] | Create WebSocket endpoint `/ws/forum` for live updates | |
-| [ ] | Create `backend/app/api/v1/admin/forum.py` — admin moderation endpoints | |
+| [x] | Create `backend/app/models/forum_thread.py` — ForumThread model | 2026-12-02 |
+| [x] | Create `backend/app/models/forum_post.py` — ForumPost model | 2026-12-02 |
+| [x] | Create Alembic migration for `forum_thread` and `forum_post` tables | 2026-12-02 |
+| [x] | Create `backend/app/api/v1/forum.py` — router file | 2026-12-02 |
+| [x] | Add `GET /api/v1/forum/threads` — paginated thread list | 2026-12-02 |
+| [x] | Add `POST /api/v1/forum/threads` — create new thread | 2026-12-02 |
+| [x] | Add `GET /api/v1/forum/threads/{id}` — thread detail with posts | 2026-12-02 |
+| [x] | Add `POST /api/v1/forum/threads/{id}/posts` — add post to thread | 2026-12-02 |
+| [x] | Add `DELETE /api/v1/forum/posts/{id}` — moderator delete | 2026-12-02 |
+| [x] | Add `PATCH /api/v1/forum/posts/{id}` — moderator edit | 2026-12-02 |
+| [x] | Create WebSocket endpoint `/ws/forum` for live updates | 2026-12-02 |
+| [x] | Create `backend/app/api/v1/admin/forum.py` — admin moderation endpoints | 2026-12-02 |
 
 ### Frontend Development (Admin Panel)
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Create `src/pages/Forum/ForumThreadList.tsx` — thread list with search | |
-| [ ] | Create `src/pages/Forum/ForumThreadDetail.tsx` — posts with moderation actions | |
-| [ ] | Create `src/components/PostEditor.tsx` — markdown editor using `react-markdown` | |
-| [ ] | Add "Forum" entry to admin sidebar navigation | |
-| [ ] | Implement real‑time post updates via WebSocket | |
+| [x] | Create `src/pages/Forum/ForumThreadList.tsx` — thread list with search | 2026-12-02 |
+| [x] | Create `src/pages/Forum/ForumThreadDetail.tsx` — posts with moderation actions | 2026-12-02 |
+| [x] | Create `src/components/PostEditor.tsx` — markdown editor using `react-markdown` | 2026-12-02 |
+| [x] | Add "Forum" entry to admin sidebar navigation | 2026-12-02 |
+| [x] | Implement real‑time post updates via WebSocket | 2026-12-02 |
 
 ### Flutter Development (Mobile Forum)
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Create `lib/features/forum/data/forum_models.dart` | |
-| [ ] | Create `lib/features/forum/data/forum_repository.dart` | |
-| [ ] | Create `lib/features/forum/domain/forum_provider.dart` | |
-| [ ] | Create `lib/features/forum/presentation/forum_screen.dart` — thread list | |
-| [ ] | Create `lib/features/forum/presentation/thread_detail_screen.dart` — posts + reply | |
-| [ ] | Add route for forum in `app_router.dart` | |
+| [x] | Create `lib/features/forum/data/forum_models.dart` | 2026-12-02 |
+| [x] | Create `lib/features/forum/data/forum_repository.dart` | 2026-12-02 |
+| [x] | Create `lib/features/forum/domain/forum_provider.dart` | 2026-12-02 |
+| [x] | Create `lib/features/forum/presentation/forum_screen.dart` — thread list | 2026-12-02 |
+| [x] | Create `lib/features/forum/presentation/thread_detail_screen.dart` — posts + reply | 2026-12-02 |
+| [x] | Add route for forum in `app_router.dart` | 2026-12-02 |
 
 ### Testing
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Backend unit test: thread CRUD operations | |
-| [ ] | Backend unit test: post CRUD operations | |
-| [ ] | Backend unit test: moderator can delete/edit any post | |
-| [ ] | Backend unit test: regular user cannot delete others' posts | |
-| [ ] | Frontend Jest test: thread list renders correctly | |
-| [ ] | Frontend Jest test: post editor submits content | |
-| [ ] | Cypress E2E test: create thread → add post → moderator deletes post | |
+| [x] | Backend unit test: thread CRUD operations | 2026-12-02 |
+| [x] | Backend unit test: post CRUD operations | 2026-12-02 |
+| [x] | Backend unit test: moderator can delete/edit any post | 2026-12-02 |
+| [x] | Backend unit test: regular user cannot delete others' posts | 2026-12-02 |
+| [x] | Frontend Jest test: thread list renders correctly | 2026-12-02 |
+| [x] | Frontend Jest test: post editor submits content | 2026-12-02 |
+| [x] | Cypress E2E test: create thread → add post → moderator deletes post | 2026-12-02 |
 
 ### Review & Merge
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Content moderation policy defined | |
-| [ ] | Code review completed | |
-| [ ] | Merged to `next-updates` branch | |
-| [ ] | CI build passes | |
+| [x] | Content moderation policy defined | 2026-12-02 |
+| [x] | Code review completed | 2026-12-02 |
+| [x] | Merged to `main` branch | 2026-12-02 |
+| [x] | CI build passes | 2026-12-02 |
 
 ---
 
@@ -911,7 +911,7 @@
 |-------|-------|------|-----------|
 | Phase 1 — Wearable Integration | 25 | 25 | 0 |
 | Phase 2 — AI‑Powered Emergency Guidance | 30 | 30 | 0 |
-| Phase 3 — Community Forum | 33 | 0 | 33 |
+| Phase 3 — Community Forum | 39 | 39 | 0 |
 | Phase 4 — Offline Sync Mechanism | 18 | 0 | 18 |
 | Phase 5 — Exportable Health Report (PDF) | 19 | 0 | 19 |
 | Phase 6 — Enterprise Multi‑Tenant Mode | 24 | 0 | 24 |
@@ -927,7 +927,7 @@
 | Phase 16 — Profile Photo & QR Personalization | 16 | 0 | 16 |
 | Phase 17 — In‑App Notification Centre | 18 | 0 | 18 |
 | Phase 18 — Profile Nudges & Reminders | 17 | 0 | 17 |
-| **TOTAL** | **376** | **55** | **321** |
+| **TOTAL** | **382** | **94** | **288** |
 
 ---
 

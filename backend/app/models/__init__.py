@@ -10,6 +10,8 @@ from app.models.scan_event import ScanEvent
 from app.models.document import Document
 from app.models.wearable_device import WearableDevice
 from app.models.ai_guidance_log import AiGuidanceLog
+from app.models.forum_thread import ForumThread
+from app.models.forum_post import ForumPost
 
 __all__ = [
     "User",
@@ -20,4 +22,6 @@ __all__ = [
     "Document",
     "WearableDevice",
     "AiGuidanceLog",
+    "ForumThread",
+    "ForumPost",
 ]

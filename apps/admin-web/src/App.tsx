@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react';
+import ForumThreadList from './pages/Forum/ForumThreadList';
+import ForumThreadDetail from './pages/Forum/ForumThreadDetail';
 
 interface HealthStatus {
   status: string;
@@ -6,9 +8,13 @@ interface HealthStatus {
   version: string;
 }
 
+type AdminSection = 'dashboard' | 'forum';
+
 export default function App() {
   const [health, setHealth] = useState<HealthStatus | null>(null);
   const [loading, setLoading] = useState(true);
+  const [activeSection, setActiveSection] = useState<AdminSection>('dashboard');
+  const [selectedThreadId, setSelectedThreadId] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchHealth = async () => {
@@ -64,7 +70,7 @@ export default function App() {
               Golden Hour — Admin Portal
             </div>
             <div style={{ fontSize: '12px', color: '#94A3B8' }}>
-              Statutory Non-Clinical Emergency Safety & ICE Notification Platform
+              Emergency Medical QR, ICE Telemetry & Community Moderation
             </div>
           </div>
         </div>
@@ -117,107 +123,174 @@ export default function App() {
         </div>
       </header>
 
-      {/* Main Content Area */}
-      <main style={{ flex: 1, padding: '32px', maxWidth: '1280px', margin: '0 auto', width: '100%' }}>
-        {/* Metric Cards */}
-        <div
+      {/* Body with Sidebar Navigation */}
+      <div style={{ flex: 1, display: 'flex' }}>
+        <aside
+          aria-label="Admin Sidebar"
           style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-            gap: '20px',
-            marginBottom: '32px',
+            width: '220px',
+            borderRight: '1px solid rgba(255, 255, 255, 0.08)',
+            padding: '24px 16px',
+            background: 'rgba(15, 23, 42, 0.5)',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '8px',
           }}
         >
-          <div
+          <button
+            type="button"
+            onClick={() => {
+              setActiveSection('dashboard');
+              setSelectedThreadId(null);
+            }}
             style={{
-              background: '#1E293B',
-              borderRadius: '16px',
-              padding: '24px',
-              border: '1px solid rgba(255, 255, 255, 0.08)',
+              textAlign: 'left',
+              padding: '10px 14px',
+              borderRadius: '8px',
+              border: 'none',
+              cursor: 'pointer',
+              fontWeight: 600,
+              background: activeSection === 'dashboard' ? '#DC2626' : 'transparent',
+              color: '#F8FAFC',
             }}
           >
-            <div style={{ color: '#94A3B8', fontSize: '14px', marginBottom: '8px' }}>
-              Universal Emergency QRs
-            </div>
-            <div style={{ fontSize: '32px', fontWeight: 800, color: '#F8FAFC' }}>Active</div>
-            <div style={{ fontSize: '12px', color: '#38BDF8', marginTop: '6px' }}>
-              256-bit AES Encrypted Non-Clinical QR Data
-            </div>
-          </div>
-
-          <div
+            Dashboard
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setActiveSection('forum');
+              setSelectedThreadId(null);
+            }}
             style={{
-              background: '#1E293B',
-              borderRadius: '16px',
-              padding: '24px',
-              border: '1px solid rgba(255, 255, 255, 0.08)',
+              textAlign: 'left',
+              padding: '10px 14px',
+              borderRadius: '8px',
+              border: 'none',
+              cursor: 'pointer',
+              fontWeight: 600,
+              background: activeSection === 'forum' ? '#DC2626' : 'transparent',
+              color: '#F8FAFC',
             }}
           >
-            <div style={{ color: '#94A3B8', fontSize: '14px', marginBottom: '8px' }}>
-              Statutory Helplines
-            </div>
-            <div style={{ fontSize: '28px', fontWeight: 800, color: '#F8FAFC' }}>
-              112 / 108 / 100
-            </div>
-            <div style={{ fontSize: '12px', color: '#4ADE80', marginTop: '6px' }}>
-              National Emergency Integration Enabled
-            </div>
-          </div>
+            Forum
+          </button>
+        </aside>
 
-          <div
-            style={{
-              background: '#1E293B',
-              borderRadius: '16px',
-              padding: '24px',
-              border: '1px solid rgba(255, 255, 255, 0.08)',
-            }}
-          >
-            <div style={{ color: '#94A3B8', fontSize: '14px', marginBottom: '8px' }}>
-              Local Docker Services
-            </div>
-            <div style={{ fontSize: '20px', fontWeight: 700, color: '#F8FAFC' }}>
-              FastAPI + Postgres + Redis
-            </div>
-            <div style={{ fontSize: '12px', color: '#A855F7', marginTop: '6px' }}>
-              Docker Compose Orchestrated
-            </div>
-          </div>
-        </div>
+        {/* Main Content Area */}
+        <main style={{ flex: 1, padding: '32px', maxWidth: '1280px', margin: '0 auto', width: '100%' }}>
+          {activeSection === 'forum' ? (
+            selectedThreadId ? (
+              <ForumThreadDetail
+                threadId={selectedThreadId}
+                onBack={() => setSelectedThreadId(null)}
+              />
+            ) : (
+              <ForumThreadList onSelectThread={(id) => setSelectedThreadId(id)} />
+            )
+          ) : (
+            <>
+              {/* Metric Cards */}
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+                  gap: '20px',
+                  marginBottom: '32px',
+                }}
+              >
+                <div
+                  style={{
+                    background: '#1E293B',
+                    borderRadius: '16px',
+                    padding: '24px',
+                    border: '1px solid rgba(255, 255, 255, 0.08)',
+                  }}
+                >
+                  <div style={{ color: '#94A3B8', fontSize: '14px', marginBottom: '8px' }}>
+                    Universal Emergency QRs
+                  </div>
+                  <div style={{ fontSize: '32px', fontWeight: 800, color: '#F8FAFC' }}>Active</div>
+                  <div style={{ fontSize: '12px', color: '#38BDF8', marginTop: '6px' }}>
+                    256-bit AES Encrypted Medical QR Data
+                  </div>
+                </div>
 
-        {/* Informational Panel */}
-        <section
-          style={{
-            background: '#1E293B',
-            borderRadius: '16px',
-            padding: '28px',
-            border: '1px solid rgba(255, 255, 255, 0.08)',
-          }}
-        >
-          <h2 style={{ fontSize: '20px', fontWeight: 700, marginTop: 0, marginBottom: '12px' }}>
-            Emergency Response & ICE Audit Logs
-          </h2>
-          <p style={{ color: '#94A3B8', fontSize: '14px', lineHeight: 1.6, marginBottom: '20px' }}>
-            This local administration portal monitors non-clinical emergency safety QR interactions,
-            statutory helpline alerts, and bystander guidance logs under the India Digital Personal Data
-            Protection Act (DPDPA 2023).
-          </p>
+                <div
+                  style={{
+                    background: '#1E293B',
+                    borderRadius: '16px',
+                    padding: '24px',
+                    border: '1px solid rgba(255, 255, 255, 0.08)',
+                  }}
+                >
+                  <div style={{ color: '#94A3B8', fontSize: '14px', marginBottom: '8px' }}>
+                    Statutory Helplines
+                  </div>
+                  <div style={{ fontSize: '28px', fontWeight: 800, color: '#F8FAFC' }}>
+                    112 / 108 / 100
+                  </div>
+                  <div style={{ fontSize: '12px', color: '#4ADE80', marginTop: '6px' }}>
+                    National Emergency Integration Enabled
+                  </div>
+                </div>
 
-          <div
-            style={{
-              border: '1px dashed rgba(255, 255, 255, 0.15)',
-              borderRadius: '12px',
-              padding: '24px',
-              textAlign: 'center',
-              color: '#64748B',
-            }}
-          >
-            <p style={{ margin: 0, fontSize: '14px' }}>
-              Ready for local dispatch telemetry. Start backend API on <code>http://localhost:8000</code> to view
-              live scan events and audit trails.
-            </p>
-          </div>
-        </section>
-      </main>
+                <div
+                  style={{
+                    background: '#1E293B',
+                    borderRadius: '16px',
+                    padding: '24px',
+                    border: '1px solid rgba(255, 255, 255, 0.08)',
+                  }}
+                >
+                  <div style={{ color: '#94A3B8', fontSize: '14px', marginBottom: '8px' }}>
+                    Local Docker Services
+                  </div>
+                  <div style={{ fontSize: '20px', fontWeight: 700, color: '#F8FAFC' }}>
+                    FastAPI + Postgres + Redis
+                  </div>
+                  <div style={{ fontSize: '12px', color: '#A855F7', marginTop: '6px' }}>
+                    Docker Compose Orchestrated
+                  </div>
+                </div>
+              </div>
+
+              {/* Informational Panel */}
+              <section
+                style={{
+                  background: '#1E293B',
+                  borderRadius: '16px',
+                  padding: '28px',
+                  border: '1px solid rgba(255, 255, 255, 0.08)',
+                }}
+              >
+                <h2 style={{ fontSize: '20px', fontWeight: 700, marginTop: 0, marginBottom: '12px' }}>
+                  Emergency Response & ICE Audit Logs
+                </h2>
+                <p style={{ color: '#94A3B8', fontSize: '14px', lineHeight: 1.6, marginBottom: '20px' }}>
+                  This administration portal monitors emergency QR interactions, statutory helpline alerts,
+                  and community forum moderation under the India Digital Personal Data Protection Act (DPDPA 2023).
+                </p>
+
+                <div
+                  style={{
+                    border: '1px dashed rgba(255, 255, 255, 0.15)',
+                    borderRadius: '12px',
+                    padding: '24px',
+                    textAlign: 'center',
+                    color: '#64748B',
+                  }}
+                >
+                  <p style={{ margin: 0, fontSize: '14px' }}>
+                    Ready for local dispatch telemetry. Start backend API on <code>http://localhost:8000</code> or open
+                    the <strong>Forum</strong> tab in the sidebar to moderate community threads.
+                  </p>
+                </div>
+              </section>
+            </>
+          )}
+        </main>
+      </div>
 
       {/* Footer */}
       <footer

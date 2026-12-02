@@ -39,6 +39,10 @@ class User(Base):
         DateTime(timezone=True), nullable=True
     )
 
+    # ── Role & Forum Moderation ───────────────────────────────────────────
+    role: Mapped[str] = mapped_column(String(32), default="user", nullable=False)
+    is_forum_banned: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+
     # ── Timestamps ────────────────────────────────────────────────────────
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=lambda: datetime.now(timezone.utc)
@@ -70,6 +74,12 @@ class User(Base):
     )
     ai_guidance_logs: Mapped[list["AiGuidanceLog"]] = relationship(  # type: ignore[name-defined]  # noqa: F821
         "AiGuidanceLog", back_populates="user", cascade="all, delete-orphan"
+    )
+    forum_threads: Mapped[list["ForumThread"]] = relationship(  # type: ignore[name-defined]  # noqa: F821
+        "ForumThread", back_populates="author", cascade="all, delete-orphan"
+    )
+    forum_posts: Mapped[list["ForumPost"]] = relationship(  # type: ignore[name-defined]  # noqa: F821
+        "ForumPost", back_populates="author", cascade="all, delete-orphan"
     )
 
     def __repr__(self) -> str:
