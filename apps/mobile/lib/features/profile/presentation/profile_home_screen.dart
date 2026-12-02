@@ -213,6 +213,32 @@ class ProfileHomeScreen extends ConsumerWidget {
                       _buildContactsSection(context, ref, contacts),
                       const SizedBox(height: 16),
 
+                      // Exportable Health Report (PDF) Card
+                      Card(
+                        child: ListTile(
+                          leading: const CircleAvatar(
+                            backgroundColor: AppColors.errorLight,
+                            child: Icon(Icons.picture_as_pdf_rounded,
+                                color: AppColors.primary),
+                          ),
+                          title: const Text('Health Report (PDF)',
+                              style: TextStyle(
+                                  fontWeight: FontWeight.bold, fontSize: 14)),
+                          subtitle: const Text(
+                              'Download, preview or share your medical summary',
+                              style: TextStyle(fontSize: 12)),
+                          trailing: TextButton.icon(
+                            onPressed: () =>
+                                context.push('/profile/health-report'),
+                            icon: const Icon(Icons.download_rounded, size: 16),
+                            label: const Text('Export Report'),
+                          ),
+                          onTap: () =>
+                              context.push('/profile/health-report'),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+
                       // Medical Documents Vault Card
                       Card(
                         child: ListTile(

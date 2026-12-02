@@ -13,6 +13,7 @@ import '../../features/offline_guides/presentation/guides_screen.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
 import '../../features/profile/presentation/contact_group_screen.dart';
 import '../../features/profile/presentation/edit_profile_screen.dart';
+import '../../features/profile/presentation/health_report_screen.dart';
 import '../../features/profile/presentation/privacy_settings_screen.dart';
 import '../../features/profile/presentation/profile_home_screen.dart';
 import '../../features/profile/presentation/wizard/profile_wizard_screen.dart';
@@ -111,6 +112,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         pageBuilder: (context, state) => _buildSmoothTransition(
           state: state,
           child: const PrivacySettingsScreen(),
+        ),
+      ),
+      GoRoute(
+        path: '/profile/health-report',
+        pageBuilder: (context, state) => _buildSmoothTransition(
+          state: state,
+          child: const HealthReportScreen(),
         ),
       ),
       GoRoute(

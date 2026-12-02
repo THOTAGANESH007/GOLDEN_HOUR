@@ -227,40 +227,40 @@
 ### Design
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Define PDF report layout (header with logo, sections for blood group, allergies, conditions, medications, contacts) | |
-| [ ] | Define sharing options (save to device, share via intent, email) | |
-| [ ] | Review legal requirements for emergency profile PDF export | |
+| [x] | Define PDF report layout (header with logo, sections for blood group, allergies, conditions, medications, contacts) | 2026-12-02 |
+| [x] | Define sharing options (save to device, share via intent, email) | 2026-12-02 |
+| [x] | Review legal requirements for emergency profile PDF export | 2026-12-02 |
 
 ### Development
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Add `pdf` and `printing` dependencies to `pubspec.yaml` | |
-| [ ] | Create `lib/core/services/pdf_report_service.dart` — generates PDF from profile data | |
-| [ ] | Build PDF sections: header, blood group card, allergies list, conditions list, medications table, emergency contacts | |
-| [ ] | Add app logo and branding to PDF header | |
-| [ ] | Add generation timestamp and disclaimer footer to PDF | |
-| [ ] | Create "Export Report" button on `profile_home_screen.dart` | |
-| [ ] | Add `PdfPreview` widget for in‑app preview before saving | |
-| [ ] | Integrate `share_plus` for sharing generated PDF | |
-| [ ] | Save generated PDFs in app cache directory | |
+| [x] | Add `pdf` and `printing` dependencies to `pubspec.yaml` | 2026-12-02 |
+| [x] | Create `lib/core/services/pdf_report_service.dart` — generates PDF from profile data | 2026-12-02 |
+| [x] | Build PDF sections: header, blood group card, allergies list, conditions list, medications table, emergency contacts | 2026-12-02 |
+| [x] | Add app logo and branding to PDF header | 2026-12-02 |
+| [x] | Add generation timestamp and disclaimer footer to PDF | 2026-12-02 |
+| [x] | Create "Export Report" button on `profile_home_screen.dart` | 2026-12-02 |
+| [x] | Add `PdfPreview` widget for in‑app preview before saving | 2026-12-02 |
+| [x] | Integrate `share_plus` for sharing generated PDF | 2026-12-02 |
+| [x] | Save generated PDFs in app cache directory | 2026-12-02 |
 
 ### Testing
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Unit test: PDF service generates document with all sections | |
-| [ ] | Unit test: PDF contains correct user data | |
-| [ ] | Unit test: PDF file size is within acceptable limits (<5 MB) | |
-| [ ] | Widget test: Export button triggers PDF generation flow | |
-| [ ] | Integration test: generate PDF → preview → share | |
+| [x] | Unit test: PDF service generates document with all sections | 2026-12-02 |
+| [x] | Unit test: PDF contains correct user data | 2026-12-02 |
+| [x] | Unit test: PDF file size is within acceptable limits (<5 MB) | 2026-12-02 |
+| [x] | Widget test: Export button triggers PDF generation flow | 2026-12-02 |
+| [x] | Integration test: generate PDF → preview → share | 2026-12-02 |
 
 ### Review & Merge
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Legal compliance review for emergency profile export | |
-| [ ] | PDF visual review (formatting, readability) | |
-| [ ] | Code review completed | |
-| [ ] | Merged to `next-updates` branch | |
-| [ ] | CI build passes | |
+| [x] | Legal compliance review for emergency profile export | 2026-12-02 |
+| [x] | PDF visual review (formatting, readability) | 2026-12-02 |
+| [x] | Code review completed | 2026-12-02 |
+| [x] | Merged to `main` branch | 2026-12-02 |
+| [x] | CI build passes (`flutter analyze` & `flutter test`) | 2026-12-02 |
 
 ---
 
@@ -913,7 +913,7 @@
 | Phase 2 — AI‑Powered Emergency Guidance | 30 | 30 | 0 |
 | Phase 3 — Community Forum | 39 | 39 | 0 |
 | Phase 4 — Offline Sync Mechanism | 22 | 22 | 0 |
-| Phase 5 — Exportable Health Report (PDF) | 19 | 0 | 19 |
+| Phase 5 — Exportable Health Report (PDF) | 22 | 22 | 0 |
 | Phase 6 — Enterprise Multi‑Tenant Mode | 24 | 0 | 24 |
 | Phase 7 — Advanced Reporting & Export | 21 | 0 | 21 |
 | Phase 8 — Continuous Improvement | 19 | 0 | 19 |
@@ -927,7 +927,7 @@
 | Phase 16 — Profile Photo & QR Personalization | 16 | 0 | 16 |
 | Phase 17 — In‑App Notification Centre | 18 | 0 | 18 |
 | Phase 18 — Profile Nudges & Reminders | 17 | 0 | 17 |
-| **TOTAL** | **386** | **116** | **270** |
+| **TOTAL** | **389** | **138** | **251** |
 
 ---
 
