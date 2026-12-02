@@ -57,6 +57,10 @@ class Settings(BaseSettings):
     ga_measurement_id: str = ""
     ga_api_secret: str = ""
 
+    # ── AI Guidance (Gemini API) ───────────────────────────────────────────
+    gemini_api_key: str = ""
+    gemini_model: str = "gemini-2.5-flash"
+
     # ── App ────────────────────────────────────────────────────────────────
     app_base_url: str = "https://goldenhr.pages.dev"
     app_env: str = "development"         # "development" | "production"

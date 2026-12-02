@@ -9,6 +9,7 @@ from app.models.contact_group import ContactGroup
 from app.models.scan_event import ScanEvent
 from app.models.document import Document
 from app.models.wearable_device import WearableDevice
+from app.models.ai_guidance_log import AiGuidanceLog
 
 __all__ = [
     "User",
@@ -18,4 +19,5 @@ __all__ = [
     "ScanEvent",
     "Document",
     "WearableDevice",
+    "AiGuidanceLog",
 ]

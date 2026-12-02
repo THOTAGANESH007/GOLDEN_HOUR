@@ -266,6 +266,27 @@ class ProfileHomeScreen extends ConsumerWidget {
                       ),
                       const SizedBox(height: 12),
 
+                      // AI Emergency Guidance Card
+                      Card(
+                        child: ListTile(
+                          leading: const CircleAvatar(
+                            backgroundColor: AppColors.primaryLight,
+                            child: Icon(Icons.auto_awesome_rounded,
+                                color: AppColors.primary),
+                          ),
+                          title: const Text('AI Emergency Guidance',
+                              style: TextStyle(
+                                  fontWeight: FontWeight.bold, fontSize: 14)),
+                          subtitle: const Text(
+                              'Instant AI-assisted first-aid steps & red flags',
+                              style: TextStyle(fontSize: 12)),
+                          trailing: const Icon(Icons.arrow_forward_ios_rounded,
+                              size: 14),
+                          onTap: () => context.push('/ai-guidance'),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+
                       // Live Emergency Radar & Geofence Card
                       Card(
                         child: ListTile(

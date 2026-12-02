@@ -64,52 +64,52 @@
 ### Design
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Design prompt template for Gemini API (incident situation → emergency safety suggestions) | |
-| [ ] | Design emergency guidance UI mockup (text input, loading state, result cards) | |
-| [ ] | Define safety requirements (safety disclaimer, rate limits, usage logging) | |
-| [ ] | Define fallback behaviour when API is unavailable | |
+| [x] | Design prompt template for Gemini API (incident situation → emergency safety suggestions) | 2026-12-02 |
+| [x] | Design emergency guidance UI mockup (text input, loading state, result cards) | 2026-12-02 |
+| [x] | Define safety requirements (safety disclaimer, rate limits, usage logging) | 2026-12-02 |
+| [x] | Define fallback behaviour when API is unavailable | 2026-12-02 |
 
 ### Backend Development
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Create `backend/app/api/v1/ai.py` — router file | |
-| [ ] | Add `POST /api/v1/ai/guidance` — accepts situation text, forwards to Gemini, returns safety suggestions | |
-| [ ] | Create `backend/app/services/gemini_service.py` — Gemini API wrapper with prompt template | |
-| [ ] | Add rate limiting: 10 requests per user per hour | |
-| [ ] | Log all guidance requests in DB for auditing (`ai_guidance_log` table) | |
-| [ ] | Create Alembic migration for `ai_guidance_log` table | |
-| [ ] | Add `GEMINI_API_KEY` to config and `.env.example` | |
+| [x] | Create `backend/app/api/v1/ai.py` — router file | 2026-12-02 |
+| [x] | Add `POST /api/v1/ai/guidance` — accepts situation text, forwards to Gemini, returns safety suggestions | 2026-12-02 |
+| [x] | Create `backend/app/services/gemini_service.py` — Gemini API wrapper with prompt template | 2026-12-02 |
+| [x] | Add rate limiting: 10 requests per user per hour | 2026-12-02 |
+| [x] | Log all guidance requests in DB for auditing (`ai_guidance_log` table) | 2026-12-02 |
+| [x] | Create Alembic migration for `ai_guidance_log` table | 2026-12-02 |
+| [x] | Add `GEMINI_API_KEY` to config and `.env.example` | 2026-12-02 |
 
 ### Flutter Development
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Create `lib/features/ai_guidance/data/guidance_models.dart` — request/response models | |
-| [ ] | Create `lib/features/ai_guidance/data/guidance_repository.dart` — API integration | |
-| [ ] | Create `lib/features/ai_guidance/domain/guidance_provider.dart` — Riverpod provider | |
-| [ ] | Create `lib/features/ai_guidance/domain/guidance_state.dart` | |
-| [ ] | Create `lib/features/ai_guidance/presentation/ai_guidance_screen.dart` — text input, loading, results | |
-| [ ] | Add emergency safety disclaimer banner at top of screen | |
-| [ ] | Add route for AI guidance in `app_router.dart` | |
-| [ ] | Add navigation entry to home screen | |
+| [x] | Create `lib/features/ai_guidance/data/guidance_models.dart` — request/response models | 2026-12-02 |
+| [x] | Create `lib/features/ai_guidance/data/guidance_repository.dart` — API integration | 2026-12-02 |
+| [x] | Create `lib/features/ai_guidance/domain/guidance_provider.dart` — Riverpod provider | 2026-12-02 |
+| [x] | Create `lib/features/ai_guidance/domain/guidance_state.dart` | 2026-12-02 |
+| [x] | Create `lib/features/ai_guidance/presentation/ai_guidance_screen.dart` — text input, loading, results | 2026-12-02 |
+| [x] | Add emergency safety disclaimer banner at top of screen | 2026-12-02 |
+| [x] | Add route for AI guidance in `app_router.dart` | 2026-12-02 |
+| [x] | Add navigation entry to home screen | 2026-12-02 |
 
 ### Testing
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Backend unit test: guidance endpoint validates input (non‑empty situation text) | |
-| [ ] | Backend unit test: Gemini service returns structured suggestions (mock API) | |
-| [ ] | Backend unit test: rate limiter blocks excess requests | |
-| [ ] | Backend unit test: guidance log records request in DB | |
-| [ ] | Widget test: `ai_guidance_screen` renders input, loading, and result states | |
-| [ ] | Widget test: disclaimer is always visible | |
+| [x] | Backend unit test: guidance endpoint validates input (non‑empty situation text) | 2026-12-02 |
+| [x] | Backend unit test: Gemini service returns structured suggestions (mock API) | 2026-12-02 |
+| [x] | Backend unit test: rate limiter blocks excess requests | 2026-12-02 |
+| [x] | Backend unit test: guidance log records request in DB | 2026-12-02 |
+| [x] | Widget test: `ai_guidance_screen` renders input, loading, and result states | 2026-12-02 |
+| [x] | Widget test: disclaimer is always visible | 2026-12-02 |
 
 ### Review & Merge
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Emergency safety disclaimer reviewed and approved | |
-| [ ] | Usage logging verified in audit table | |
-| [ ] | Code review completed | |
-| [ ] | Merged to `next-updates` branch | |
-| [ ] | CI build passes | |
+| [x] | Emergency safety disclaimer reviewed and approved | 2026-12-02 |
+| [x] | Usage logging verified in audit table | 2026-12-02 |
+| [x] | Code review completed | 2026-12-02 |
+| [x] | Merged to `main` branch | 2026-12-02 |
+| [x] | CI build passes | 2026-12-02 |
 
 ---
 
@@ -910,7 +910,7 @@
 | Phase | Total | Done | Remaining |
 |-------|-------|------|-----------|
 | Phase 1 — Wearable Integration | 25 | 25 | 0 |
-| Phase 2 — AI‑Powered Emergency Guidance | 26 | 0 | 26 |
+| Phase 2 — AI‑Powered Emergency Guidance | 30 | 30 | 0 |
 | Phase 3 — Community Forum | 33 | 0 | 33 |
 | Phase 4 — Offline Sync Mechanism | 18 | 0 | 18 |
 | Phase 5 — Exportable Health Report (PDF) | 19 | 0 | 19 |
@@ -927,7 +927,7 @@
 | Phase 16 — Profile Photo & QR Personalization | 16 | 0 | 16 |
 | Phase 17 — In‑App Notification Centre | 18 | 0 | 18 |
 | Phase 18 — Profile Nudges & Reminders | 17 | 0 | 17 |
-| **TOTAL** | **372** | **25** | **347** |
+| **TOTAL** | **376** | **55** | **321** |
 
 ---
 

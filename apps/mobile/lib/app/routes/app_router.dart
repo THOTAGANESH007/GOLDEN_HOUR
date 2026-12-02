@@ -23,6 +23,7 @@ import '../../features/scan_history/presentation/scan_detail_screen.dart';
 import '../../features/scan_history/presentation/scan_history_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
 import '../../features/wearable/presentation/wearable_watch_screen.dart';
+import '../../features/ai_guidance/presentation/ai_guidance_screen.dart';
 
 CustomTransitionPage<void> _buildSmoothTransition({
   required GoRouterState state,
@@ -207,6 +208,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         pageBuilder: (context, state) => _buildSmoothTransition(
           state: state,
           child: const WearableWatchScreen(),
+        ),
+      ),
+      GoRoute(
+        path: '/ai-guidance',
+        pageBuilder: (context, state) => _buildSmoothTransition(
+          state: state,
+          child: const AiGuidanceScreen(),
         ),
       ),
     ],

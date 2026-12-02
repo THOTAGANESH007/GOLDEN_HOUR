@@ -68,6 +68,9 @@ class User(Base):
     wearable_devices: Mapped[list["WearableDevice"]] = relationship(  # type: ignore[name-defined]  # noqa: F821
         "WearableDevice", back_populates="user", cascade="all, delete-orphan"
     )
+    ai_guidance_logs: Mapped[list["AiGuidanceLog"]] = relationship(  # type: ignore[name-defined]  # noqa: F821
+        "AiGuidanceLog", back_populates="user", cascade="all, delete-orphan"
+    )
 
     def __repr__(self) -> str:
         return f"<User id={self.id} phone={self.phone} email={self.email}>"
