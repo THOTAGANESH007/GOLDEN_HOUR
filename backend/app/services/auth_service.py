@@ -27,9 +27,17 @@ def _create_token(data: dict, expires_delta: timedelta) -> str:
     return jwt.encode(payload, settings.secret_key, algorithm=settings.algorithm)
 
 
-def create_access_token(user_id: uuid.UUID) -> str:
+def create_access_token(
+    user_id: uuid.UUID,
+    tenant_id: uuid.UUID | None = None,
+) -> str:
+    claims = {
+        "sub": str(user_id),
+        "type": "access",
+        "tenant_id": str(tenant_id) if tenant_id else None,
+    }
     return _create_token(
-        {"sub": str(user_id), "type": "access"},
+        claims,
         timedelta(minutes=settings.access_token_expire_minutes),
     )
 
@@ -178,7 +186,11 @@ async def get_or_create_user(db: AsyncSession, phone: str, consent_given: bool =
 
 
 async def get_user_by_id(db: AsyncSession, user_id: uuid.UUID) -> User | None:
-    result = await db.execute(select(User).where(User.id == user_id))
+    result = await db.execute(
+        select(User)
+        .where(User.id == user_id)
+        .execution_options(bypass_tenant_filter=True)
+    )
     return result.scalar_one_or_none()
 
 

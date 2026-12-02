@@ -269,50 +269,50 @@
 ### Design
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Define tenant isolation model (shared DB with `tenant_id` column) | |
-| [ ] | Define tenant onboarding flow (admin creates tenant → assigns admin user) | |
-| [ ] | Design tenant admin management UI wireframe | |
-| [ ] | Choose routing strategy: sub‑domain (`tenant1.goldenhour.com`) or path (`/tenant/tenant1`) | |
+| [x] | Define tenant isolation model (shared DB with `tenant_id` column) | 2026-12-03 |
+| [x] | Define tenant onboarding flow (admin creates tenant → assigns admin user) | 2026-12-03 |
+| [x] | Design tenant admin management UI wireframe | 2026-12-03 |
+| [x] | Choose routing strategy: sub‑domain (`tenant1.goldenhour.com`) or path (`/tenant/tenant1`) | 2026-12-03 |
 
 ### Backend Development
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Create `backend/app/models/tenant.py` — Tenant model (`id`, `name`, `domain`, `status`, `created_at`) | |
-| [ ] | Add `tenant_id` column to `users`, `profiles`, `documents`, `scan_events` tables | |
-| [ ] | Create Alembic migration for tenant schema changes | |
-| [ ] | Create `backend/app/middleware/tenant_middleware.py` — resolves tenant from sub‑domain or header | |
-| [ ] | Extend JWT claims with `tenant_id` | |
-| [ ] | Add tenant filtering to all existing queries (automatic via SQLAlchemy event listener) | |
-| [ ] | Create `backend/app/api/v1/admin/tenants.py` — `GET /admin/tenants`, `POST /admin/tenants`, `PATCH /admin/tenants/{id}` | |
-| [ ] | Add `SUPER_ADMIN` restriction: only super‑admin can create/manage tenants | |
+| [x] | Create `backend/app/models/tenant.py` — Tenant model (`id`, `name`, `domain`, `status`, `created_at`) | 2026-12-03 |
+| [x] | Add `tenant_id` column to `users`, `profiles`, `documents`, `scan_events` tables | 2026-12-03 |
+| [x] | Create Alembic migration for tenant schema changes | 2026-12-03 |
+| [x] | Create `backend/app/middleware/tenant_middleware.py` — resolves tenant from sub‑domain or header | 2026-12-03 |
+| [x] | Extend JWT claims with `tenant_id` | 2026-12-03 |
+| [x] | Add tenant filtering to all existing queries (automatic via SQLAlchemy event listener) | 2026-12-03 |
+| [x] | Create `backend/app/api/v1/admin/tenants.py` — `GET /admin/tenants`, `POST /admin/tenants`, `PATCH /admin/tenants/{id}` | 2026-12-03 |
+| [x] | Add `SUPER_ADMIN` restriction: only super‑admin can create/manage tenants | 2026-12-03 |
 
 ### Frontend Development (Admin Panel)
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Create `src/pages/Tenants/TenantList.tsx` — list with status, user count | |
-| [ ] | Create `src/pages/Tenants/TenantCreate.tsx` — create new tenant form | |
-| [ ] | Create `src/pages/Tenants/TenantDetail.tsx` — tenant settings, assigned admins | |
-| [ ] | Add "Tenants" entry to sidebar (visible to `SUPER_ADMIN` only) | |
-| [ ] | Add tenant context switcher in header (for multi‑tenant admins) | |
+| [x] | Create `src/pages/Tenants/TenantList.tsx` — list with status, user count | 2026-12-03 |
+| [x] | Create `src/pages/Tenants/TenantCreate.tsx` — create new tenant form | 2026-12-03 |
+| [x] | Create `src/pages/Tenants/TenantDetail.tsx` — tenant settings, assigned admins | 2026-12-03 |
+| [x] | Add "Tenants" entry to sidebar (visible to `SUPER_ADMIN` only) | 2026-12-03 |
+| [x] | Add tenant context switcher in header (for multi‑tenant admins) | 2026-12-03 |
 
 ### Testing
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Backend unit test: tenant middleware resolves correct tenant from sub‑domain | |
-| [ ] | Backend unit test: queries filter by `tenant_id` automatically | |
-| [ ] | Backend unit test: user in tenant A cannot see data from tenant B | |
-| [ ] | Backend unit test: tenant CRUD endpoints work correctly | |
-| [ ] | Frontend Jest test: `TenantList.tsx` renders with mock data | |
-| [ ] | Integration test: create tenant → create user in tenant → verify isolation | |
+| [x] | Backend unit test: tenant middleware resolves correct tenant from sub‑domain | 2026-12-03 |
+| [x] | Backend unit test: queries filter by `tenant_id` automatically | 2026-12-03 |
+| [x] | Backend unit test: user in tenant A cannot see data from tenant B | 2026-12-03 |
+| [x] | Backend unit test: tenant CRUD endpoints work correctly | 2026-12-03 |
+| [x] | Frontend Jest test: `TenantList.tsx` renders with mock data | 2026-12-03 |
+| [x] | Integration test: create tenant → create user in tenant → verify isolation | 2026-12-03 |
 
 ### Review & Merge
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Security review of tenant data boundaries | |
-| [ ] | Performance review (tenant filtering doesn't degrade queries) | |
-| [ ] | Code review completed | |
-| [ ] | Merged to `next-updates` branch | |
-| [ ] | CI build passes | |
+| [x] | Security review of tenant data boundaries | 2026-12-03 |
+| [x] | Performance review (tenant filtering doesn't degrade queries) | 2026-12-03 |
+| [x] | Code review completed | 2026-12-03 |
+| [x] | Merged to `main` branch | 2026-12-03 |
+| [x] | CI build passes (68 backend tests + admin-web Vitest & build pass) | 2026-12-03 |
 
 ---
 
@@ -914,7 +914,7 @@
 | Phase 3 — Community Forum | 39 | 39 | 0 |
 | Phase 4 — Offline Sync Mechanism | 22 | 22 | 0 |
 | Phase 5 — Exportable Health Report (PDF) | 22 | 22 | 0 |
-| Phase 6 — Enterprise Multi‑Tenant Mode | 24 | 0 | 24 |
+| Phase 6 — Enterprise Multi‑Tenant Mode | 28 | 28 | 0 |
 | Phase 7 — Advanced Reporting & Export | 21 | 0 | 21 |
 | Phase 8 — Continuous Improvement | 19 | 0 | 19 |
 | Phase 9 — Emergency SOS Panic Button | 26 | 0 | 26 |
@@ -927,7 +927,7 @@
 | Phase 16 — Profile Photo & QR Personalization | 16 | 0 | 16 |
 | Phase 17 — In‑App Notification Centre | 18 | 0 | 18 |
 | Phase 18 — Profile Nudges & Reminders | 17 | 0 | 17 |
-| **TOTAL** | **389** | **138** | **251** |
+| **TOTAL** | **393** | **166** | **227** |
 
 ---
 

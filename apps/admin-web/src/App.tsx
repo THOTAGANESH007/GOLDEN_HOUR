@@ -1,6 +1,10 @@
 import { useState, useEffect } from 'react';
 import ForumThreadList from './pages/Forum/ForumThreadList';
 import ForumThreadDetail from './pages/Forum/ForumThreadDetail';
+import TenantList from './pages/Tenants/TenantList';
+import TenantCreate from './pages/Tenants/TenantCreate';
+import TenantDetail from './pages/Tenants/TenantDetail';
+import { TenantItem } from './pages/Tenants/types';
 
 interface HealthStatus {
   status: string;
@@ -8,13 +12,27 @@ interface HealthStatus {
   version: string;
 }
 
-type AdminSection = 'dashboard' | 'forum';
+type AdminSection = 'dashboard' | 'forum' | 'tenants';
+type AdminRole = 'SUPER_ADMIN' | 'TENANT_ADMIN' | 'MODERATOR';
 
-export default function App() {
+interface AppProps {
+  initialRole?: AdminRole;
+  initialTenants?: TenantItem[];
+}
+
+export default function App({
+  initialRole = 'SUPER_ADMIN',
+  initialTenants,
+}: AppProps) {
   const [health, setHealth] = useState<HealthStatus | null>(null);
   const [loading, setLoading] = useState(true);
   const [activeSection, setActiveSection] = useState<AdminSection>('dashboard');
   const [selectedThreadId, setSelectedThreadId] = useState<string | null>(null);
+  const [tenants, setTenants] = useState<TenantItem[] | undefined>(initialTenants);
+  const [selectedTenant, setSelectedTenant] = useState<TenantItem | null>(null);
+  const [isCreatingTenant, setIsCreatingTenant] = useState(false);
+  const [activeTenantContextId, setActiveTenantContextId] = useState<string>('all');
+  const [userRole] = useState<AdminRole>(initialRole);
 
   useEffect(() => {
     const fetchHealth = async () => {
@@ -76,6 +94,35 @@ export default function App() {
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <label
+              htmlFor="tenant-context-switcher"
+              style={{ fontSize: '12px', color: '#94A3B8', fontWeight: 600 }}
+            >
+              Tenant Scope:
+            </label>
+            <select
+              id="tenant-context-switcher"
+              aria-label="Tenant context switcher"
+              value={activeTenantContextId}
+              onChange={(e) => setActiveTenantContextId(e.target.value)}
+              style={{
+                padding: '6px 10px',
+                borderRadius: '8px',
+                border: '1px solid rgba(255, 255, 255, 0.15)',
+                background: '#0F172A',
+                color: '#F8FAFC',
+                fontSize: '12px',
+              }}
+            >
+              <option value="all">All Tenants (Global)</option>
+              {(tenants ?? []).map((t) => (
+                <option key={t.id} value={t.id}>
+                  {t.name} ({t.domain})
+                </option>
+              ))}
+            </select>
+          </div>
           <span
             style={{
               display: 'inline-flex',
@@ -175,11 +222,61 @@ export default function App() {
           >
             Forum
           </button>
+          {userRole === 'SUPER_ADMIN' && (
+            <button
+              type="button"
+              onClick={() => {
+                setActiveSection('tenants');
+                setSelectedThreadId(null);
+                setSelectedTenant(null);
+                setIsCreatingTenant(false);
+              }}
+              style={{
+                textAlign: 'left',
+                padding: '10px 14px',
+                borderRadius: '8px',
+                border: 'none',
+                cursor: 'pointer',
+                fontWeight: 600,
+                background: activeSection === 'tenants' ? '#DC2626' : 'transparent',
+                color: '#F8FAFC',
+              }}
+            >
+              Tenants
+            </button>
+          )}
         </aside>
 
         {/* Main Content Area */}
         <main style={{ flex: 1, padding: '32px', maxWidth: '1280px', margin: '0 auto', width: '100%' }}>
-          {activeSection === 'forum' ? (
+          {activeSection === 'tenants' && userRole === 'SUPER_ADMIN' ? (
+            isCreatingTenant ? (
+              <TenantCreate
+                onCancel={() => setIsCreatingTenant(false)}
+                onCreated={(created) => {
+                  setTenants((prev) => [created, ...(prev ?? [])]);
+                  setIsCreatingTenant(false);
+                }}
+              />
+            ) : selectedTenant ? (
+              <TenantDetail
+                tenant={selectedTenant}
+                onBack={() => setSelectedTenant(null)}
+                onUpdated={(updated) => {
+                  setSelectedTenant(updated);
+                  setTenants((prev) =>
+                    prev?.map((t) => (t.id === updated.id ? updated : t))
+                  );
+                }}
+              />
+            ) : (
+              <TenantList
+                tenants={tenants}
+                onCreateTenant={() => setIsCreatingTenant(true)}
+                onSelectTenant={(tenant) => setSelectedTenant(tenant)}
+              />
+            )
+          ) : activeSection === 'forum' ? (
             selectedThreadId ? (
               <ForumThreadDetail
                 threadId={selectedThreadId}

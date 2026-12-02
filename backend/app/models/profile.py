@@ -20,6 +20,14 @@ from app.database import Base
 class Profile(Base):
     __tablename__ = "profiles"
 
+    # ── Multi-Tenant ──────────────────────────────────────────────────────
+    tenant_id: Mapped[uuid.UUID | None] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("tenants.id", ondelete="SET NULL"),
+        nullable=True,
+        index=True,
+    )
+
     # ── Primary key ────────────────────────────────────────────────────────
     id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True), primary_key=True, default=uuid.uuid4

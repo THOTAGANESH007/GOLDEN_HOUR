@@ -9,6 +9,7 @@ from slowapi.errors import RateLimitExceeded
 
 from app.config import get_settings
 from app.middleware.rate_limiter import limiter
+from app.middleware.tenant_middleware import TenantMiddleware
 
 # ── Routers ────────────────────────────────────────────────────────────────────
 from app.api.v1.auth import router as auth_router
@@ -23,6 +24,7 @@ from app.api.v1.wearable import router as wearable_router
 from app.api.v1.ai import router as ai_router
 from app.api.v1.forum import router as forum_router, handle_forum_websocket
 from app.api.v1.admin.forum import router as admin_forum_router
+from app.api.v1.admin.tenants import router as admin_tenants_router
 
 settings = get_settings()
 
@@ -66,6 +68,7 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+app.add_middleware(TenantMiddleware)
 
 # ── Routes ─────────────────────────────────────────────────────────────────────
 API_PREFIX = "/api/v1"
@@ -82,6 +85,7 @@ app.include_router(wearable_router, prefix=API_PREFIX)
 app.include_router(ai_router, prefix=API_PREFIX)
 app.include_router(forum_router, prefix=API_PREFIX)
 app.include_router(admin_forum_router, prefix=API_PREFIX)
+app.include_router(admin_tenants_router, prefix=API_PREFIX)
 
 # ── WebSockets ─────────────────────────────────────────────────────────────────
 app.websocket("/ws/location")(handle_location_websocket)

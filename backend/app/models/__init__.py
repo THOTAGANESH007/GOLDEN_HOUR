@@ -2,6 +2,7 @@
 models/__init__.py — import all models here so Alembic auto-detects them.
 """
 
+from app.models.tenant import Tenant
 from app.models.user import User
 from app.models.profile import Profile
 from app.models.emergency_contact import EmergencyContact
@@ -14,6 +15,7 @@ from app.models.forum_thread import ForumThread
 from app.models.forum_post import ForumPost
 
 __all__ = [
+    "Tenant",
     "User",
     "Profile",
     "EmergencyContact",

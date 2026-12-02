@@ -61,7 +61,10 @@ async def verify_otp(body: VerifyOTPRequest, db: AsyncSession = Depends(get_db))
     # Auto-create blank profile + QR UID on first login
     profile = await get_or_create_profile(db, user)
 
-    access_token = auth_service.create_access_token(user.id)
+    access_token = auth_service.create_access_token(
+        user.id,
+        tenant_id=getattr(user, "tenant_id", None),
+    )
     refresh_token = auth_service.create_refresh_token(user.id)
     await auth_service.store_refresh_token(db, user, refresh_token)
 
@@ -115,7 +118,10 @@ async def google_auth(body: GoogleAuthRequest, db: AsyncSession = Depends(get_db
         db, user, full_name=name, photo_url=picture
     )
 
-    access_token = auth_service.create_access_token(user.id)
+    access_token = auth_service.create_access_token(
+        user.id,
+        tenant_id=getattr(user, "tenant_id", None),
+    )
     refresh_token = auth_service.create_refresh_token(user.id)
     await auth_service.store_refresh_token(db, user, refresh_token)
 
@@ -153,7 +159,10 @@ async def refresh_token(body: RefreshRequest, db: AsyncSession = Depends(get_db)
     if stored_hash != auth_service.hash_token(body.refresh_token):
         raise credentials_exc
 
-    new_access = auth_service.create_access_token(user.id)
+    new_access = auth_service.create_access_token(
+        user.id,
+        tenant_id=getattr(user, "tenant_id", None),
+    )
     new_refresh = auth_service.create_refresh_token(user.id)
     await auth_service.store_refresh_token(db, user, new_refresh)
 
