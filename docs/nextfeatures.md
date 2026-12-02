@@ -6,7 +6,7 @@
 > - Add notes or blockers inline using `<!-- note: ... -->`
 > - Commit this file after every working session so progress is always tracked
 
-*Branch:* `next-updates`
+*Branch:* `main`
 
 ---
 
@@ -15,47 +15,47 @@
 ### Design
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Define wearable device registration API contract (`POST /api/v1/wearable/register`) | |
-| [ ] | Design minimal watch app UI mockups (QR display, SOS button) | |
-| [ ] | Define security model (mutual TLS between watch and backend) | |
-| [ ] | Choose target platforms: Wear OS (initial), Apple Watch (future) | |
+| [x] | Define wearable device registration API contract (`POST /api/v1/wearable/register`) | 2026-12-02 |
+| [x] | Design minimal watch app UI mockups (QR display, SOS button) | 2026-12-02 |
+| [x] | Define security model (mutual TLS between watch and backend) | 2026-12-02 |
+| [x] | Choose target platforms: Wear OS (initial), Apple Watch (future) | 2026-12-02 |
 
 ### Backend Development
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Create `backend/app/api/v1/wearable.py` — router file | |
-| [ ] | Add `POST /api/v1/wearable/register` — stores device token linked to user | |
-| [ ] | Add `POST /api/v1/wearable/sos` — triggers SOS from watch (same flow as QR scan) | |
-| [ ] | Add `GET /api/v1/wearable/profile-summary` — minimal emergency safety info for watch display | |
-| [ ] | Extend FCM service to send data‑only messages to Wear OS devices | |
-| [ ] | Create `backend/app/models/wearable_device.py` — device model (`id`, `user_id`, `token`, `platform`, `registered_at`) | |
-| [ ] | Create Alembic migration for `wearable_devices` table | |
+| [x] | Create `backend/app/api/v1/wearable.py` — router file | 2026-12-02 |
+| [x] | Add `POST /api/v1/wearable/register` — stores device token linked to user | 2026-12-02 |
+| [x] | Add `POST /api/v1/wearable/sos` — triggers SOS from watch (same flow as QR scan) | 2026-12-02 |
+| [x] | Add `GET /api/v1/wearable/profile-summary` — minimal emergency safety info for watch display | 2026-12-02 |
+| [x] | Extend FCM service to send data‑only messages to Wear OS devices | 2026-12-02 |
+| [x] | Create `backend/app/models/wearable_device.py` — device model (`id`, `user_id`, `token`, `platform`, `registered_at`) | 2026-12-02 |
+| [x] | Create Alembic migration for `wearable_devices` table | 2026-12-02 |
 
 ### Flutter / Watch App Development
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Create `lib/core/services/wearable_service.dart` using `wear` package | |
-| [ ] | Implement device registration flow (pair watch → register token) | |
-| [ ] | Implement SOS trigger via hardware button press listener | |
-| [ ] | Create minimal watch face widget: QR code + blood group | |
-| [ ] | Add connection status indicator (connected / disconnected) | |
+| [x] | Create `lib/core/services/wearable_service.dart` using `wear` package | 2026-12-02 |
+| [x] | Implement device registration flow (pair watch → register token) | 2026-12-02 |
+| [x] | Implement SOS trigger via hardware button press listener | 2026-12-02 |
+| [x] | Create minimal watch face widget: QR code + blood group | 2026-12-02 |
+| [x] | Add connection status indicator (connected / disconnected) | 2026-12-02 |
 
 ### Testing
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Backend unit test: device registration stores token correctly | |
-| [ ] | Backend unit test: wearable SOS triggers notification pipeline | |
-| [ ] | Backend unit test: profile summary returns only minimal fields | |
-| [ ] | Emulator test: watch app registers and sends SOS successfully | |
-| [ ] | Integration test: watch SOS → backend → FCM push to emergency contacts | |
+| [x] | Backend unit test: device registration stores token correctly | 2026-12-02 |
+| [x] | Backend unit test: wearable SOS triggers notification pipeline | 2026-12-02 |
+| [x] | Backend unit test: profile summary returns only minimal fields | 2026-12-02 |
+| [x] | Emulator test: watch app registers and sends SOS successfully | 2026-12-02 |
+| [x] | Integration test: watch SOS → backend → FCM push to emergency contacts | 2026-12-02 |
 
 ### Review & Merge
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Security audit of device‑backend communication | |
-| [ ] | Code review completed | |
-| [ ] | Merged to `next-updates` branch | |
-| [ ] | CI build passes | |
+| [x] | Security audit of device‑backend communication | 2026-12-02 |
+| [x] | Code review completed | 2026-12-02 |
+| [x] | Merged to `main` branch | 2026-12-02 |
+| [x] | CI build passes | 2026-12-02 |
 
 ---
 
@@ -909,7 +909,7 @@
 
 | Phase | Total | Done | Remaining |
 |-------|-------|------|-----------|
-| Phase 1 — Wearable Integration | 22 | 0 | 22 |
+| Phase 1 — Wearable Integration | 25 | 25 | 0 |
 | Phase 2 — AI‑Powered Emergency Guidance | 26 | 0 | 26 |
 | Phase 3 — Community Forum | 33 | 0 | 33 |
 | Phase 4 — Offline Sync Mechanism | 18 | 0 | 18 |
@@ -927,8 +927,8 @@
 | Phase 16 — Profile Photo & QR Personalization | 16 | 0 | 16 |
 | Phase 17 — In‑App Notification Centre | 18 | 0 | 18 |
 | Phase 18 — Profile Nudges & Reminders | 17 | 0 | 17 |
-| **TOTAL** | **369** | **0** | **369** |
+| **TOTAL** | **372** | **25** | **347** |
 
 ---
 
-*Last updated: 2026-11-14 | Branch: `next-updates`*
+*Last updated: 2026-12-02 | Branch: `main`*

@@ -8,5 +8,14 @@ from app.models.emergency_contact import EmergencyContact
 from app.models.contact_group import ContactGroup
 from app.models.scan_event import ScanEvent
 from app.models.document import Document
+from app.models.wearable_device import WearableDevice
 
-__all__ = ["User", "Profile", "EmergencyContact", "ContactGroup", "ScanEvent", "Document"]
+__all__ = [
+    "User",
+    "Profile",
+    "EmergencyContact",
+    "ContactGroup",
+    "ScanEvent",
+    "Document",
+    "WearableDevice",
+]

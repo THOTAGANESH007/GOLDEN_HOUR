@@ -433,6 +433,30 @@ async def send_enhanced_push(
         return (0, len(fcm_tokens))
 
 
+async def send_wearable_data_push(
+    wearable_tokens: list[str],
+    event_type: str = "wearable_sync",
+    payload: dict[str, str] | None = None,
+) -> tuple[int, int]:
+    """Send silent data-only FCM message to paired Wear OS / watchOS devices."""
+    if not wearable_tokens:
+        return (0, 0)
+
+    custom_data = {"wearable_event": event_type}
+    if payload:
+        for k, v in payload.items():
+            custom_data[str(k)] = str(v)
+
+    return await send_enhanced_push(
+        fcm_tokens=wearable_tokens,
+        title="Golden Hour Wearable Sync",
+        body="Emergency profile sync",
+        category="emergency_sos",
+        custom_data=custom_data,
+        is_data_only=True,
+    )
+
+
 # ── Email fallback via Resend ──────────────────────────────────────────────────
 
 async def send_email_fallback(
