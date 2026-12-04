@@ -1,5 +1,6 @@
 import ssl
 from celery import Celery
+from celery.schedules import crontab
 from app.config import get_settings
 
 settings = get_settings()
@@ -13,7 +14,7 @@ celery_app = Celery(
     "golden_hour",
     broker=redis_url,
     backend=redis_url,
-    include=["app.tasks.notification_tasks"],
+    include=["app.tasks.notification_tasks", "app.tasks.report_tasks"],
 )
 
 celery_config = dict(
@@ -27,6 +28,12 @@ celery_config = dict(
     worker_prefetch_multiplier=1,        # Fair dispatch
     task_default_retry_delay=5,          # seconds
     task_max_retries=3,
+    beat_schedule={
+        "nightly-admin-report": {
+            "task": "app.tasks.report_tasks.send_nightly_admin_report",
+            "schedule": crontab(hour=1, minute=0),
+        }
+    },
 )
 
 if redis_url.startswith("rediss://"):

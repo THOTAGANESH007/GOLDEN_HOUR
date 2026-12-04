@@ -46,6 +46,10 @@ class Settings(BaseSettings):
     resend_api_key: str = ""
     from_email: str = "alerts@goldenhr.in"
 
+    # ── Scheduled Admin Reports ────────────────────────────────────────────
+    nightly_report_enabled: bool = False
+    nightly_report_email: str = ""
+
     # ── Sentry ─────────────────────────────────────────────────────────────
     sentry_dsn: str = ""
 

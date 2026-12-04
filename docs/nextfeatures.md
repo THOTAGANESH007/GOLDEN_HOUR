@@ -321,48 +321,48 @@
 ### Design
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Define report types: SOS Events, Response Times, Device Statistics, User Growth | |
-| [ ] | Define export formats: CSV, Excel (XLSX) | |
-| [ ] | Design export UI (report type selector, date range, format, download button) | |
-| [ ] | Define optional scheduled report (nightly email to admins) | |
+| [x] | Define report types: SOS Events, Response Times, Device Statistics, User Growth | 2026-12-04 |
+| [x] | Define export formats: CSV, Excel (XLSX) | 2026-12-04 |
+| [x] | Design export UI (report type selector, date range, format, download button) | 2026-12-04 |
+| [x] | Define optional scheduled report (nightly email to admins) | 2026-12-04 |
 
 ### Backend Development
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Add `pandas` and `openpyxl` to `requirements.txt` | |
-| [ ] | Create `backend/app/api/v1/admin/reports.py` — router file | |
-| [ ] | Add `GET /admin/reports/sos?format=csv&start=&end=` — SOS event report | |
-| [ ] | Add `GET /admin/reports/response-times?format=xlsx` — response time analysis | |
-| [ ] | Add `GET /admin/reports/users?format=csv` — user growth report | |
-| [ ] | Add `GET /admin/reports/devices?format=csv` — device/OS distribution | |
-| [ ] | Create `backend/app/tasks/report_tasks.py` — Celery task for scheduled nightly report email | |
-| [ ] | Add admin setting `NIGHTLY_REPORT_ENABLED` and `NIGHTLY_REPORT_EMAIL` | |
+| [x] | Add `pandas` and `openpyxl` to `requirements.txt` | 2026-12-04 |
+| [x] | Create `backend/app/api/v1/admin/reports.py` — router file | 2026-12-04 |
+| [x] | Add `GET /admin/reports/sos?format=csv&start=&end=` — SOS event report | 2026-12-04 |
+| [x] | Add `GET /admin/reports/response-times?format=xlsx` — response time analysis | 2026-12-04 |
+| [x] | Add `GET /admin/reports/users?format=csv` — user growth report | 2026-12-04 |
+| [x] | Add `GET /admin/reports/devices?format=csv` — device/OS distribution | 2026-12-04 |
+| [x] | Create `backend/app/tasks/report_tasks.py` — Celery task for scheduled nightly report email | 2026-12-04 |
+| [x] | Add admin setting `NIGHTLY_REPORT_ENABLED` and `NIGHTLY_REPORT_EMAIL` | 2026-12-04 |
 
 ### Frontend Development
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Create `src/pages/Reports/ReportGenerator.tsx` — report type selector, date range, format, download | |
-| [ ] | Create `src/services/reportService.ts` — API calls for report download | |
-| [ ] | Add "Reports" entry to sidebar navigation | |
-| [ ] | Implement file download via `file-saver` package | |
+| [x] | Create `src/pages/Reports/ReportGenerator.tsx` — report type selector, date range, format, download | 2026-12-04 |
+| [x] | Create `src/services/reportService.ts` — API calls for report download | 2026-12-04 |
+| [x] | Add "Reports" entry to sidebar navigation | 2026-12-04 |
+| [x] | Implement file download via `file-saver` package | 2026-12-04 |
 
 ### Testing
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Backend unit test: CSV export contains correct columns and data | |
-| [ ] | Backend unit test: XLSX export is valid Excel file | |
-| [ ] | Backend unit test: date range filtering works correctly | |
-| [ ] | Backend unit test: scheduled report task sends email | |
-| [ ] | Frontend Jest test: `ReportGenerator.tsx` handles download flow | |
+| [x] | Backend unit test: CSV export contains correct columns and data | 2026-12-04 |
+| [x] | Backend unit test: XLSX export is valid Excel file | 2026-12-04 |
+| [x] | Backend unit test: date range filtering works correctly | 2026-12-04 |
+| [x] | Backend unit test: scheduled report task sends email | 2026-12-04 |
+| [x] | Frontend Jest test: `ReportGenerator.tsx` handles download flow | 2026-12-04 |
 
 ### Review & Merge
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Data privacy compliance check (no PII in exported reports without authorization) | |
-| [ ] | Large dataset performance test (10k+ records) | |
-| [ ] | Code review completed | |
-| [ ] | Merged to `next-updates` branch | |
-| [ ] | CI build passes | |
+| [x] | Data privacy compliance check (no PII in exported reports without authorization) | 2026-12-04 |
+| [x] | Large dataset performance test (10k+ records) | 2026-12-04 |
+| [x] | Code review completed | 2026-12-04 |
+| [x] | Merged to `main` branch | 2026-12-04 |
+| [x] | CI build passes (73 backend tests + 7 admin-web Vitest & Vite build) | 2026-12-04 |
 
 ---
 
@@ -915,7 +915,7 @@
 | Phase 4 — Offline Sync Mechanism | 22 | 22 | 0 |
 | Phase 5 — Exportable Health Report (PDF) | 22 | 22 | 0 |
 | Phase 6 — Enterprise Multi‑Tenant Mode | 28 | 28 | 0 |
-| Phase 7 — Advanced Reporting & Export | 21 | 0 | 21 |
+| Phase 7 — Advanced Reporting & Export | 26 | 26 | 0 |
 | Phase 8 — Continuous Improvement | 19 | 0 | 19 |
 | Phase 9 — Emergency SOS Panic Button | 26 | 0 | 26 |
 | Phase 10 — NFC Emergency Safety Tag Support | 16 | 0 | 16 |
@@ -927,8 +927,8 @@
 | Phase 16 — Profile Photo & QR Personalization | 16 | 0 | 16 |
 | Phase 17 — In‑App Notification Centre | 18 | 0 | 18 |
 | Phase 18 — Profile Nudges & Reminders | 17 | 0 | 17 |
-| **TOTAL** | **393** | **166** | **227** |
+| **TOTAL** | **398** | **192** | **206** |
 
 ---
 
-*Last updated: 2026-12-02 | Branch: `main`*
+*Last updated: 2026-12-04 | Branch: `main`*

@@ -5,6 +5,7 @@ import TenantList from './pages/Tenants/TenantList';
 import TenantCreate from './pages/Tenants/TenantCreate';
 import TenantDetail from './pages/Tenants/TenantDetail';
 import { TenantItem } from './pages/Tenants/types';
+import ReportGenerator from './pages/Reports/ReportGenerator';
 
 interface HealthStatus {
   status: string;
@@ -12,7 +13,7 @@ interface HealthStatus {
   version: string;
 }
 
-type AdminSection = 'dashboard' | 'forum' | 'tenants';
+type AdminSection = 'dashboard' | 'forum' | 'tenants' | 'reports';
 type AdminRole = 'SUPER_ADMIN' | 'TENANT_ADMIN' | 'MODERATOR';
 
 interface AppProps {
@@ -245,11 +246,34 @@ export default function App({
               Tenants
             </button>
           )}
+          <button
+            type="button"
+            onClick={() => {
+              setActiveSection('reports');
+              setSelectedThreadId(null);
+            }}
+            style={{
+              textAlign: 'left',
+              padding: '10px 14px',
+              borderRadius: '8px',
+              border: 'none',
+              cursor: 'pointer',
+              fontWeight: 600,
+              background: activeSection === 'reports' ? '#DC2626' : 'transparent',
+              color: '#F8FAFC',
+            }}
+          >
+            Reports
+          </button>
         </aside>
 
         {/* Main Content Area */}
         <main style={{ flex: 1, padding: '32px', maxWidth: '1280px', margin: '0 auto', width: '100%' }}>
-          {activeSection === 'tenants' && userRole === 'SUPER_ADMIN' ? (
+          {activeSection === 'reports' ? (
+            <ReportGenerator
+              tenantId={activeTenantContextId !== 'all' ? activeTenantContextId : undefined}
+            />
+          ) : activeSection === 'tenants' && userRole === 'SUPER_ADMIN' ? (
             isCreatingTenant ? (
               <TenantCreate
                 onCancel={() => setIsCreatingTenant(false)}
