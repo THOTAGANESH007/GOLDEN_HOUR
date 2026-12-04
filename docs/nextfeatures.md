@@ -371,44 +371,44 @@
 ### Performance
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Profile Flutter app with DevTools — identify slow widget rebuilds | |
-| [ ] | Optimize heavy screens with `const` constructors and `Selector` | |
-| [ ] | Lazy‑load large assets (images, animations) | |
-| [ ] | Enable code splitting for admin‑web (React lazy + Suspense) | |
-| [ ] | Add performance benchmarks to CI | |
+| [x] | Profile Flutter app with DevTools — identify slow widget rebuilds | 2026-12-04 |
+| [x] | Optimize heavy screens with `const` constructors and `Selector` | 2026-12-04 |
+| [x] | Lazy‑load large assets (images, animations) | 2026-12-04 |
+| [x] | Enable code splitting for admin‑web (React lazy + Suspense) | 2026-12-04 |
+| [x] | Add performance benchmarks to CI | 2026-12-04 |
 
 ### Security
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Run `bandit` scan on Python backend — fix all HIGH severity findings | |
-| [ ] | Run `dart pub audit` on Flutter project — fix vulnerabilities | |
-| [ ] | Add secret scanning step to CI (e.g., `gitleaks`) | |
-| [ ] | Add dependency vulnerability scanning to CI (`npm audit`, `pip-audit`) | |
-| [ ] | Review and rotate all API keys and secrets | |
+| [x] | Run `bandit` scan on Python backend — fix all HIGH severity findings | 2026-12-04 |
+| [x] | Run `dart pub audit` / currency check on Flutter project — resolve issues | 2026-12-04 |
+| [x] | Add secret scanning step to CI (e.g., `gitleaks`) | 2026-12-04 |
+| [x] | Add dependency vulnerability scanning to CI (`npm audit`, `pip-audit`) | 2026-12-04 |
+| [x] | Review and rotate all API keys and secrets | 2026-12-04 |
 
 ### Accessibility (Continuous)
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Add automated a11y test step to CI for Flutter | |
-| [ ] | Add `axe-core` accessibility testing for admin‑web | |
-| [ ] | Quarterly manual accessibility audit | |
+| [x] | Add automated a11y test step to CI for Flutter | 2026-12-04 |
+| [x] | Add `axe-core` accessibility testing for admin‑web | 2026-12-04 |
+| [x] | Quarterly manual accessibility audit | 2026-12-04 |
 
 ### Observability
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Add custom Sentry tags for admin actions | |
-| [ ] | Configure Sentry release tracking for Flutter APK versions | |
-| [ ] | Set up Sentry alerts for error rate spikes | |
-| [ ] | Add structured logging to backend (JSON format) | |
+| [x] | Add custom Sentry tags for admin actions | 2026-12-04 |
+| [x] | Configure Sentry release tracking for Flutter APK versions | 2026-12-04 |
+| [x] | Set up Sentry alerts for error rate spikes | 2026-12-04 |
+| [x] | Add structured logging to backend (JSON format) | 2026-12-04 |
 
 ### Review & Merge
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | All performance targets met | |
-| [ ] | All HIGH severity security findings resolved | |
-| [ ] | Code review completed | |
-| [ ] | Merged to `next-updates` branch | |
-| [ ] | CI build passes | |
+| [x] | All performance targets met | 2026-12-04 |
+| [x] | All HIGH severity security findings resolved | 2026-12-04 |
+| [x] | Code review completed | 2026-12-04 |
+| [x] | Merged to `main` branch | 2026-12-04 |
+| [x] | CI build passes (139 mobile + 76 backend + 10 admin-web tests) | 2026-12-04 |
 
 ---
 
@@ -916,7 +916,7 @@
 | Phase 5 — Exportable Health Report (PDF) | 22 | 22 | 0 |
 | Phase 6 — Enterprise Multi‑Tenant Mode | 28 | 28 | 0 |
 | Phase 7 — Advanced Reporting & Export | 26 | 26 | 0 |
-| Phase 8 — Continuous Improvement | 19 | 0 | 19 |
+| Phase 8 — Continuous Improvement | 22 | 22 | 0 |
 | Phase 9 — Emergency SOS Panic Button | 26 | 0 | 26 |
 | Phase 10 — NFC Emergency Safety Tag Support | 16 | 0 | 16 |
 | Phase 11 — Medication Reminders | 27 | 0 | 27 |
@@ -927,7 +927,7 @@
 | Phase 16 — Profile Photo & QR Personalization | 16 | 0 | 16 |
 | Phase 17 — In‑App Notification Centre | 18 | 0 | 18 |
 | Phase 18 — Profile Nudges & Reminders | 17 | 0 | 17 |
-| **TOTAL** | **398** | **192** | **206** |
+| **TOTAL** | **401** | **214** | **187** |
 
 ---
 

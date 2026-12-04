@@ -8,8 +8,11 @@ from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 
 from app.config import get_settings
+from app.core.observability import AdminObservabilityMiddleware, configure_structured_logging
 from app.middleware.rate_limiter import limiter
 from app.middleware.tenant_middleware import TenantMiddleware
+
+configure_structured_logging()
 
 # ── Routers ────────────────────────────────────────────────────────────────────
 from app.api.v1.auth import router as auth_router
@@ -70,6 +73,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 app.add_middleware(TenantMiddleware)
+app.add_middleware(AdminObservabilityMiddleware)
 
 # ── Routes ─────────────────────────────────────────────────────────────────────
 API_PREFIX = "/api/v1"

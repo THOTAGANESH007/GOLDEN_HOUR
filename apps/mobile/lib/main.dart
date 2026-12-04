@@ -10,6 +10,7 @@ import 'core/theme/theme_provider.dart';
 import 'features/notifications/services/fcm_service.dart';
 import 'l10n/app_localizations.dart';
 
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 Future<void> main() async {
@@ -35,12 +36,25 @@ Future<void> main() async {
             'https://115c6e3dfb5ca35288da3072188b6ccb@o4512252566372352.ingest.de.sentry.io/4512252583739472',
       );
 
+  String sentryRelease = 'golden_hour@1.0.4+5';
+  String sentryDist = '5';
+  try {
+    final pkgInfo = await PackageInfo.fromPlatform();
+    if (pkgInfo.version.isNotEmpty) {
+      sentryRelease =
+          '${pkgInfo.packageName}@${pkgInfo.version}+${pkgInfo.buildNumber}';
+      sentryDist = pkgInfo.buildNumber;
+    }
+  } catch (_) {}
+
   if (sentryDsn.isNotEmpty) {
     await SentryFlutter.init(
       (options) {
         options.dsn = sentryDsn;
         options.tracesSampleRate = 0.2;
         options.environment = 'production';
+        options.release = sentryRelease;
+        options.dist = sentryDist;
       },
       appRunner: () => runApp(
         const ProviderScope(

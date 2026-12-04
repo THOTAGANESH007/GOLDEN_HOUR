@@ -67,7 +67,7 @@ describe('Admin Tenants Components (Phase 6)', () => {
     expect(onCreate).toHaveBeenCalledTimes(1);
   });
 
-  it('App hides Tenants sidebar entry for non-SUPER_ADMIN and shows it with header switcher for SUPER_ADMIN', () => {
+  it('App hides Tenants sidebar entry for non-SUPER_ADMIN and shows it with header switcher for SUPER_ADMIN', async () => {
     const { unmount } = render(
       <App initialRole="TENANT_ADMIN" initialTenants={MOCK_TENANTS} />
     );
@@ -83,12 +83,12 @@ describe('Admin Tenants Components (Phase 6)', () => {
     expect(tenantsNav).toBeInTheDocument();
     fireEvent.click(tenantsNav);
 
-    expect(screen.getByText('Enterprise Tenants')).toBeInTheDocument();
+    expect(await screen.findByText('Enterprise Tenants')).toBeInTheDocument();
     expect(screen.getByText('Apollo Hospitals')).toBeInTheDocument();
 
     // Verify detail navigation
     fireEvent.click(screen.getAllByText('Manage')[0]);
-    expect(screen.getByText('Assigned Tenant Admins')).toBeInTheDocument();
+    expect(await screen.findByText('Assigned Tenant Admins')).toBeInTheDocument();
     expect(screen.getByText('admin@apollo.org')).toBeInTheDocument();
   });
 });

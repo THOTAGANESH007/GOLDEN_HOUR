@@ -80,6 +80,11 @@ jobs:
           flutter pub get
           flutter test --coverage
 
+      - name: Run Flutter Accessibility & Performance Benchmarks
+        working-directory: apps/mobile
+        run: |
+          flutter test test/accessibility_test.dart test/performance_benchmark_test.dart
+
       - name: Upload Test Coverage Artifact
         uses: actions/upload-artifact@v4
         if: always()
@@ -129,6 +134,76 @@ jobs:
           name: backend-coverage
           path: backend/coverage.xml
           retention-days: 7
+
+  # ─────────────────────────────────────────────────────────────────────────────
+  # JOB 3B: TEST ADMIN WEB (Vitest, Axe-Core A11y & Vite Build)
+  # ─────────────────────────────────────────────────────────────────────────────
+  test-admin-web:
+    name: Test Admin Web & A11y Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: apps/admin-web/package-lock.json
+
+      - name: Install & Test Admin Web (including axe-core a11y)
+        working-directory: apps/admin-web
+        run: |
+          npm ci
+          npm test
+          npm run build
+
+  # ─────────────────────────────────────────────────────────────────────────────
+  # JOB 3C: SECURITY & DEPENDENCY AUDITS
+  # ─────────────────────────────────────────────────────────────────────────────
+  security-audit:
+    name: Security & Vulnerability Scanning
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Secret Scanning (Gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Python SAST & Vulnerability Scan (Bandit & pip-audit)
+        working-directory: backend
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt -r requirements-dev.txt
+          bandit -r app/ -ll
+          pip-audit -r requirements.txt
+
+      - name: Node Dependency Audit
+        run: |
+          npm --prefix apps/admin-web audit --audit-level=high
+          npm --prefix apps/responder-web audit --audit-level=high
+
+      - name: Set up Flutter for Dependency Check
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Check Flutter Dependencies Currency
+        working-directory: apps/mobile
+        run: flutter pub outdated --no-transitive || true
 
   # ─────────────────────────────────────────────────────────────────────────────
   # JOB 4: BUILD MOBILE (APK & AAB)

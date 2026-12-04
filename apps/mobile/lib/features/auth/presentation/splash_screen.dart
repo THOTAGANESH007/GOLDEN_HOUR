@@ -118,6 +118,8 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                           borderRadius: BorderRadius.circular(22),
                           child: Image.asset(
                             'assets/images/app_icon.png',
+                            cacheWidth: 176,
+                            cacheHeight: 176,
                             fit: BoxFit.cover,
                             errorBuilder: (_, __, ___) => const Center(
                               child: Icon(

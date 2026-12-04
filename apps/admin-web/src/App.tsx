@@ -1,11 +1,12 @@
-import { useState, useEffect } from 'react';
-import ForumThreadList from './pages/Forum/ForumThreadList';
-import ForumThreadDetail from './pages/Forum/ForumThreadDetail';
-import TenantList from './pages/Tenants/TenantList';
-import TenantCreate from './pages/Tenants/TenantCreate';
-import TenantDetail from './pages/Tenants/TenantDetail';
+import { lazy, Suspense, useState, useEffect } from 'react';
 import { TenantItem } from './pages/Tenants/types';
-import ReportGenerator from './pages/Reports/ReportGenerator';
+
+const ForumThreadList = lazy(() => import('./pages/Forum/ForumThreadList'));
+const ForumThreadDetail = lazy(() => import('./pages/Forum/ForumThreadDetail'));
+const TenantList = lazy(() => import('./pages/Tenants/TenantList'));
+const TenantCreate = lazy(() => import('./pages/Tenants/TenantCreate'));
+const TenantDetail = lazy(() => import('./pages/Tenants/TenantDetail'));
+const ReportGenerator = lazy(() => import('./pages/Reports/ReportGenerator'));
 
 interface HealthStatus {
   status: string;
@@ -85,9 +86,9 @@ export default function App({
             GH
           </div>
           <div>
-            <div style={{ fontSize: '18px', fontWeight: 700, letterSpacing: '-0.3px' }}>
+            <h1 style={{ fontSize: '18px', fontWeight: 700, letterSpacing: '-0.3px', margin: 0 }}>
               Golden Hour — Admin Portal
-            </div>
+            </h1>
             <div style={{ fontSize: '12px', color: '#94A3B8' }}>
               Emergency Medical QR, ICE Telemetry & Community Moderation
             </div>
@@ -269,49 +270,50 @@ export default function App({
 
         {/* Main Content Area */}
         <main style={{ flex: 1, padding: '32px', maxWidth: '1280px', margin: '0 auto', width: '100%' }}>
-          {activeSection === 'reports' ? (
-            <ReportGenerator
-              tenantId={activeTenantContextId !== 'all' ? activeTenantContextId : undefined}
-            />
-          ) : activeSection === 'tenants' && userRole === 'SUPER_ADMIN' ? (
-            isCreatingTenant ? (
-              <TenantCreate
-                onCancel={() => setIsCreatingTenant(false)}
-                onCreated={(created) => {
-                  setTenants((prev) => [created, ...(prev ?? [])]);
-                  setIsCreatingTenant(false);
-                }}
+          <Suspense fallback={<div style={{ color: '#94A3B8', fontSize: '14px' }}>Loading module...</div>}>
+            {activeSection === 'reports' ? (
+              <ReportGenerator
+                tenantId={activeTenantContextId !== 'all' ? activeTenantContextId : undefined}
               />
-            ) : selectedTenant ? (
-              <TenantDetail
-                tenant={selectedTenant}
-                onBack={() => setSelectedTenant(null)}
-                onUpdated={(updated) => {
-                  setSelectedTenant(updated);
-                  setTenants((prev) =>
-                    prev?.map((t) => (t.id === updated.id ? updated : t))
-                  );
-                }}
-              />
+            ) : activeSection === 'tenants' && userRole === 'SUPER_ADMIN' ? (
+              isCreatingTenant ? (
+                <TenantCreate
+                  onCancel={() => setIsCreatingTenant(false)}
+                  onCreated={(created) => {
+                    setTenants((prev) => [created, ...(prev ?? [])]);
+                    setIsCreatingTenant(false);
+                  }}
+                />
+              ) : selectedTenant ? (
+                <TenantDetail
+                  tenant={selectedTenant}
+                  onBack={() => setSelectedTenant(null)}
+                  onUpdated={(updated) => {
+                    setSelectedTenant(updated);
+                    setTenants((prev) =>
+                      prev?.map((t) => (t.id === updated.id ? updated : t))
+                    );
+                  }}
+                />
+              ) : (
+                <TenantList
+                  tenants={tenants}
+                  onCreateTenant={() => setIsCreatingTenant(true)}
+                  onSelectTenant={(tenant) => setSelectedTenant(tenant)}
+                />
+              )
+            ) : activeSection === 'forum' ? (
+              selectedThreadId ? (
+                <ForumThreadDetail
+                  threadId={selectedThreadId}
+                  onBack={() => setSelectedThreadId(null)}
+                />
+              ) : (
+                <ForumThreadList onSelectThread={(id) => setSelectedThreadId(id)} />
+              )
             ) : (
-              <TenantList
-                tenants={tenants}
-                onCreateTenant={() => setIsCreatingTenant(true)}
-                onSelectTenant={(tenant) => setSelectedTenant(tenant)}
-              />
-            )
-          ) : activeSection === 'forum' ? (
-            selectedThreadId ? (
-              <ForumThreadDetail
-                threadId={selectedThreadId}
-                onBack={() => setSelectedThreadId(null)}
-              />
-            ) : (
-              <ForumThreadList onSelectThread={(id) => setSelectedThreadId(id)} />
-            )
-          ) : (
-            <>
-              {/* Metric Cards */}
+              <>
+                {/* Metric Cards */}
               <div
                 style={{
                   display: 'grid',
@@ -409,7 +411,8 @@ export default function App({
                 </div>
               </section>
             </>
-          )}
+            )}
+          </Suspense>
         </main>
       </div>
 

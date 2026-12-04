@@ -1,0 +1,17 @@
+title = "Golden Hour Secret Scanning Config"
+
+[allowlist]
+description = "Allowlist synthetic test keys and sample documentation placeholders"
+paths = [
+  '''backend/tests/.*''',
+  '''apps/mobile/test/.*''',
+  '''docs/.*''',
+  '''\.github/workflows/.*''',
+]
+regexes = [
+  '''ci-test-secret-key-.*''',
+  '''ci-jwt-secret-key-.*''',
+  '''test-key''',
+  '''mock-key''',
+]
+

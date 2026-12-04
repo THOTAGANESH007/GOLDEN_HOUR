@@ -17,11 +17,14 @@ class ProfileHomeScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final authState = ref.watch(authNotifierProvider);
-    final profileState = ref.watch(profileNotifierProvider);
-    final profile = profileState.profile;
-    final completion = profileState.completion;
-    final contacts = profileState.contacts;
+    final phone = ref.watch(authNotifierProvider.select((s) => s.phone));
+    final profile = ref.watch(profileNotifierProvider.select((s) => s.profile));
+    final completion =
+        ref.watch(profileNotifierProvider.select((s) => s.completion));
+    final contacts =
+        ref.watch(profileNotifierProvider.select((s) => s.contacts));
+    final isLoading =
+        ref.watch(profileNotifierProvider.select((s) => s.isLoading));
     final currentThemeMode = ref.watch(themeModeProvider);
 
     // Initialize FCM and synchronize token with backend on home entry
@@ -76,6 +79,8 @@ class ProfileHomeScreen extends ConsumerWidget {
                 'assets/images/app_icon.png',
                 width: 28,
                 height: 28,
+                cacheWidth: 56,
+                cacheHeight: 56,
                 fit: BoxFit.cover,
               ),
             ),
@@ -127,7 +132,7 @@ class ProfileHomeScreen extends ConsumerWidget {
         child: RefreshIndicator(
           onRefresh: () =>
               ref.read(profileNotifierProvider.notifier).loadProfileData(),
-          child: profileState.isLoading && profile == null
+          child: isLoading && profile == null
               ? const Center(child: CircularProgressIndicator())
               : SingleChildScrollView(
                   physics: const AlwaysScrollableScrollPhysics(),
@@ -143,7 +148,7 @@ class ProfileHomeScreen extends ConsumerWidget {
 
                       // Emergency Profile Summary Card
                       _buildPatientSummaryCard(
-                          context, ref, profile, authState.phone),
+                          context, ref, profile, phone),
                       const SizedBox(height: 16),
 
                       // QR Code Quick Access Card

@@ -70,13 +70,13 @@ describe('Admin Reports Components (Phase 7)', () => {
     );
   });
 
-  it('App sidebar includes Reports entry and navigates to ReportGenerator', () => {
+  it('App sidebar includes Reports entry and navigates to ReportGenerator', async () => {
     render(<App />);
     const reportsBtn = screen.getByRole('button', { name: 'Reports' });
     expect(reportsBtn).toBeInTheDocument();
 
     fireEvent.click(reportsBtn);
-    expect(screen.getByText('Advanced Reporting & Export')).toBeInTheDocument();
+    expect(await screen.findByText('Advanced Reporting & Export')).toBeInTheDocument();
   });
 });
 
