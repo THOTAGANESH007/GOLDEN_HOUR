@@ -28,6 +28,7 @@ from app.database import AsyncSessionLocal
 from app.models.document import Document
 from app.models.profile import Profile
 from app.models.scan_event import ScanEvent
+from app.models.sos_event import SosEvent
 from app.models.tenant import Tenant
 from app.models.user import User
 
@@ -41,7 +42,7 @@ current_tenant_domain_ctx: ContextVar[str | None] = ContextVar(
     "current_tenant_domain_ctx", default=None
 )
 
-TENANT_SCOPED_MODELS = (User, Profile, Document, ScanEvent)
+TENANT_SCOPED_MODELS = (User, Profile, Document, ScanEvent, SosEvent)
 RESERVED_SUBDOMAINS = {"www", "api", "admin", "app", "localhost"}
 _UUID_RE = re.compile(
     r"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"

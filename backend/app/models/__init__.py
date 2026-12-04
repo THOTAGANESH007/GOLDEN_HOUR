@@ -13,6 +13,7 @@ from app.models.wearable_device import WearableDevice
 from app.models.ai_guidance_log import AiGuidanceLog
 from app.models.forum_thread import ForumThread
 from app.models.forum_post import ForumPost
+from app.models.sos_event import SosEvent
 
 __all__ = [
     "Tenant",
@@ -26,4 +27,5 @@ __all__ = [
     "AiGuidanceLog",
     "ForumThread",
     "ForumPost",
+    "SosEvent",
 ]

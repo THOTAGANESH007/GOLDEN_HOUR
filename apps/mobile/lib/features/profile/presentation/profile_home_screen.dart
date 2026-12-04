@@ -7,6 +7,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/theme_provider.dart';
 import '../../../core/widgets/sync_status_badge.dart';
 import '../../auth/domain/auth_provider.dart';
+import '../../sos/presentation/sos_button_widget.dart';
 import '../data/profile_models.dart';
 import '../domain/profile_provider.dart';
 import 'widgets/quick_dial_button.dart';
@@ -128,6 +129,8 @@ class ProfileHomeScreen extends ConsumerWidget {
           ),
         ],
       ),
+      floatingActionButton: const SosButtonWidget(),
+      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
       body: SafeArea(
         child: RefreshIndicator(
           onRefresh: () =>

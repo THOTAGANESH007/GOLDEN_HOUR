@@ -27,6 +27,7 @@ import '../../features/wearable/presentation/wearable_watch_screen.dart';
 import '../../features/ai_guidance/presentation/ai_guidance_screen.dart';
 import '../../features/forum/presentation/forum_screen.dart';
 import '../../features/forum/presentation/thread_detail_screen.dart';
+import '../../features/sos/presentation/sos_active_screen.dart';
 
 CustomTransitionPage<void> _buildSmoothTransition({
   required GoRouterState state,
@@ -243,6 +244,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             child: ThreadDetailScreen(threadId: threadId),
           );
         },
+      ),
+      GoRoute(
+        path: '/sos-active',
+        pageBuilder: (context, state) => _buildSmoothTransition(
+          state: state,
+          child: const SosActiveScreen(),
+        ),
       ),
     ],
   );

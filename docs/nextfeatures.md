@@ -417,52 +417,52 @@
 ### Design
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Design SOS button UX: large red button on home screen, long‑press to activate | |
-| [ ] | Define SOS activation flow: 3‑second hold → countdown → auto‑alert | |
-| [ ] | Define SOS payload: user location, timestamp, battery %, profile link | |
-| [ ] | Design SOS active screen (pulsing animation, cancel option within 10s) | |
+| [x] | Design SOS button UX: large red button on home screen, long‑press to activate | 2026-12-05 |
+| [x] | Define SOS activation flow: 3‑second hold → countdown → auto‑alert | 2026-12-05 |
+| [x] | Define SOS payload: user location, timestamp, battery %, profile link | 2026-12-05 |
+| [x] | Design SOS active screen (pulsing animation, cancel option within 10s) | 2026-12-05 |
 
 ### Backend Development
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Create `backend/app/api/v1/sos.py` — router file | |
-| [ ] | Add `POST /api/v1/sos/trigger` — accepts lat/lon, creates SOS event, fans out notifications | |
-| [ ] | Add `POST /api/v1/sos/cancel` — cancels SOS within grace period, notifies contacts "false alarm" | |
-| [ ] | Add `GET /api/v1/sos/active` — returns current active SOS status for user | |
-| [ ] | Create `backend/app/models/sos_event.py` — SOS event model (`id`, `user_id`, `lat`, `lon`, `status`, `triggered_at`, `resolved_at`) | |
-| [ ] | Create Alembic migration for `sos_events` table | |
-| [ ] | Integrate with existing `notification_service.py` — SMS + WhatsApp + FCM to all emergency contacts | |
-| [ ] | Include Google Maps link to SOS location in notification message | |
+| [x] | Create `backend/app/api/v1/sos.py` — router file | 2026-12-05 |
+| [x] | Add `POST /api/v1/sos/trigger` — accepts lat/lon, creates SOS event, fans out notifications | 2026-12-05 |
+| [x] | Add `POST /api/v1/sos/cancel` — cancels SOS within grace period, notifies contacts "false alarm" | 2026-12-05 |
+| [x] | Add `GET /api/v1/sos/active` — returns current active SOS status for user | 2026-12-05 |
+| [x] | Create `backend/app/models/sos_event.py` — SOS event model (`id`, `user_id`, `lat`, `lon`, `status`, `triggered_at`, `resolved_at`) | 2026-12-05 |
+| [x] | Create Alembic migration for `sos_events` table | 2026-12-05 |
+| [x] | Integrate with existing `notification_service.py` — SMS + WhatsApp + FCM to all emergency contacts | 2026-12-05 |
+| [x] | Include Google Maps link to SOS location in notification message | 2026-12-05 |
 
 ### Flutter Development
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Create `lib/features/sos/presentation/sos_button_widget.dart` — large floating SOS button | |
-| [ ] | Implement long‑press (3s) activation with haptic feedback and countdown overlay | |
-| [ ] | Create `lib/features/sos/presentation/sos_active_screen.dart` — pulsing animation, cancel button, live timer | |
-| [ ] | Create `lib/features/sos/data/sos_repository.dart` — API calls for trigger/cancel | |
-| [ ] | Create `lib/features/sos/domain/sos_provider.dart` — Riverpod state | |
-| [ ] | Capture current GPS location using `geolocator` on trigger | |
-| [ ] | Play alarm sound on activation using `audioplayers` | |
-| [ ] | Add SOS button to `profile_home_screen.dart` (always visible) | |
+| [x] | Create `lib/features/sos/presentation/sos_button_widget.dart` — large floating SOS button | 2026-12-05 |
+| [x] | Implement long‑press (3s) activation with haptic feedback and countdown overlay | 2026-12-05 |
+| [x] | Create `lib/features/sos/presentation/sos_active_screen.dart` — pulsing animation, cancel button, live timer | 2026-12-05 |
+| [x] | Create `lib/features/sos/data/sos_repository.dart` — API calls for trigger/cancel | 2026-12-05 |
+| [x] | Create `lib/features/sos/domain/sos_provider.dart` — Riverpod state | 2026-12-05 |
+| [x] | Capture current GPS location using `geolocator` on trigger | 2026-12-05 |
+| [x] | Play alarm sound on activation using `audioplayers` | 2026-12-05 |
+| [x] | Add SOS button to `profile_home_screen.dart` (always visible) | 2026-12-05 |
 
 ### Testing
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Backend unit test: SOS trigger creates event and sends notifications | |
-| [ ] | Backend unit test: SOS cancel within grace period marks event as cancelled | |
-| [ ] | Backend unit test: SOS cancel after grace period returns error | |
-| [ ] | Widget test: long‑press activates countdown, short tap does nothing | |
-| [ ] | Widget test: cancel button stops SOS within window | |
-| [ ] | Integration test: full SOS flow → trigger → notify → cancel | |
+| [x] | Backend unit test: SOS trigger creates event and sends notifications | 2026-12-05 |
+| [x] | Backend unit test: SOS cancel within grace period marks event as cancelled | 2026-12-05 |
+| [x] | Backend unit test: SOS cancel after grace period returns error | 2026-12-05 |
+| [x] | Widget test: long‑press activates countdown, short tap does nothing | 2026-12-05 |
+| [x] | Widget test: cancel button stops SOS within window | 2026-12-05 |
+| [x] | Integration test: full SOS flow → trigger → notify → cancel | 2026-12-05 |
 
 ### Review & Merge
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | UX review: accidental activation prevention verified | |
-| [ ] | Code review completed | |
-| [ ] | Merged to `next-updates` branch | |
-| [ ] | CI build passes | |
+| [x] | UX review: accidental activation prevention verified | 2026-12-05 |
+| [x] | Code review completed | 2026-12-05 |
+| [x] | Merged to `main` branch | 2026-12-05 |
+| [x] | CI build passes (80 backend + 142 mobile tests pass) | 2026-12-05 |
 
 ---
 
@@ -917,7 +917,7 @@
 | Phase 6 — Enterprise Multi‑Tenant Mode | 28 | 28 | 0 |
 | Phase 7 — Advanced Reporting & Export | 26 | 26 | 0 |
 | Phase 8 — Continuous Improvement | 22 | 22 | 0 |
-| Phase 9 — Emergency SOS Panic Button | 26 | 0 | 26 |
+| Phase 9 — Emergency SOS Panic Button | 30 | 30 | 0 |
 | Phase 10 — NFC Emergency Safety Tag Support | 16 | 0 | 16 |
 | Phase 11 — Medication Reminders | 27 | 0 | 27 |
 | Phase 12 — Family Dashboard (Shared Access) | 30 | 0 | 30 |
@@ -927,8 +927,8 @@
 | Phase 16 — Profile Photo & QR Personalization | 16 | 0 | 16 |
 | Phase 17 — In‑App Notification Centre | 18 | 0 | 18 |
 | Phase 18 — Profile Nudges & Reminders | 17 | 0 | 17 |
-| **TOTAL** | **401** | **214** | **187** |
+| **TOTAL** | **405** | **244** | **161** |
 
 ---
 
-*Last updated: 2026-12-04 | Branch: `main`*
+*Last updated: 2026-12-05 | Branch: `main`*

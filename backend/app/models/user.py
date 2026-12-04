@@ -89,6 +89,9 @@ class User(Base):
     forum_posts: Mapped[list["ForumPost"]] = relationship(  # type: ignore[name-defined]  # noqa: F821
         "ForumPost", back_populates="author", cascade="all, delete-orphan"
     )
+    sos_events: Mapped[list["SosEvent"]] = relationship(  # type: ignore[name-defined]  # noqa: F821
+        "SosEvent", back_populates="user", cascade="all, delete-orphan"
+    )
 
     def __repr__(self) -> str:
         return f"<User id={self.id} phone={self.phone} email={self.email}>"

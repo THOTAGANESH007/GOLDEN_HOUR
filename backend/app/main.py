@@ -29,6 +29,7 @@ from app.api.v1.forum import router as forum_router, handle_forum_websocket
 from app.api.v1.admin.forum import router as admin_forum_router
 from app.api.v1.admin.tenants import router as admin_tenants_router
 from app.api.v1.admin.reports import router as admin_reports_router
+from app.api.v1.sos import router as sos_router
 
 settings = get_settings()
 
@@ -92,6 +93,7 @@ app.include_router(forum_router, prefix=API_PREFIX)
 app.include_router(admin_forum_router, prefix=API_PREFIX)
 app.include_router(admin_tenants_router, prefix=API_PREFIX)
 app.include_router(admin_reports_router, prefix=API_PREFIX)
+app.include_router(sos_router, prefix=API_PREFIX)
 
 # ── WebSockets ─────────────────────────────────────────────────────────────────
 app.websocket("/ws/location")(handle_location_websocket)
