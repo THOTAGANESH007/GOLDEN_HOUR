@@ -18,9 +18,11 @@ import DashboardIcon from '@mui/icons-material/Dashboard';
 import ForumIcon from '@mui/icons-material/Forum';
 import BusinessIcon from '@mui/icons-material/Business';
 import AssessmentIcon from '@mui/icons-material/Assessment';
+import DescriptionIcon from '@mui/icons-material/Description';
 import GroupIcon from '@mui/icons-material/Group';
 import LogoutIcon from '@mui/icons-material/Logout';
 import MenuIcon from '@mui/icons-material/Menu';
+import QrCode2Icon from '@mui/icons-material/QrCode2';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { logoutAdmin } from '../services/authService';
 import { useAdminStore } from '../store/adminStore';
@@ -41,6 +43,8 @@ const NAV_ITEMS: NavEntry[] = [
     icon: <GroupIcon fontSize="small" />,
     allowedRoles: ['SUPER_ADMIN', 'MANAGER'],
   },
+  { path: '/documents', label: 'Documents', icon: <DescriptionIcon fontSize="small" /> },
+  { path: '/qr', label: 'QR Codes', icon: <QrCode2Icon fontSize="small" /> },
   { path: '/forum', label: 'Forum', icon: <ForumIcon fontSize="small" /> },
   {
     path: '/tenants',

@@ -15,6 +15,10 @@ const ForumThreadList = lazy(() => import('./pages/Forum/ForumThreadList'));
 const ForumThreadDetail = lazy(() => import('./pages/Forum/ForumThreadDetail'));
 const UserList = lazy(() => import('./pages/Users/UserList'));
 const UserDetail = lazy(() => import('./pages/Users/UserDetail'));
+const DocumentList = lazy(() => import('./pages/Documents/DocumentList'));
+const DocumentDetail = lazy(() => import('./pages/Documents/DocumentDetail'));
+const QrManager = lazy(() => import('./pages/QR/QrManager'));
+const QrDetail = lazy(() => import('./pages/QR/QrDetail'));
 const TenantList = lazy(() => import('./pages/Tenants/TenantList'));
 const TenantCreate = lazy(() => import('./pages/Tenants/TenantCreate'));
 const TenantDetail = lazy(() => import('./pages/Tenants/TenantDetail'));
@@ -32,6 +36,8 @@ function AdminRoutes({
 }: Pick<AppProps, 'initialRole' | 'initialTenants'>) {
   const [selectedThreadId, setSelectedThreadId] = useState<string | null>(null);
   const [selectedUserId, setSelectedUserId] = useState<string | null>(null);
+  const [selectedDocumentId, setSelectedDocumentId] = useState<string | null>(null);
+  const [selectedQrId, setSelectedQrId] = useState<string | null>(null);
   const [selectedTenant, setSelectedTenant] = useState<TenantItem | null>(null);
   const [isCreatingTenant, setIsCreatingTenant] = useState(false);
 
@@ -60,6 +66,8 @@ function AdminRoutes({
   const resetViewSelections = () => {
     setSelectedThreadId(null);
     setSelectedUserId(null);
+    setSelectedDocumentId(null);
+    setSelectedQrId(null);
     setSelectedTenant(null);
     setIsCreatingTenant(false);
   };
@@ -93,6 +101,29 @@ function AdminRoutes({
               <UserList onSelectUser={(id) => setSelectedUserId(id)} />
             )}
           </RequireRole>,
+        )}
+      />
+      <Route
+        path="/documents"
+        element={withLayout(
+          selectedDocumentId ? (
+            <DocumentDetail
+              documentId={selectedDocumentId}
+              onBack={() => setSelectedDocumentId(null)}
+            />
+          ) : (
+            <DocumentList onSelectDocument={(id) => setSelectedDocumentId(id)} />
+          ),
+        )}
+      />
+      <Route
+        path="/qr"
+        element={withLayout(
+          selectedQrId ? (
+            <QrDetail qrId={selectedQrId} onBack={() => setSelectedQrId(null)} />
+          ) : (
+            <QrManager onSelectQr={(item) => setSelectedQrId(item.id)} />
+          ),
         )}
       />
       <Route

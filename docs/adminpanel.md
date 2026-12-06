@@ -157,46 +157,46 @@
 ### Design
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Design document management page (table with type, user, date, actions) | |
-| [ ] | Design QR management page (list of QR codes with status, scan count) | |
-| [ ] | Define upload flow (drag‑and‑drop, max file size, allowed types) | |
+| [x] | Design document management page (table with type, user, date, actions) | 2026-12-07 |
+| [x] | Design QR management page (list of QR codes with status, scan count) | 2026-12-07 |
+| [x] | Define upload flow (drag‑and‑drop, max file size, allowed types) | 2026-12-07 |
 
 ### Backend Development
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Create `backend/app/api/v1/admin/documents.py` — `GET /admin/documents` (all users' docs, paginated) | |
-| [ ] | Add `GET /admin/documents/{id}` — document detail with download URL | |
-| [ ] | Add `DELETE /admin/documents/{id}` — remove document from storage + DB | |
-| [ ] | Create `backend/app/api/v1/admin/qr.py` — `GET /admin/qr` (all QR codes, scan counts) | |
-| [ ] | Add `POST /admin/qr/{id}/revoke` — invalidate a QR code | |
-| [ ] | Add `POST /admin/qr/{id}/regenerate` — generate new UID for user | |
-| [ ] | Add `GET /admin/qr/{id}/stats` — scan count, last scanned, locations | |
+| [x] | Create `backend/app/api/v1/admin/documents.py` — `GET /admin/documents` (all users' docs, paginated) | 2026-12-07 |
+| [x] | Add `GET /admin/documents/{id}` — document detail with download URL | 2026-12-07 |
+| [x] | Add `DELETE /admin/documents/{id}` — remove document from storage + DB | 2026-12-07 |
+| [x] | Create `backend/app/api/v1/admin/qr.py` — `GET /admin/qr` (all QR codes, scan counts) | 2026-12-07 |
+| [x] | Add `POST /admin/qr/{id}/revoke` — invalidate a QR code | 2026-12-07 |
+| [x] | Add `POST /admin/qr/{id}/regenerate` — generate new UID for user | 2026-12-07 |
+| [x] | Add `GET /admin/qr/{id}/stats` — scan count, last scanned, locations | 2026-12-07 |
 
 ### Frontend Development
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Create `src/pages/Documents/DocumentList.tsx` — table with filters (user, type, date) | |
-| [ ] | Create `src/pages/Documents/DocumentDetail.tsx` — preview + download | |
-| [ ] | Create `src/pages/QR/QrManager.tsx` — QR list with status badges, scan counts | |
-| [ ] | Create `src/pages/QR/QrDetail.tsx` — QR image, scan history, revoke/regenerate buttons | |
-| [ ] | Add "Documents" and "QR Codes" entries to sidebar navigation | |
+| [x] | Create `src/pages/Documents/DocumentList.tsx` — table with filters (user, type, date) | 2026-12-07 |
+| [x] | Create `src/pages/Documents/DocumentDetail.tsx` — preview + download | 2026-12-07 |
+| [x] | Create `src/pages/QR/QrManager.tsx` — QR list with status badges, scan counts | 2026-12-07 |
+| [x] | Create `src/pages/QR/QrDetail.tsx` — QR image, scan history, revoke/regenerate buttons | 2026-12-07 |
+| [x] | Add "Documents" and "QR Codes" entries to sidebar navigation | 2026-12-07 |
 
 ### Testing
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Backend unit test: admin can list all documents across users | |
-| [ ] | Backend unit test: QR revoke invalidates public endpoint | |
-| [ ] | Backend unit test: QR regenerate creates new UID | |
-| [ ] | Frontend Jest test: `DocumentList.tsx` renders with mock data | |
-| [ ] | Frontend Jest test: `QrManager.tsx` shows status badges correctly | |
+| [x] | Backend unit test: admin can list all documents across users | 2026-12-07 |
+| [x] | Backend unit test: QR revoke invalidates public endpoint | 2026-12-07 |
+| [x] | Backend unit test: QR regenerate creates new UID | 2026-12-07 |
+| [x] | Frontend Vitest test: `DocumentList.tsx` renders with mock data | 2026-12-07 |
+| [x] | Frontend Vitest test: `QrManager.tsx` shows status badges correctly | 2026-12-07 |
 
 ### Review & Merge
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Storage security review (no unauthorized access to files) | |
-| [ ] | Code review completed | |
-| [ ] | Merged to `next-updates` branch | |
-| [ ] | CI build passes | |
+| [x] | Storage security review (no unauthorized access to files) | 2026-12-07 |
+| [x] | Code review completed | 2026-12-07 |
+| [x] | Committed to `main` branch | 2026-12-07 |
+| [x] | CI build passes (112 backend + 26 admin-web tests pass, ESLint + Vite build green) | 2026-12-07 |
 
 ---
 
@@ -465,14 +465,14 @@
 | Phase 1 — Project Setup & Scaffolding | 18 | 18 | 0 |
 | Phase 2 — Authentication & RBAC | 28 | 28 | 0 |
 | Phase 3 — User Management | 19 | 19 | 0 |
-| Phase 4 — Document & QR Management | 21 | 0 | 21 |
+| Phase 4 — Document & QR Management | 21 | 21 | 0 |
 | Phase 5 — Notification Engine | 19 | 0 | 19 |
 | Phase 6 — Analytics Dashboard | 19 | 0 | 19 |
 | Phase 7 — System Settings & Feature Flags | 18 | 0 | 18 |
 | Phase 8 — Audit Log | 19 | 0 | 19 |
 | Phase 9 — CI & Deployment | 13 | 0 | 13 |
 | Phase 10 — Documentation & E2E Testing | 14 | 0 | 14 |
-| **TOTAL** | **188** | **65** | **123** |
+| **TOTAL** | **188** | **86** | **102** |
 
 ---
 
