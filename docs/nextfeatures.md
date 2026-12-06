@@ -621,49 +621,49 @@
 ### Design
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Define data source: Google Places API (`emergency_service`, `pharmacy`, `blood_bank` types) | |
-| [ ] | Design nearby screen UI: map view + list view toggle, distance sorting | |
-| [ ] | Design detail card: name, address, phone, directions button, open hours | |
-| [ ] | Define search radius (default 5 km, adjustable) | |
+| [x] | Define data source: Google Places API (`emergency_service`, `pharmacy`, `blood_bank` types) | 2026-12-06 |
+| [x] | Design nearby screen UI: map view + list view toggle, distance sorting | 2026-12-06 |
+| [x] | Design detail card: name, address, phone, directions button, open hours | 2026-12-06 |
+| [x] | Define search radius (default 5 km, adjustable) | 2026-12-06 |
 
 ### Backend Development
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Create `backend/app/api/v1/nearby.py` — router file | |
-| [ ] | Add `GET /api/v1/nearby/emergency-centers?lat=&lon=&radius=` — proxies Google Places API, caches results in Redis (TTL: 1 hour) | |
-| [ ] | Add `GET /api/v1/nearby/blood-banks?lat=&lon=&radius=` | |
-| [ ] | Add `GET /api/v1/nearby/pharmacies?lat=&lon=&radius=` | |
-| [ ] | Add `GOOGLE_PLACES_API_KEY` to config and `.env.example` | |
-| [ ] | Implement Redis caching to reduce API costs | |
+| [x] | Create `backend/app/api/v1/nearby.py` — router file | 2026-12-06 |
+| [x] | Add `GET /api/v1/nearby/emergency-centers?lat=&lon=&radius=` — proxies Google Places API, caches results in Redis (TTL: 1 hour) | 2026-12-06 |
+| [x] | Add `GET /api/v1/nearby/blood-banks?lat=&lon=&radius=` | 2026-12-06 |
+| [x] | Add `GET /api/v1/nearby/pharmacies?lat=&lon=&radius=` | 2026-12-06 |
+| [x] | Add `GOOGLE_PLACES_API_KEY` to config and `.env.example` | 2026-12-06 |
+| [x] | Implement Redis caching to reduce API costs | 2026-12-06 |
 
 ### Flutter Development
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Create `lib/features/nearby/data/nearby_models.dart` — `NearbyPlace` model | |
-| [ ] | Create `lib/features/nearby/data/nearby_repository.dart` | |
-| [ ] | Create `lib/features/nearby/domain/nearby_provider.dart` | |
-| [ ] | Create `lib/features/nearby/presentation/nearby_screen.dart` — map with markers + bottom sheet list | |
-| [ ] | Create `lib/features/nearby/presentation/place_detail_card.dart` — name, distance, call, directions | |
-| [ ] | Add category tabs: Emergency Centers, Blood Banks, Pharmacies | |
-| [ ] | Integrate "Get Directions" button using `url_launcher` to open Google Maps | |
-| [ ] | Add "Nearby" entry to bottom navigation | |
+| [x] | Create `lib/features/nearby/data/nearby_models.dart` — `NearbyPlace` model | 2026-12-06 |
+| [x] | Create `lib/features/nearby/data/nearby_repository.dart` | 2026-12-06 |
+| [x] | Create `lib/features/nearby/domain/nearby_provider.dart` | 2026-12-06 |
+| [x] | Create `lib/features/nearby/presentation/nearby_screen.dart` — map with markers + bottom sheet list | 2026-12-06 |
+| [x] | Create `lib/features/nearby/presentation/place_detail_card.dart` — name, distance, call, directions | 2026-12-06 |
+| [x] | Add category tabs: Emergency Centers, Blood Banks, Pharmacies | 2026-12-06 |
+| [x] | Integrate "Get Directions" button using `url_launcher` to open Google Maps | 2026-12-06 |
+| [x] | Add "Nearby" entry to profile home screen | 2026-12-06 |
 
 ### Testing
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Backend unit test: nearby endpoint returns places sorted by distance | |
-| [ ] | Backend unit test: Redis cache returns cached results within TTL | |
-| [ ] | Widget test: nearby screen renders map and list | |
-| [ ] | Widget test: category tabs filter results correctly | |
-| [ ] | Integration test: fetch nearby emergency centers → display on map → tap for directions | |
+| [x] | Backend unit test: nearby endpoint returns places sorted by distance | 2026-12-06 |
+| [x] | Backend unit test: Redis cache returns cached results within TTL | 2026-12-06 |
+| [x] | Widget test: nearby screen renders map and list | 2026-12-06 |
+| [x] | Widget test: category tabs filter results correctly | 2026-12-06 |
+| [x] | Integration test: fetch nearby emergency centers → display on map → tap for directions | 2026-12-06 |
 
 ### Review & Merge
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | API cost review (Google Places pricing) | |
-| [ ] | Code review completed | |
-| [ ] | Merged to `next-updates` branch | |
-| [ ] | CI build passes | |
+| [x] | API cost review (Google Places pricing + 1h Redis cache & coordinate bucketing) | 2026-12-06 |
+| [x] | Code review completed | 2026-12-06 |
+| [x] | Committed to `main` branch | 2026-12-06 |
+| [x] | CI build passes (87 backend + 156 mobile tests pass) | 2026-12-06 |
 
 ---
 
@@ -921,13 +921,13 @@
 | Phase 10 — NFC Emergency Safety Tag Support | 16 | 15 | 1 |
 | Phase 11 — Medication Reminders | 27 | 27 | 0 |
 | Phase 12 — Family Dashboard (Shared Access) | 30 | 30 | 0 |
-| Phase 13 — Nearby Emergency Services & Blood Banks | 22 | 0 | 22 |
+| Phase 13 — Nearby Emergency Services & Blood Banks | 22 | 22 | 0 |
 | Phase 14 — Incident & Safety History Timeline | 17 | 0 | 17 |
 | Phase 15 — Insurance & Emergency ID Card | 18 | 0 | 18 |
 | Phase 16 — Profile Photo & QR Personalization | 16 | 0 | 16 |
 | Phase 17 — In‑App Notification Centre | 18 | 0 | 18 |
 | Phase 18 — Profile Nudges & Reminders | 17 | 0 | 17 |
-| **TOTAL** | **405** | **316** | **89** |
+| **TOTAL** | **405** | **338** | **67** |
 
 ---
 

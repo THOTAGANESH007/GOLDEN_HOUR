@@ -65,6 +65,9 @@ class Settings(BaseSettings):
     gemini_api_key: str = ""
     gemini_model: str = "gemini-2.5-flash"
 
+    # ── Google Places API (Nearby Finder) ──────────────────────────────────
+    google_places_api_key: str = ""
+
     # ── App ────────────────────────────────────────────────────────────────
     app_base_url: str = "https://goldenhr.pages.dev"
     app_env: str = "development"         # "development" | "production"

@@ -296,6 +296,30 @@ class ProfileHomeScreen extends ConsumerWidget {
                       ),
                       const SizedBox(height: 12),
 
+                      // Nearby Emergency Services & Blood Banks Card
+                      Card(
+                        child: ListTile(
+                          leading: const CircleAvatar(
+                            backgroundColor: AppColors.errorLight,
+                            child: Icon(Icons.local_hospital_rounded,
+                                color: AppColors.error),
+                          ),
+                          title: const Text('Nearby Hospitals & Blood Banks',
+                              style: TextStyle(
+                                  fontWeight: FontWeight.bold, fontSize: 14)),
+                          subtitle: const Text(
+                              'Emergency centers, blood banks & 24x7 pharmacies',
+                              style: TextStyle(fontSize: 12)),
+                          trailing: TextButton.icon(
+                            onPressed: () => context.push('/nearby'),
+                            icon: const Icon(Icons.near_me_rounded, size: 16),
+                            label: const Text('Nearby'),
+                          ),
+                          onTap: () => context.push('/nearby'),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+
                       // Medical Documents Vault Card
                       Card(
                         child: ListTile(

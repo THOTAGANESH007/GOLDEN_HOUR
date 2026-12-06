@@ -32,6 +32,7 @@ from app.api.v1.admin.reports import router as admin_reports_router
 from app.api.v1.sos import router as sos_router
 from app.api.v1.reminders import router as reminders_router
 from app.api.v1.family import router as family_router
+from app.api.v1.nearby import router as nearby_router
 
 settings = get_settings()
 
@@ -98,6 +99,7 @@ app.include_router(admin_reports_router, prefix=API_PREFIX)
 app.include_router(sos_router, prefix=API_PREFIX)
 app.include_router(reminders_router, prefix=API_PREFIX)
 app.include_router(family_router, prefix=API_PREFIX)
+app.include_router(nearby_router, prefix=API_PREFIX)
 
 # ── WebSockets ─────────────────────────────────────────────────────────────────
 app.websocket("/ws/location")(handle_location_websocket)
