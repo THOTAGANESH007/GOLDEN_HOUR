@@ -7,7 +7,12 @@ export interface HealthStatus {
   version: string;
 }
 
-export type AdminRole = 'SUPER_ADMIN' | 'TENANT_ADMIN' | 'MODERATOR';
+export type AdminRole =
+  | 'SUPER_ADMIN'
+  | 'MANAGER'
+  | 'VIEWER'
+  | 'TENANT_ADMIN'
+  | 'MODERATOR';
 
 interface AdminStoreState {
   health: HealthStatus | null;

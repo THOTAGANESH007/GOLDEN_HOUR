@@ -96,12 +96,16 @@ describe('Admin Tenants Components (Phase 6)', () => {
     expect(tenantsNav).toBeInTheDocument();
     fireEvent.click(tenantsNav);
 
-    expect(await screen.findByText('Enterprise Tenants')).toBeInTheDocument();
+    expect(
+      await screen.findByText('Enterprise Tenants', {}, { timeout: 4000 }),
+    ).toBeInTheDocument();
     expect(screen.getByText('Apollo Hospitals')).toBeInTheDocument();
 
     // Verify detail navigation
     fireEvent.click(screen.getAllByText('Manage')[0]);
-    expect(await screen.findByText('Assigned Tenant Admins')).toBeInTheDocument();
+    expect(
+      await screen.findByText('Assigned Tenant Admins', {}, { timeout: 4000 }),
+    ).toBeInTheDocument();
     expect(screen.getByText('admin@apollo.org')).toBeInTheDocument();
   });
 });

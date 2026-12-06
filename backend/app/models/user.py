@@ -48,8 +48,12 @@ class User(Base):
         DateTime(timezone=True), nullable=True
     )
 
-    # ── Role & Forum Moderation ───────────────────────────────────────────
+    # ── Role & Status ─────────────────────────────────────────────────────
     role: Mapped[str] = mapped_column(String(32), default="user", nullable=False)
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    deleted_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
     is_forum_banned: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
 
     # ── Timestamps ────────────────────────────────────────────────────────

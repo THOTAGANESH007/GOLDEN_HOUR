@@ -18,6 +18,7 @@ import DashboardIcon from '@mui/icons-material/Dashboard';
 import ForumIcon from '@mui/icons-material/Forum';
 import BusinessIcon from '@mui/icons-material/Business';
 import AssessmentIcon from '@mui/icons-material/Assessment';
+import GroupIcon from '@mui/icons-material/Group';
 import LogoutIcon from '@mui/icons-material/Logout';
 import MenuIcon from '@mui/icons-material/Menu';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -29,17 +30,23 @@ interface NavEntry {
   path: string;
   label: string;
   icon: ReactNode;
-  superAdminOnly?: boolean;
+  allowedRoles?: string[];
 }
 
 const NAV_ITEMS: NavEntry[] = [
   { path: '/', label: 'Dashboard', icon: <DashboardIcon fontSize="small" /> },
+  {
+    path: '/users',
+    label: 'Users',
+    icon: <GroupIcon fontSize="small" />,
+    allowedRoles: ['SUPER_ADMIN', 'MANAGER'],
+  },
   { path: '/forum', label: 'Forum', icon: <ForumIcon fontSize="small" /> },
   {
     path: '/tenants',
     label: 'Tenants',
     icon: <BusinessIcon fontSize="small" />,
-    superAdminOnly: true,
+    allowedRoles: ['SUPER_ADMIN'],
   },
   { path: '/reports', label: 'Reports', icon: <AssessmentIcon fontSize="small" /> },
 ];
@@ -67,7 +74,7 @@ export default function AdminLayout({ children, onNavigateReset }: AdminLayoutPr
   const isHealthy = health?.status === 'ok' || health?.status === 'healthy';
 
   const visibleNavItems = NAV_ITEMS.filter(
-    (item) => !item.superAdminOnly || effectiveRole === 'SUPER_ADMIN',
+    (item) => !item.allowedRoles || item.allowedRoles.includes(effectiveRole),
   );
 
   const handleSignOut = async () => {

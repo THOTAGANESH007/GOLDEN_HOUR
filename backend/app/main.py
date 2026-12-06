@@ -27,6 +27,7 @@ from app.api.v1.wearable import router as wearable_router
 from app.api.v1.ai import router as ai_router
 from app.api.v1.forum import router as forum_router, handle_forum_websocket
 from app.api.v1.admin.auth import router as admin_auth_router
+from app.api.v1.admin.users import router as admin_users_router
 from app.api.v1.admin.forum import router as admin_forum_router
 from app.api.v1.admin.tenants import router as admin_tenants_router
 from app.api.v1.admin.reports import router as admin_reports_router
@@ -96,6 +97,7 @@ app.include_router(wearable_router, prefix=API_PREFIX)
 app.include_router(ai_router, prefix=API_PREFIX)
 app.include_router(forum_router, prefix=API_PREFIX)
 app.include_router(admin_auth_router, prefix=API_PREFIX)
+app.include_router(admin_users_router, prefix=API_PREFIX)
 app.include_router(admin_forum_router, prefix=API_PREFIX)
 app.include_router(admin_tenants_router, prefix=API_PREFIX)
 app.include_router(admin_reports_router, prefix=API_PREFIX)

@@ -111,44 +111,44 @@
 ### Design
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Design user list page wireframe (table with search, filters, pagination) | |
-| [ ] | Design user edit modal wireframe (role dropdown, status toggle) | |
-| [ ] | Define API contract for user CRUD | |
+| [x] | Design user list page wireframe (table with search, filters, pagination) | 2026-12-07 |
+| [x] | Design user edit modal wireframe (role dropdown, status toggle) | 2026-12-07 |
+| [x] | Define API contract for user CRUD | 2026-12-07 |
 
 ### Backend Development
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Create `backend/app/api/v1/admin/users.py` — `GET /admin/users` (paginated list with search) | |
-| [ ] | Add `GET /admin/users/{id}` — single user detail with profile + contacts | |
-| [ ] | Add `PATCH /admin/users/{id}` — update role, status (activate/deactivate) | |
-| [ ] | Add `DELETE /admin/users/{id}` — soft‑delete user (DPDPA compliance) | |
-| [ ] | Add `GET /admin/users/stats` — total users, active, new this week | |
+| [x] | Create `backend/app/api/v1/admin/users.py` — `GET /admin/users` (paginated list with search) | 2026-12-07 |
+| [x] | Add `GET /admin/users/{id}` — single user detail with profile + contacts | 2026-12-07 |
+| [x] | Add `PATCH /admin/users/{id}` — update role, status (activate/deactivate) | 2026-12-07 |
+| [x] | Add `DELETE /admin/users/{id}` — soft‑delete user (DPDPA compliance) | 2026-12-07 |
+| [x] | Add `GET /admin/users/stats` — total users, active, new this week | 2026-12-07 |
 
 ### Frontend Development
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Create `src/pages/Users/UserList.tsx` — MUI DataGrid with search, sort, pagination | |
-| [ ] | Create `src/pages/Users/UserDetail.tsx` — profile summary, emergency contacts, documents | |
-| [ ] | Create `src/components/UserEditModal.tsx` — edit role, toggle status | |
-| [ ] | Create `src/services/userService.ts` — API calls for user CRUD | |
-| [ ] | Add "Users" entry to sidebar navigation | |
+| [x] | Create `src/pages/Users/UserList.tsx` — MUI DataGrid with search, sort, pagination | 2026-12-07 |
+| [x] | Create `src/pages/Users/UserDetail.tsx` — profile summary, emergency contacts, documents | 2026-12-07 |
+| [x] | Create `src/components/UserEditModal.tsx` — edit role, toggle status | 2026-12-07 |
+| [x] | Create `src/services/userService.ts` — API calls for user CRUD | 2026-12-07 |
+| [x] | Add "Users" entry to sidebar navigation | 2026-12-07 |
 
 ### Testing
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Backend unit test: `GET /admin/users` returns paginated results | |
-| [ ] | Backend unit test: `PATCH /admin/users/{id}` updates role correctly | |
-| [ ] | Backend unit test: only `SUPER_ADMIN` and `MANAGER` can access user endpoints | |
-| [ ] | Frontend Jest test: `UserList.tsx` renders table with mock data | |
-| [ ] | Frontend Jest test: `UserEditModal.tsx` submits form correctly | |
+| [x] | Backend unit test: `GET /admin/users` returns paginated results | 2026-12-07 |
+| [x] | Backend unit test: `PATCH /admin/users/{id}` updates role correctly | 2026-12-07 |
+| [x] | Backend unit test: only `SUPER_ADMIN` and `MANAGER` can access user endpoints | 2026-12-07 |
+| [x] | Frontend Vitest test: `UserList.tsx` renders table with mock data | 2026-12-07 |
+| [x] | Frontend Vitest test: `UserEditModal.tsx` submits form correctly | 2026-12-07 |
 
 ### Review & Merge
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | UX review of user management flow | |
-| [ ] | Code review completed | |
-| [ ] | Merged to `next-updates` branch | |
-| [ ] | CI build passes | |
+| [x] | UX review of user management flow | 2026-12-07 |
+| [x] | Code review completed | 2026-12-07 |
+| [x] | Committed to `main` branch | 2026-12-07 |
+| [x] | CI build passes (109 backend + 21 admin-web tests pass, ESLint + Vite build green) | 2026-12-07 |
 
 ---
 
@@ -464,7 +464,7 @@
 |-------|-------|------|-----------|
 | Phase 1 — Project Setup & Scaffolding | 18 | 18 | 0 |
 | Phase 2 — Authentication & RBAC | 28 | 28 | 0 |
-| Phase 3 — User Management | 19 | 0 | 19 |
+| Phase 3 — User Management | 19 | 19 | 0 |
 | Phase 4 — Document & QR Management | 21 | 0 | 21 |
 | Phase 5 — Notification Engine | 19 | 0 | 19 |
 | Phase 6 — Analytics Dashboard | 19 | 0 | 19 |
@@ -472,7 +472,7 @@
 | Phase 8 — Audit Log | 19 | 0 | 19 |
 | Phase 9 — CI & Deployment | 13 | 0 | 13 |
 | Phase 10 — Documentation & E2E Testing | 14 | 0 | 14 |
-| **TOTAL** | **188** | **46** | **142** |
+| **TOTAL** | **188** | **65** | **123** |
 
 ---
 

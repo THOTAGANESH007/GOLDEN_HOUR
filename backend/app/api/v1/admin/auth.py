@@ -76,6 +76,11 @@ async def admin_login(
         )
 
     role_upper = (getattr(user, "role", "user") or "user").upper()
+    if getattr(user, "is_active", True) is False or getattr(user, "deleted_at", None) is not None:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Admin account is deactivated",
+        )
     if role_upper not in ALLOWED_LOGIN_ROLES:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
@@ -131,6 +136,11 @@ async def admin_refresh(
         raise unauthorized
 
     role_upper = (getattr(user, "role", "user") or "user").upper()
+    if getattr(user, "is_active", True) is False or getattr(user, "deleted_at", None) is not None:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Admin account is deactivated",
+        )
     if role_upper not in ALLOWED_LOGIN_ROLES:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,

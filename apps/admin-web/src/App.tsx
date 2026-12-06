@@ -13,6 +13,8 @@ import { goldenHourAdminTheme } from './theme/muiTheme';
 
 const ForumThreadList = lazy(() => import('./pages/Forum/ForumThreadList'));
 const ForumThreadDetail = lazy(() => import('./pages/Forum/ForumThreadDetail'));
+const UserList = lazy(() => import('./pages/Users/UserList'));
+const UserDetail = lazy(() => import('./pages/Users/UserDetail'));
 const TenantList = lazy(() => import('./pages/Tenants/TenantList'));
 const TenantCreate = lazy(() => import('./pages/Tenants/TenantCreate'));
 const TenantDetail = lazy(() => import('./pages/Tenants/TenantDetail'));
@@ -29,6 +31,7 @@ function AdminRoutes({
   initialTenants,
 }: Pick<AppProps, 'initialRole' | 'initialTenants'>) {
   const [selectedThreadId, setSelectedThreadId] = useState<string | null>(null);
+  const [selectedUserId, setSelectedUserId] = useState<string | null>(null);
   const [selectedTenant, setSelectedTenant] = useState<TenantItem | null>(null);
   const [isCreatingTenant, setIsCreatingTenant] = useState(false);
 
@@ -56,6 +59,7 @@ function AdminRoutes({
 
   const resetViewSelections = () => {
     setSelectedThreadId(null);
+    setSelectedUserId(null);
     setSelectedTenant(null);
     setIsCreatingTenant(false);
   };
@@ -76,6 +80,21 @@ function AdminRoutes({
     <Routes>
       <Route path="/login" element={<Login />} />
       <Route path="/" element={withLayout(<DashboardOverview />)} />
+      <Route
+        path="/users"
+        element={withLayout(
+          <RequireRole allowedRoles={['SUPER_ADMIN', 'MANAGER']}>
+            {selectedUserId ? (
+              <UserDetail
+                userId={selectedUserId}
+                onBack={() => setSelectedUserId(null)}
+              />
+            ) : (
+              <UserList onSelectUser={(id) => setSelectedUserId(id)} />
+            )}
+          </RequireRole>,
+        )}
+      />
       <Route
         path="/forum"
         element={withLayout(
