@@ -97,7 +97,7 @@ describe('Admin Panel Phase 4 — Document & QR Management UI', () => {
   });
 
   it('DocumentList.tsx renders mock documents and filters by type and search', () => {
-    render(<DocumentList initialDocuments={MOCK_DOCS} onSelectDocument={() => {}} />);
+    render(<DocumentList initialDocuments={MOCK_DOCS} onSelectDocument={() => { }} />);
 
     expect(screen.getByText('blood_panel.pdf')).toBeInTheDocument();
     expect(screen.getByText('prescription_rx.png')).toBeInTheDocument();
@@ -115,7 +115,7 @@ describe('Admin Panel Phase 4 — Document & QR Management UI', () => {
       <DocumentDetail
         documentId="doc-2"
         initialDetail={MOCK_DOC_DETAIL}
-        onBack={() => {}}
+        onBack={() => { }}
       />,
     );
 
@@ -126,7 +126,7 @@ describe('Admin Panel Phase 4 — Document & QR Management UI', () => {
   });
 
   it('QrManager.tsx renders Active and Revoked status badges and scan counts', () => {
-    render(<QrManager initialQrCodes={MOCK_QR_ITEMS} onSelectQr={() => {}} />);
+    render(<QrManager initialQrCodes={MOCK_QR_ITEMS} onSelectQr={() => { }} />);
 
     const table = within(screen.getByRole('table', { name: 'QR codes table' }));
     expect(table.getByText('GHACTIVE1')).toBeInTheDocument();
@@ -154,7 +154,7 @@ describe('Admin Panel Phase 4 — Document & QR Management UI', () => {
       <QrDetail
         qrId="prof-1"
         initialStats={MOCK_QR_STATS}
-        onBack={() => {}}
+        onBack={() => { }}
         onRevoke={onRevoke}
         onRegenerate={onRegenerate}
       />,

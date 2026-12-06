@@ -18,6 +18,8 @@ from app.models.medication_reminder import MedicationReminder, MedicationReminde
 from app.models.family_link import FamilyLink
 from app.models.in_app_notification import InAppNotification
 from app.models.admin_role import AdminRole
+from app.models.admin_audit import AdminAuditLog
+from app.models.admin_notification_log import AdminNotificationLog
 
 __all__ = [
     "Tenant",
@@ -37,4 +39,6 @@ __all__ = [
     "FamilyLink",
     "InAppNotification",
     "AdminRole",
+    "AdminAuditLog",
+    "AdminNotificationLog",
 ]

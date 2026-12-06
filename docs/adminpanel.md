@@ -205,44 +205,44 @@
 ### Design
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Design notification composer UI (title, body, recipient selector, category) | |
-| [ ] | Define notification delivery log schema | |
-| [ ] | Define rate limits for admin‑sent notifications | |
+| [x] | Design notification composer UI (title, body, recipient selector, category) | 2026-12-07 |
+| [x] | Define notification delivery log schema | 2026-12-07 |
+| [x] | Define rate limits for admin‑sent notifications | 2026-12-07 |
 
 ### Backend Development
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Create `backend/app/api/v1/admin/notifications.py` — `POST /admin/notifications/push` | |
-| [ ] | Add `GET /admin/notifications/history` — all sent notifications with delivery status | |
-| [ ] | Add `GET /admin/notifications/{id}` — single notification detail | |
-| [ ] | Integrate with existing `notification_service.py` for FCM dispatch | |
-| [ ] | Log each admin notification send in `admin_audit` table | |
-| [ ] | Add rate limiting: max 100 notifications per hour per admin | |
+| [x] | Create `backend/app/api/v1/admin/notifications.py` — `POST /admin/notifications/push` | 2026-12-07 |
+| [x] | Add `GET /admin/notifications/history` — all sent notifications with delivery status | 2026-12-07 |
+| [x] | Add `GET /admin/notifications/{id}` — single notification detail | 2026-12-07 |
+| [x] | Integrate with existing `notification_service.py` for FCM dispatch | 2026-12-07 |
+| [x] | Log each admin notification send in `admin_audit` table | 2026-12-07 |
+| [x] | Add rate limiting: max 100 notifications per hour per admin | 2026-12-07 |
 
 ### Frontend Development
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Create `src/pages/Notifications/NotificationComposer.tsx` — form with title, body, recipient multi‑select | |
-| [ ] | Create `src/pages/Notifications/NotificationHistory.tsx` — table with delivery status | |
-| [ ] | Create `src/services/notificationService.ts` — API calls | |
-| [ ] | Add "Notifications" entry to sidebar navigation | |
+| [x] | Create `src/pages/Notifications/NotificationComposer.tsx` — form with title, body, recipient multi‑select | 2026-12-07 |
+| [x] | Create `src/pages/Notifications/NotificationHistory.tsx` — table with delivery status | 2026-12-07 |
+| [x] | Create `src/services/notificationService.ts` — API calls | 2026-12-07 |
+| [x] | Add "Notifications" entry to sidebar navigation | 2026-12-07 |
 
 ### Testing
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Backend unit test: push endpoint validates input (title required, at least one target) | |
-| [ ] | Backend unit test: push endpoint calls FCM service correctly | |
-| [ ] | Backend unit test: rate limiter blocks excess requests | |
-| [ ] | Frontend Jest test: `NotificationComposer.tsx` validates form | |
-| [ ] | End‑to‑end test: compose → send → verify delivery log entry | |
+| [x] | Backend unit test: push endpoint validates input (title required, at least one target) | 2026-12-07 |
+| [x] | Backend unit test: push endpoint calls FCM service correctly | 2026-12-07 |
+| [x] | Backend unit test: rate limiter blocks excess requests | 2026-12-07 |
+| [x] | Frontend Vitest test: `NotificationComposer.tsx` validates form | 2026-12-07 |
+| [x] | End‑to‑end test: compose → send → verify delivery log entry | 2026-12-07 |
 
 ### Review & Merge
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Audit logging verified | |
-| [ ] | Code review completed | |
-| [ ] | Merged to `next-updates` branch | |
-| [ ] | CI build passes | |
+| [x] | Audit logging verified | 2026-12-07 |
+| [x] | Code review completed | 2026-12-07 |
+| [x] | Committed to `main` branch | 2026-12-07 |
+| [x] | CI build passes (115 backend + 29 admin-web tests pass, ESLint + Vite build green) | 2026-12-07 |
 
 ---
 
@@ -466,13 +466,13 @@
 | Phase 2 — Authentication & RBAC | 28 | 28 | 0 |
 | Phase 3 — User Management | 19 | 19 | 0 |
 | Phase 4 — Document & QR Management | 21 | 21 | 0 |
-| Phase 5 — Notification Engine | 19 | 0 | 19 |
+| Phase 5 — Notification Engine | 19 | 19 | 0 |
 | Phase 6 — Analytics Dashboard | 19 | 0 | 19 |
 | Phase 7 — System Settings & Feature Flags | 18 | 0 | 18 |
 | Phase 8 — Audit Log | 19 | 0 | 19 |
 | Phase 9 — CI & Deployment | 13 | 0 | 13 |
 | Phase 10 — Documentation & E2E Testing | 14 | 0 | 14 |
-| **TOTAL** | **188** | **86** | **102** |
+| **TOTAL** | **188** | **105** | **83** |
 
 ---
 

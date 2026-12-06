@@ -19,6 +19,7 @@ const DocumentList = lazy(() => import('./pages/Documents/DocumentList'));
 const DocumentDetail = lazy(() => import('./pages/Documents/DocumentDetail'));
 const QrManager = lazy(() => import('./pages/QR/QrManager'));
 const QrDetail = lazy(() => import('./pages/QR/QrDetail'));
+const NotificationsPage = lazy(() => import('./pages/Notifications/NotificationsPage'));
 const TenantList = lazy(() => import('./pages/Tenants/TenantList'));
 const TenantCreate = lazy(() => import('./pages/Tenants/TenantCreate'));
 const TenantDetail = lazy(() => import('./pages/Tenants/TenantDetail'));
@@ -124,6 +125,14 @@ function AdminRoutes({
           ) : (
             <QrManager onSelectQr={(item) => setSelectedQrId(item.id)} />
           ),
+        )}
+      />
+      <Route
+        path="/notifications"
+        element={withLayout(
+          <RequireRole allowedRoles={['SUPER_ADMIN', 'MANAGER']}>
+            <NotificationsPage />
+          </RequireRole>,
         )}
       />
       <Route
