@@ -320,6 +320,30 @@ class ProfileHomeScreen extends ConsumerWidget {
                       ),
                       const SizedBox(height: 12),
 
+                      // Incident & Safety History Timeline Card
+                      Card(
+                        child: ListTile(
+                          leading: const CircleAvatar(
+                            backgroundColor: AppColors.secondaryLight,
+                            child: Icon(Icons.timeline_rounded,
+                                color: AppColors.secondary),
+                          ),
+                          title: const Text('Incident & Safety Timeline',
+                              style: TextStyle(
+                                  fontWeight: FontWeight.bold, fontSize: 14)),
+                          subtitle: const Text(
+                              'Chronological feed of scans, SOS, docs & meds',
+                              style: TextStyle(fontSize: 12)),
+                          trailing: TextButton.icon(
+                            onPressed: () => context.push('/timeline'),
+                            icon: const Icon(Icons.history_rounded, size: 16),
+                            label: const Text('Timeline'),
+                          ),
+                          onTap: () => context.push('/timeline'),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+
                       // Medical Documents Vault Card
                       Card(
                         child: ListTile(

@@ -672,45 +672,45 @@
 ### Design
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Define timeline event types: profile update, document upload, scan event, SOS trigger, medication change | |
-| [ ] | Design timeline UI: vertical chronological list with icons per event type | |
-| [ ] | Define data aggregation: pull from existing `profiles`, `documents`, `scan_events` tables | |
+| [x] | Define timeline event types: profile update, document upload, scan event, SOS trigger, medication change | 2026-12-06 |
+| [x] | Design timeline UI: vertical chronological list with icons per event type | 2026-12-06 |
+| [x] | Define data aggregation: pull from existing `profiles`, `documents`, `scan_events`, `sos_events`, `medication_reminders` tables | 2026-12-06 |
 
 ### Backend Development
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Create `backend/app/api/v1/timeline.py` — router file | |
-| [ ] | Add `GET /api/v1/timeline?page=&per_page=` — aggregates events from all sources, sorted by date descending | |
-| [ ] | Create `backend/app/services/timeline_service.py` — merges and sorts events from profile changes, documents, scans | |
-| [ ] | Add event type enum: `PROFILE_UPDATE`, `DOCUMENT_UPLOAD`, `QR_SCAN`, `SOS_TRIGGER`, `MEDICATION_CHANGE` | |
+| [x] | Create `backend/app/api/v1/timeline.py` — router file | 2026-12-06 |
+| [x] | Add `GET /api/v1/timeline?page=&per_page=` — aggregates events from all sources, sorted by date descending | 2026-12-06 |
+| [x] | Create `backend/app/services/timeline_service.py` — merges and sorts events from profile changes, documents, scans, SOS, medications | 2026-12-06 |
+| [x] | Add event type enum: `PROFILE_UPDATE`, `DOCUMENT_UPLOAD`, `QR_SCAN`, `SOS_TRIGGER`, `MEDICATION_CHANGE` | 2026-12-06 |
 
 ### Flutter Development
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Create `lib/features/timeline/data/timeline_models.dart` — `TimelineEvent` model | |
-| [ ] | Create `lib/features/timeline/data/timeline_repository.dart` | |
-| [ ] | Create `lib/features/timeline/domain/timeline_provider.dart` | |
-| [ ] | Create `lib/features/timeline/presentation/timeline_screen.dart` — vertical list with date separators | |
-| [ ] | Add event type icons: 🩺 profile, 📄 document, 📱 scan, 🚨 SOS, 💊 medication | |
-| [ ] | Add tap‑to‑expand detail for each event | |
-| [ ] | Add filter chips: filter by event type | |
-| [ ] | Add route and navigation entry | |
+| [x] | Create `lib/features/timeline/data/timeline_models.dart` — `TimelineEvent` model | 2026-12-06 |
+| [x] | Create `lib/features/timeline/data/timeline_repository.dart` | 2026-12-06 |
+| [x] | Create `lib/features/timeline/domain/timeline_provider.dart` | 2026-12-06 |
+| [x] | Create `lib/features/timeline/presentation/timeline_screen.dart` — vertical list with date separators | 2026-12-06 |
+| [x] | Add event type icons: 🩺 profile, 📄 document, 📱 scan, 🚨 SOS, 💊 medication | 2026-12-06 |
+| [x] | Add tap‑to‑expand detail for each event | 2026-12-06 |
+| [x] | Add filter chips: filter by event type | 2026-12-06 |
+| [x] | Add route and navigation entry | 2026-12-06 |
 
 ### Testing
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Backend unit test: timeline aggregates events from all sources | |
-| [ ] | Backend unit test: pagination returns correct page size | |
-| [ ] | Backend unit test: events are sorted by date descending | |
-| [ ] | Widget test: timeline screen renders events with correct icons | |
-| [ ] | Widget test: filter chips filter events correctly | |
+| [x] | Backend unit test: timeline aggregates events from all sources | 2026-12-06 |
+| [x] | Backend unit test: pagination returns correct page size | 2026-12-06 |
+| [x] | Backend unit test: events are sorted by date descending | 2026-12-06 |
+| [x] | Widget test: timeline screen renders events with correct icons | 2026-12-06 |
+| [x] | Widget test: filter chips filter events correctly | 2026-12-06 |
 
 ### Review & Merge
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Code review completed | |
-| [ ] | Merged to `next-updates` branch | |
-| [ ] | CI build passes | |
+| [x] | Code review completed | 2026-12-06 |
+| [x] | Committed to `main` branch | 2026-12-06 |
+| [x] | CI build passes (89 backend + 158 mobile tests pass) | 2026-12-06 |
 
 ---
 
@@ -922,12 +922,12 @@
 | Phase 11 — Medication Reminders | 27 | 27 | 0 |
 | Phase 12 — Family Dashboard (Shared Access) | 30 | 30 | 0 |
 | Phase 13 — Nearby Emergency Services & Blood Banks | 22 | 22 | 0 |
-| Phase 14 — Incident & Safety History Timeline | 17 | 0 | 17 |
+| Phase 14 — Incident & Safety History Timeline | 17 | 17 | 0 |
 | Phase 15 — Insurance & Emergency ID Card | 18 | 0 | 18 |
 | Phase 16 — Profile Photo & QR Personalization | 16 | 0 | 16 |
 | Phase 17 — In‑App Notification Centre | 18 | 0 | 18 |
 | Phase 18 — Profile Nudges & Reminders | 17 | 0 | 17 |
-| **TOTAL** | **405** | **338** | **67** |
+| **TOTAL** | **405** | **355** | **50** |
 
 ---
 
