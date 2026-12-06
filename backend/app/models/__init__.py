@@ -20,6 +20,7 @@ from app.models.in_app_notification import InAppNotification
 from app.models.admin_role import AdminRole
 from app.models.admin_audit import AdminAuditLog
 from app.models.admin_notification_log import AdminNotificationLog
+from app.models.system_setting import SystemSetting
 
 __all__ = [
     "Tenant",
@@ -41,4 +42,5 @@ __all__ = [
     "AdminRole",
     "AdminAuditLog",
     "AdminNotificationLog",
+    "SystemSetting",
 ]

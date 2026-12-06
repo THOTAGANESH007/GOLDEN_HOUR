@@ -24,6 +24,7 @@ import LogoutIcon from '@mui/icons-material/Logout';
 import MenuIcon from '@mui/icons-material/Menu';
 import NotificationsIcon from '@mui/icons-material/Notifications';
 import QrCode2Icon from '@mui/icons-material/QrCode2';
+import SettingsIcon from '@mui/icons-material/Settings';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { logoutAdmin } from '../services/authService';
 import { useAdminStore } from '../store/adminStore';
@@ -60,6 +61,12 @@ const NAV_ITEMS: NavEntry[] = [
     allowedRoles: ['SUPER_ADMIN'],
   },
   { path: '/reports', label: 'Reports', icon: <AssessmentIcon fontSize="small" /> },
+  {
+    path: '/settings',
+    label: 'Settings',
+    icon: <SettingsIcon fontSize="small" />,
+    allowedRoles: ['SUPER_ADMIN'],
+  },
 ];
 
 interface AdminLayoutProps {

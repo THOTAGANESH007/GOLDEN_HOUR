@@ -24,6 +24,7 @@ const TenantList = lazy(() => import('./pages/Tenants/TenantList'));
 const TenantCreate = lazy(() => import('./pages/Tenants/TenantCreate'));
 const TenantDetail = lazy(() => import('./pages/Tenants/TenantDetail'));
 const ReportGenerator = lazy(() => import('./pages/Reports/ReportGenerator'));
+const SettingsPanel = lazy(() => import('./pages/Settings/SettingsPanel'));
 
 interface AppProps {
   initialRole?: AdminRole;
@@ -187,6 +188,14 @@ function AdminRoutes({
           <ReportGenerator
             tenantId={activeTenantContextId !== 'all' ? activeTenantContextId : undefined}
           />,
+        )}
+      />
+      <Route
+        path="/settings"
+        element={withLayout(
+          <RequireRole allowedRoles={['SUPER_ADMIN']}>
+            <SettingsPanel />
+          </RequireRole>,
         )}
       />
       <Route path="*" element={<Navigate to="/" replace />} />

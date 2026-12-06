@@ -31,6 +31,7 @@ from app.api.v1.admin.auth import router as admin_auth_router
 from app.api.v1.admin.documents import router as admin_documents_router
 from app.api.v1.admin.notifications import router as admin_notifications_router
 from app.api.v1.admin.qr import router as admin_qr_router
+from app.api.v1.admin.settings import router as admin_settings_router
 from app.api.v1.admin.users import router as admin_users_router
 from app.api.v1.admin.forum import router as admin_forum_router
 from app.api.v1.admin.tenants import router as admin_tenants_router
@@ -105,6 +106,7 @@ app.include_router(admin_auth_router, prefix=API_PREFIX)
 app.include_router(admin_documents_router, prefix=API_PREFIX)
 app.include_router(admin_notifications_router, prefix=API_PREFIX)
 app.include_router(admin_qr_router, prefix=API_PREFIX)
+app.include_router(admin_settings_router, prefix=API_PREFIX)
 app.include_router(admin_users_router, prefix=API_PREFIX)
 app.include_router(admin_forum_router, prefix=API_PREFIX)
 app.include_router(admin_tenants_router, prefix=API_PREFIX)

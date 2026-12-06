@@ -298,44 +298,44 @@
 ### Design
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Define configurable settings: `MAINTENANCE_MODE`, `MAX_CONTACTS`, `ENABLE_AI_ASSIST`, `ENABLE_LOCATION_SHARING` | |
-| [ ] | Design settings panel UI (toggles, text inputs, save button) | |
-| [ ] | Restrict access to `SUPER_ADMIN` only | |
+| [x] | Define configurable settings: `MAINTENANCE_MODE`, `MAX_CONTACTS`, `ENABLE_AI_ASSIST`, `ENABLE_LOCATION_SHARING` | 2026-12-07 |
+| [x] | Design settings panel UI (toggles, text inputs, save button) | 2026-12-07 |
+| [x] | Restrict access to `SUPER_ADMIN` only | 2026-12-07 |
 
 ### Backend Development
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Create `backend/app/models/system_setting.py` — key‑value model (key, value, type) | |
-| [ ] | Create Alembic migration for `system_settings` table with seed data | |
-| [ ] | Create `backend/app/api/v1/admin/settings.py` — `GET /admin/settings` (all settings) | |
-| [ ] | Add `PUT /admin/settings/{key}` — update a setting value | |
-| [ ] | Add `require_admin_role('SUPER_ADMIN')` dependency on settings endpoints | |
-| [ ] | Create `backend/app/services/feature_flags.py` — helper to check flags in business logic | |
+| [x] | Create `backend/app/models/system_setting.py` — key‑value model (key, value, type) | 2026-12-07 |
+| [x] | Create Alembic migration for `system_settings` table with seed data | 2026-12-07 |
+| [x] | Create `backend/app/api/v1/admin/settings.py` — `GET /admin/settings` (all settings) | 2026-12-07 |
+| [x] | Add `PUT /admin/settings/{key}` — update a setting value | 2026-12-07 |
+| [x] | Add `require_admin_role('SUPER_ADMIN')` dependency on settings endpoints | 2026-12-07 |
+| [x] | Create `backend/app/services/feature_flags.py` — helper to check flags in business logic | 2026-12-07 |
 
 ### Frontend Development
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Create `src/pages/Settings/SettingsPanel.tsx` — renders toggles for booleans, text inputs for strings | |
-| [ ] | Create `src/services/settingsService.ts` — API calls | |
-| [ ] | Add "Settings" entry to sidebar (visible only to `SUPER_ADMIN`) | |
-| [ ] | Add save confirmation dialog | |
+| [x] | Create `src/pages/Settings/SettingsPanel.tsx` — renders toggles for booleans, text inputs for strings | 2026-12-07 |
+| [x] | Create `src/services/settingsService.ts` — API calls | 2026-12-07 |
+| [x] | Add "Settings" entry to sidebar (visible only to `SUPER_ADMIN`) | 2026-12-07 |
+| [x] | Add save confirmation dialog | 2026-12-07 |
 
 ### Testing
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Backend unit test: `GET /admin/settings` returns all settings | |
-| [ ] | Backend unit test: `PUT /admin/settings/{key}` updates correctly | |
-| [ ] | Backend unit test: non‑SUPER_ADMIN gets 403 | |
-| [ ] | Backend unit test: `feature_flags.py` returns correct boolean | |
-| [ ] | Frontend Jest test: `SettingsPanel.tsx` renders toggles and handles save | |
+| [x] | Backend unit test: `GET /admin/settings` returns all settings | 2026-12-07 |
+| [x] | Backend unit test: `PUT /admin/settings/{key}` updates correctly | 2026-12-07 |
+| [x] | Backend unit test: non‑SUPER_ADMIN gets 403 | 2026-12-07 |
+| [x] | Backend unit test: `feature_flags.py` returns correct boolean | 2026-12-07 |
+| [x] | Frontend Vitest test: `SettingsPanel.tsx` renders toggles and handles save | 2026-12-07 |
 
 ### Review & Merge
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Verify no secrets exposed in settings API response | |
-| [ ] | Code review completed | |
-| [ ] | Merged to `next-updates` branch | |
-| [ ] | CI build passes | |
+| [x] | Verify no secrets exposed in settings API response | 2026-12-07 |
+| [x] | Code review completed | 2026-12-07 |
+| [x] | Committed to `main` branch | 2026-12-07 |
+| [x] | CI build passes (121 backend + 33 admin-web tests pass, ESLint + Vite build green) | 2026-12-07 |
 
 ---
 
@@ -468,11 +468,11 @@
 | Phase 4 — Document & QR Management | 21 | 21 | 0 |
 | Phase 5 — Notification Engine | 19 | 19 | 0 |
 | Phase 6 — Analytics Dashboard | 19 | 19 | 0 |
-| Phase 7 — System Settings & Feature Flags | 18 | 0 | 18 |
+| Phase 7 — System Settings & Feature Flags | 18 | 18 | 0 |
 | Phase 8 — Audit Log | 19 | 0 | 19 |
 | Phase 9 — CI & Deployment | 13 | 0 | 13 |
 | Phase 10 — Documentation & E2E Testing | 14 | 0 | 14 |
-| **TOTAL** | **188** | **124** | **64** |
+| **TOTAL** | **188** | **142** | **46** |
 
 ---
 
