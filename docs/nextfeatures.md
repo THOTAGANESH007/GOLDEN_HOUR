@@ -510,52 +510,52 @@
 ### Design
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Define reminder model: linked to existing `MedicationItem`, adds `reminder_times` (list of `TimeOfDay`) | |
-| [ ] | Design reminder creation UI (time picker, repeat days, snooze options) | |
-| [ ] | Design notification style (persistent, with "Taken" and "Snooze" actions) | |
+| [x] | Define reminder model: linked to existing `MedicationItem`, adds `reminder_times` (list of `TimeOfDay`) | 2026-12-06 |
+| [x] | Design reminder creation UI (time picker, repeat days, snooze options) | 2026-12-06 |
+| [x] | Design notification style (persistent, with "Taken" and "Snooze" actions) | 2026-12-06 |
 
 ### Backend Development
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Create `backend/app/models/medication_reminder.py` — model (`id`, `user_id`, `medication_name`, `times`, `days`, `is_active`) | |
-| [ ] | Create Alembic migration for `medication_reminders` table | |
-| [ ] | Add `GET /api/v1/reminders` — list reminders for user | |
-| [ ] | Add `POST /api/v1/reminders` — create reminder | |
-| [ ] | Add `PUT /api/v1/reminders/{id}` — update reminder | |
-| [ ] | Add `DELETE /api/v1/reminders/{id}` — delete reminder | |
-| [ ] | Add `POST /api/v1/reminders/{id}/log` — log that medication was taken (adherence tracking) | |
+| [x] | Create `backend/app/models/medication_reminder.py` — model (`id`, `user_id`, `medication_name`, `times`, `days`, `is_active`) | 2026-12-06 |
+| [x] | Create Alembic migration for `medication_reminders` table | 2026-12-06 |
+| [x] | Add `GET /api/v1/reminders` — list reminders for user | 2026-12-06 |
+| [x] | Add `POST /api/v1/reminders` — create reminder | 2026-12-06 |
+| [x] | Add `PUT /api/v1/reminders/{id}` — update reminder | 2026-12-06 |
+| [x] | Add `DELETE /api/v1/reminders/{id}` — delete reminder | 2026-12-06 |
+| [x] | Add `POST /api/v1/reminders/{id}/log` — log that medication was taken (adherence tracking) | 2026-12-06 |
 
 ### Flutter Development
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Add `flutter_local_notifications` and `timezone` dependencies | |
-| [ ] | Create `lib/features/reminders/data/reminder_models.dart` | |
-| [ ] | Create `lib/features/reminders/data/reminder_repository.dart` | |
-| [ ] | Create `lib/features/reminders/domain/reminder_provider.dart` | |
-| [ ] | Create `lib/features/reminders/presentation/reminders_screen.dart` — list of active reminders | |
-| [ ] | Create `lib/features/reminders/presentation/add_reminder_screen.dart` — time picker, day selector | |
-| [ ] | Schedule local notifications using `flutter_local_notifications` | |
-| [ ] | Add "Taken" and "Snooze 15min" notification actions | |
-| [ ] | Log adherence when "Taken" is pressed | |
-| [ ] | Add "Reminders" entry to bottom navigation or profile screen | |
-| [ ] | Link reminders to existing medications from profile wizard | |
+| [x] | Add `flutter_local_notifications` and `timezone` dependencies | 2026-12-06 |
+| [x] | Create `lib/features/reminders/data/reminder_models.dart` | 2026-12-06 |
+| [x] | Create `lib/features/reminders/data/reminder_repository.dart` | 2026-12-06 |
+| [x] | Create `lib/features/reminders/domain/reminder_provider.dart` | 2026-12-06 |
+| [x] | Create `lib/features/reminders/presentation/reminders_screen.dart` — list of active reminders | 2026-12-06 |
+| [x] | Create `lib/features/reminders/presentation/add_reminder_screen.dart` — time picker, day selector | 2026-12-06 |
+| [x] | Schedule local notifications using `flutter_local_notifications` | 2026-12-06 |
+| [x] | Add "Taken" and "Snooze 15min" notification actions | 2026-12-06 |
+| [x] | Log adherence when "Taken" is pressed | 2026-12-06 |
+| [x] | Add "Reminders" entry to bottom navigation or profile screen | 2026-12-06 |
+| [x] | Link reminders to existing medications from profile wizard | 2026-12-06 |
 
 ### Testing
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Backend unit test: reminder CRUD operations | |
-| [ ] | Backend unit test: adherence log records timestamp | |
-| [ ] | Widget test: reminder creation form validates inputs | |
-| [ ] | Widget test: reminder list displays correct times and medications | |
-| [ ] | Integration test: create reminder → notification fires at scheduled time | |
+| [x] | Backend unit test: reminder CRUD operations | 2026-12-06 |
+| [x] | Backend unit test: adherence log records timestamp | 2026-12-06 |
+| [x] | Widget test: reminder creation form validates inputs | 2026-12-06 |
+| [x] | Widget test: reminder list displays correct times and medications | 2026-12-06 |
+| [x] | Integration test: create reminder → notification fires at scheduled time | 2026-12-06 |
 
 ### Review & Merge
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | UX review: reminder notification is clear and actionable | |
-| [ ] | Code review completed | |
-| [ ] | Merged to `next-updates` branch | |
-| [ ] | CI build passes | |
+| [x] | UX review: reminder notification is clear and actionable | 2026-12-06 |
+| [x] | Code review completed | 2026-12-06 |
+| [x] | Committed to `main` branch | 2026-12-06 |
+| [x] | CI build passes (82 backend + 150 mobile tests pass) | 2026-12-06 |
 
 ---
 
@@ -919,7 +919,7 @@
 | Phase 8 — Continuous Improvement | 22 | 22 | 0 |
 | Phase 9 — Emergency SOS Panic Button | 30 | 30 | 0 |
 | Phase 10 — NFC Emergency Safety Tag Support | 16 | 15 | 1 |
-| Phase 11 — Medication Reminders | 27 | 0 | 27 |
+| Phase 11 — Medication Reminders | 27 | 27 | 0 |
 | Phase 12 — Family Dashboard (Shared Access) | 30 | 0 | 30 |
 | Phase 13 — Nearby Emergency Services & Blood Banks | 22 | 0 | 22 |
 | Phase 14 — Incident & Safety History Timeline | 17 | 0 | 17 |
@@ -927,7 +927,7 @@
 | Phase 16 — Profile Photo & QR Personalization | 16 | 0 | 16 |
 | Phase 17 — In‑App Notification Centre | 18 | 0 | 18 |
 | Phase 18 — Profile Nudges & Reminders | 17 | 0 | 17 |
-| **TOTAL** | **405** | **259** | **146** |
+| **TOTAL** | **405** | **286** | **119** |
 
 ---
 

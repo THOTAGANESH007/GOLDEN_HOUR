@@ -4,18 +4,25 @@ class MedicationItem {
   final String name;
   final String dosage;
   final String frequency;
+  final List<String> reminderTimes;
 
   const MedicationItem({
     required this.name,
     required this.dosage,
     required this.frequency,
+    this.reminderTimes = const [],
   });
 
   factory MedicationItem.fromJson(Map<String, dynamic> json) {
+    final rawTimes = json['reminder_times'];
+    final times = rawTimes is List
+        ? rawTimes.map((e) => e.toString()).where((e) => e.isNotEmpty).toList()
+        : const <String>[];
     return MedicationItem(
       name: json['name'] as String? ?? '',
       dosage: json['dosage'] as String? ?? '',
       frequency: json['frequency'] as String? ?? '',
+      reminderTimes: times,
     );
   }
 
@@ -24,6 +31,7 @@ class MedicationItem {
       'name': name,
       'dosage': dosage,
       'frequency': frequency,
+      if (reminderTimes.isNotEmpty) 'reminder_times': reminderTimes,
     };
   }
 
@@ -31,11 +39,13 @@ class MedicationItem {
     String? name,
     String? dosage,
     String? frequency,
+    List<String>? reminderTimes,
   }) {
     return MedicationItem(
       name: name ?? this.name,
       dosage: dosage ?? this.dosage,
       frequency: frequency ?? this.frequency,
+      reminderTimes: reminderTimes ?? this.reminderTimes,
     );
   }
 
@@ -46,10 +56,23 @@ class MedicationItem {
           runtimeType == other.runtimeType &&
           name == other.name &&
           dosage == other.dosage &&
-          frequency == other.frequency;
+          frequency == other.frequency &&
+          _listEquals(reminderTimes, other.reminderTimes);
 
   @override
-  int get hashCode => name.hashCode ^ dosage.hashCode ^ frequency.hashCode;
+  int get hashCode =>
+      name.hashCode ^
+      dosage.hashCode ^
+      frequency.hashCode ^
+      Object.hashAll(reminderTimes);
+
+  static bool _listEquals(List<String> a, List<String> b) {
+    if (a.length != b.length) return false;
+    for (var i = 0; i < a.length; i++) {
+      if (a[i] != b[i]) return false;
+    }
+    return true;
+  }
 }
 
 class EmergencyContact {

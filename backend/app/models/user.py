@@ -92,6 +92,9 @@ class User(Base):
     sos_events: Mapped[list["SosEvent"]] = relationship(  # type: ignore[name-defined]  # noqa: F821
         "SosEvent", back_populates="user", cascade="all, delete-orphan"
     )
+    medication_reminders: Mapped[list["MedicationReminder"]] = relationship(  # type: ignore[name-defined]  # noqa: F821
+        "MedicationReminder", back_populates="user", cascade="all, delete-orphan"
+    )
 
     def __repr__(self) -> str:
         return f"<User id={self.id} phone={self.phone} email={self.email}>"

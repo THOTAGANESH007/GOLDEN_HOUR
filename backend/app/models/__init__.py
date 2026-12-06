@@ -14,6 +14,7 @@ from app.models.ai_guidance_log import AiGuidanceLog
 from app.models.forum_thread import ForumThread
 from app.models.forum_post import ForumPost
 from app.models.sos_event import SosEvent
+from app.models.medication_reminder import MedicationReminder, MedicationReminderLog
 
 __all__ = [
     "Tenant",
@@ -28,4 +29,6 @@ __all__ = [
     "ForumThread",
     "ForumPost",
     "SosEvent",
+    "MedicationReminder",
+    "MedicationReminderLog",
 ]

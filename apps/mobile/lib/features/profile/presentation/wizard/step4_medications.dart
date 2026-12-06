@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../data/profile_models.dart';
@@ -270,10 +271,22 @@ class _Step4MedicationsState extends State<Step4Medications> {
                       style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
                     subtitle: Text('${med.dosage} • ${med.frequency}'),
-                    trailing: IconButton(
-                      icon: const Icon(Icons.delete_outline_rounded,
-                          color: AppColors.error),
-                      onPressed: () => _removeMedication(index),
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        IconButton(
+                          tooltip: 'Schedule Reminder',
+                          icon: const Icon(Icons.alarm_add_rounded,
+                              color: AppColors.info),
+                          onPressed: () =>
+                              context.push('/reminders/add', extra: med),
+                        ),
+                        IconButton(
+                          icon: const Icon(Icons.delete_outline_rounded,
+                              color: AppColors.error),
+                          onPressed: () => _removeMedication(index),
+                        ),
+                      ],
                     ),
                   ),
                 );

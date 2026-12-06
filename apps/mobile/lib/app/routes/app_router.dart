@@ -29,6 +29,9 @@ import '../../features/forum/presentation/forum_screen.dart';
 import '../../features/forum/presentation/thread_detail_screen.dart';
 import '../../features/nfc/presentation/nfc_read_screen.dart';
 import '../../features/nfc/presentation/nfc_write_screen.dart';
+import '../../features/profile/data/profile_models.dart';
+import '../../features/reminders/presentation/add_reminder_screen.dart';
+import '../../features/reminders/presentation/reminders_screen.dart';
 import '../../features/sos/presentation/sos_active_screen.dart';
 
 CustomTransitionPage<void> _buildSmoothTransition({
@@ -267,6 +270,25 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           state: state,
           child: const NfcReadScreen(),
         ),
+      ),
+      GoRoute(
+        path: '/reminders',
+        pageBuilder: (context, state) => _buildSmoothTransition(
+          state: state,
+          child: const RemindersScreen(),
+        ),
+      ),
+      GoRoute(
+        path: '/reminders/add',
+        pageBuilder: (context, state) {
+          final med = state.extra is MedicationItem
+              ? state.extra as MedicationItem
+              : null;
+          return _buildSmoothTransition(
+            state: state,
+            child: AddReminderScreen(initialMedication: med),
+          );
+        },
       ),
     ],
   );

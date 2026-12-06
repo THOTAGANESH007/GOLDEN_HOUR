@@ -247,6 +247,30 @@ class ProfileHomeScreen extends ConsumerWidget {
                       ),
                       const SizedBox(height: 12),
 
+                      // Medication Reminders Card
+                      Card(
+                        child: ListTile(
+                          leading: const CircleAvatar(
+                            backgroundColor: AppColors.infoLight,
+                            child: Icon(Icons.medication_liquid_rounded,
+                                color: AppColors.info),
+                          ),
+                          title: const Text('Medication Reminders',
+                              style: TextStyle(
+                                  fontWeight: FontWeight.bold, fontSize: 14)),
+                          subtitle: const Text(
+                              'Pill schedules, snooze & Taken adherence logs',
+                              style: TextStyle(fontSize: 12)),
+                          trailing: TextButton.icon(
+                            onPressed: () => context.push('/reminders'),
+                            icon: const Icon(Icons.alarm_rounded, size: 16),
+                            label: const Text('Reminders'),
+                          ),
+                          onTap: () => context.push('/reminders'),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+
                       // Medical Documents Vault Card
                       Card(
                         child: ListTile(
