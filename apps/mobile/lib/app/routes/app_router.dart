@@ -27,6 +27,8 @@ import '../../features/wearable/presentation/wearable_watch_screen.dart';
 import '../../features/ai_guidance/presentation/ai_guidance_screen.dart';
 import '../../features/forum/presentation/forum_screen.dart';
 import '../../features/forum/presentation/thread_detail_screen.dart';
+import '../../features/nfc/presentation/nfc_read_screen.dart';
+import '../../features/nfc/presentation/nfc_write_screen.dart';
 import '../../features/sos/presentation/sos_active_screen.dart';
 
 CustomTransitionPage<void> _buildSmoothTransition({
@@ -250,6 +252,20 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         pageBuilder: (context, state) => _buildSmoothTransition(
           state: state,
           child: const SosActiveScreen(),
+        ),
+      ),
+      GoRoute(
+        path: '/nfc/write',
+        pageBuilder: (context, state) => _buildSmoothTransition(
+          state: state,
+          child: const NfcWriteScreen(),
+        ),
+      ),
+      GoRoute(
+        path: '/nfc/read',
+        pageBuilder: (context, state) => _buildSmoothTransition(
+          state: state,
+          child: const NfcReadScreen(),
         ),
       ),
     ],

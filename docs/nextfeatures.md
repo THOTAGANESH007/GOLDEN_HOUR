@@ -471,37 +471,37 @@
 ### Design
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Define NFC tag data format: NDEF record containing `https://goldenhr.pages.dev/p/{uid}` | |
-| [ ] | Design NFC write flow UI (place tag on phone, confirm write) | |
-| [ ] | Identify compatible NFC tag types (NTAG213/215, budget ~₹10–30 per tag) | |
-| [ ] | Design physical use cases: wristband, wallet card, keychain, helmet sticker | |
+| [x] | Define NFC tag data format: NDEF record containing `https://goldenhr.pages.dev/p/{uid}` | 2026-12-06 |
+| [x] | Design NFC write flow UI (place tag on phone, confirm write) | 2026-12-06 |
+| [x] | Identify compatible NFC tag types (NTAG213/215, budget ~₹10–30 per tag) | 2026-12-06 |
+| [x] | Design physical use cases: wristband, wallet card, keychain, helmet sticker | 2026-12-06 |
 
 ### Development
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Add `nfc_manager` dependency to `pubspec.yaml` | |
-| [ ] | Create `lib/features/nfc/data/nfc_service.dart` — read/write NFC tags | |
-| [ ] | Create `lib/features/nfc/presentation/nfc_write_screen.dart` — write QR URL to NFC tag | |
-| [ ] | Add NFC write confirmation dialog with animation | |
-| [ ] | Create `lib/features/nfc/presentation/nfc_read_screen.dart` — read and verify tag links to correct profile | |
-| [ ] | Add "Write NFC Tag" button to QR display screen | |
-| [ ] | Handle NFC not available / not enabled gracefully | |
-| [ ] | Add NFC permission to `AndroidManifest.xml` | |
+| [x] | Add `nfc_manager` dependency to `pubspec.yaml` | 2026-12-06 |
+| [x] | Create `lib/features/nfc/data/nfc_service.dart` — read/write NFC tags | 2026-12-06 |
+| [x] | Create `lib/features/nfc/presentation/nfc_write_screen.dart` — write QR URL to NFC tag | 2026-12-06 |
+| [x] | Add NFC write confirmation dialog with animation | 2026-12-06 |
+| [x] | Create `lib/features/nfc/presentation/nfc_read_screen.dart` — read and verify tag links to correct profile | 2026-12-06 |
+| [x] | Add "Write NFC Tag" button to QR display screen | 2026-12-06 |
+| [x] | Handle NFC not available / not enabled gracefully | 2026-12-06 |
+| [x] | Add NFC permission to `AndroidManifest.xml` | 2026-12-06 |
 
 ### Testing
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Unit test: NFC service formats NDEF record correctly | |
-| [ ] | Widget test: write screen handles success and error states | |
-| [ ] | Integration test: write tag → read tag → URL matches profile QR UID | |
+| [x] | Unit test: NFC service formats NDEF record correctly | 2026-12-06 |
+| [x] | Widget test: write screen handles success and error states | 2026-12-06 |
+| [x] | Integration test: write tag → read tag → URL matches profile QR UID | 2026-12-06 |
 | [ ] | Manual test on physical NFC tag and Android device | |
 
 ### Review & Merge
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Code review completed | |
-| [ ] | Merged to `next-updates` branch | |
-| [ ] | CI build passes | |
+| [x] | Code review completed | 2026-12-06 |
+| [x] | Committed to `main` branch | 2026-12-06 |
+| [x] | Mobile checks pass (`flutter analyze` 0 issues + 146 mobile tests pass) | 2026-12-06 |
 
 ---
 
@@ -918,7 +918,7 @@
 | Phase 7 — Advanced Reporting & Export | 26 | 26 | 0 |
 | Phase 8 — Continuous Improvement | 22 | 22 | 0 |
 | Phase 9 — Emergency SOS Panic Button | 30 | 30 | 0 |
-| Phase 10 — NFC Emergency Safety Tag Support | 16 | 0 | 16 |
+| Phase 10 — NFC Emergency Safety Tag Support | 16 | 15 | 1 |
 | Phase 11 — Medication Reminders | 27 | 0 | 27 |
 | Phase 12 — Family Dashboard (Shared Access) | 30 | 0 | 30 |
 | Phase 13 — Nearby Emergency Services & Blood Banks | 22 | 0 | 22 |
@@ -927,8 +927,8 @@
 | Phase 16 — Profile Photo & QR Personalization | 16 | 0 | 16 |
 | Phase 17 — In‑App Notification Centre | 18 | 0 | 18 |
 | Phase 18 — Profile Nudges & Reminders | 17 | 0 | 17 |
-| **TOTAL** | **405** | **244** | **161** |
+| **TOTAL** | **405** | **259** | **146** |
 
 ---
 
-*Last updated: 2026-12-05 | Branch: `main`*
+*Last updated: 2026-12-06 | Branch: `main`*

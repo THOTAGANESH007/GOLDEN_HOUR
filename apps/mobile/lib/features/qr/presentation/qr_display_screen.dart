@@ -289,6 +289,23 @@ class QRDisplayScreen extends ConsumerWidget {
 
                     const SizedBox(height: 12),
 
+                    // Write NFC Emergency Tag Button
+                    SizedBox(
+                      width: double.infinity,
+                      child: OutlinedButton.icon(
+                        onPressed: qrState.qrUid != null
+                            ? () => context.push('/nfc/write')
+                            : null,
+                        icon: const Icon(Icons.nfc_rounded),
+                        label: const Text('Write NFC Tag'),
+                        style: OutlinedButton.styleFrom(
+                          minimumSize: const Size.fromHeight(48),
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(height: 12),
+
                     // Regenerate QR Button
                     TextButton.icon(
                       onPressed: qrState.isRegenerating
