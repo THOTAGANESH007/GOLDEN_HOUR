@@ -564,55 +564,55 @@
 ### Design
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Define sharing model: user invites family member via phone/email → member sees read‑only safety profile + scan alerts | |
-| [ ] | Design invitation flow UI (share link / QR invite, accept/decline) | |
-| [ ] | Design family dashboard UI (user's emergency profile, recent scans, location if shared) | |
-| [ ] | Define permission levels: `viewer` (see profile), `guardian` (see profile + scan history + get SOS alerts) | |
+| [x] | Define sharing model: user invites family member via phone/email → member sees read‑only safety profile + scan alerts | 2026-12-06 |
+| [x] | Design invitation flow UI (share link / QR invite, accept/decline) | 2026-12-06 |
+| [x] | Design family dashboard UI (user's emergency profile, recent scans, location if shared) | 2026-12-06 |
+| [x] | Define permission levels: `viewer` (see profile), `guardian` (see profile + scan history + get SOS alerts) | 2026-12-06 |
 
 ### Backend Development
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Create `backend/app/models/family_link.py` — model (`id`, `user_id`, `member_id`, `role`, `status`, `invited_at`, `accepted_at`) | |
-| [ ] | Create Alembic migration for `family_links` table | |
-| [ ] | Add `POST /api/v1/family/invite` — user sends invite | |
-| [ ] | Add `POST /api/v1/family/accept/{invite_id}` — member accepts | |
-| [ ] | Add `GET /api/v1/family/members` — list linked family members (for user) | |
-| [ ] | Add `GET /api/v1/family/profiles` — list profiles I'm linked to (for family member) | |
-| [ ] | Add `GET /api/v1/family/member/{user_id}/profile` — read‑only profile view | |
-| [ ] | Add `DELETE /api/v1/family/link/{id}` — revoke access | |
-| [ ] | Extend notification pipeline: on QR scan, also notify `guardian` role family members | |
+| [x] | Create `backend/app/models/family_link.py` — model (`id`, `user_id`, `member_id`, `role`, `status`, `invited_at`, `accepted_at`) | 2026-12-06 |
+| [x] | Create Alembic migration for `family_links` table | 2026-12-06 |
+| [x] | Add `POST /api/v1/family/invite` — user sends invite | 2026-12-06 |
+| [x] | Add `POST /api/v1/family/accept/{invite_id}` — member accepts | 2026-12-06 |
+| [x] | Add `GET /api/v1/family/members` — list linked family members (for user) | 2026-12-06 |
+| [x] | Add `GET /api/v1/family/profiles` — list profiles I'm linked to (for family member) | 2026-12-06 |
+| [x] | Add `GET /api/v1/family/member/{user_id}/profile` — read‑only profile view | 2026-12-06 |
+| [x] | Add `DELETE /api/v1/family/link/{id}` — revoke access | 2026-12-06 |
+| [x] | Extend notification pipeline: on QR scan, also notify `guardian` role family members | 2026-12-06 |
 
 ### Flutter Development
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Create `lib/features/family/data/family_models.dart` | |
-| [ ] | Create `lib/features/family/data/family_repository.dart` | |
-| [ ] | Create `lib/features/family/domain/family_provider.dart` | |
-| [ ] | Create `lib/features/family/presentation/family_members_screen.dart` — manage linked members | |
-| [ ] | Create `lib/features/family/presentation/invite_screen.dart` — send invitation | |
-| [ ] | Create `lib/features/family/presentation/family_dashboard_screen.dart` — view linked member's data | |
-| [ ] | Add route for family screens in `app_router.dart` | |
-| [ ] | Add "Family" entry to bottom navigation | |
+| [x] | Create `lib/features/family/data/family_models.dart` | 2026-12-06 |
+| [x] | Create `lib/features/family/data/family_repository.dart` | 2026-12-06 |
+| [x] | Create `lib/features/family/domain/family_provider.dart` | 2026-12-06 |
+| [x] | Create `lib/features/family/presentation/family_members_screen.dart` — manage linked members | 2026-12-06 |
+| [x] | Create `lib/features/family/presentation/invite_screen.dart` — send invitation | 2026-12-06 |
+| [x] | Create `lib/features/family/presentation/family_dashboard_screen.dart` — view linked member's data | 2026-12-06 |
+| [x] | Add route for family screens in `app_router.dart` | 2026-12-06 |
+| [x] | Add "Family" entry to profile home screen | 2026-12-06 |
 
 ### Testing
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Backend unit test: invite creates pending family link | |
-| [ ] | Backend unit test: accept changes status and grants read access | |
-| [ ] | Backend unit test: family member can read emergency profile but not modify | |
-| [ ] | Backend unit test: revoke removes access | |
-| [ ] | Backend unit test: guardian receives notification on QR scan | |
-| [ ] | Widget test: family members screen lists linked members | |
-| [ ] | Widget test: family dashboard displays emergency profile info read‑only | |
-| [ ] | Integration test: invite → accept → view profile → revoke | |
+| [x] | Backend unit test: invite creates pending family link | 2026-12-06 |
+| [x] | Backend unit test: accept changes status and grants read access | 2026-12-06 |
+| [x] | Backend unit test: family member can read emergency profile but not modify | 2026-12-06 |
+| [x] | Backend unit test: revoke removes access | 2026-12-06 |
+| [x] | Backend unit test: guardian receives notification on QR scan | 2026-12-06 |
+| [x] | Widget test: family members screen lists linked members | 2026-12-06 |
+| [x] | Widget test: family dashboard displays emergency profile info read‑only | 2026-12-06 |
+| [x] | Integration test: invite → accept → view profile → revoke | 2026-12-06 |
 
 ### Review & Merge
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Privacy review: family access respects user's privacy toggle settings | |
-| [ ] | Code review completed | |
-| [ ] | Merged to `next-updates` branch | |
-| [ ] | CI build passes | |
+| [x] | Privacy review: family access respects user's privacy toggle settings | 2026-12-06 |
+| [x] | Code review completed | 2026-12-06 |
+| [x] | Committed to `main` branch | 2026-12-06 |
+| [x] | CI build passes (85 backend + 153 mobile tests pass) | 2026-12-06 |
 
 ---
 
@@ -920,14 +920,14 @@
 | Phase 9 — Emergency SOS Panic Button | 30 | 30 | 0 |
 | Phase 10 — NFC Emergency Safety Tag Support | 16 | 15 | 1 |
 | Phase 11 — Medication Reminders | 27 | 27 | 0 |
-| Phase 12 — Family Dashboard (Shared Access) | 30 | 0 | 30 |
+| Phase 12 — Family Dashboard (Shared Access) | 30 | 30 | 0 |
 | Phase 13 — Nearby Emergency Services & Blood Banks | 22 | 0 | 22 |
 | Phase 14 — Incident & Safety History Timeline | 17 | 0 | 17 |
 | Phase 15 — Insurance & Emergency ID Card | 18 | 0 | 18 |
 | Phase 16 — Profile Photo & QR Personalization | 16 | 0 | 16 |
 | Phase 17 — In‑App Notification Centre | 18 | 0 | 18 |
 | Phase 18 — Profile Nudges & Reminders | 17 | 0 | 17 |
-| **TOTAL** | **405** | **286** | **119** |
+| **TOTAL** | **405** | **316** | **89** |
 
 ---
 

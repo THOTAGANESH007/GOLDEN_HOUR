@@ -209,3 +209,28 @@ def check_geofence(
         alert_triggered=alert,
         message=msg,
     )
+
+
+async def get_location(user_id: str) -> Optional[dict]:
+    """
+    Fetch a user's currently shared live location from Redis or in-memory fallback.
+    """
+    redis_client = await _get_redis_client()
+    if redis_client:
+        try:
+            raw = await redis_client.get(f"loc:{user_id}")
+            if raw:
+                return json.loads(raw)
+        except Exception:
+            pass
+        finally:
+            await redis_client.aclose()
+
+    data = _in_memory_locations.get(user_id)
+    if not data:
+        return None
+    now = datetime.now(timezone.utc).timestamp()
+    if now - data.get("_stored_at", 0) > LOCATION_TTL_SECONDS:
+        _in_memory_locations.pop(user_id, None)
+        return None
+    return data

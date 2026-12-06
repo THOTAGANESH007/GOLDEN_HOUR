@@ -194,6 +194,32 @@ async def trigger_sos(
         ).all()
         contact_fcm_tokens = {r[0]: r[1] for r in fcm_rows if r[1]}
 
+    from app.api.v1.family import merge_guardian_recipients
+
+    guardian_entries, contact_fcm_tokens = await merge_guardian_recipients(
+        db,
+        current_user.id,
+        [
+            {"name": c.name, "phone": c.phone, "whatsapp_enabled": c.whatsapp_enabled}
+            for c in contacts
+        ],
+        contact_fcm_tokens,
+    )
+    existing_phones = {c.phone for c in contacts if c.phone}
+    all_recipients = list(contacts)
+    for g in guardian_entries:
+        if g["phone"] not in existing_phones:
+            all_recipients.append(
+                EmergencyContact(
+                    user_id=current_user.id,
+                    name=g["name"],
+                    relation="Family Guardian",
+                    phone=g["phone"],
+                    whatsapp_enabled=g["whatsapp_enabled"],
+                    notify_on_scan=True,
+                )
+            )
+
     patient_name = profile.full_name if profile.full_name else "A Golden Hour User"
 
     await db.commit()
@@ -204,12 +230,12 @@ async def trigger_sos(
         triggered_at=now,
         maps_url=maps_url,
         profile_link=profile_link,
-        contacts=contacts,
+        contacts=all_recipients,
         contact_fcm_tokens=contact_fcm_tokens,
         patient_fcm_token=current_user.fcm_token,
     )
 
-    return _to_sos_response(sos_event, notified_contacts=len(contacts))
+    return _to_sos_response(sos_event, notified_contacts=len(all_recipients))
 
 
 @router.post("/cancel", response_model=SosEventResponse)

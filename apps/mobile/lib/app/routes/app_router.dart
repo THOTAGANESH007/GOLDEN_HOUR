@@ -32,6 +32,9 @@ import '../../features/nfc/presentation/nfc_write_screen.dart';
 import '../../features/profile/data/profile_models.dart';
 import '../../features/reminders/presentation/add_reminder_screen.dart';
 import '../../features/reminders/presentation/reminders_screen.dart';
+import '../../features/family/presentation/family_dashboard_screen.dart';
+import '../../features/family/presentation/family_members_screen.dart';
+import '../../features/family/presentation/invite_screen.dart';
 import '../../features/sos/presentation/sos_active_screen.dart';
 
 CustomTransitionPage<void> _buildSmoothTransition({
@@ -287,6 +290,30 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           return _buildSmoothTransition(
             state: state,
             child: AddReminderScreen(initialMedication: med),
+          );
+        },
+      ),
+      GoRoute(
+        path: '/family',
+        pageBuilder: (context, state) => _buildSmoothTransition(
+          state: state,
+          child: const FamilyMembersScreen(),
+        ),
+      ),
+      GoRoute(
+        path: '/family/invite',
+        pageBuilder: (context, state) => _buildSmoothTransition(
+          state: state,
+          child: const InviteScreen(),
+        ),
+      ),
+      GoRoute(
+        path: '/family/dashboard/:userId',
+        pageBuilder: (context, state) {
+          final userId = state.pathParameters['userId'] ?? '';
+          return _buildSmoothTransition(
+            state: state,
+            child: FamilyDashboardScreen(memberUserId: userId),
           );
         },
       ),

@@ -147,6 +147,12 @@ async def public_scan(
             ).all()
             contact_fcm_tokens = {r[0]: r[1] for r in contact_fcm_rows if r[1]}
 
+        # Extend notification recipients with active guardian-role family members
+        from app.api.v1.family import merge_guardian_recipients
+        contact_data, contact_fcm_tokens = await merge_guardian_recipients(
+            db, profile.user_id, contact_data, contact_fcm_tokens
+        )
+
         try:
             notify_emergency_contacts.delay(
                 scan_event_id=str(scan_event.id),

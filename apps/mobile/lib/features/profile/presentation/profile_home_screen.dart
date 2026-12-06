@@ -271,6 +271,31 @@ class ProfileHomeScreen extends ConsumerWidget {
                       ),
                       const SizedBox(height: 12),
 
+                      // Family Dashboard (Shared Access) Card
+                      Card(
+                        child: ListTile(
+                          leading: const CircleAvatar(
+                            backgroundColor: AppColors.primaryLight,
+                            child: Icon(Icons.family_restroom_rounded,
+                                color: AppColors.primary),
+                          ),
+                          title: const Text('Family Dashboard',
+                              style: TextStyle(
+                                  fontWeight: FontWeight.bold, fontSize: 14)),
+                          subtitle: const Text(
+                              'Share read-only profile & scan alerts with family',
+                              style: TextStyle(fontSize: 12)),
+                          trailing: TextButton.icon(
+                            onPressed: () => context.push('/family'),
+                            icon: const Icon(Icons.people_outline_rounded,
+                                size: 16),
+                            label: const Text('Family'),
+                          ),
+                          onTap: () => context.push('/family'),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+
                       // Medical Documents Vault Card
                       Card(
                         child: ListTile(
