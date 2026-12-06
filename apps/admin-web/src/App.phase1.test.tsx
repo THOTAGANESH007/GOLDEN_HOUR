@@ -3,10 +3,21 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, beforeEach } from 'vitest';
 import App from './App';
 import { useAdminStore } from './store/adminStore';
+import { useAuthStore } from './store/authStore';
 import { goldenHourAdminTheme } from './theme/muiTheme';
 
 describe('Admin Panel Phase 1 — Setup, Theme, Store & Layout Routing', () => {
   beforeEach(() => {
+    useAuthStore.getState().setSession({
+      accessToken: 'test-access-token',
+      refreshToken: 'test-refresh-token',
+      user: {
+        id: 'admin-1',
+        email: 'admin@goldenhr.in',
+        role: 'SUPER_ADMIN',
+        permissions: [],
+      },
+    });
     useAdminStore.setState({
       activeTenantContextId: 'all',
       userRole: 'SUPER_ADMIN',

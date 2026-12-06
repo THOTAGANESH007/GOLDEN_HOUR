@@ -1,10 +1,11 @@
 import { render } from '@testing-library/react';
 import axe from 'axe-core';
-import { describe, it, expect } from 'vitest';
+import { beforeEach, describe, it, expect } from 'vitest';
 import App from './App';
 import ReportGenerator from './pages/Reports/ReportGenerator';
 import TenantList from './pages/Tenants/TenantList';
 import { TenantItem } from './pages/Tenants/types';
+import { useAuthStore } from './store/authStore';
 
 const SAMPLE_TENANTS: TenantItem[] = [
   {
@@ -18,6 +19,18 @@ const SAMPLE_TENANTS: TenantItem[] = [
 ];
 
 describe('Admin Web Accessibility Audit (axe-core)', () => {
+  beforeEach(() => {
+    useAuthStore.getState().setSession({
+      accessToken: 'test-access-token',
+      refreshToken: 'test-refresh-token',
+      user: {
+        id: 'admin-1',
+        email: 'admin@goldenhr.in',
+        role: 'SUPER_ADMIN',
+        permissions: [],
+      },
+    });
+  });
   it('App dashboard passes axe-core WCAG rules with zero critical/serious violations', async () => {
     const { container } = render(<App initialTenants={SAMPLE_TENANTS} />);
     const results = await axe.run(container, {

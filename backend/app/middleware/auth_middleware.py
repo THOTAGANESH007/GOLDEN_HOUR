@@ -74,3 +74,66 @@ async def get_current_user(
             request.state.tenant_id = effective_tenant
 
     return user
+
+
+ADMIN_ROLES: frozenset[str] = frozenset({"SUPER_ADMIN", "MANAGER", "VIEWER"})
+
+DEFAULT_ADMIN_ROLE_PERMISSIONS: dict[str, list[str]] = {
+    "SUPER_ADMIN": [
+        "users:read",
+        "users:write",
+        "users:delete",
+        "roles:manage",
+        "tenants:manage",
+        "documents:read",
+        "documents:delete",
+        "qr:manage",
+        "notifications:send",
+        "analytics:read",
+        "settings:write",
+        "audit:read",
+        "reports:export",
+        "forum:moderate",
+    ],
+    "MANAGER": [
+        "users:read",
+        "users:write",
+        "documents:read",
+        "qr:manage",
+        "notifications:send",
+        "analytics:read",
+        "audit:read",
+        "reports:export",
+        "forum:moderate",
+    ],
+    "VIEWER": [
+        "users:read",
+        "documents:read",
+        "analytics:read",
+        "audit:read",
+    ],
+}
+
+
+def require_admin_role(*allowed_roles: str):
+    """
+    FastAPI dependency factory enforcing that the authenticated user possesses
+    one of the allowed admin roles (defaults to any of SUPER_ADMIN, MANAGER, VIEWER).
+    """
+    normalized_allowed = (
+        {r.upper() for r in allowed_roles} if allowed_roles else set(ADMIN_ROLES)
+    )
+
+    async def _role_guard(current_user: User = Depends(get_current_user)) -> User:
+        role = (getattr(current_user, "role", "user") or "user").upper()
+        if role not in normalized_allowed:
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail=(
+                    f"Admin role '{role}' lacks permission; requires one of "
+                    f"{sorted(normalized_allowed)}"
+                ),
+            )
+        return current_user
+
+    return _role_guard

@@ -34,6 +34,7 @@ class User(Base):
     google_id: Mapped[str | None] = mapped_column(
         String(128), unique=True, nullable=True, index=True
     )
+    password_hash: Mapped[str | None] = mapped_column(Text, nullable=True)
 
     # ── FCM ───────────────────────────────────────────────────────────────
     fcm_token: Mapped[str | None] = mapped_column(Text, nullable=True)

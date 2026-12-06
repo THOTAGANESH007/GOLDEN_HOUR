@@ -2,6 +2,7 @@ import { ReactNode } from 'react';
 import {
   AppBar,
   Box,
+  Button,
   Chip,
   Drawer,
   IconButton,
@@ -17,9 +18,12 @@ import DashboardIcon from '@mui/icons-material/Dashboard';
 import ForumIcon from '@mui/icons-material/Forum';
 import BusinessIcon from '@mui/icons-material/Business';
 import AssessmentIcon from '@mui/icons-material/Assessment';
+import LogoutIcon from '@mui/icons-material/Logout';
 import MenuIcon from '@mui/icons-material/Menu';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { logoutAdmin } from '../services/authService';
 import { useAdminStore } from '../store/adminStore';
+import { useAuthStore } from '../store/authStore';
 
 interface NavEntry {
   path: string;
@@ -55,14 +59,21 @@ export default function AdminLayout({ children, onNavigateReset }: AdminLayoutPr
   const activeTenantContextId = useAdminStore((s) => s.activeTenantContextId);
   const setActiveTenantContextId = useAdminStore((s) => s.setActiveTenantContextId);
   const userRole = useAdminStore((s) => s.userRole);
+  const authUser = useAuthStore((s) => s.user);
   const mobileSidebarOpen = useAdminStore((s) => s.mobileSidebarOpen);
   const setMobileSidebarOpen = useAdminStore((s) => s.setMobileSidebarOpen);
 
+  const effectiveRole = (authUser?.role || userRole || 'VIEWER').toUpperCase();
   const isHealthy = health?.status === 'ok' || health?.status === 'healthy';
 
   const visibleNavItems = NAV_ITEMS.filter(
-    (item) => !item.superAdminOnly || userRole === 'SUPER_ADMIN',
+    (item) => !item.superAdminOnly || effectiveRole === 'SUPER_ADMIN',
   );
+
+  const handleSignOut = async () => {
+    await logoutAdmin();
+    navigate('/login', { replace: true });
+  };
 
   const handleNavClick = (path: string) => {
     onNavigateReset?.();
@@ -232,6 +243,35 @@ export default function AdminLayout({ children, onNavigateReset }: AdminLayoutPr
                 borderRadius: '6px',
               }}
             />
+
+            {authUser && (
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                <Chip
+                  size="small"
+                  label={effectiveRole}
+                  sx={{
+                    bgcolor: 'rgba(56, 189, 248, 0.15)',
+                    color: '#38BDF8',
+                    fontWeight: 700,
+                    fontSize: '11px',
+                  }}
+                />
+                <Button
+                  size="small"
+                  variant="outlined"
+                  color="inherit"
+                  onClick={handleSignOut}
+                  startIcon={<LogoutIcon fontSize="small" />}
+                  sx={{
+                    borderColor: 'rgba(255, 255, 255, 0.2)',
+                    fontSize: '12px',
+                    py: 0.4,
+                  }}
+                >
+                  Sign Out
+                </Button>
+              </Box>
+            )}
           </Box>
         </Toolbar>
       </AppBar>

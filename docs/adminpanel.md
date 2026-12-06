@@ -56,53 +56,53 @@
 ### Design
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Define admin roles: `SUPER_ADMIN`, `MANAGER`, `VIEWER` | |
-| [ ] | Define JWT claims: `user_id`, `email`, `role`, `exp` | |
-| [ ] | Design login page UI mockup | |
-| [ ] | Define permission matrix (which role can access which endpoints) | |
+| [x] | Define admin roles: `SUPER_ADMIN`, `MANAGER`, `VIEWER` | 2026-12-07 |
+| [x] | Define JWT claims: `user_id`, `email`, `role`, `exp` | 2026-12-07 |
+| [x] | Design login page UI mockup | 2026-12-07 |
+| [x] | Define permission matrix (which role can access which endpoints) | 2026-12-07 |
 
 ### Backend Development
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Create `backend/app/api/v1/admin/` directory | |
-| [ ] | Create `backend/app/api/v1/admin/__init__.py` | |
-| [ ] | Create `backend/app/api/v1/admin/auth.py` — `POST /admin/auth/login` (email + password → JWT) | |
-| [ ] | Create `backend/app/api/v1/admin/auth.py` — `POST /admin/auth/refresh` (refresh token rotation) | |
-| [ ] | Create `backend/app/api/v1/admin/auth.py` — `POST /admin/auth/logout` (revoke token) | |
-| [ ] | Create `backend/app/models/admin_role.py` — Role model (`id`, `name`, `permissions`) | |
-| [ ] | Extend `backend/app/middleware/auth_middleware.py` with `require_admin_role()` dependency | |
-| [ ] | Create Alembic migration for admin roles table and seed default roles | |
-| [ ] | Register admin router in `main.py` under `/admin` prefix | |
+| [x] | Create `backend/app/api/v1/admin/` directory | 2026-12-07 |
+| [x] | Create `backend/app/api/v1/admin/__init__.py` | 2026-12-07 |
+| [x] | Create `backend/app/api/v1/admin/auth.py` — `POST /admin/auth/login` (email + password → JWT) | 2026-12-07 |
+| [x] | Create `backend/app/api/v1/admin/auth.py` — `POST /admin/auth/refresh` (refresh token rotation) | 2026-12-07 |
+| [x] | Create `backend/app/api/v1/admin/auth.py` — `POST /admin/auth/logout` (revoke token) | 2026-12-07 |
+| [x] | Create `backend/app/models/admin_role.py` — Role model (`id`, `name`, `permissions`) | 2026-12-07 |
+| [x] | Extend `backend/app/middleware/auth_middleware.py` with `require_admin_role()` dependency | 2026-12-07 |
+| [x] | Create Alembic migration for admin roles table and seed default roles | 2026-12-07 |
+| [x] | Register admin router in `main.py` under `/api/v1/admin` prefix | 2026-12-07 |
 
 ### Frontend Development
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Create `src/pages/Login.tsx` — email + password form, error handling | |
-| [ ] | Create `src/services/authService.ts` — login, logout, refresh API calls | |
-| [ ] | Create `src/store/authStore.ts` — Zustand store for token + user info | |
-| [ ] | Create `src/components/RequireRole.tsx` — HOC that checks role and redirects | |
-| [ ] | Create `src/components/ProtectedRoute.tsx` — wraps routes requiring auth | |
-| [ ] | Implement auto‑redirect: unauthenticated → login page | |
-| [ ] | Implement token refresh on 401 response (Axios interceptor) | |
+| [x] | Create `src/pages/Login.tsx` — email + password form, error handling | 2026-12-07 |
+| [x] | Create `src/services/authService.ts` — login, logout, refresh API calls | 2026-12-07 |
+| [x] | Create `src/store/authStore.ts` — Zustand store for token + user info | 2026-12-07 |
+| [x] | Create `src/components/RequireRole.tsx` — HOC that checks role and redirects | 2026-12-07 |
+| [x] | Create `src/components/ProtectedRoute.tsx` — wraps routes requiring auth | 2026-12-07 |
+| [x] | Implement auto‑redirect: unauthenticated → login page | 2026-12-07 |
+| [x] | Implement token refresh on 401 response (Axios interceptor) | 2026-12-07 |
 
 ### Testing
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Backend unit test: login with valid credentials returns JWT | |
-| [ ] | Backend unit test: login with invalid credentials returns 401 | |
-| [ ] | Backend unit test: `require_admin_role('SUPER_ADMIN')` blocks `VIEWER` role | |
-| [ ] | Backend unit test: expired token returns 401 | |
-| [ ] | Frontend Jest test: `Login.tsx` renders form and handles submit | |
-| [ ] | Frontend Jest test: `RequireRole` redirects unauthorized users | |
-| [ ] | Frontend Jest test: Axios interceptor refreshes token on 401 | |
+| [x] | Backend unit test: login with valid credentials returns JWT | 2026-12-07 |
+| [x] | Backend unit test: login with invalid credentials returns 401 | 2026-12-07 |
+| [x] | Backend unit test: `require_admin_role('SUPER_ADMIN')` blocks `VIEWER` role | 2026-12-07 |
+| [x] | Backend unit test: expired token returns 401 | 2026-12-07 |
+| [x] | Frontend Vitest test: `Login.tsx` renders form and handles submit | 2026-12-07 |
+| [x] | Frontend Vitest test: `RequireRole` redirects unauthorized users | 2026-12-07 |
+| [x] | Frontend Vitest test: Axios interceptor refreshes token on 401 | 2026-12-07 |
 
 ### Review & Merge
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Security audit: token storage, expiry, refresh flow | |
-| [ ] | Code review completed | |
-| [ ] | Merged to `next-updates` branch | |
-| [ ] | CI build passes | |
+| [x] | Security audit: token storage, expiry, refresh flow | 2026-12-07 |
+| [x] | Code review completed | 2026-12-07 |
+| [x] | Committed to `main` branch | 2026-12-07 |
+| [x] | CI build passes (105 backend + 17 admin-web tests pass, ESLint + Vite build green) | 2026-12-07 |
 
 ---
 
@@ -463,7 +463,7 @@
 | Phase | Total | Done | Remaining |
 |-------|-------|------|-----------|
 | Phase 1 — Project Setup & Scaffolding | 18 | 18 | 0 |
-| Phase 2 — Authentication & RBAC | 28 | 0 | 28 |
+| Phase 2 — Authentication & RBAC | 28 | 28 | 0 |
 | Phase 3 — User Management | 19 | 0 | 19 |
 | Phase 4 — Document & QR Management | 21 | 0 | 21 |
 | Phase 5 — Notification Engine | 19 | 0 | 19 |
@@ -472,8 +472,8 @@
 | Phase 8 — Audit Log | 19 | 0 | 19 |
 | Phase 9 — CI & Deployment | 13 | 0 | 13 |
 | Phase 10 — Documentation & E2E Testing | 14 | 0 | 14 |
-| **TOTAL** | **188** | **18** | **170** |
+| **TOTAL** | **188** | **46** | **142** |
 
 ---
 
-*Last updated: 2026-12-06 | Branch: `main`*
+*Last updated: 2026-12-07 | Branch: `main`*

@@ -4,12 +4,23 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import ReportGenerator from './ReportGenerator';
 import { downloadAdminReport } from '../../services/reportService';
 import App from '../../App';
+import { useAuthStore } from '../../store/authStore';
 
 describe('Admin Reports Components (Phase 7)', () => {
   const originalFetch = globalThis.fetch;
 
   beforeEach(() => {
     vi.restoreAllMocks();
+    useAuthStore.getState().setSession({
+      accessToken: 'test-access-token',
+      refreshToken: 'test-refresh-token',
+      user: {
+        id: 'admin-1',
+        email: 'admin@goldenhr.in',
+        role: 'SUPER_ADMIN',
+        permissions: [],
+      },
+    });
   });
 
   afterEach(() => {

@@ -1,9 +1,10 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import { describe, it, expect, vi } from 'vitest';
+import { beforeEach, describe, it, expect, vi } from 'vitest';
 import TenantList from './TenantList';
 import { TenantItem } from './types';
 import App from '../../App';
+import { useAuthStore } from '../../store/authStore';
 
 const MOCK_TENANTS: TenantItem[] = [
   {
@@ -33,6 +34,18 @@ const MOCK_TENANTS: TenantItem[] = [
 ];
 
 describe('Admin Tenants Components (Phase 6)', () => {
+  beforeEach(() => {
+    useAuthStore.getState().setSession({
+      accessToken: 'test-access-token',
+      refreshToken: 'test-refresh-token',
+      user: {
+        id: 'admin-1',
+        email: 'admin@goldenhr.in',
+        role: 'SUPER_ADMIN',
+        permissions: [],
+      },
+    });
+  });
   it('TenantList renders mock tenants with status pills, domains, and user counts', () => {
     const onSelect = vi.fn();
     const onCreate = vi.fn();

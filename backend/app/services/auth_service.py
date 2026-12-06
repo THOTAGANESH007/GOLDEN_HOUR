@@ -30,12 +30,19 @@ def _create_token(data: dict, expires_delta: timedelta) -> str:
 def create_access_token(
     user_id: uuid.UUID,
     tenant_id: uuid.UUID | None = None,
+    email: str | None = None,
+    role: str | None = None,
 ) -> str:
-    claims = {
+    claims: dict = {
         "sub": str(user_id),
+        "user_id": str(user_id),
         "type": "access",
         "tenant_id": str(tenant_id) if tenant_id else None,
     }
+    if email is not None:
+        claims["email"] = email
+    if role is not None:
+        claims["role"] = role.upper()
     return _create_token(
         claims,
         timedelta(minutes=settings.access_token_expire_minutes),
@@ -61,6 +68,27 @@ def decode_token(token: str) -> dict:
 def hash_token(token: str) -> str:
     """SHA-256 hash stored server-side for refresh token revocation."""
     return hashlib.sha256(token.encode()).hexdigest()
+
+
+def hash_password(password: str) -> str:
+    """Hash a plain-text password with bcrypt (UTF-8 <= 72 bytes)."""
+    import bcrypt
+
+    pw_bytes = password.encode("utf-8")[:72]
+    return bcrypt.hashpw(pw_bytes, bcrypt.gensalt()).decode("utf-8")
+
+
+def verify_password(plain_password: str, password_hash: str | None) -> bool:
+    """Verify a plain-text password against a stored bcrypt hash."""
+    if not plain_password or not password_hash:
+        return False
+    import bcrypt
+
+    try:
+        pw_bytes = plain_password.encode("utf-8")[:72]
+        return bcrypt.checkpw(pw_bytes, password_hash.encode("utf-8"))
+    except Exception:
+        return False
 
 
 # ── WhatsApp OTP via Redis ────────────────────────────────────────────────────
@@ -189,6 +217,19 @@ async def get_user_by_id(db: AsyncSession, user_id: uuid.UUID) -> User | None:
     result = await db.execute(
         select(User)
         .where(User.id == user_id)
+        .execution_options(bypass_tenant_filter=True)
+    )
+    return result.scalar_one_or_none()
+
+
+async def get_user_by_email(db: AsyncSession, email: str) -> User | None:
+    """Fetch a user by email case-insensitively across tenants."""
+    from sqlalchemy import func
+
+    normalized = email.strip().lower()
+    result = await db.execute(
+        select(User)
+        .where(func.lower(User.email) == normalized)
         .execution_options(bypass_tenant_filter=True)
     )
     return result.scalar_one_or_none()

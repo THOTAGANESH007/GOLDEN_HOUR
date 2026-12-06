@@ -1,10 +1,14 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { CssBaseline, ThemeProvider } from '@mui/material';
 import { MemoryRouter, Navigate, Route, Routes, useInRouterContext } from 'react-router-dom';
+import ProtectedRoute from './components/ProtectedRoute';
+import RequireRole from './components/RequireRole';
 import AdminLayout from './layouts/AdminLayout';
 import DashboardOverview from './pages/Dashboard/DashboardOverview';
+import Login from './pages/Login';
 import { TenantItem } from './pages/Tenants/types';
 import { AdminRole, useAdminStore } from './store/adminStore';
+import { useAuthStore } from './store/authStore';
 import { goldenHourAdminTheme } from './theme/muiTheme';
 
 const ForumThreadList = lazy(() => import('./pages/Forum/ForumThreadList'));
@@ -21,7 +25,7 @@ interface AppProps {
 }
 
 function AdminRoutes({
-  initialRole = 'SUPER_ADMIN',
+  initialRole,
   initialTenants,
 }: Pick<AppProps, 'initialRole' | 'initialTenants'>) {
   const [selectedThreadId, setSelectedThreadId] = useState<string | null>(null);
@@ -30,14 +34,17 @@ function AdminRoutes({
 
   const tenants = useAdminStore((s) => s.tenants);
   const setTenants = useAdminStore((s) => s.setTenants);
-  const userRole = useAdminStore((s) => s.userRole);
   const setUserRole = useAdminStore((s) => s.setUserRole);
   const activeTenantContextId = useAdminStore((s) => s.activeTenantContextId);
   const fetchHealth = useAdminStore((s) => s.fetchHealth);
+  const setUserRoleOverride = useAuthStore((s) => s.setUserRoleOverride);
 
   useEffect(() => {
-    setUserRole(initialRole);
-  }, [initialRole, setUserRole]);
+    if (initialRole) {
+      setUserRole(initialRole);
+      setUserRoleOverride(initialRole);
+    }
+  }, [initialRole, setUserRole, setUserRoleOverride]);
 
   useEffect(() => {
     setTenants(initialTenants);
@@ -53,76 +60,83 @@ function AdminRoutes({
     setIsCreatingTenant(false);
   };
 
+  const withLayout = (element: JSX.Element) => (
+    <ProtectedRoute>
+      <AdminLayout onNavigateReset={resetViewSelections}>
+        <Suspense
+          fallback={<div style={{ color: '#94A3B8', fontSize: '14px' }}>Loading module...</div>}
+        >
+          {element}
+        </Suspense>
+      </AdminLayout>
+    </ProtectedRoute>
+  );
+
   return (
-    <AdminLayout onNavigateReset={resetViewSelections}>
-      <Suspense
-        fallback={<div style={{ color: '#94A3B8', fontSize: '14px' }}>Loading module...</div>}
-      >
-        <Routes>
-          <Route path="/" element={<DashboardOverview />} />
-          <Route
-            path="/forum"
-            element={
-              selectedThreadId ? (
-                <ForumThreadDetail
-                  threadId={selectedThreadId}
-                  onBack={() => setSelectedThreadId(null)}
-                />
-              ) : (
-                <ForumThreadList onSelectThread={(id) => setSelectedThreadId(id)} />
-              )
-            }
-          />
-          <Route
-            path="/tenants"
-            element={
-              userRole === 'SUPER_ADMIN' ? (
-                isCreatingTenant ? (
-                  <TenantCreate
-                    onCancel={() => setIsCreatingTenant(false)}
-                    onCreated={(created) => {
-                      setTenants((prev) => [created, ...(prev ?? [])]);
-                      setIsCreatingTenant(false);
-                    }}
-                  />
-                ) : selectedTenant ? (
-                  <TenantDetail
-                    tenant={selectedTenant}
-                    onBack={() => setSelectedTenant(null)}
-                    onUpdated={(updated) => {
-                      setSelectedTenant(updated);
-                      setTenants((prev) => prev?.map((t) => (t.id === updated.id ? updated : t)));
-                    }}
-                  />
-                ) : (
-                  <TenantList
-                    tenants={tenants}
-                    onCreateTenant={() => setIsCreatingTenant(true)}
-                    onSelectTenant={(tenant) => setSelectedTenant(tenant)}
-                  />
-                )
-              ) : (
-                <Navigate to="/" replace />
-              )
-            }
-          />
-          <Route
-            path="/reports"
-            element={
-              <ReportGenerator
-                tenantId={activeTenantContextId !== 'all' ? activeTenantContextId : undefined}
+    <Routes>
+      <Route path="/login" element={<Login />} />
+      <Route path="/" element={withLayout(<DashboardOverview />)} />
+      <Route
+        path="/forum"
+        element={withLayout(
+          selectedThreadId ? (
+            <ForumThreadDetail
+              threadId={selectedThreadId}
+              onBack={() => setSelectedThreadId(null)}
+            />
+          ) : (
+            <ForumThreadList onSelectThread={(id) => setSelectedThreadId(id)} />
+          ),
+        )}
+      />
+      <Route
+        path="/tenants"
+        element={withLayout(
+          <RequireRole allowedRoles={['SUPER_ADMIN']}>
+            {isCreatingTenant ? (
+              <TenantCreate
+                onCancel={() => setIsCreatingTenant(false)}
+                onCreated={(created) => {
+                  setTenants((prev) => [created, ...(prev ?? [])]);
+                  setIsCreatingTenant(false);
+                }}
               />
-            }
-          />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </Suspense>
-    </AdminLayout>
+            ) : selectedTenant ? (
+              <TenantDetail
+                tenant={selectedTenant}
+                onBack={() => setSelectedTenant(null)}
+                onUpdated={(updated) => {
+                  setSelectedTenant(updated);
+                  setTenants((prev) =>
+                    prev?.map((t) => (t.id === updated.id ? updated : t)),
+                  );
+                }}
+              />
+            ) : (
+              <TenantList
+                tenants={tenants}
+                onCreateTenant={() => setIsCreatingTenant(true)}
+                onSelectTenant={(tenant) => setSelectedTenant(tenant)}
+              />
+            )}
+          </RequireRole>,
+        )}
+      />
+      <Route
+        path="/reports"
+        element={withLayout(
+          <ReportGenerator
+            tenantId={activeTenantContextId !== 'all' ? activeTenantContextId : undefined}
+          />,
+        )}
+      />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   );
 }
 
 export default function App({
-  initialRole = 'SUPER_ADMIN',
+  initialRole,
   initialTenants,
   initialRoute = '/',
 }: AppProps) {
