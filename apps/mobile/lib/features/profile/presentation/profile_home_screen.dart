@@ -344,6 +344,31 @@ class ProfileHomeScreen extends ConsumerWidget {
                       ),
                       const SizedBox(height: 12),
 
+                      // Insurance & Emergency ID Card Entry
+                      Card(
+                        child: ListTile(
+                          leading: const CircleAvatar(
+                            backgroundColor: AppColors.primaryLight,
+                            child: Icon(Icons.badge_rounded,
+                                color: AppColors.primary),
+                          ),
+                          title: const Text('Insurance & Emergency ID Card',
+                              style: TextStyle(
+                                  fontWeight: FontWeight.bold, fontSize: 14)),
+                          subtitle: const Text(
+                              'Wallet ID card PNG download & policy details',
+                              style: TextStyle(fontSize: 12)),
+                          trailing: TextButton.icon(
+                            onPressed: () => context.push('/id-card'),
+                            icon: const Icon(Icons.credit_card_rounded,
+                                size: 16),
+                            label: const Text('ID Card'),
+                          ),
+                          onTap: () => context.push('/id-card'),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+
                       // Medical Documents Vault Card
                       Card(
                         child: ListTile(

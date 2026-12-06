@@ -74,10 +74,14 @@ class Profile(Base):
     doctor_name: Mapped[str | None] = mapped_column(String(200), nullable=True)
     doctor_phone: Mapped[str | None] = mapped_column(String(20), nullable=True)
 
+    # ── Insurance ──────────────────────────────────────────────────────────
+    insurance_info: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+
     # ── Privacy toggles ────────────────────────────────────────────────────
     show_name: Mapped[bool] = mapped_column(Boolean, default=True)
     show_dob: Mapped[bool] = mapped_column(Boolean, default=True)
     show_photo: Mapped[bool] = mapped_column(Boolean, default=True)
+    show_insurance: Mapped[bool] = mapped_column(Boolean, default=True)
 
     # ── Profile completion ─────────────────────────────────────────────────
     wizard_completed: Mapped[bool] = mapped_column(Boolean, default=False)

@@ -76,6 +76,7 @@ dependencies:
   nfc_manager: ^4.1.1
   flutter_local_notifications: ^20.1.0
   timezone: ^0.10.1
+  screenshot: ^3.0.0
 
 dev_dependencies:
   flutter_test:

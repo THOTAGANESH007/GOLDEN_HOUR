@@ -1,4 +1,5 @@
 import 'dart:convert';
+import '../../insurance/data/insurance_models.dart';
 
 class MedicationItem {
   final String name;
@@ -306,9 +307,11 @@ class PatientProfile {
   final bool isOrganDonor;
   final String? doctorName;
   final String? doctorPhone;
+  final InsuranceInfo? insuranceInfo;
   final bool showName;
   final bool showDob;
   final bool showPhoto;
+  final bool showInsurance;
   final bool wizardCompleted;
   final DateTime? createdAt;
   final DateTime? updatedAt;
@@ -347,9 +350,11 @@ class PatientProfile {
     this.isOrganDonor = false,
     this.doctorName,
     this.doctorPhone,
+    this.insuranceInfo,
     this.showName = true,
     this.showDob = true,
     this.showPhoto = false,
+    this.showInsurance = true,
     this.wizardCompleted = false,
     this.createdAt,
     this.updatedAt,
@@ -404,9 +409,15 @@ class PatientProfile {
       isOrganDonor: json['is_organ_donor'] as bool? ?? false,
       doctorName: json['doctor_name'] as String?,
       doctorPhone: json['doctor_phone'] as String?,
+      insuranceInfo: json['insurance_info'] is Map<String, dynamic>
+          ? InsuranceInfo.fromJson(
+              json['insurance_info'] as Map<String, dynamic>,
+            )
+          : null,
       showName: json['show_name'] as bool? ?? true,
       showDob: json['show_dob'] as bool? ?? true,
       showPhoto: json['show_photo'] as bool? ?? false,
+      showInsurance: json['show_insurance'] as bool? ?? true,
       wizardCompleted: json['wizard_completed'] as bool? ?? false,
       createdAt: json['created_at'] != null
           ? DateTime.tryParse(json['created_at'].toString())
@@ -431,6 +442,7 @@ class PatientProfile {
       'is_organ_donor': isOrganDonor,
       if (doctorName != null) 'doctor_name': doctorName,
       if (doctorPhone != null) 'doctor_phone': doctorPhone,
+      if (insuranceInfo != null) 'insurance_info': insuranceInfo!.toJson(),
       'wizard_completed': wizardCompleted,
     };
   }
@@ -453,9 +465,11 @@ class PatientProfile {
     bool? isOrganDonor,
     String? doctorName,
     String? doctorPhone,
+    InsuranceInfo? insuranceInfo,
     bool? showName,
     bool? showDob,
     bool? showPhoto,
+    bool? showInsurance,
     bool? wizardCompleted,
     DateTime? createdAt,
     DateTime? updatedAt,
@@ -478,9 +492,11 @@ class PatientProfile {
       isOrganDonor: isOrganDonor ?? this.isOrganDonor,
       doctorName: doctorName ?? this.doctorName,
       doctorPhone: doctorPhone ?? this.doctorPhone,
+      insuranceInfo: insuranceInfo ?? this.insuranceInfo,
       showName: showName ?? this.showName,
       showDob: showDob ?? this.showDob,
       showPhoto: showPhoto ?? this.showPhoto,
+      showInsurance: showInsurance ?? this.showInsurance,
       wizardCompleted: wizardCompleted ?? this.wizardCompleted,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,

@@ -37,6 +37,8 @@ import '../../features/family/presentation/family_members_screen.dart';
 import '../../features/family/presentation/invite_screen.dart';
 import '../../features/nearby/presentation/nearby_screen.dart';
 import '../../features/timeline/presentation/timeline_screen.dart';
+import '../../features/insurance/presentation/insurance_form_screen.dart';
+import '../../features/id_card/presentation/emergency_id_card_screen.dart';
 import '../../features/sos/presentation/sos_active_screen.dart';
 
 CustomTransitionPage<void> _buildSmoothTransition({
@@ -331,6 +333,20 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         pageBuilder: (context, state) => _buildSmoothTransition(
           state: state,
           child: const TimelineScreen(),
+        ),
+      ),
+      GoRoute(
+        path: '/profile/insurance',
+        pageBuilder: (context, state) => _buildSmoothTransition(
+          state: state,
+          child: const InsuranceFormScreen(),
+        ),
+      ),
+      GoRoute(
+        path: '/id-card',
+        pageBuilder: (context, state) => _buildSmoothTransition(
+          state: state,
+          child: const EmergencyIdCardScreen(),
         ),
       ),
     ],

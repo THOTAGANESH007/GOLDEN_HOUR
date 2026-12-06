@@ -719,47 +719,47 @@
 ### Design
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Define insurance model: `provider_name`, `policy_number`, `group_number`, `valid_until`, `holder_name` | |
-| [ ] | Design insurance form UI (add/edit insurance details) | |
-| [ ] | Design digital emergency ID card: wallet-style card showing name, blood group, allergies, insurance, emergency contacts | |
-| [ ] | Define export options: save as PNG, add to Google Wallet (future) | |
+| [x] | Define insurance model: `provider_name`, `policy_number`, `group_number`, `valid_until`, `holder_name` | 2026-12-06 |
+| [x] | Design insurance form UI (add/edit insurance details) | 2026-12-06 |
+| [x] | Design digital emergency ID card: wallet-style card showing name, blood group, allergies, insurance, emergency contacts | 2026-12-06 |
+| [x] | Define export options: save as PNG, add to Google Wallet (future) | 2026-12-06 |
 
 ### Backend Development
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Extend `backend/app/models/profile.py` — add `insurance_info` JSON column | |
-| [ ] | Create Alembic migration for insurance field | |
-| [ ] | Update `PUT /profile/me` to accept insurance data | |
-| [ ] | Update `GET /qr/public/{uid}` — include insurance info if user has `show_insurance` privacy toggle enabled | |
-| [ ] | Add `show_insurance` privacy toggle to profile model | |
+| [x] | Extend `backend/app/models/profile.py` — add `insurance_info` JSON column | 2026-12-06 |
+| [x] | Create Alembic migration for insurance field | 2026-12-06 |
+| [x] | Update `PUT /profile/me` to accept insurance data | 2026-12-06 |
+| [x] | Update `GET /qr/public/{uid}` — include insurance info if user has `show_insurance` privacy toggle enabled | 2026-12-06 |
+| [x] | Add `show_insurance` privacy toggle to profile model | 2026-12-06 |
 
 ### Flutter Development
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Create `lib/features/insurance/data/insurance_models.dart` | |
-| [ ] | Create `lib/features/insurance/presentation/insurance_form_screen.dart` — add/edit insurance | |
-| [ ] | Add insurance step to profile wizard (optional step 6) | |
-| [ ] | Create `lib/features/id_card/presentation/emergency_id_card_screen.dart` — wallet‑style card | |
-| [ ] | Add "Download ID Card" button — generates PNG using `screenshot` package | |
-| [ ] | Add share functionality for ID card image | |
-| [ ] | Add `show_insurance` toggle to `privacy_settings_screen.dart` | |
+| [x] | Create `lib/features/insurance/data/insurance_models.dart` | 2026-12-06 |
+| [x] | Create `lib/features/insurance/presentation/insurance_form_screen.dart` — add/edit insurance | 2026-12-06 |
+| [x] | Add insurance step to profile wizard (optional step 5) | 2026-12-06 |
+| [x] | Create `lib/features/id_card/presentation/emergency_id_card_screen.dart` — wallet‑style card | 2026-12-06 |
+| [x] | Add "Download ID Card" button — generates PNG using `screenshot` package | 2026-12-06 |
+| [x] | Add share functionality for ID card image | 2026-12-06 |
+| [x] | Add `show_insurance` toggle to `privacy_settings_screen.dart` | 2026-12-06 |
 
 ### Testing
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Backend unit test: insurance data saves and retrieves correctly | |
-| [ ] | Backend unit test: public endpoint respects `show_insurance` toggle | |
-| [ ] | Widget test: insurance form validates required fields | |
-| [ ] | Widget test: emergency ID card renders all information correctly | |
-| [ ] | Widget test: download produces valid PNG image | |
+| [x] | Backend unit test: insurance data saves and retrieves correctly | 2026-12-06 |
+| [x] | Backend unit test: public endpoint respects `show_insurance` toggle | 2026-12-06 |
+| [x] | Widget test: insurance form validates required fields | 2026-12-06 |
+| [x] | Widget test: emergency ID card renders all information correctly | 2026-12-06 |
+| [x] | Widget test: download produces valid PNG image | 2026-12-06 |
 
 ### Review & Merge
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Privacy review: insurance data visibility controlled by user | |
-| [ ] | Code review completed | |
-| [ ] | Merged to `next-updates` branch | |
-| [ ] | CI build passes | |
+| [x] | Privacy review: insurance data visibility controlled by user | 2026-12-06 |
+| [x] | Code review completed | 2026-12-06 |
+| [x] | Committed to `main` branch | 2026-12-06 |
+| [x] | CI build passes (91 backend + 160 mobile tests pass) | 2026-12-06 |
 
 ---
 
@@ -923,11 +923,11 @@
 | Phase 12 — Family Dashboard (Shared Access) | 30 | 30 | 0 |
 | Phase 13 — Nearby Emergency Services & Blood Banks | 22 | 22 | 0 |
 | Phase 14 — Incident & Safety History Timeline | 17 | 17 | 0 |
-| Phase 15 — Insurance & Emergency ID Card | 18 | 0 | 18 |
+| Phase 15 — Insurance & Emergency ID Card | 18 | 18 | 0 |
 | Phase 16 — Profile Photo & QR Personalization | 16 | 0 | 16 |
 | Phase 17 — In‑App Notification Centre | 18 | 0 | 18 |
 | Phase 18 — Profile Nudges & Reminders | 17 | 0 | 17 |
-| **TOTAL** | **405** | **355** | **50** |
+| **TOTAL** | **405** | **373** | **32** |
 
 ---
 

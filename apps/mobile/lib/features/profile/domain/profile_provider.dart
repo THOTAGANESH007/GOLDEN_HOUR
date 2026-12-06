@@ -83,6 +83,7 @@ class ProfileNotifier extends StateNotifier<ProfileState> {
     bool? showName,
     bool? showDob,
     bool? showPhoto,
+    bool? showInsurance,
   }) async {
     state = state.copyWith(isSaving: true, clearError: true);
     try {
@@ -90,6 +91,7 @@ class ProfileNotifier extends StateNotifier<ProfileState> {
         showName: showName,
         showDob: showDob,
         showPhoto: showPhoto,
+        showInsurance: showInsurance,
       );
       state = state.copyWith(
         isSaving: false,

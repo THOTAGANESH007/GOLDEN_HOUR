@@ -133,11 +133,13 @@ class ProfileRepository {
     bool? showName,
     bool? showDob,
     bool? showPhoto,
+    bool? showInsurance,
   }) async {
     final payload = <String, dynamic>{};
     if (showName != null) payload['show_name'] = showName;
     if (showDob != null) payload['show_dob'] = showDob;
     if (showPhoto != null) payload['show_photo'] = showPhoto;
+    if (showInsurance != null) payload['show_insurance'] = showInsurance;
 
     final queue = _syncQueue;
     if (_isOffline && queue != null) {

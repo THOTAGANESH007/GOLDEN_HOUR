@@ -86,6 +86,22 @@ class MedicationItem(BaseModel):
     frequency: str
 
 
+class InsuranceInfoSchema(BaseModel):
+    provider_name: str
+    policy_number: str
+    group_number: Optional[str] = None
+    valid_until: Optional[str] = None
+    holder_name: Optional[str] = None
+
+    @field_validator("provider_name", "policy_number")
+    @classmethod
+    def validate_required_text(cls, v: str) -> str:
+        cleaned = v.strip()
+        if not cleaned:
+            raise ValueError("Field cannot be empty")
+        return cleaned
+
+
 # ── Profile Schemas ────────────────────────────────────────────────────────────
 
 class ProfileUpdate(BaseModel):
@@ -103,6 +119,7 @@ class ProfileUpdate(BaseModel):
     doctor_name: Optional[str] = None
     doctor_phone: Optional[str] = None
     photo_url: Optional[str] = None
+    insurance_info: Optional[InsuranceInfoSchema] = None
     wizard_completed: Optional[bool] = None
 
 
@@ -110,6 +127,7 @@ class PrivacyUpdate(BaseModel):
     show_name: Optional[bool] = None
     show_dob: Optional[bool] = None
     show_photo: Optional[bool] = None
+    show_insurance: Optional[bool] = None
 
 
 class QRStatusUpdate(BaseModel):
@@ -135,12 +153,19 @@ class ProfileResponse(BaseModel):
     is_organ_donor: bool
     doctor_name: Optional[str] = None
     doctor_phone: Optional[str] = None
+    insurance_info: Optional[dict] = None
     show_name: bool
     show_dob: bool
     show_photo: bool
+    show_insurance: bool = True
     wizard_completed: bool
     created_at: datetime
     updated_at: datetime
+
+    @field_validator("show_insurance", mode="before")
+    @classmethod
+    def _coerce_show_insurance(cls, v: object) -> bool:
+        return True if v is None else bool(v)
 
     model_config = {"from_attributes": True}
 
@@ -167,6 +192,7 @@ class PublicProfileResponse(BaseModel):
     is_organ_donor: bool
     doctor_name: Optional[str] = None
     doctor_phone: Optional[str] = None
+    insurance_info: Optional[dict] = None
     contacts: list[dict]    # [{ name, relation, phone, whatsapp_enabled }]
     qr_uid: str
     scan_event_id: str      # for false-alarm reporting

@@ -17,6 +17,7 @@ class _PrivacySettingsScreenState extends ConsumerState<PrivacySettingsScreen> {
   bool _showName = true;
   bool _showDob = true;
   bool _showPhoto = false;
+  bool _showInsurance = true;
   bool _initialized = false;
 
   @override
@@ -29,6 +30,7 @@ class _PrivacySettingsScreenState extends ConsumerState<PrivacySettingsScreen> {
       _showName = profile.showName;
       _showDob = profile.showDob;
       _showPhoto = profile.showPhoto;
+      _showInsurance = profile.showInsurance;
       _initialized = true;
     }
 
@@ -152,6 +154,25 @@ class _PrivacySettingsScreenState extends ConsumerState<PrivacySettingsScreen> {
                         setState(() => _showPhoto = val);
                         ref.read(profileNotifierProvider.notifier).updatePrivacy(
                               showPhoto: val,
+                            );
+                      },
+                    ),
+                    const Divider(height: 1),
+                    SwitchListTile(
+                      key: const Key('show_insurance_switch'),
+                      secondary: const Icon(Icons.health_and_safety_outlined,
+                          color: AppColors.success),
+                      title: const Text('Show Insurance Information',
+                          style: TextStyle(fontWeight: FontWeight.w600)),
+                      subtitle: const Text(
+                        'Shares your insurance provider and policy number on emergency QR scans.',
+                        style: TextStyle(fontSize: 12),
+                      ),
+                      value: _showInsurance,
+                      onChanged: (val) {
+                        setState(() => _showInsurance = val);
+                        ref.read(profileNotifierProvider.notifier).updatePrivacy(
+                              showInsurance: val,
                             );
                       },
                     ),

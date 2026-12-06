@@ -223,6 +223,11 @@ async def get_safe_public_data(
         "is_organ_donor": profile.is_organ_donor,
         "doctor_name": profile.doctor_name,
         "doctor_phone": profile.doctor_phone,
+        "insurance_info": (
+            profile.insurance_info
+            if getattr(profile, "show_insurance", True)
+            else None
+        ),
         "contacts": [
             {
                 "name": c.name,
