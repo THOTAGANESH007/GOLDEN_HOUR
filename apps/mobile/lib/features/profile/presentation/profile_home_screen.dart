@@ -11,6 +11,7 @@ import '../../sos/presentation/sos_button_widget.dart';
 import '../data/profile_models.dart';
 import '../domain/profile_provider.dart';
 import 'widgets/quick_dial_button.dart';
+import '../../notifications/presentation/notification_bell_button.dart';
 import '../../notifications/services/fcm_service.dart';
 
 class ProfileHomeScreen extends ConsumerWidget {
@@ -99,6 +100,7 @@ class ProfileHomeScreen extends ConsumerWidget {
             padding: EdgeInsets.only(right: 2),
             child: Center(child: SyncStatusBadge()),
           ),
+          const NotificationBellButton(),
           IconButton(
             icon: const Icon(Icons.shield_outlined),
             tooltip: 'Privacy Settings',

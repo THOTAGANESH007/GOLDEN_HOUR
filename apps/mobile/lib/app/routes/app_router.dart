@@ -8,6 +8,7 @@ import '../../features/auth/presentation/splash_screen.dart';
 import '../../features/documents/presentation/documents_screen.dart';
 import '../../features/location/presentation/live_map_screen.dart';
 import '../../features/notifications/presentation/notifications_screen.dart';
+import '../../features/notifications/presentation/notification_centre_screen.dart';
 import '../../features/offline_guides/presentation/guide_detail_screen.dart';
 import '../../features/offline_guides/presentation/guides_screen.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
@@ -162,6 +163,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         pageBuilder: (context, state) => _buildSmoothTransition(
           state: state,
           child: const NotificationsScreen(),
+        ),
+      ),
+      GoRoute(
+        path: '/notifications/inbox',
+        pageBuilder: (context, state) => _buildSmoothTransition(
+          state: state,
+          child: const NotificationCentreScreen(),
         ),
       ),
       GoRoute(

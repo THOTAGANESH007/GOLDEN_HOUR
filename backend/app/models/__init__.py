@@ -16,6 +16,7 @@ from app.models.forum_post import ForumPost
 from app.models.sos_event import SosEvent
 from app.models.medication_reminder import MedicationReminder, MedicationReminderLog
 from app.models.family_link import FamilyLink
+from app.models.in_app_notification import InAppNotification
 
 __all__ = [
     "Tenant",
@@ -33,4 +34,5 @@ __all__ = [
     "MedicationReminder",
     "MedicationReminderLog",
     "FamilyLink",
+    "InAppNotification",
 ]

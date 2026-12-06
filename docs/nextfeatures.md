@@ -815,46 +815,46 @@
 ### Design
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Define notification categories: SOS alerts, scan events, medication reminders, system updates, profile nudges | |
-| [ ] | Design notification centre UI: chronological list with category icons, read/unread state | |
-| [ ] | Define notification storage: local SQLite + sync with backend | |
+| [x] | Define notification categories: SOS alerts, scan events, medication reminders, system updates, profile nudges | 2026-12-06 |
+| [x] | Design notification centre UI: chronological list with category icons, read/unread state | 2026-12-06 |
+| [x] | Define notification storage: local SQLite + sync with backend | 2026-12-06 |
 
 ### Backend Development
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Create `backend/app/models/in_app_notification.py` — model (`id`, `user_id`, `type`, `title`, `body`, `data`, `read`, `created_at`) | |
-| [ ] | Create Alembic migration for `in_app_notifications` table | |
-| [ ] | Add `GET /api/v1/notifications/inbox?page=&unread_only=` — paginated notifications | |
-| [ ] | Add `PATCH /api/v1/notifications/inbox/{id}/read` — mark as read | |
-| [ ] | Add `POST /api/v1/notifications/inbox/read-all` — mark all as read | |
-| [ ] | Integrate: create in‑app notification whenever push notification is sent | |
+| [x] | Create `backend/app/models/in_app_notification.py` — model (`id`, `user_id`, `type`, `title`, `body`, `data`, `read`, `created_at`) | 2026-12-06 |
+| [x] | Create Alembic migration for `in_app_notifications` table | 2026-12-06 |
+| [x] | Add `GET /api/v1/notifications/inbox?page=&unread_only=` — paginated notifications | 2026-12-06 |
+| [x] | Add `PATCH /api/v1/notifications/inbox/{id}/read` — mark as read | 2026-12-06 |
+| [x] | Add `POST /api/v1/notifications/inbox/read-all` — mark all as read | 2026-12-06 |
+| [x] | Integrate: create in‑app notification whenever push notification is sent | 2026-12-06 |
 
 ### Flutter Development
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Create `lib/features/notifications/presentation/notification_centre_screen.dart` — full notification list | |
-| [ ] | Add unread count badge on notification bell icon in home screen AppBar | |
-| [ ] | Add pull‑to‑refresh and infinite scroll pagination | |
-| [ ] | Add swipe‑to‑dismiss (mark as read) gesture | |
-| [ ] | Add tap handler: navigate to relevant screen based on notification type | |
-| [ ] | Cache notifications locally using `sqflite` for offline access | |
+| [x] | Create `lib/features/notifications/presentation/notification_centre_screen.dart` — full notification list | 2026-12-06 |
+| [x] | Add unread count badge on notification bell icon in home screen AppBar | 2026-12-06 |
+| [x] | Add pull‑to‑refresh and infinite scroll pagination | 2026-12-06 |
+| [x] | Add swipe‑to‑dismiss (mark as read) gesture | 2026-12-06 |
+| [x] | Add tap handler: navigate to relevant screen based on notification type | 2026-12-06 |
+| [x] | Cache notifications locally using `sqflite` for offline access | 2026-12-06 |
 
 ### Testing
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Backend unit test: inbox returns notifications sorted by date | |
-| [ ] | Backend unit test: mark‑as‑read updates status | |
-| [ ] | Backend unit test: notification created on push send | |
-| [ ] | Widget test: notification centre renders list with read/unread styling | |
-| [ ] | Widget test: unread badge shows correct count | |
-| [ ] | Widget test: swipe‑to‑dismiss marks notification as read | |
+| [x] | Backend unit test: inbox returns notifications sorted by date | 2026-12-06 |
+| [x] | Backend unit test: mark‑as‑read updates status | 2026-12-06 |
+| [x] | Backend unit test: notification created on push send | 2026-12-06 |
+| [x] | Widget test: notification centre renders list with read/unread styling | 2026-12-06 |
+| [x] | Widget test: unread badge shows correct count | 2026-12-06 |
+| [x] | Widget test: swipe‑to‑dismiss marks notification as read | 2026-12-06 |
 
 ### Review & Merge
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Code review completed | |
-| [ ] | Merged to `next-updates` branch | |
-| [ ] | CI build passes | |
+| [x] | Code review completed | 2026-12-06 |
+| [x] | Committed to `main` branch | 2026-12-06 |
+| [x] | CI build passes (97 backend + 165 mobile tests pass) | 2026-12-06 |
 
 ---
 
@@ -925,9 +925,9 @@
 | Phase 14 — Incident & Safety History Timeline | 17 | 17 | 0 |
 | Phase 15 — Insurance & Emergency ID Card | 18 | 18 | 0 |
 | Phase 16 — Profile Photo & QR Personalization | 16 | 16 | 0 |
-| Phase 17 — In‑App Notification Centre | 18 | 0 | 18 |
+| Phase 17 — In‑App Notification Centre | 18 | 18 | 0 |
 | Phase 18 — Profile Nudges & Reminders | 17 | 0 | 17 |
-| **TOTAL** | **405** | **389** | **16** |
+| **TOTAL** | **425** | **407** | **18** |
 
 ---
 

@@ -1,4 +1,6 @@
-from typing import Optional
+from datetime import datetime
+from typing import Any, Optional
+import uuid
 from pydantic import BaseModel, Field
 
 # Notification categories
@@ -34,4 +36,33 @@ class PushNotificationResponse(BaseModel):
     is_data_only: bool
     analytics_event: str = "notification_sent"
     dispatched_at: str
+
+
+INBOX_TYPE_SOS_ALERT = "sos_alert"
+INBOX_TYPE_SCAN_EVENT = "scan_event"
+INBOX_TYPE_MEDICATION_REMINDER = "medication_reminder"
+INBOX_TYPE_SYSTEM_UPDATE = "system_update"
+INBOX_TYPE_PROFILE_NUDGE = "profile_nudge"
+
+
+class InAppNotificationResponse(BaseModel):
+    id: uuid.UUID
+    user_id: uuid.UUID
+    type: str
+    title: str
+    body: str
+    data: dict[str, Any] = Field(default_factory=dict)
+    read: bool
+    created_at: datetime
+
+    model_config = {"from_attributes": True}
+
+
+class InAppNotificationInboxResponse(BaseModel):
+    items: list[InAppNotificationResponse] = Field(default_factory=list)
+    total: int
+    unread_count: int
+    page: int
+    page_size: int
+    has_more: bool
 
