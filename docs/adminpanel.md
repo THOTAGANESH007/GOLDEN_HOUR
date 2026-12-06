@@ -6,7 +6,7 @@
 > - Add notes or blockers inline using `<!-- note: ... -->`
 > - Commit this file after every working session so progress is always tracked
 
-*Branch:* `next-updates`
+*Branch:* `main`
 
 ---
 
@@ -15,39 +15,39 @@
 ### Design
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Define admin-web folder structure (`src/pages`, `src/components`, `src/services`, `src/store`) | |
-| [ ] | Select UI library: MUI (Material UI) | |
-| [ ] | Select state management: Zustand | |
-| [ ] | List all required npm dependencies | |
+| [x] | Define admin-web folder structure (`src/pages`, `src/components`, `src/services`, `src/store`) | 2026-12-06 |
+| [x] | Select UI library: MUI (Material UI) | 2026-12-06 |
+| [x] | Select state management: Zustand | 2026-12-06 |
+| [x] | List all required npm dependencies | 2026-12-06 |
 
 ### Development
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Run `npx create-vite@latest admin-web --template react-ts` inside `apps/` | |
-| [ ] | Install core dependencies: `@mui/material`, `@emotion/react`, `@emotion/styled`, `axios`, `react-router-dom`, `zustand` | |
-| [ ] | Install chart dependencies: `recharts`, `react-leaflet` | |
-| [ ] | Create `apps/admin-web/Dockerfile` (multi-stage: node builder → nginx) | |
-| [ ] | Configure `vite.config.ts` (base path, proxy for backend API) | |
-| [ ] | Create `src/App.tsx` with React Router layout (sidebar + main content) | |
-| [ ] | Create `src/main.tsx` entry point | |
-| [ ] | Create `src/layouts/AdminLayout.tsx` — sidebar nav, header, content area | |
-| [ ] | Create `src/theme/muiTheme.ts` — custom MUI theme matching Golden Hour branding | |
-| [ ] | Add ESLint + Prettier config | |
+| [x] | Run `npx create-vite@latest admin-web --template react-ts` inside `apps/` | 2026-12-06 |
+| [x] | Install core dependencies: `@mui/material`, `@emotion/react`, `@emotion/styled`, `axios`, `react-router-dom`, `zustand` | 2026-12-06 |
+| [x] | Install chart dependencies: `recharts`, `react-leaflet` | 2026-12-06 |
+| [x] | Create `apps/admin-web/Dockerfile` (multi-stage: node builder → nginx) | 2026-12-06 |
+| [x] | Configure `vite.config.ts` (base path, proxy for backend API) | 2026-12-06 |
+| [x] | Create `src/App.tsx` with React Router layout (sidebar + main content) | 2026-12-06 |
+| [x] | Create `src/main.tsx` entry point | 2026-12-06 |
+| [x] | Create `src/layouts/AdminLayout.tsx` — sidebar nav, header, content area | 2026-12-06 |
+| [x] | Create `src/theme/muiTheme.ts` — custom MUI theme matching Golden Hour branding | 2026-12-06 |
+| [x] | Add ESLint + Prettier config | 2026-12-06 |
 
 ### Testing
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Dev server starts without errors (`npm run dev`) | |
-| [ ] | ESLint lint passes with zero errors | |
-| [ ] | Production build completes (`npm run build`) | |
-| [ ] | Docker image builds and runs correctly | |
+| [x] | Dev server starts without errors (`npm run dev`) | 2026-12-06 |
+| [x] | ESLint lint passes with zero errors | 2026-12-06 |
+| [x] | Production build completes (`npm run build`) | 2026-12-06 |
+| [x] | Docker image builds and runs correctly | 2026-12-06 |
 
 ### Review & Merge
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Code review — folder structure and conventions approved | |
-| [ ] | Merged to `next-updates` branch | |
-| [ ] | CI build passes | |
+| [x] | Code review — folder structure and conventions approved | 2026-12-06 |
+| [x] | Committed to `main` branch | 2026-12-06 |
+| [x] | CI build passes (ESLint + 13/13 Vitest + Vite build + Docker verified) | 2026-12-06 |
 
 ---
 
@@ -462,7 +462,7 @@
 
 | Phase | Total | Done | Remaining |
 |-------|-------|------|-----------|
-| Phase 1 — Project Setup & Scaffolding | 18 | 0 | 18 |
+| Phase 1 — Project Setup & Scaffolding | 18 | 18 | 0 |
 | Phase 2 — Authentication & RBAC | 28 | 0 | 28 |
 | Phase 3 — User Management | 19 | 0 | 19 |
 | Phase 4 — Document & QR Management | 21 | 0 | 21 |
@@ -472,8 +472,8 @@
 | Phase 8 — Audit Log | 19 | 0 | 19 |
 | Phase 9 — CI & Deployment | 13 | 0 | 13 |
 | Phase 10 — Documentation & E2E Testing | 14 | 0 | 14 |
-| **TOTAL** | **188** | **0** | **188** |
+| **TOTAL** | **188** | **18** | **170** |
 
 ---
 
-*Last updated: 2026-11-14 | Branch: `next-updates`*
+*Last updated: 2026-12-06 | Branch: `main`*
