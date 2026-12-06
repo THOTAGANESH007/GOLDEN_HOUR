@@ -83,8 +83,11 @@ class Profile(Base):
     show_photo: Mapped[bool] = mapped_column(Boolean, default=True)
     show_insurance: Mapped[bool] = mapped_column(Boolean, default=True)
 
-    # ── Profile completion ─────────────────────────────────────────────────
+    # ── Profile completion & nudges ────────────────────────────────────────
     wizard_completed: Mapped[bool] = mapped_column(Boolean, default=False)
+    last_nudge_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
 
     # ── Timestamps ────────────────────────────────────────────────────────
     created_at: Mapped[datetime] = mapped_column(

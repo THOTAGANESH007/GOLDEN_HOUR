@@ -160,6 +160,7 @@ class ProfileResponse(BaseModel):
     show_photo: bool
     show_insurance: bool = True
     wizard_completed: bool
+    last_nudge_at: Optional[datetime] = None
     created_at: datetime
     updated_at: datetime
 

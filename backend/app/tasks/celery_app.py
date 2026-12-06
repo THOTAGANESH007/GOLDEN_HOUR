@@ -14,7 +14,11 @@ celery_app = Celery(
     "golden_hour",
     broker=redis_url,
     backend=redis_url,
-    include=["app.tasks.notification_tasks", "app.tasks.report_tasks"],
+    include=[
+        "app.tasks.notification_tasks",
+        "app.tasks.report_tasks",
+        "app.tasks.nudge_tasks",
+    ],
 )
 
 celery_config = dict(
@@ -32,7 +36,11 @@ celery_config = dict(
         "nightly-admin-report": {
             "task": "app.tasks.report_tasks.send_nightly_admin_report",
             "schedule": crontab(hour=1, minute=0),
-        }
+        },
+        "daily-profile-nudges": {
+            "task": "app.tasks.nudge_tasks.send_daily_profile_nudges",
+            "schedule": crontab(hour=9, minute=0),
+        },
     },
 )
 

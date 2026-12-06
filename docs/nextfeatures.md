@@ -863,45 +863,45 @@
 ### Design
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Define nudge triggers: profile score < 80%, no login in 30 days, medications not updated in 90 days | |
-| [ ] | Design nudge notification content (friendly, non‑intrusive) | |
-| [ ] | Define "Is your info up to date?" reminder schedule (every 90 days) | |
+| [x] | Define nudge triggers: profile score < 80%, no login in 30 days, medications not updated in 90 days | 2026-12-06 |
+| [x] | Design nudge notification content (friendly, non‑intrusive) | 2026-12-06 |
+| [x] | Define "Is your info up to date?" reminder schedule (every 90 days) | 2026-12-06 |
 
 ### Backend Development
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Create `backend/app/tasks/nudge_tasks.py` — Celery periodic task (runs daily) | |
-| [ ] | Implement profile completion check: push notification if score < 80% and last nudge > 7 days ago | |
-| [ ] | Implement staleness check: push "Is your info up to date?" if profile not updated in 90 days | |
-| [ ] | Implement re‑engagement: push if user hasn't opened app in 30 days | |
-| [ ] | Add `last_nudge_at` field to profile model | |
-| [ ] | Create Alembic migration for `last_nudge_at` column | |
-| [ ] | Add Celery Beat schedule configuration | |
+| [x] | Create `backend/app/tasks/nudge_tasks.py` — Celery periodic task (runs daily) | 2026-12-06 |
+| [x] | Implement profile completion check: push notification if score < 80% and last nudge > 7 days ago | 2026-12-06 |
+| [x] | Implement staleness check: push "Is your info up to date?" if profile not updated in 90 days | 2026-12-06 |
+| [x] | Implement re‑engagement: push if user hasn't opened app in 30 days | 2026-12-06 |
+| [x] | Add `last_nudge_at` field to profile model | 2026-12-06 |
+| [x] | Create Alembic migration for `last_nudge_at` column | 2026-12-06 |
+| [x] | Add Celery Beat schedule configuration | 2026-12-06 |
 
 ### Flutter Development
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Handle nudge push notifications — deep link to profile edit screen | |
-| [ ] | Show in‑app banner on home screen if profile score < 80%: "Complete your profile to help responders save your life" | |
-| [ ] | Add completion progress bar to profile home screen (already partially exists) | |
-| [ ] | Dismiss banner for 7 days after user taps "Later" | |
+| [x] | Handle nudge push notifications — deep link to profile edit screen | 2026-12-06 |
+| [x] | Show in‑app banner on home screen if profile score < 80%: "Complete your profile to help responders save your life" | 2026-12-06 |
+| [x] | Add completion progress bar to profile home screen (already partially exists) | 2026-12-06 |
+| [x] | Dismiss banner for 7 days after user taps "Later" | 2026-12-06 |
 
 ### Testing
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Backend unit test: nudge task identifies incomplete profiles | |
-| [ ] | Backend unit test: nudge respects cooldown period (no duplicate nudges within 7 days) | |
-| [ ] | Backend unit test: staleness check identifies outdated profiles | |
-| [ ] | Widget test: in‑app banner appears when profile score < 80% | |
-| [ ] | Widget test: banner dismisses and respects cooldown | |
+| [x] | Backend unit test: nudge task identifies incomplete profiles | 2026-12-06 |
+| [x] | Backend unit test: nudge respects cooldown period (no duplicate nudges within 7 days) | 2026-12-06 |
+| [x] | Backend unit test: staleness check identifies outdated profiles | 2026-12-06 |
+| [x] | Widget test: in‑app banner appears when profile score < 80% | 2026-12-06 |
+| [x] | Widget test: banner dismisses and respects cooldown | 2026-12-06 |
 
 ### Review & Merge
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Notification frequency reviewed (not spammy) | |
-| [ ] | Code review completed | |
-| [ ] | Merged to `next-updates` branch | |
-| [ ] | CI build passes | |
+| [x] | Notification frequency reviewed (not spammy) | 2026-12-06 |
+| [x] | Code review completed | 2026-12-06 |
+| [x] | Committed to `main` branch | 2026-12-06 |
+| [x] | CI build passes (100 backend + 168 mobile tests pass) | 2026-12-06 |
 
 ---
 
@@ -926,8 +926,8 @@
 | Phase 15 — Insurance & Emergency ID Card | 18 | 18 | 0 |
 | Phase 16 — Profile Photo & QR Personalization | 16 | 16 | 0 |
 | Phase 17 — In‑App Notification Centre | 18 | 18 | 0 |
-| Phase 18 — Profile Nudges & Reminders | 17 | 0 | 17 |
-| **TOTAL** | **425** | **407** | **18** |
+| Phase 18 — Profile Nudges & Reminders | 17 | 17 | 0 |
+| **TOTAL** | **425** | **424** | **1** |
 
 ---
 

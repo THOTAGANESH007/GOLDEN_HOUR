@@ -9,6 +9,7 @@ import '../../../core/widgets/sync_status_badge.dart';
 import '../../auth/domain/auth_provider.dart';
 import '../../sos/presentation/sos_button_widget.dart';
 import '../data/profile_models.dart';
+import '../domain/nudge_banner_provider.dart';
 import '../domain/profile_provider.dart';
 import 'widgets/quick_dial_button.dart';
 import '../../notifications/presentation/notification_bell_button.dart';
@@ -27,6 +28,9 @@ class ProfileHomeScreen extends ConsumerWidget {
         ref.watch(profileNotifierProvider.select((s) => s.contacts));
     final isLoading =
         ref.watch(profileNotifierProvider.select((s) => s.isLoading));
+    final nudgeDismissed = ref.watch(
+      nudgeBannerProvider.select((s) => s.isDismissedWithinCooldown),
+    );
     final currentThemeMode = ref.watch(themeModeProvider);
 
     // Initialize FCM and synchronize token with backend on home entry
@@ -65,7 +69,15 @@ class ProfileHomeScreen extends ConsumerWidget {
           );
         },
         onNotificationClick: (message) {
-          context.push('/scan-history');
+          final data = message.data;
+          final route = data['route']?.toString();
+          if (route != null && route.isNotEmpty) {
+            context.push(route);
+          } else if (data['type'] == 'profile_nudge') {
+            context.push('/profile/edit');
+          } else {
+            context.push('/scan-history');
+          }
         },
       );
       await fcm.syncTokenWithBackend();
@@ -209,7 +221,64 @@ class ProfileHomeScreen extends ConsumerWidget {
                       ),
                       const SizedBox(height: 16),
 
-                      // Completion Score Card
+                      // Completion Score Card & Incomplete Profile Nudge Banner (< 80%)
+                      if (completion != null &&
+                          completion.score < 80 &&
+                          !nudgeDismissed) ...[
+                        Container(
+                          key: const Key('profile_nudge_banner'),
+                          margin: const EdgeInsets.only(bottom: 14),
+                          padding: const EdgeInsets.all(14),
+                          decoration: BoxDecoration(
+                            color: AppColors.warningLight,
+                            borderRadius: BorderRadius.circular(14),
+                            border: Border.all(
+                              color: AppColors.warning.withValues(alpha: 0.4),
+                            ),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Row(
+                                children: [
+                                  Icon(Icons.tips_and_updates_rounded,
+                                      color: AppColors.warning, size: 22),
+                                  SizedBox(width: 8),
+                                  Expanded(
+                                    child: Text(
+                                      'Complete your profile to help responders save your life',
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 13,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 10),
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.end,
+                                children: [
+                                  TextButton(
+                                    key: const Key('nudge_later_button'),
+                                    onPressed: () => ref
+                                        .read(nudgeBannerProvider.notifier)
+                                        .dismissForSevenDays(),
+                                    child: const Text('Later'),
+                                  ),
+                                  const SizedBox(width: 8),
+                                  FilledButton(
+                                    key: const Key('nudge_complete_now_button'),
+                                    onPressed: () =>
+                                        context.push('/profile/edit'),
+                                    child: const Text('Complete Now'),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
                       if (completion != null) ...[
                         _buildCompletionCard(context, completion),
                         const SizedBox(height: 16),
