@@ -577,6 +577,10 @@ class ProfileHomeScreen extends ConsumerWidget {
                           profile!.photoUrl!.isNotEmpty)
                       ? NetworkImage(profile.photoUrl!)
                       : null,
+                  onBackgroundImageError: (profile?.photoUrl != null &&
+                          profile!.photoUrl!.isNotEmpty)
+                      ? (_, __) {}
+                      : null,
                   child: (profile?.photoUrl != null &&
                           profile!.photoUrl!.isNotEmpty)
                       ? null

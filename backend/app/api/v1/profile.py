@@ -133,20 +133,38 @@ async def update_privacy(
     return profile
 
 
-# ── POST /profile/me/photo ─────────────────────────────────────────────────────
+# ── POST & DELETE /profile/photo (+ /me/photo aliases) ────────────────────────
 
-ALLOWED_PHOTO_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp"}
-ALLOWED_PHOTO_MIMES = {"image/jpeg", "image/jpg", "image/png", "image/webp"}
-MAX_PHOTO_SIZE = 5 * 1024 * 1024  # 5 MB
+ALLOWED_PHOTO_EXTENSIONS = {".png", ".jpg", ".jpeg"}
+ALLOWED_PHOTO_MIMES = {"image/jpeg", "image/jpg", "image/png"}
+MAX_PHOTO_SIZE = 2 * 1024 * 1024  # 2 MB
+THUMBNAIL_SIZE = (128, 128)
 
 
-@router.post("/me/photo", response_model=ProfileResponse)
-async def upload_profile_photo(
-    file: UploadFile = File(...),
-    current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_db),
-):
+def _generate_thumbnail_bytes(contents: bytes, ext: str) -> bytes | None:
+    """Create a 128x128 thumbnail for list views using Pillow."""
+    try:
+        import io
+        from PIL import Image
+
+        with Image.open(io.BytesIO(contents)) as img:
+            img = img.convert("RGB") if ext in {".jpg", ".jpeg"} else img.convert("RGBA")
+            img.thumbnail(THUMBNAIL_SIZE)
+            buf = io.BytesIO()
+            fmt = "JPEG" if ext in {".jpg", ".jpeg"} else "PNG"
+            img.save(buf, format=fmt)
+            return buf.getvalue()
+    except Exception:
+        return None
+
+
+async def _handle_upload_photo(
+    file: UploadFile,
+    current_user: User,
+    db: AsyncSession,
+) -> Profile:
     import os
+
     ext = os.path.splitext(file.filename or "")[1].lower()
     if ext not in ALLOWED_PHOTO_EXTENSIONS:
         raise HTTPException(
@@ -163,23 +181,94 @@ async def upload_profile_photo(
 
     contents = await file.read()
     if len(contents) > MAX_PHOTO_SIZE:
-        raise HTTPException(status_code=400, detail="Image exceeds maximum 5 MB limit")
+        raise HTTPException(status_code=400, detail="Image exceeds maximum 2 MB limit")
 
     profile = await _get_profile(db, current_user)
     storage = StorageService()
+    filename = file.filename or "avatar.png"
     storage_path, public_url = await storage.save_file(
         user_id=current_user.id,
-        filename=file.filename or "avatar.jpg",
+        filename=filename,
         contents=contents,
         mime_type=content_type,
     )
+
+    thumb_url: str | None = None
+    thumb_bytes = _generate_thumbnail_bytes(contents, ext)
+    if thumb_bytes:
+        _, thumb_url = await storage.save_file(
+            user_id=current_user.id,
+            filename=f"thumb_{filename}",
+            contents=thumb_bytes,
+            mime_type=content_type,
+        )
 
     profile.photo_url = public_url
     db.add(profile)
     await db.commit()
     await db.refresh(profile)
     _attach_computed_age(profile)
+    setattr(profile, "thumbnail_url", thumb_url)
     return profile
+
+
+async def _handle_delete_photo(
+    current_user: User,
+    db: AsyncSession,
+) -> Profile:
+    profile = await _get_profile(db, current_user)
+    existing_url = profile.photo_url
+    if existing_url and "/raw/" in existing_url:
+        storage_path = existing_url.split("/raw/", 1)[1]
+        storage = StorageService()
+        await storage.delete_file(storage_path)
+        parts = storage_path.rsplit("/", 1)
+        if len(parts) == 2 and "_" in parts[1]:
+            orig_name = parts[1].split("_", 1)[1]
+            # Attempt best-effort thumbnail cleanup if exact match unknown
+            await storage.delete_file(f"{parts[0]}/thumb_{orig_name}")
+
+    profile.photo_url = None
+    db.add(profile)
+    await db.commit()
+    await db.refresh(profile)
+    _attach_computed_age(profile)
+    setattr(profile, "thumbnail_url", None)
+    return profile
+
+
+@router.post("/photo", response_model=ProfileResponse)
+async def upload_profile_photo_v2(
+    file: UploadFile = File(...),
+    current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
+    return await _handle_upload_photo(file, current_user, db)
+
+
+@router.post("/me/photo", response_model=ProfileResponse)
+async def upload_profile_photo(
+    file: UploadFile = File(...),
+    current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
+    return await _handle_upload_photo(file, current_user, db)
+
+
+@router.delete("/photo", response_model=ProfileResponse)
+async def delete_profile_photo_v2(
+    current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
+    return await _handle_delete_photo(current_user, db)
+
+
+@router.delete("/me/photo", response_model=ProfileResponse)
+async def delete_profile_photo(
+    current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
+    return await _handle_delete_photo(current_user, db)
 
 
 # ── PATCH /profile/me/status ───────────────────────────────────────────────────

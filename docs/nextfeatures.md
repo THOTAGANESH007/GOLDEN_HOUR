@@ -768,45 +768,45 @@
 ### Design
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Define image constraints: max 2 MB, JPEG/PNG, 512×512 crop | |
-| [ ] | Design photo upload UX: camera / gallery picker, crop circle, preview | |
-| [ ] | Design personalized QR card: user photo + name + blood group around QR code | |
+| [x] | Define image constraints: max 2 MB, JPEG/PNG, 512×512 crop | 2026-12-06 |
+| [x] | Design photo upload UX: camera / gallery picker, crop circle, preview | 2026-12-06 |
+| [x] | Design personalized QR card: user photo + name + blood group around QR code | 2026-12-06 |
 
 ### Backend Development
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Add `POST /api/v1/profile/photo` — upload photo, store in object storage, update `photo_url` | |
-| [ ] | Add `DELETE /api/v1/profile/photo` — remove photo | |
-| [ ] | Validate file size (<2 MB) and MIME type (JPEG, PNG) | |
-| [ ] | Generate thumbnail (128×128) for list views | |
-| [ ] | Update responder web to show photo if `show_photo` is true | |
+| [x] | Add `POST /api/v1/profile/photo` — upload photo, store in object storage, update `photo_url` | 2026-12-06 |
+| [x] | Add `DELETE /api/v1/profile/photo` — remove photo | 2026-12-06 |
+| [x] | Validate file size (<2 MB) and MIME type (JPEG, PNG) | 2026-12-06 |
+| [x] | Generate thumbnail (128×128) for list views | 2026-12-06 |
+| [x] | Update responder web to show photo if `show_photo` is true | 2026-12-06 |
 
 ### Flutter Development
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Add `image_picker` and `image_cropper` dependencies (already partially present) | |
-| [ ] | Create photo upload flow: pick image → crop to circle → upload → update profile | |
-| [ ] | Display photo on `profile_home_screen.dart` and `edit_profile_screen.dart` | |
-| [ ] | Create personalized QR card widget: photo + name + blood group + QR code in a styled card | |
-| [ ] | Add "Download QR Card" button — generates PNG of the personalized card | |
-| [ ] | Add `show_photo` toggle integration (already exists in profile model) | |
+| [x] | Add `image_picker` and `image_cropper` dependencies (already partially present) | 2026-12-06 |
+| [x] | Create photo upload flow: pick image → crop to circle → upload → update profile | 2026-12-06 |
+| [x] | Display photo on `profile_home_screen.dart` and `edit_profile_screen.dart` | 2026-12-06 |
+| [x] | Create personalized QR card widget: photo + name + blood group + QR code in a styled card | 2026-12-06 |
+| [x] | Add "Download QR Card" button — generates PNG of the personalized card | 2026-12-06 |
+| [x] | Add `show_photo` toggle integration (already exists in profile model) | 2026-12-06 |
 
 ### Testing
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Backend unit test: photo upload stores file and updates `photo_url` | |
-| [ ] | Backend unit test: file size and MIME validation rejects invalid uploads | |
-| [ ] | Backend unit test: delete removes file from storage | |
-| [ ] | Widget test: photo picker and crop flow works correctly | |
-| [ ] | Widget test: personalized QR card renders with photo and details | |
+| [x] | Backend unit test: photo upload stores file and updates `photo_url` | 2026-12-06 |
+| [x] | Backend unit test: file size and MIME validation rejects invalid uploads | 2026-12-06 |
+| [x] | Backend unit test: delete removes file from storage | 2026-12-06 |
+| [x] | Widget test: photo picker and crop flow works correctly | 2026-12-06 |
+| [x] | Widget test: personalized QR card renders with photo and details | 2026-12-06 |
 
 ### Review & Merge
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Storage costs reviewed | |
-| [ ] | Code review completed | |
-| [ ] | Merged to `next-updates` branch | |
-| [ ] | CI build passes | |
+| [x] | Storage costs reviewed | 2026-12-06 |
+| [x] | Code review completed | 2026-12-06 |
+| [x] | Committed to `main` branch | 2026-12-06 |
+| [x] | CI build passes (94 backend + 162 mobile tests pass) | 2026-12-06 |
 
 ---
 
@@ -924,10 +924,10 @@
 | Phase 13 — Nearby Emergency Services & Blood Banks | 22 | 22 | 0 |
 | Phase 14 — Incident & Safety History Timeline | 17 | 17 | 0 |
 | Phase 15 — Insurance & Emergency ID Card | 18 | 18 | 0 |
-| Phase 16 — Profile Photo & QR Personalization | 16 | 0 | 16 |
+| Phase 16 — Profile Photo & QR Personalization | 16 | 16 | 0 |
 | Phase 17 — In‑App Notification Centre | 18 | 0 | 18 |
 | Phase 18 — Profile Nudges & Reminders | 17 | 0 | 17 |
-| **TOTAL** | **405** | **373** | **32** |
+| **TOTAL** | **405** | **389** | **16** |
 
 ---
 

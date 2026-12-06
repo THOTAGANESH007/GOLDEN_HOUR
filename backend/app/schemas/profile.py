@@ -144,6 +144,7 @@ class ProfileResponse(BaseModel):
     age: Optional[int] = None
     gender: Optional[str] = None
     photo_url: Optional[str] = None
+    thumbnail_url: Optional[str] = None
     blood_group: Optional[str] = None
     allergies: Optional[list[str]] = None
     chronic_conditions: Optional[list[str]] = None

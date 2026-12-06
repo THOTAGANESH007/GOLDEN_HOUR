@@ -1,17 +1,68 @@
+import 'dart:io';
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:qr_flutter/qr_flutter.dart';
+import 'package:screenshot/screenshot.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../profile/domain/profile_provider.dart';
 import '../domain/qr_provider.dart';
 
-class QRDisplayScreen extends ConsumerWidget {
-  const QRDisplayScreen({super.key});
+class QRDisplayScreen extends ConsumerStatefulWidget {
+  final Future<void> Function(Uint8List pngBytes)? onDownloadedQrPng;
+
+  const QRDisplayScreen({super.key, this.onDownloadedQrPng});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<QRDisplayScreen> createState() => _QRDisplayScreenState();
+}
+
+class _QRDisplayScreenState extends ConsumerState<QRDisplayScreen> {
+  final ScreenshotController _qrCardController = ScreenshotController();
+  bool _downloadingCard = false;
+
+  Future<void> _downloadPersonalizedQrCard() async {
+    setState(() => _downloadingCard = true);
+    try {
+      final png = await _qrCardController.capture(
+        pixelRatio: 2.0,
+        delay: Duration.zero,
+      );
+      if (png == null) throw Exception('Unable to render QR card PNG');
+      if (widget.onDownloadedQrPng != null) {
+        await widget.onDownloadedQrPng!(png);
+      } else {
+        final dir = await getTemporaryDirectory();
+        final file = File(
+          '${dir.path}/golden_hour_qr_card_${DateTime.now().millisecondsSinceEpoch}.png',
+        );
+        await file.writeAsBytes(png);
+      }
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Personalized QR Card saved as PNG'),
+            backgroundColor: AppColors.success,
+          ),
+        );
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Failed to download QR card: $e')),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _downloadingCard = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final qrState = ref.watch(qrNotifierProvider);
     final profileState = ref.watch(profileNotifierProvider);
@@ -108,8 +159,10 @@ class QRDisplayScreen extends ConsumerWidget {
                         ),
                       ),
 
-                    // Main QR Code Container Card
-                    Card(
+                    // Main QR Code Container Card (captured for PNG download)
+                    Screenshot(
+                      controller: _qrCardController,
+                      child: Card(
                       elevation: 4,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(24),
@@ -123,7 +176,18 @@ class QRDisplayScreen extends ConsumerWidget {
                             horizontal: 24, vertical: 28),
                         child: Column(
                           children: [
-                            // Header badge
+                            // Personalized Avatar + Header badge
+                            if ((profile?.showPhoto ?? false) &&
+                                profile?.photoUrl != null &&
+                                profile!.photoUrl!.isNotEmpty) ...[
+                              CircleAvatar(
+                                radius: 28,
+                                backgroundColor: AppColors.primaryLight,
+                                backgroundImage: NetworkImage(profile.photoUrl!),
+                                onBackgroundImageError: (_, __) {},
+                              ),
+                              const SizedBox(height: 10),
+                            ],
                             Container(
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 12, vertical: 6),
@@ -254,6 +318,7 @@ class QRDisplayScreen extends ConsumerWidget {
                         ),
                       ),
                     ),
+                    ),
 
                     const SizedBox(height: 24),
 
@@ -303,6 +368,25 @@ class QRDisplayScreen extends ConsumerWidget {
                         ),
                       ),
                     ),
+
+                    if (qrState.qrUrl != null && qrState.qrUrl!.isNotEmpty) ...[
+                      const SizedBox(height: 12),
+                      SizedBox(
+                        width: double.infinity,
+                        child: FilledButton.icon(
+                          key: const Key('download_qr_card_button'),
+                          onPressed: _downloadingCard
+                              ? null
+                              : _downloadPersonalizedQrCard,
+                          icon: const Icon(Icons.download_rounded),
+                          label: Text(
+                            _downloadingCard
+                                ? 'Generating PNG...'
+                                : 'Download QR Card',
+                          ),
+                        ),
+                      ),
+                    ],
 
                     const SizedBox(height: 12),
 

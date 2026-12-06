@@ -11,7 +11,9 @@ import '../data/profile_models.dart';
 import '../domain/profile_provider.dart';
 
 class EditProfileScreen extends ConsumerStatefulWidget {
-  const EditProfileScreen({super.key});
+  final Future<String?> Function(ImageSource source)? photoPickerOverride;
+
+  const EditProfileScreen({super.key, this.photoPickerOverride});
 
   @override
   ConsumerState<EditProfileScreen> createState() => _EditProfileScreenState();
@@ -90,52 +92,58 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
 
   Future<void> _pickAndUploadPhoto(ImageSource source) async {
     try {
-      final picker = ImagePicker();
-      final pickedFile = await picker.pickImage(
-        source: source,
-        maxWidth: 1600,
-        maxHeight: 1600,
-        imageQuality: 90,
-      );
-      if (pickedFile == null) return;
+      String? croppedPath;
+      if (widget.photoPickerOverride != null) {
+        croppedPath = await widget.photoPickerOverride!(source);
+      } else {
+        final picker = ImagePicker();
+        final pickedFile = await picker.pickImage(
+          source: source,
+          maxWidth: 512,
+          maxHeight: 512,
+          imageQuality: 90,
+        );
+        if (pickedFile == null) return;
 
-      // Crop step
-      final croppedFile = await ImageCropper().cropImage(
-        sourcePath: pickedFile.path,
-        uiSettings: [
-          AndroidUiSettings(
-            toolbarTitle: 'Crop Profile Photo',
-            toolbarColor: AppColors.primary,
-            toolbarWidgetColor: Colors.white,
-            initAspectRatio: CropAspectRatioPreset.square,
-            lockAspectRatio: false,
-            aspectRatioPresets: [
-              CropAspectRatioPreset.square,
-              CropAspectRatioPreset.original,
-              CropAspectRatioPreset.ratio4x3,
-            ],
-          ),
-          IOSUiSettings(
-            title: 'Crop Profile Photo',
-            aspectRatioPresets: [
-              CropAspectRatioPreset.square,
-              CropAspectRatioPreset.original,
-              CropAspectRatioPreset.ratio4x3,
-            ],
-          ),
-        ],
-      );
+        // Crop to circle (512x512)
+        final croppedFile = await ImageCropper().cropImage(
+          sourcePath: pickedFile.path,
+          maxWidth: 512,
+          maxHeight: 512,
+          uiSettings: [
+            AndroidUiSettings(
+              toolbarTitle: 'Crop Profile Photo',
+              toolbarColor: AppColors.primary,
+              toolbarWidgetColor: Colors.white,
+              initAspectRatio: CropAspectRatioPreset.square,
+              lockAspectRatio: true,
+              cropStyle: CropStyle.circle,
+              aspectRatioPresets: [
+                CropAspectRatioPreset.square,
+              ],
+            ),
+            IOSUiSettings(
+              title: 'Crop Profile Photo',
+              cropStyle: CropStyle.circle,
+              aspectRatioPresets: [
+                CropAspectRatioPreset.square,
+              ],
+            ),
+          ],
+        );
+        croppedPath = croppedFile?.path;
+      }
 
-      if (croppedFile == null) return;
+      if (croppedPath == null || croppedPath.isEmpty) return;
 
       setState(() {
-        _localPhotoPath = croppedFile.path;
+        _localPhotoPath = croppedPath;
         _isUploadingPhoto = true;
       });
 
       final success = await ref
           .read(profileNotifierProvider.notifier)
-          .uploadPhoto(croppedFile.path);
+          .uploadPhoto(croppedPath);
 
       if (!mounted) return;
       setState(() {
@@ -207,6 +215,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                   },
                 ),
                 ListTile(
+                  key: const Key('pick_photo_gallery'),
                   leading: const CircleAvatar(
                     backgroundColor: AppColors.primaryLight,
                     child: Icon(Icons.photo_library_rounded, color: AppColors.primary),
@@ -218,6 +227,32 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                     _pickAndUploadPhoto(ImageSource.gallery);
                   },
                 ),
+                if (_photoUrl != null || _localPhotoPath != null)
+                  ListTile(
+                    key: const Key('remove_photo_tile'),
+                    leading: const CircleAvatar(
+                      backgroundColor: AppColors.errorLight,
+                      child: Icon(Icons.delete_outline_rounded, color: AppColors.error),
+                    ),
+                    title: const Text('Remove photo'),
+                    subtitle: const Text('Revert to default initials'),
+                    onTap: () async {
+                      Navigator.pop(ctx);
+                      setState(() => _isUploadingPhoto = true);
+                      final ok = await ref
+                          .read(profileNotifierProvider.notifier)
+                          .deletePhoto();
+                      if (mounted) {
+                        setState(() {
+                          _isUploadingPhoto = false;
+                          if (ok) {
+                            _photoUrl = null;
+                            _localPhotoPath = null;
+                          }
+                        });
+                      }
+                    },
+                  ),
               ],
             ),
           ),
