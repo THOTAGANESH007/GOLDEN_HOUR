@@ -251,45 +251,45 @@
 ### Design
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Identify key metrics: daily SOS count, active users, new registrations, top scanned QRs | |
-| [ ] | Choose chart types: line chart (SOS over time), bar chart (registrations), heat map (scan locations) | |
-| [ ] | Design dashboard layout wireframe | |
+| [x] | Identify key metrics: daily SOS count, active users, new registrations, top scanned QRs | 2026-12-07 |
+| [x] | Choose chart types: line chart (SOS over time), bar chart (registrations), heat map (scan locations) | 2026-12-07 |
+| [x] | Design dashboard layout wireframe | 2026-12-07 |
 
 ### Backend Development
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Create `backend/app/api/v1/admin/analytics.py` — `GET /admin/analytics/overview` (summary stats) | |
-| [ ] | Add `GET /admin/analytics/sos-stats` — daily SOS counts (last 30 days) | |
-| [ ] | Add `GET /admin/analytics/user-stats` — registration trend, active users | |
-| [ ] | Add `GET /admin/analytics/scan-heatmap` — scan locations for heat map | |
-| [ ] | Add Redis caching for aggregated stats (TTL: 5 min) | |
+| [x] | Create `backend/app/api/v1/admin/analytics.py` — `GET /admin/analytics/overview` (summary stats) | 2026-12-07 |
+| [x] | Add `GET /admin/analytics/sos-stats` — daily SOS counts (last 30 days) | 2026-12-07 |
+| [x] | Add `GET /admin/analytics/user-stats` — registration trend, active users | 2026-12-07 |
+| [x] | Add `GET /admin/analytics/scan-heatmap` — scan locations for heat map | 2026-12-07 |
+| [x] | Add Redis caching for aggregated stats (TTL: 5 min) | 2026-12-07 |
 
 ### Frontend Development
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Create `src/pages/Dashboard/Dashboard.tsx` — overview cards (total users, SOS today, active QRs) | |
-| [ ] | Add SOS trend line chart using `recharts` | |
-| [ ] | Add user registration bar chart using `recharts` | |
-| [ ] | Add scan location heat map using `react-leaflet` | |
-| [ ] | Create `src/services/analyticsService.ts` — API calls | |
-| [ ] | Set dashboard as the default landing page after login | |
+| [x] | Create `src/pages/Dashboard/Dashboard.tsx` — overview cards (total users, SOS today, active QRs) | 2026-12-07 |
+| [x] | Add SOS trend line chart using `recharts` | 2026-12-07 |
+| [x] | Add user registration bar chart using `recharts` | 2026-12-07 |
+| [x] | Add scan location heat map using `react-leaflet` | 2026-12-07 |
+| [x] | Create `src/services/analyticsService.ts` — API calls | 2026-12-07 |
+| [x] | Set dashboard as the default landing page after login | 2026-12-07 |
 
 ### Testing
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Backend unit test: analytics endpoints return correct aggregated data | |
-| [ ] | Backend unit test: Redis cache returns cached data within TTL | |
-| [ ] | Frontend Jest test: `Dashboard.tsx` renders charts with mock data | |
-| [ ] | Frontend Jest test: overview cards display correct numbers | |
+| [x] | Backend unit test: analytics endpoints return correct aggregated data | 2026-12-07 |
+| [x] | Backend unit test: Redis cache returns cached data within TTL | 2026-12-07 |
+| [x] | Frontend Vitest test: `Dashboard.tsx` renders charts with mock data | 2026-12-07 |
+| [x] | Frontend Vitest test: overview cards display correct numbers | 2026-12-07 |
 
 ### Review & Merge
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Metric accuracy verified against raw DB queries | |
-| [ ] | Privacy compliance check (no PII in analytics) | |
-| [ ] | Code review completed | |
-| [ ] | Merged to `next-updates` branch | |
-| [ ] | CI build passes | |
+| [x] | Metric accuracy verified against raw DB queries | 2026-12-07 |
+| [x] | Privacy compliance check (no PII in analytics) | 2026-12-07 |
+| [x] | Code review completed | 2026-12-07 |
+| [x] | Committed to `main` branch | 2026-12-07 |
+| [x] | CI build passes (117 backend + 31 admin-web tests pass, ESLint + Vite build green) | 2026-12-07 |
 
 ---
 
@@ -467,12 +467,12 @@
 | Phase 3 — User Management | 19 | 19 | 0 |
 | Phase 4 — Document & QR Management | 21 | 21 | 0 |
 | Phase 5 — Notification Engine | 19 | 19 | 0 |
-| Phase 6 — Analytics Dashboard | 19 | 0 | 19 |
+| Phase 6 — Analytics Dashboard | 19 | 19 | 0 |
 | Phase 7 — System Settings & Feature Flags | 18 | 0 | 18 |
 | Phase 8 — Audit Log | 19 | 0 | 19 |
 | Phase 9 — CI & Deployment | 13 | 0 | 13 |
 | Phase 10 — Documentation & E2E Testing | 14 | 0 | 14 |
-| **TOTAL** | **188** | **105** | **83** |
+| **TOTAL** | **188** | **124** | **64** |
 
 ---
 

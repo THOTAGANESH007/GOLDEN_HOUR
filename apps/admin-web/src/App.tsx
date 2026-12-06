@@ -4,7 +4,7 @@ import { MemoryRouter, Navigate, Route, Routes, useInRouterContext } from 'react
 import ProtectedRoute from './components/ProtectedRoute';
 import RequireRole from './components/RequireRole';
 import AdminLayout from './layouts/AdminLayout';
-import DashboardOverview from './pages/Dashboard/DashboardOverview';
+import Dashboard from './pages/Dashboard/Dashboard';
 import Login from './pages/Login';
 import { TenantItem } from './pages/Tenants/types';
 import { AdminRole, useAdminStore } from './store/adminStore';
@@ -88,7 +88,7 @@ function AdminRoutes({
   return (
     <Routes>
       <Route path="/login" element={<Login />} />
-      <Route path="/" element={withLayout(<DashboardOverview />)} />
+      <Route path="/" element={withLayout(<Dashboard />)} />
       <Route
         path="/users"
         element={withLayout(
