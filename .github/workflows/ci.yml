@@ -213,6 +213,33 @@ jobs:
           retention-days: 7
 
   # ─────────────────────────────────────────────────────────────────────────────
+  # JOB 3B-3B: E2E ADMIN WEB (Cypress against Vite Preview)
+  # ─────────────────────────────────────────────────────────────────────────────
+  admin-web-e2e:
+    name: E2E Admin Web (Cypress)
+    needs: [admin-web-lint, admin-web-test]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: apps/admin-web/package-lock.json
+
+      - name: Run Cypress E2E Suite
+        uses: cypress-io/github-action@v6
+        with:
+          working-directory: apps/admin-web
+          build: npm run build
+          start: npx vite preview --port 4173 --host 127.0.0.1
+          wait-on: http://127.0.0.1:4173
+          install: true
+
+  # ─────────────────────────────────────────────────────────────────────────────
   # JOB 3B-4: DOCKER ADMIN WEB (Build & Push to GHCR)
   # ─────────────────────────────────────────────────────────────────────────────
   admin-web-docker:

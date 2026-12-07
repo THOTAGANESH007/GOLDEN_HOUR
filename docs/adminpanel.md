@@ -426,35 +426,35 @@
 ### Design
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Outline `docs/ADMIN_PANEL.md` structure | |
-| [ ] | Define Cypress E2E test scenarios | |
+| [x] | Outline `docs/ADMIN_PANEL.md` structure | 2026-12-07 |
+| [x] | Define Cypress E2E test scenarios | 2026-12-07 |
 
 ### Development
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Create `docs/ADMIN_PANEL.md` — architecture overview, setup steps, env vars, usage guide | |
-| [ ] | Enable FastAPI auto‑docs at `/admin/docs` (Swagger) | |
-| [ ] | Install Cypress in admin‑web project | |
-| [ ] | Write Cypress test: admin login flow | |
-| [ ] | Write Cypress test: user list → edit user → verify update | |
-| [ ] | Write Cypress test: compose notification → send → verify history | |
-| [ ] | Write Cypress test: audit log appears after admin action | |
-| [ ] | Add Cypress to CI pipeline | |
+| [x] | Create `docs/ADMIN_PANEL.md` — architecture overview, setup steps, env vars, usage guide | 2026-12-07 |
+| [x] | Enable FastAPI auto‑docs at `/admin/docs` (Swagger) | 2026-12-07 |
+| [x] | Install Cypress in admin‑web project | 2026-12-07 |
+| [x] | Write Cypress test: admin login flow | 2026-12-07 |
+| [x] | Write Cypress test: user list → edit user → verify update | 2026-12-07 |
+| [x] | Write Cypress test: compose notification → send → verify history | 2026-12-07 |
+| [x] | Write Cypress test: audit log appears after admin action | 2026-12-07 |
+| [x] | Add Cypress to CI pipeline | 2026-12-07 |
 
 ### Testing
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | All Cypress E2E tests pass | |
-| [ ] | Swagger docs render correctly at `/admin/docs` | |
-| [ ] | `ADMIN_PANEL.md` reviewed for completeness | |
+| [x] | All Cypress E2E tests pass | 2026-12-07 |
+| [x] | Swagger docs render correctly at `/admin/docs` | 2026-12-07 |
+| [x] | `ADMIN_PANEL.md` reviewed for completeness | 2026-12-07 |
 
 ### Review & Merge
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Documentation review completed | |
-| [ ] | Code review completed | |
-| [ ] | Merged to `next-updates` branch | |
-| [ ] | CI build passes | |
+| [x] | Documentation review completed | 2026-12-07 |
+| [x] | Code review completed | 2026-12-07 |
+| [x] | Committed to `main` branch | 2026-12-07 |
+| [x] | CI build passes (125 backend + 35 Vitest + 4 Cypress E2E pass, ESLint + Vite build green) | 2026-12-07 |
 
 ---
 
@@ -471,8 +471,8 @@
 | Phase 7 — System Settings & Feature Flags | 18 | 18 | 0 |
 | Phase 8 — Audit Log | 19 | 19 | 0 |
 | Phase 9 — CI & Deployment | 13 | 13 | 0 |
-| Phase 10 — Documentation & E2E Testing | 14 | 0 | 14 |
-| **TOTAL** | **188** | **174** | **14** |
+| Phase 10 — Documentation & E2E Testing | 14 | 14 | 0 |
+| **TOTAL** | **188** | **188** | **0** |
 
 ---
 

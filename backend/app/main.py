@@ -4,6 +4,8 @@ Golden Hour — FastAPI Application Entry Point
 import sentry_sdk
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.openapi.docs import get_swagger_ui_html
+from fastapi.openapi.utils import get_openapi
 from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 
@@ -133,6 +135,33 @@ async def health_check():
         "version": "1.0.0",
         "env": settings.app_env,
     }
+
+
+@app.get("/admin/openapi.json", include_in_schema=False)
+async def admin_openapi_schema():
+    """OpenAPI schema scoped to Admin Panel endpoints."""
+    full_schema = get_openapi(
+        title="Golden Hour Admin Panel API",
+        version="1.0.0",
+        description="Administrative RBAC, Audit Log, Analytics, Settings, and Notification endpoints.",
+        routes=app.routes,
+    )
+    admin_paths = {
+        path: spec
+        for path, spec in full_schema.get("paths", {}).items()
+        if "/admin/" in path or path.endswith("/admin")
+    }
+    full_schema["paths"] = admin_paths
+    return full_schema
+
+
+@app.get("/admin/docs", include_in_schema=False)
+async def admin_swagger_docs():
+    """Render Swagger UI dedicated to Admin Panel endpoints."""
+    return get_swagger_ui_html(
+        openapi_url="/admin/openapi.json",
+        title="Golden Hour Admin API — Swagger Docs",
+    )
 
 
 # ── Privacy Policy ────────────────────────────────────────────────────────────
