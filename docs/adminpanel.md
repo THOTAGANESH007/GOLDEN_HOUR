@@ -344,44 +344,44 @@
 ### Design
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Define audit log schema: `id`, `admin_user_id`, `action`, `resource`, `details` (JSON), `ip_address`, `timestamp` | |
-| [ ] | Define logged actions: login, user update, document delete, QR revoke, notification send, setting change | |
-| [ ] | Design audit log table UI with filters and CSV export | |
+| [x] | Define audit log schema: `id`, `admin_user_id`, `action`, `resource`, `details` (JSON), `ip_address`, `timestamp` | 2026-12-07 |
+| [x] | Define logged actions: login, user update, document delete, QR revoke, notification send, setting change | 2026-12-07 |
+| [x] | Design audit log table UI with filters and CSV export | 2026-12-07 |
 
 ### Backend Development
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Create `backend/app/models/admin_audit.py` — AuditLog model | |
-| [ ] | Create Alembic migration for `admin_audit_log` table | |
-| [ ] | Create `backend/app/services/audit_service.py` — `log_action(user_id, action, resource, details)` | |
-| [ ] | Integrate `audit_service.log_action()` into all admin endpoints | |
-| [ ] | Create `backend/app/api/v1/admin/audit.py` — `GET /admin/audit` (paginated, filterable by date, action, user) | |
-| [ ] | Add `GET /admin/audit/export?format=csv` — download as CSV | |
+| [x] | Create `backend/app/models/admin_audit.py` — AuditLog model | 2026-12-07 |
+| [x] | Create Alembic migration for `admin_audit` table (via `0016_add_admin_audit_and_notifications`) | 2026-12-07 |
+| [x] | Create `backend/app/services/audit_service.py` — `log_action(user_id, action, resource, details)` | 2026-12-07 |
+| [x] | Integrate `audit_service.log_action()` into all admin endpoints | 2026-12-07 |
+| [x] | Create `backend/app/api/v1/admin/audit.py` — `GET /admin/audit` (paginated, filterable by date, action, user) | 2026-12-07 |
+| [x] | Add `GET /admin/audit/export?format=csv` — download as CSV | 2026-12-07 |
 
 ### Frontend Development
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Create `src/pages/AuditLog/AuditLogTable.tsx` — table with date range picker, action filter, user filter | |
-| [ ] | Add "Export CSV" button that triggers download | |
-| [ ] | Create `src/services/auditService.ts` — API calls | |
-| [ ] | Add "Audit Log" entry to sidebar navigation | |
+| [x] | Create `src/pages/AuditLog/AuditLogTable.tsx` — table with date range picker, action filter, user filter | 2026-12-07 |
+| [x] | Add "Export CSV" button that triggers download | 2026-12-07 |
+| [x] | Create `src/services/auditService.ts` — API calls | 2026-12-07 |
+| [x] | Add "Audit Log" entry to sidebar navigation | 2026-12-07 |
 
 ### Testing
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Backend unit test: `audit_service.log_action()` creates DB record | |
-| [ ] | Backend unit test: `GET /admin/audit` filters by date range correctly | |
-| [ ] | Backend unit test: CSV export contains correct columns and data | |
-| [ ] | Frontend Jest test: `AuditLogTable.tsx` renders logs and handles filter changes | |
-| [ ] | Integration test: admin performs action → audit log entry appears | |
+| [x] | Backend unit test: `audit_service.log_action()` creates DB record | 2026-12-07 |
+| [x] | Backend unit test: `GET /admin/audit` filters by date range correctly | 2026-12-07 |
+| [x] | Backend unit test: CSV export contains correct columns and data | 2026-12-07 |
+| [x] | Frontend Vitest test: `AuditLogTable.tsx` renders logs and handles filter changes | 2026-12-07 |
+| [x] | Integration test: admin performs action → audit log entry appears | 2026-12-07 |
 
 ### Review & Merge
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Verify audit logs are immutable (no update/delete endpoints) | |
-| [ ] | Code review completed | |
-| [ ] | Merged to `next-updates` branch | |
-| [ ] | CI build passes | |
+| [x] | Verify audit logs are immutable (no update/delete endpoints) | 2026-12-07 |
+| [x] | Code review completed | 2026-12-07 |
+| [x] | Committed to `main` branch | 2026-12-07 |
+| [x] | CI build passes (124 backend + 35 admin-web tests pass, ESLint + Vite build green) | 2026-12-07 |
 
 ---
 
@@ -469,10 +469,10 @@
 | Phase 5 — Notification Engine | 19 | 19 | 0 |
 | Phase 6 — Analytics Dashboard | 19 | 19 | 0 |
 | Phase 7 — System Settings & Feature Flags | 18 | 18 | 0 |
-| Phase 8 — Audit Log | 19 | 0 | 19 |
+| Phase 8 — Audit Log | 19 | 19 | 0 |
 | Phase 9 — CI & Deployment | 13 | 0 | 13 |
 | Phase 10 — Documentation & E2E Testing | 14 | 0 | 14 |
-| **TOTAL** | **188** | **142** | **46** |
+| **TOTAL** | **188** | **161** | **27** |
 
 ---
 

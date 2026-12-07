@@ -10,7 +10,7 @@ Access restricted to SUPER_ADMIN and MANAGER roles.
 from datetime import datetime, timedelta, timezone
 import uuid
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from sqlalchemy import func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
@@ -19,6 +19,7 @@ from app.database import get_db
 from app.middleware.auth_middleware import require_admin_role
 from app.models.profile import Profile
 from app.models.user import User
+from app.services import audit_service
 from app.schemas.admin_users import (
     AdminContactSummary,
     AdminDocumentSummary,
@@ -258,6 +259,7 @@ async def get_user_detail(
 async def update_user(
     user_id: uuid.UUID,
     payload: AdminUserUpdateRequest,
+    request: Request,
     current_admin: User = Depends(require_admin_role("SUPER_ADMIN", "MANAGER")),
     db: AsyncSession = Depends(get_db),
 ):
@@ -292,6 +294,15 @@ async def update_user(
             user.refresh_token_hash = None
 
     db.add(user)
+    await audit_service.record_admin_action(
+        db,
+        current_admin,
+        action="user.update",
+        resource="user",
+        resource_id=str(user.id),
+        details={"role": payload.role, "is_active": payload.is_active},
+        request=request,
+    )
     await db.commit()
     return _to_list_item(user)
 
@@ -299,6 +310,7 @@ async def update_user(
 @router.delete("/{user_id}", response_model=AdminUserDeleteResponse)
 async def soft_delete_user(
     user_id: uuid.UUID,
+    request: Request,
     current_admin: User = Depends(require_admin_role("SUPER_ADMIN", "MANAGER")),
     db: AsyncSession = Depends(get_db),
 ):
@@ -315,6 +327,15 @@ async def soft_delete_user(
     user.deleted_at = now
     user.refresh_token_hash = None
     db.add(user)
+    await audit_service.record_admin_action(
+        db,
+        current_admin,
+        action="user.soft_delete",
+        resource="user",
+        resource_id=str(user.id),
+        details={"deleted_at": now.isoformat()},
+        request=request,
+    )
     await db.commit()
 
     return AdminUserDeleteResponse(

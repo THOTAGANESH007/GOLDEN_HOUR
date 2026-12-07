@@ -7,7 +7,7 @@ Admin Document Management endpoints (Admin Panel Phase 4):
 from datetime import date, datetime, time, timezone
 import uuid
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from sqlalchemy import func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
@@ -24,6 +24,7 @@ from app.schemas.admin_documents_qr import (
     AdminDocumentItem,
     AdminDocumentListResponse,
 )
+from app.services import audit_service
 from app.services.storage_service import get_storage_service
 
 router = APIRouter(prefix="/admin/documents", tags=["Admin Documents"])
@@ -153,6 +154,7 @@ async def get_document_detail(
 @router.delete("/{document_id}", response_model=AdminDocumentDeleteResponse)
 async def delete_admin_document(
     document_id: uuid.UUID,
+    request: Request,
     current_admin: User = Depends(require_admin_role("SUPER_ADMIN", "MANAGER")),
     db: AsyncSession = Depends(get_db),
 ):
@@ -172,6 +174,15 @@ async def delete_admin_document(
     await storage.delete_file(doc.storage_path)
 
     await db.delete(doc)
+    await audit_service.record_admin_action(
+        db,
+        current_admin,
+        action="document.delete",
+        resource="document",
+        resource_id=str(doc.id),
+        details={"file_name": doc.file_name, "user_id": str(doc.user_id)},
+        request=request,
+    )
     await db.commit()
 
     return AdminDocumentDeleteResponse(status="deleted", document_id=doc.id)

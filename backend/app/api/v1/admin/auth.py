@@ -7,7 +7,7 @@ Admin Authentication & RBAC endpoints (Admin Panel Phase 2):
 """
 import uuid
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Request, status
 from jose import JWTError
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -27,7 +27,7 @@ from app.schemas.admin_auth import (
     AdminRefreshRequest,
     AdminUserOut,
 )
-from app.services import auth_service
+from app.services import audit_service, auth_service
 
 router = APIRouter(prefix="/admin/auth", tags=["Admin Auth"])
 
@@ -62,6 +62,7 @@ def _build_admin_user_out(user: User, permissions: list[str]) -> AdminUserOut:
 @router.post("/login", response_model=AdminAuthTokenResponse)
 async def admin_login(
     payload: AdminLoginRequest,
+    request: Request,
     db: AsyncSession = Depends(get_db),
 ):
     """Authenticate an admin user with email + password and issue JWT pair."""
@@ -95,6 +96,15 @@ async def admin_login(
     )
     refresh_token = auth_service.create_refresh_token(user.id)
     await auth_service.store_refresh_token(db, user, refresh_token)
+    await audit_service.record_admin_action(
+        db,
+        user,
+        action="auth.login",
+        resource="admin_auth",
+        details={"role": role_upper},
+        resource_id=str(user.id),
+        request=request,
+    )
     await db.commit()
 
     permissions = await _resolve_permissions(db, role_upper)
@@ -167,11 +177,20 @@ async def admin_refresh(
 
 @router.post("/logout", response_model=AdminLogoutResponse)
 async def admin_logout(
+    request: Request,
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
     """Revoke server-side refresh token for the authenticated admin user."""
     await auth_service.revoke_refresh_token(db, current_user)
+    await audit_service.record_admin_action(
+        db,
+        current_user,
+        action="auth.logout",
+        resource="admin_auth",
+        resource_id=str(current_user.id),
+        request=request,
+    )
     await db.commit()
     return AdminLogoutResponse(status="logged_out")
 

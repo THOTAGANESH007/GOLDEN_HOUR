@@ -24,6 +24,7 @@ const TenantList = lazy(() => import('./pages/Tenants/TenantList'));
 const TenantCreate = lazy(() => import('./pages/Tenants/TenantCreate'));
 const TenantDetail = lazy(() => import('./pages/Tenants/TenantDetail'));
 const ReportGenerator = lazy(() => import('./pages/Reports/ReportGenerator'));
+const AuditLogTable = lazy(() => import('./pages/AuditLog/AuditLogTable'));
 const SettingsPanel = lazy(() => import('./pages/Settings/SettingsPanel'));
 
 interface AppProps {
@@ -190,6 +191,7 @@ function AdminRoutes({
           />,
         )}
       />
+      <Route path="/audit" element={withLayout(<AuditLogTable />)} />
       <Route
         path="/settings"
         element={withLayout(

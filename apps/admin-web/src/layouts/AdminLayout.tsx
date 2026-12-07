@@ -20,6 +20,7 @@ import BusinessIcon from '@mui/icons-material/Business';
 import AssessmentIcon from '@mui/icons-material/Assessment';
 import DescriptionIcon from '@mui/icons-material/Description';
 import GroupIcon from '@mui/icons-material/Group';
+import HistoryIcon from '@mui/icons-material/History';
 import LogoutIcon from '@mui/icons-material/Logout';
 import MenuIcon from '@mui/icons-material/Menu';
 import NotificationsIcon from '@mui/icons-material/Notifications';
@@ -61,6 +62,7 @@ const NAV_ITEMS: NavEntry[] = [
     allowedRoles: ['SUPER_ADMIN'],
   },
   { path: '/reports', label: 'Reports', icon: <AssessmentIcon fontSize="small" /> },
+  { path: '/audit', label: 'Audit Log', icon: <HistoryIcon fontSize="small" /> },
   {
     path: '/settings',
     label: 'Settings',

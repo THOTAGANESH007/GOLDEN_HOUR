@@ -13,7 +13,6 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_db
 from app.middleware.auth_middleware import require_admin_role
-from app.models.admin_audit import AdminAuditLog
 from app.models.system_setting import SystemSetting
 from app.models.user import User
 from app.schemas.admin_settings import (
@@ -21,6 +20,7 @@ from app.schemas.admin_settings import (
     SystemSettingListResponse,
     SystemSettingUpdateRequest,
 )
+from app.services import audit_service
 from app.services.feature_flags import DEFAULT_FLAG_VALUES, parse_typed_value
 
 router = APIRouter(prefix="/admin/settings", tags=["Admin Settings"])
@@ -129,19 +129,14 @@ async def update_setting(
         row.updated_at = datetime.now(timezone.utc)
 
     db.add(row)
-    db.add(
-        AdminAuditLog(
-            id=uuid.uuid4(),
-            admin_id=current_admin.id,
-            admin_email=getattr(current_admin, "email", None),
-            action="setting.update",
-            resource_type="system_setting",
-            resource_id=normalized_key,
-            details={"key": normalized_key, "value": row.value, "type": row.value_type},
-            ip_address=request.client.host if request.client else None,
-            user_agent=request.headers.get("user-agent"),
-            created_at=datetime.now(timezone.utc),
-        )
+    await audit_service.record_admin_action(
+        db,
+        current_admin,
+        action="setting.update",
+        resource="system_setting",
+        resource_id=normalized_key,
+        details={"key": normalized_key, "value": row.value, "type": row.value_type},
+        request=request,
     )
     await db.commit()
     return _to_item(row)

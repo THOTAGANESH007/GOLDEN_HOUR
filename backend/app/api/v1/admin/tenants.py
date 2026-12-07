@@ -8,7 +8,7 @@ Super-Admin Tenant Management endpoints (Phase 6):
 from datetime import datetime, timezone
 import uuid
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Request, status
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -16,6 +16,7 @@ from app.database import get_db
 from app.middleware.auth_middleware import get_current_user
 from app.models.tenant import Tenant
 from app.models.user import User
+from app.services import audit_service
 from app.schemas.tenant import (
     TenantAdminSummary,
     TenantCreate,
@@ -145,6 +146,7 @@ async def list_tenants(
 @router.post("", response_model=TenantResponse, status_code=status.HTTP_201_CREATED)
 async def create_tenant(
     payload: TenantCreate,
+    request: Request,
     super_admin: User = Depends(require_super_admin),
     db: AsyncSession = Depends(get_db),
 ):
@@ -176,6 +178,15 @@ async def create_tenant(
     await _assign_admin_if_requested(
         db, tenant, payload.admin_user_id, payload.admin_email
     )
+    await audit_service.record_admin_action(
+        db,
+        super_admin,
+        action="tenant.create",
+        resource="tenant",
+        resource_id=str(tenant.id),
+        details={"name": tenant.name, "domain": tenant.domain},
+        request=request,
+    )
     await db.commit()
     return await _build_tenant_response(db, tenant)
 
@@ -204,6 +215,7 @@ async def get_tenant(
 async def update_tenant(
     tenant_id: uuid.UUID,
     payload: TenantUpdate,
+    request: Request,
     super_admin: User = Depends(require_super_admin),
     db: AsyncSession = Depends(get_db),
 ):
@@ -243,6 +255,15 @@ async def update_tenant(
 
     await _assign_admin_if_requested(
         db, tenant, payload.admin_user_id, payload.admin_email
+    )
+    await audit_service.record_admin_action(
+        db,
+        super_admin,
+        action="tenant.update",
+        resource="tenant",
+        resource_id=str(tenant.id),
+        details={"name": tenant.name, "status": tenant.status},
+        request=request,
     )
     await db.commit()
     return await _build_tenant_response(db, tenant)

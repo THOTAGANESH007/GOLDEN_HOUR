@@ -7,7 +7,7 @@ Admin QR Management endpoints (Admin Panel Phase 4):
 """
 import uuid
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from sqlalchemy import func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
@@ -24,7 +24,7 @@ from app.schemas.admin_documents_qr import (
     AdminQrScanLocation,
     AdminQrStatsResponse,
 )
-from app.services import qr_service
+from app.services import audit_service, qr_service
 
 router = APIRouter(prefix="/admin/qr", tags=["Admin QR"])
 
@@ -140,6 +140,7 @@ async def list_qr_codes(
 @router.post("/{qr_id}/revoke", response_model=AdminQrActionResponse)
 async def revoke_qr_code(
     qr_id: uuid.UUID,
+    request: Request,
     current_admin: User = Depends(require_admin_role("SUPER_ADMIN", "MANAGER")),
     db: AsyncSession = Depends(get_db),
 ):
@@ -147,6 +148,15 @@ async def revoke_qr_code(
     profile = await _find_profile_by_id(db, qr_id, current_admin)
     profile.qr_is_active = False
     db.add(profile)
+    await audit_service.record_admin_action(
+        db,
+        current_admin,
+        action="qr.revoke",
+        resource="qr_code",
+        resource_id=str(profile.id),
+        details={"qr_uid": profile.qr_uid, "user_id": str(profile.user_id)},
+        request=request,
+    )
     await db.commit()
     return AdminQrActionResponse(
         id=profile.id,
@@ -159,14 +169,25 @@ async def revoke_qr_code(
 @router.post("/{qr_id}/regenerate", response_model=AdminQrActionResponse)
 async def regenerate_qr_code(
     qr_id: uuid.UUID,
+    request: Request,
     current_admin: User = Depends(require_admin_role("SUPER_ADMIN", "MANAGER")),
     db: AsyncSession = Depends(get_db),
 ):
     """Assign a new unique QR UID to the profile, invalidating the old UID."""
     profile = await _find_profile_by_id(db, qr_id, current_admin)
+    old_uid = profile.qr_uid
     profile = await qr_service.regenerate_qr(db, profile)
     profile.qr_is_active = True
     db.add(profile)
+    await audit_service.record_admin_action(
+        db,
+        current_admin,
+        action="qr.regenerate",
+        resource="qr_code",
+        resource_id=str(profile.id),
+        details={"old_uid": old_uid, "new_uid": profile.qr_uid},
+        request=request,
+    )
     await db.commit()
     return AdminQrActionResponse(
         id=profile.id,

@@ -16,7 +16,6 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_db
 from app.middleware.auth_middleware import require_admin_role
-from app.models.admin_audit import AdminAuditLog
 from app.models.admin_notification_log import AdminNotificationLog
 from app.models.in_app_notification import InAppNotification
 from app.models.user import User
@@ -25,6 +24,7 @@ from app.schemas.admin_notifications import (
     AdminNotificationLogItem,
     AdminPushRequest,
 )
+from app.services import audit_service
 from app.services.notification_service import send_enhanced_push
 
 router = APIRouter(prefix="/admin/notifications", tags=["Admin Notifications"])
@@ -165,12 +165,11 @@ async def push_admin_notification(
     )
     db.add(notif_log)
 
-    audit_entry = AdminAuditLog(
-        id=uuid.uuid4(),
-        admin_id=current_admin.id,
-        admin_email=getattr(current_admin, "email", None),
+    await audit_service.record_admin_action(
+        db,
+        current_admin,
         action="notification.push",
-        resource_type="admin_notification",
+        resource="admin_notification",
         resource_id=str(log_id),
         details={
             "title": payload.title.strip(),
@@ -181,11 +180,8 @@ async def push_admin_notification(
             "delivery_status": delivery_status,
             "broadcast_all": payload.broadcast_all,
         },
-        ip_address=request.client.host if request.client else None,
-        user_agent=request.headers.get("user-agent"),
-        created_at=now,
+        request=request,
     )
-    db.add(audit_entry)
     await db.commit()
 
     return _to_log_item(notif_log)
