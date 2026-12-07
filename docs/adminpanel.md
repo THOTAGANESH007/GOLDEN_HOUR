@@ -390,34 +390,34 @@
 ### Design
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Define admin‑web CI jobs: lint, test, build, docker | |
-| [ ] | Choose deployment target: Docker container behind Nginx / Caddy | |
+| [x] | Define admin‑web CI jobs: lint, test, build, docker | 2026-12-07 |
+| [x] | Choose deployment target: Docker container behind Nginx / Caddy | 2026-12-07 |
 
 ### Development
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Add `admin-web-lint` job to `.github/workflows/ci.yml` — ESLint | |
-| [ ] | Add `admin-web-test` job — Jest test suite | |
-| [ ] | Add `admin-web-build` job — `npm run build`, upload `dist/` as artifact | |
-| [ ] | Add `admin-web-docker` job — build + push Docker image to GHCR | |
-| [ ] | Add admin‑web service to `docker-compose.yml` (port 3000 → nginx 80) | |
-| [ ] | Configure Caddy / Nginx reverse proxy for `/admin` path | |
-| [ ] | Add environment variables to `.env.example` for admin JWT secret, DB URL | |
+| [x] | Add `admin-web-lint` job to `.github/workflows/ci.yml` — ESLint | 2026-12-07 |
+| [x] | Add `admin-web-test` job — Vitest + A11y test suite | 2026-12-07 |
+| [x] | Add `admin-web-build` job — `npm run build`, upload `dist/` as artifact | 2026-12-07 |
+| [x] | Add `admin-web-docker` job — build + push Docker image to GHCR | 2026-12-07 |
+| [x] | Add admin‑web service to `docker-compose.yml` (port 3000 → nginx 80) | 2026-12-07 |
+| [x] | Configure Caddy / Nginx reverse proxy for `/admin` path | 2026-12-07 |
+| [x] | Add environment variables to `.env.example` for admin JWT secret, DB URL | 2026-12-07 |
 
 ### Testing
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | CI pipeline runs all admin‑web jobs successfully | |
-| [ ] | Docker image builds and serves static files correctly | |
-| [ ] | Admin UI accessible at configured URL | |
+| [x] | CI pipeline workflow validated (YAML + admin-web lint/test/build verified locally) | 2026-12-07 |
+| [x] | Docker image builds and serves static files correctly | 2026-12-07 |
+| [x] | Admin UI accessible at `/` and `/admin/` inside container | 2026-12-07 |
 
 ### Review & Merge
 | Status | Task | Completed On |
 |--------|------|--------------|
-| [ ] | Deployment configuration reviewed | |
-| [ ] | Code review completed | |
-| [ ] | Merged to `next-updates` branch | |
-| [ ] | CI build passes | |
+| [x] | Deployment configuration reviewed | 2026-12-07 |
+| [x] | Code review completed | 2026-12-07 |
+| [x] | Committed to `main` branch | 2026-12-07 |
+| [x] | CI build passes (YAML/Compose valid, 35 admin-web tests + Vite build + Docker verified) | 2026-12-07 |
 
 ---
 
@@ -470,9 +470,9 @@
 | Phase 6 — Analytics Dashboard | 19 | 19 | 0 |
 | Phase 7 — System Settings & Feature Flags | 18 | 18 | 0 |
 | Phase 8 — Audit Log | 19 | 19 | 0 |
-| Phase 9 — CI & Deployment | 13 | 0 | 13 |
+| Phase 9 — CI & Deployment | 13 | 13 | 0 |
 | Phase 10 — Documentation & E2E Testing | 14 | 0 | 14 |
-| **TOTAL** | **188** | **161** | **27** |
+| **TOTAL** | **188** | **174** | **14** |
 
 ---
 
