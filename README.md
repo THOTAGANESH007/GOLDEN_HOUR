@@ -111,6 +111,22 @@ pytest tests -v --cov=app
 
 ---
 
+## 🚀 Production Deploy (Backend Server)
+
+The production backend runs on a single VM as plain Docker containers (`golden-hour-api`, `golden-hour-db`, `golden-hour-redis` on the `golden-net` network), with Caddy terminating HTTPS on 443. Deploys go through [`deploy/server-deploy.sh`](deploy/server-deploy.sh). Push to `main` first, then on the server:
+
+```bash
+~/GOLDEN_HOUR/deploy/server-deploy.sh deploy --dry-run   # build + smoke test + migrations on a DB copy, no swap
+~/GOLDEN_HOUR/deploy/server-deploy.sh deploy             # the real thing (~30–40s API downtime)
+~/GOLDEN_HOUR/deploy/server-deploy.sh status             # running commit, DB migration, health, memory
+~/GOLDEN_HOUR/deploy/server-deploy.sh rollback           # back to the previous API container
+~/GOLDEN_HOUR/deploy/server-deploy.sh backup             # DB dump + uploads + .env → ~/backups
+```
+
+Every deploy backs up the database first, rehearses any pending Alembic migrations on a throwaway copy of the production database, and automatically rolls back to the previous container if the new one is not healthy within 2 minutes. Only the API container is restarted; Postgres and Redis keep running. `rollback` does **not** undo database migrations. Restore a `~/backups/goldenhour-predeploy-*.dump` for that.
+
+---
+
 ## 🛡️ India DPDPA 2023 Statutory Compliance
 
 Golden Hour operates strictly as a **non-clinical emergency safety profile and ICE notification platform**.
