@@ -19,6 +19,19 @@ depends_on: Union[str, Sequence[str], None] = None
 
 
 def upgrade() -> None:
+    # Alembic creates alembic_version.version_num as VARCHAR(32), but this
+    # revision ID (36 chars) and 0016's (38 chars) are longer. Widen it first,
+    # in the same transaction, so the version stamp UPDATE succeeds on Postgres.
+    # SQLite does not enforce VARCHAR length, so it needs no change.
+    if op.get_bind().dialect.name == "postgresql":
+        op.alter_column(
+            "alembic_version",
+            "version_num",
+            type_=sa.String(64),
+            existing_type=sa.String(32),
+            existing_nullable=False,
+        )
+
     op.add_column(
         "users",
         sa.Column(
