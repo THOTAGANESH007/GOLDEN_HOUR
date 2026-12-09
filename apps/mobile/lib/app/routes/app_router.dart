@@ -2,6 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
+import '../shell/app_shell.dart';
+import '../tabs/account_tab.dart';
+import '../tabs/health_tab.dart';
+import '../tabs/safety_tab.dart';
 import '../../features/auth/presentation/otp_verify_screen.dart';
 import '../../features/auth/presentation/phone_input_screen.dart';
 import '../../features/auth/presentation/splash_screen.dart';
@@ -100,12 +104,45 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           child: const OtpVerifyScreen(),
         ),
       ),
-      GoRoute(
-        path: '/home',
-        pageBuilder: (context, state) => _buildSmoothTransition(
+      // Signed-in app: four tabs with independent navigation stacks.
+      // Every other route below is top-level, so it opens full-screen over
+      // the tab bar with a back button.
+      StatefulShellRoute.indexedStack(
+        pageBuilder: (context, state, navigationShell) =>
+            _buildSmoothTransition(
           state: state,
-          child: const ProfileHomeScreen(),
+          child: AppShell(navigationShell: navigationShell),
         ),
+        branches: [
+          StatefulShellBranch(routes: [
+            GoRoute(
+              path: '/home',
+              pageBuilder: (context, state) =>
+                  const NoTransitionPage(child: ProfileHomeScreen()),
+            ),
+          ]),
+          StatefulShellBranch(routes: [
+            GoRoute(
+              path: '/health',
+              pageBuilder: (context, state) =>
+                  const NoTransitionPage(child: HealthTab()),
+            ),
+          ]),
+          StatefulShellBranch(routes: [
+            GoRoute(
+              path: '/safety',
+              pageBuilder: (context, state) =>
+                  const NoTransitionPage(child: SafetyTab()),
+            ),
+          ]),
+          StatefulShellBranch(routes: [
+            GoRoute(
+              path: '/account',
+              pageBuilder: (context, state) =>
+                  const NoTransitionPage(child: AccountTab()),
+            ),
+          ]),
+        ],
       ),
       GoRoute(
         path: '/profile/wizard',

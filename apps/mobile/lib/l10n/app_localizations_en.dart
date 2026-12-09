@@ -156,4 +156,194 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get emergencyContacts => 'Emergency Contacts';
+
+  @override
+  String get tabHome => 'Home';
+
+  @override
+  String get tabHealth => 'Health';
+
+  @override
+  String get tabSafety => 'Safety';
+
+  @override
+  String get tabAccount => 'Account';
+
+  @override
+  String get hubHealthSubtitle => 'Your medical information, records and care';
+
+  @override
+  String get hubSectionMedicalProfile => 'Medical profile';
+
+  @override
+  String get hubSectionRecords => 'Records';
+
+  @override
+  String get hubSectionCare => 'Care';
+
+  @override
+  String get hubMedicalDetails => 'Medical details';
+
+  @override
+  String get hubMedicalDetailsSubtitle =>
+      'Blood group, allergies, conditions, medications';
+
+  @override
+  String get hubEmergencyIdCard => 'Emergency ID card';
+
+  @override
+  String get hubEmergencyIdCardSubtitle => 'A wallet card responders can read';
+
+  @override
+  String get hubInsurance => 'Insurance';
+
+  @override
+  String get hubInsuranceSubtitle => 'Policy details for hospital admission';
+
+  @override
+  String get hubDocuments => 'Documents & reports';
+
+  @override
+  String get hubDocumentsSubtitle => 'Prescriptions, lab reports and scans';
+
+  @override
+  String get hubHealthReport => 'Health report (PDF)';
+
+  @override
+  String get hubHealthReportSubtitle =>
+      'Export a summary to share with a doctor';
+
+  @override
+  String get hubTimeline => 'Health & safety timeline';
+
+  @override
+  String get hubTimelineSubtitle => 'Incidents, scans and updates over time';
+
+  @override
+  String get hubReminders => 'Medication reminders';
+
+  @override
+  String get hubRemindersSubtitle => 'Never miss a dose';
+
+  @override
+  String get hubSafetySubtitle => 'Get help fast and stay prepared';
+
+  @override
+  String get hubSectionGetHelp => 'Get help now';
+
+  @override
+  String get hubSectionBePrepared => 'Be prepared';
+
+  @override
+  String get hubSectionActivity => 'Activity';
+
+  @override
+  String get hubSosHint =>
+      'Press and hold the SOS button for 3 seconds to alert your emergency contacts.';
+
+  @override
+  String get hubNearby => 'Nearby hospitals & blood banks';
+
+  @override
+  String get hubNearbySubtitle => 'Find the closest help on a map';
+
+  @override
+  String get hubLiveLocation => 'Live location & safe zone';
+
+  @override
+  String get hubLiveLocationSubtitle => 'Share where you are with your family';
+
+  @override
+  String get hubAiGuidance => 'AI emergency guidance';
+
+  @override
+  String get hubAiGuidanceSubtitle => 'Step-by-step help while you wait';
+
+  @override
+  String get hubGuides => 'First-aid guides';
+
+  @override
+  String get hubGuidesSubtitle => 'Available offline';
+
+  @override
+  String get hubNfcTag => 'NFC emergency tag';
+
+  @override
+  String get hubNfcTagSubtitle => 'Write your profile to a tap-to-read tag';
+
+  @override
+  String get hubSmartwatch => 'Smartwatch';
+
+  @override
+  String get hubSmartwatchSubtitle => 'Trigger SOS from your watch';
+
+  @override
+  String get hubScanHistory => 'QR scan history';
+
+  @override
+  String get hubScanHistorySubtitle => 'Who scanned your code, and where';
+
+  @override
+  String get hubEditProfile => 'Edit profile';
+
+  @override
+  String get hubYourProfile => 'Your profile';
+
+  @override
+  String get hubSectionPeople => 'People';
+
+  @override
+  String get hubSectionNotifications => 'Notifications';
+
+  @override
+  String get hubSectionPrivacy => 'Privacy & security';
+
+  @override
+  String get hubSectionCommunity => 'Community';
+
+  @override
+  String get hubSectionApp => 'App';
+
+  @override
+  String get hubEmergencyContacts => 'Emergency contacts';
+
+  @override
+  String get hubEmergencyContactsSubtitle =>
+      'Who gets alerted, grouped by priority';
+
+  @override
+  String get hubFamily => 'Family';
+
+  @override
+  String get hubFamilySubtitle => 'Share access with people you trust';
+
+  @override
+  String get hubInbox => 'Inbox';
+
+  @override
+  String get hubInboxSubtitle => 'Alerts and updates';
+
+  @override
+  String get hubAlertHistory => 'Alert delivery history';
+
+  @override
+  String get hubAlertHistorySubtitle => 'WhatsApp, SMS and push deliveries';
+
+  @override
+  String get hubPrivacy => 'Privacy';
+
+  @override
+  String get hubPrivacySubtitle => 'Control what responders can see';
+
+  @override
+  String get hubForum => 'Community forum';
+
+  @override
+  String get hubForumSubtitle => 'Learn from others and share experiences';
+
+  @override
+  String get hubSettings => 'Settings';
+
+  @override
+  String get hubSettingsSubtitle => 'Theme, language and account';
 }

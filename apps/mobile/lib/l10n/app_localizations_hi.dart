@@ -157,4 +157,195 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get emergencyContacts => 'आपातकालीन संपर्क';
+
+  @override
+  String get tabHome => 'होम';
+
+  @override
+  String get tabHealth => 'स्वास्थ्य';
+
+  @override
+  String get tabSafety => 'सुरक्षा';
+
+  @override
+  String get tabAccount => 'खाता';
+
+  @override
+  String get hubHealthSubtitle => 'आपकी चिकित्सा जानकारी, रिकॉर्ड और देखभाल';
+
+  @override
+  String get hubSectionMedicalProfile => 'चिकित्सा प्रोफ़ाइल';
+
+  @override
+  String get hubSectionRecords => 'रिकॉर्ड';
+
+  @override
+  String get hubSectionCare => 'देखभाल';
+
+  @override
+  String get hubMedicalDetails => 'चिकित्सा विवरण';
+
+  @override
+  String get hubMedicalDetailsSubtitle =>
+      'रक्त समूह, एलर्जी, बीमारियाँ, दवाइयाँ';
+
+  @override
+  String get hubEmergencyIdCard => 'आपातकालीन आईडी कार्ड';
+
+  @override
+  String get hubEmergencyIdCardSubtitle =>
+      'बटुए में रखने योग्य कार्ड जिसे बचावकर्मी पढ़ सकें';
+
+  @override
+  String get hubInsurance => 'बीमा';
+
+  @override
+  String get hubInsuranceSubtitle => 'अस्पताल में भर्ती के लिए पॉलिसी विवरण';
+
+  @override
+  String get hubDocuments => 'दस्तावेज़ और रिपोर्ट';
+
+  @override
+  String get hubDocumentsSubtitle => 'पर्चे, लैब रिपोर्ट और स्कैन';
+
+  @override
+  String get hubHealthReport => 'स्वास्थ्य रिपोर्ट (PDF)';
+
+  @override
+  String get hubHealthReportSubtitle =>
+      'डॉक्टर के साथ साझा करने के लिए सारांश निर्यात करें';
+
+  @override
+  String get hubTimeline => 'स्वास्थ्य और सुरक्षा समयरेखा';
+
+  @override
+  String get hubTimelineSubtitle => 'घटनाएँ, स्कैन और अपडेट समय के अनुसार';
+
+  @override
+  String get hubReminders => 'दवा अनुस्मारक';
+
+  @override
+  String get hubRemindersSubtitle => 'कोई खुराक न छूटे';
+
+  @override
+  String get hubSafetySubtitle => 'तुरंत मदद पाएँ और तैयार रहें';
+
+  @override
+  String get hubSectionGetHelp => 'अभी मदद पाएँ';
+
+  @override
+  String get hubSectionBePrepared => 'तैयार रहें';
+
+  @override
+  String get hubSectionActivity => 'गतिविधि';
+
+  @override
+  String get hubSosHint =>
+      'अपने आपातकालीन संपर्कों को सूचित करने के लिए SOS बटन को 3 सेकंड तक दबाए रखें।';
+
+  @override
+  String get hubNearby => 'पास के अस्पताल और ब्लड बैंक';
+
+  @override
+  String get hubNearbySubtitle => 'नक्शे पर सबसे नज़दीकी मदद खोजें';
+
+  @override
+  String get hubLiveLocation => 'लाइव लोकेशन और सुरक्षित क्षेत्र';
+
+  @override
+  String get hubLiveLocationSubtitle => 'अपनी लोकेशन परिवार के साथ साझा करें';
+
+  @override
+  String get hubAiGuidance => 'AI आपातकालीन मार्गदर्शन';
+
+  @override
+  String get hubAiGuidanceSubtitle => 'इंतज़ार के दौरान चरण-दर-चरण मदद';
+
+  @override
+  String get hubGuides => 'प्राथमिक चिकित्सा गाइड';
+
+  @override
+  String get hubGuidesSubtitle => 'ऑफ़लाइन उपलब्ध';
+
+  @override
+  String get hubNfcTag => 'NFC आपातकालीन टैग';
+
+  @override
+  String get hubNfcTagSubtitle => 'अपनी प्रोफ़ाइल टैप-टू-रीड टैग पर लिखें';
+
+  @override
+  String get hubSmartwatch => 'स्मार्टवॉच';
+
+  @override
+  String get hubSmartwatchSubtitle => 'अपनी घड़ी से SOS भेजें';
+
+  @override
+  String get hubScanHistory => 'QR स्कैन इतिहास';
+
+  @override
+  String get hubScanHistorySubtitle => 'आपका कोड किसने और कहाँ स्कैन किया';
+
+  @override
+  String get hubEditProfile => 'प्रोफ़ाइल संपादित करें';
+
+  @override
+  String get hubYourProfile => 'आपकी प्रोफ़ाइल';
+
+  @override
+  String get hubSectionPeople => 'लोग';
+
+  @override
+  String get hubSectionNotifications => 'सूचनाएँ';
+
+  @override
+  String get hubSectionPrivacy => 'गोपनीयता और सुरक्षा';
+
+  @override
+  String get hubSectionCommunity => 'समुदाय';
+
+  @override
+  String get hubSectionApp => 'ऐप';
+
+  @override
+  String get hubEmergencyContacts => 'आपातकालीन संपर्क';
+
+  @override
+  String get hubEmergencyContactsSubtitle =>
+      'किसे सूचित किया जाए, प्राथमिकता के अनुसार';
+
+  @override
+  String get hubFamily => 'परिवार';
+
+  @override
+  String get hubFamilySubtitle => 'भरोसेमंद लोगों के साथ पहुँच साझा करें';
+
+  @override
+  String get hubInbox => 'इनबॉक्स';
+
+  @override
+  String get hubInboxSubtitle => 'अलर्ट और अपडेट';
+
+  @override
+  String get hubAlertHistory => 'अलर्ट डिलीवरी इतिहास';
+
+  @override
+  String get hubAlertHistorySubtitle => 'WhatsApp, SMS और पुश डिलीवरी';
+
+  @override
+  String get hubPrivacy => 'गोपनीयता';
+
+  @override
+  String get hubPrivacySubtitle => 'तय करें कि बचावकर्मी क्या देख सकें';
+
+  @override
+  String get hubForum => 'सामुदायिक फ़ोरम';
+
+  @override
+  String get hubForumSubtitle => 'दूसरों से सीखें और अनुभव साझा करें';
+
+  @override
+  String get hubSettings => 'सेटिंग्स';
+
+  @override
+  String get hubSettingsSubtitle => 'थीम, भाषा और खाता';
 }

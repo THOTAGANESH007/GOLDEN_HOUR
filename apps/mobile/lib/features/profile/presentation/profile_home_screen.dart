@@ -7,13 +7,11 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/theme_provider.dart';
 import '../../../core/widgets/sync_status_badge.dart';
 import '../../auth/domain/auth_provider.dart';
-import '../../sos/presentation/sos_button_widget.dart';
 import '../data/profile_models.dart';
 import '../domain/nudge_banner_provider.dart';
 import '../domain/profile_provider.dart';
 import 'widgets/quick_dial_button.dart';
 import '../../notifications/presentation/notification_bell_button.dart';
-import '../../notifications/services/fcm_service.dart';
 
 class ProfileHomeScreen extends ConsumerWidget {
   const ProfileHomeScreen({super.key});
@@ -33,55 +31,7 @@ class ProfileHomeScreen extends ConsumerWidget {
     );
     final currentThemeMode = ref.watch(themeModeProvider);
 
-    // Initialize FCM and synchronize token with backend on home entry
-    WidgetsBinding.instance.addPostFrameCallback((_) async {
-      final fcm = ref.read(fcmServiceProvider);
-      await fcm.initialize(
-        onForegroundMessage: (message) {
-          final title = message.notification?.title ?? 'Emergency Alert';
-          final body = message.notification?.body ?? 'Your QR was scanned.';
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Row(
-                children: [
-                  const Icon(Icons.emergency_rounded, color: Colors.white),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
-                        Text(body, style: const TextStyle(fontSize: 12)),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-              backgroundColor: AppColors.error,
-              duration: const Duration(seconds: 8),
-              action: SnackBarAction(
-                label: 'VIEW',
-                textColor: Colors.white,
-                onPressed: () => context.push('/scan-history'),
-              ),
-            ),
-          );
-        },
-        onNotificationClick: (message) {
-          final data = message.data;
-          final route = data['route']?.toString();
-          if (route != null && route.isNotEmpty) {
-            context.push(route);
-          } else if (data['type'] == 'profile_nudge') {
-            context.push('/profile/edit');
-          } else {
-            context.push('/scan-history');
-          }
-        },
-      );
-      await fcm.syncTokenWithBackend();
-    });
+    // Push notifications are initialized once by AppShell.
 
     return Scaffold(
       appBar: AppBar(
@@ -143,8 +93,6 @@ class ProfileHomeScreen extends ConsumerWidget {
           ),
         ],
       ),
-      floatingActionButton: const SosButtonWidget(),
-      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
       body: SafeArea(
         child: RefreshIndicator(
           onRefresh: () =>

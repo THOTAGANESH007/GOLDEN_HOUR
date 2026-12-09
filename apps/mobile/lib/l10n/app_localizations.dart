@@ -381,6 +381,378 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Emergency Contacts'**
   String get emergencyContacts;
+
+  /// No description provided for @tabHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get tabHome;
+
+  /// No description provided for @tabHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Health'**
+  String get tabHealth;
+
+  /// No description provided for @tabSafety.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety'**
+  String get tabSafety;
+
+  /// No description provided for @tabAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get tabAccount;
+
+  /// No description provided for @hubHealthSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your medical information, records and care'**
+  String get hubHealthSubtitle;
+
+  /// No description provided for @hubSectionMedicalProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Medical profile'**
+  String get hubSectionMedicalProfile;
+
+  /// No description provided for @hubSectionRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'Records'**
+  String get hubSectionRecords;
+
+  /// No description provided for @hubSectionCare.
+  ///
+  /// In en, this message translates to:
+  /// **'Care'**
+  String get hubSectionCare;
+
+  /// No description provided for @hubMedicalDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Medical details'**
+  String get hubMedicalDetails;
+
+  /// No description provided for @hubMedicalDetailsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Blood group, allergies, conditions, medications'**
+  String get hubMedicalDetailsSubtitle;
+
+  /// No description provided for @hubEmergencyIdCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency ID card'**
+  String get hubEmergencyIdCard;
+
+  /// No description provided for @hubEmergencyIdCardSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A wallet card responders can read'**
+  String get hubEmergencyIdCardSubtitle;
+
+  /// No description provided for @hubInsurance.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance'**
+  String get hubInsurance;
+
+  /// No description provided for @hubInsuranceSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Policy details for hospital admission'**
+  String get hubInsuranceSubtitle;
+
+  /// No description provided for @hubDocuments.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents & reports'**
+  String get hubDocuments;
+
+  /// No description provided for @hubDocumentsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Prescriptions, lab reports and scans'**
+  String get hubDocumentsSubtitle;
+
+  /// No description provided for @hubHealthReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Health report (PDF)'**
+  String get hubHealthReport;
+
+  /// No description provided for @hubHealthReportSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Export a summary to share with a doctor'**
+  String get hubHealthReportSubtitle;
+
+  /// No description provided for @hubTimeline.
+  ///
+  /// In en, this message translates to:
+  /// **'Health & safety timeline'**
+  String get hubTimeline;
+
+  /// No description provided for @hubTimelineSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Incidents, scans and updates over time'**
+  String get hubTimelineSubtitle;
+
+  /// No description provided for @hubReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Medication reminders'**
+  String get hubReminders;
+
+  /// No description provided for @hubRemindersSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Never miss a dose'**
+  String get hubRemindersSubtitle;
+
+  /// No description provided for @hubSafetySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get help fast and stay prepared'**
+  String get hubSafetySubtitle;
+
+  /// No description provided for @hubSectionGetHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Get help now'**
+  String get hubSectionGetHelp;
+
+  /// No description provided for @hubSectionBePrepared.
+  ///
+  /// In en, this message translates to:
+  /// **'Be prepared'**
+  String get hubSectionBePrepared;
+
+  /// No description provided for @hubSectionActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity'**
+  String get hubSectionActivity;
+
+  /// No description provided for @hubSosHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Press and hold the SOS button for 3 seconds to alert your emergency contacts.'**
+  String get hubSosHint;
+
+  /// No description provided for @hubNearby.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearby hospitals & blood banks'**
+  String get hubNearby;
+
+  /// No description provided for @hubNearbySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the closest help on a map'**
+  String get hubNearbySubtitle;
+
+  /// No description provided for @hubLiveLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Live location & safe zone'**
+  String get hubLiveLocation;
+
+  /// No description provided for @hubLiveLocationSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share where you are with your family'**
+  String get hubLiveLocationSubtitle;
+
+  /// No description provided for @hubAiGuidance.
+  ///
+  /// In en, this message translates to:
+  /// **'AI emergency guidance'**
+  String get hubAiGuidance;
+
+  /// No description provided for @hubAiGuidanceSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Step-by-step help while you wait'**
+  String get hubAiGuidanceSubtitle;
+
+  /// No description provided for @hubGuides.
+  ///
+  /// In en, this message translates to:
+  /// **'First-aid guides'**
+  String get hubGuides;
+
+  /// No description provided for @hubGuidesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Available offline'**
+  String get hubGuidesSubtitle;
+
+  /// No description provided for @hubNfcTag.
+  ///
+  /// In en, this message translates to:
+  /// **'NFC emergency tag'**
+  String get hubNfcTag;
+
+  /// No description provided for @hubNfcTagSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your profile to a tap-to-read tag'**
+  String get hubNfcTagSubtitle;
+
+  /// No description provided for @hubSmartwatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Smartwatch'**
+  String get hubSmartwatch;
+
+  /// No description provided for @hubSmartwatchSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Trigger SOS from your watch'**
+  String get hubSmartwatchSubtitle;
+
+  /// No description provided for @hubScanHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'QR scan history'**
+  String get hubScanHistory;
+
+  /// No description provided for @hubScanHistorySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Who scanned your code, and where'**
+  String get hubScanHistorySubtitle;
+
+  /// No description provided for @hubEditProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get hubEditProfile;
+
+  /// No description provided for @hubYourProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile'**
+  String get hubYourProfile;
+
+  /// No description provided for @hubSectionPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get hubSectionPeople;
+
+  /// No description provided for @hubSectionNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get hubSectionNotifications;
+
+  /// No description provided for @hubSectionPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy & security'**
+  String get hubSectionPrivacy;
+
+  /// No description provided for @hubSectionCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'Community'**
+  String get hubSectionCommunity;
+
+  /// No description provided for @hubSectionApp.
+  ///
+  /// In en, this message translates to:
+  /// **'App'**
+  String get hubSectionApp;
+
+  /// No description provided for @hubEmergencyContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency contacts'**
+  String get hubEmergencyContacts;
+
+  /// No description provided for @hubEmergencyContactsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Who gets alerted, grouped by priority'**
+  String get hubEmergencyContactsSubtitle;
+
+  /// No description provided for @hubFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Family'**
+  String get hubFamily;
+
+  /// No description provided for @hubFamilySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share access with people you trust'**
+  String get hubFamilySubtitle;
+
+  /// No description provided for @hubInbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Inbox'**
+  String get hubInbox;
+
+  /// No description provided for @hubInboxSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts and updates'**
+  String get hubInboxSubtitle;
+
+  /// No description provided for @hubAlertHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert delivery history'**
+  String get hubAlertHistory;
+
+  /// No description provided for @hubAlertHistorySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp, SMS and push deliveries'**
+  String get hubAlertHistorySubtitle;
+
+  /// No description provided for @hubPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get hubPrivacy;
+
+  /// No description provided for @hubPrivacySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Control what responders can see'**
+  String get hubPrivacySubtitle;
+
+  /// No description provided for @hubForum.
+  ///
+  /// In en, this message translates to:
+  /// **'Community forum'**
+  String get hubForum;
+
+  /// No description provided for @hubForumSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn from others and share experiences'**
+  String get hubForumSubtitle;
+
+  /// No description provided for @hubSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get hubSettings;
+
+  /// No description provided for @hubSettingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme, language and account'**
+  String get hubSettingsSubtitle;
 }
 
 class _AppLocalizationsDelegate
