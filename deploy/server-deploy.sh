@@ -77,15 +77,36 @@ running_commit() {
   [[ -n "$c" && "$c" != "<no value>" ]] && echo "$c" || echo "unknown"
 }
 
+# Secret files that are git-ignored, so they are NOT in the image (it is built
+# from a clean `git archive`). They are mounted read-only from the server repo.
+# FIREBASE_CREDENTIALS_JSON in .env may be inline JSON or a path relative to /app.
+# Fills the global SECRET_MOUNTS array. Runs in the main shell (never in a
+# subshell) so that `die` really aborts the deploy when a key file is missing.
+SECRET_MOUNTS=()
+secret_mounts() {
+  SECRET_MOUNTS=()
+  local fb
+  fb="$(grep -E '^FIREBASE_CREDENTIALS_JSON=' "$ENV_FILE" | cut -d= -f2- | tr -d '"'"'"'' || true)"
+  if [[ -n "$fb" && "$fb" != \{* ]]; then
+    local rel="${fb#./}"
+    [[ "$rel" == /app/* ]] && rel="${rel#/app/}"
+    local host="$REPO_DIR/backend/$rel"
+    [[ -f "$host" ]] || die "FIREBASE_CREDENTIALS_JSON points to $fb but $host does not exist on this server"
+    SECRET_MOUNTS=(-v "$host:/app/$rel:ro")
+  fi
+}
+
 # The ONE place the API container's run options live.
 run_api() {
   local image="$1"
+  secret_mounts
   docker run -d \
     --name "$API" \
     --network "$NETWORK" \
     --restart always \
     -p "$PORT_BIND" \
     -v "$UPLOADS_DIR:/app/uploads" \
+    "${SECRET_MOUNTS[@]}" \
     --env-file "$ENV_FILE" \
     "$image" >/dev/null
 }
@@ -189,6 +210,7 @@ cmd_deploy() {
   exec 9>/tmp/golden-hour-deploy.lock
   flock -n 9 || die "Another deploy is already running"
   [[ -f "$ENV_FILE" ]] || die "Missing $ENV_FILE"
+  secret_mounts   # aborts here if a referenced key file is missing
   for c in "$DB" "$REDIS"; do running "$c" || die "Container $c is not running"; done
   [[ -z "$(git -C "$REPO_DIR" status --porcelain --untracked-files=no)" ]] \
     || die "Server repo has local changes to tracked files — commit or discard them first:
@@ -219,10 +241,22 @@ $(git -C "$REPO_DIR" status --short --untracked-files=no)"
   rm -rf "$ctx"
   ok "Built $IMAGE:$target"
 
-  step "Smoke test: import the app"
-  docker run --rm --network "$NETWORK" --env-file "$ENV_FILE" --entrypoint python "$IMAGE:$target" \
-    -c 'import app.main; from app.config import get_settings; print("import OK, production =", get_settings().is_production)' \
-    || die "New image failed to import — production not touched"
+  step "Smoke test: import the app and load secrets"
+  secret_mounts
+  docker run --rm --network "$NETWORK" "${SECRET_MOUNTS[@]}" --env-file "$ENV_FILE" --entrypoint python "$IMAGE:$target" \
+    -c 'import app.main, os
+from app.config import get_settings
+s = get_settings()
+print("import OK, production =", s.is_production)
+fb = s.firebase_credentials_json
+if fb and not fb.strip().startswith("{"):
+    assert os.path.isfile(fb), "Firebase key file missing in container: " + fb
+    import json; json.load(open(fb))
+    print("Firebase key present:", fb)
+from app.services.notification_service import _ensure_firebase_initialized
+assert _ensure_firebase_initialized(), "Firebase Admin SDK failed to initialise"
+print("Firebase Admin SDK initialised")' \
+    || die "Smoke test failed — production not touched"
 
   rehearse_migrations "$IMAGE:$target"
 
