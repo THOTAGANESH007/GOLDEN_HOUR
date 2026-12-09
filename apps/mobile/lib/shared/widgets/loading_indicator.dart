@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
-import '../../../core/theme/app_colors.dart';
 
+import '../../core/theme/app_spacing.dart';
+import '../../core/theme/app_tokens.dart';
+
+/// Centered spinner with an optional message. For lists and cards prefer
+/// skeletons (`SkeletonBox` / `SkeletonListRow`) so the layout doesn't jump.
 class GoldenLoadingIndicator extends StatelessWidget {
   final String? message;
   final double size;
@@ -14,31 +18,32 @@ class GoldenLoadingIndicator extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          SizedBox(
-            width: size,
-            height: size,
-            child: const CircularProgressIndicator(
-              strokeWidth: 3.0,
-              valueColor: AlwaysStoppedAnimation<Color>(AppColors.primary),
-            ),
-          ),
-          if (message != null) ...[
-            const SizedBox(height: 14),
-            Text(
-              message!,
-              style: TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w500,
-                color: Colors.grey.shade700,
+      child: Semantics(
+        label: message ?? 'Loading',
+        liveRegion: true,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SizedBox(
+              width: size,
+              height: size,
+              child: CircularProgressIndicator(
+                strokeWidth: 3.0,
+                valueColor:
+                    AlwaysStoppedAnimation<Color>(context.colors.primary),
               ),
-              textAlign: TextAlign.center,
             ),
+            if (message != null) ...[
+              const SizedBox(height: AppSpacing.md - 2),
+              Text(
+                message!,
+                style: context.text.bodyMedium
+                    ?.copyWith(color: context.colors.onSurfaceVariant),
+                textAlign: TextAlign.center,
+              ),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }

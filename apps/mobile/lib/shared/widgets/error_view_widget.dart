@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
-import '../../../core/theme/app_colors.dart';
+
+import '../../core/theme/app_spacing.dart';
+import '../../core/theme/app_tokens.dart';
 import 'golden_button.dart';
 
+/// Full-area error state with an optional retry.
 class ErrorViewWidget extends StatelessWidget {
   final String? title;
   final String message;
@@ -18,51 +21,52 @@ class ErrorViewWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(28.0),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Container(
-              padding: const EdgeInsets.all(20),
-              decoration: const BoxDecoration(
-                color: AppColors.errorLight,
-                shape: BoxShape.circle,
+        padding: const EdgeInsets.all(AppSpacing.xl - 4),
+        child: Semantics(
+          liveRegion: true,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 80,
+                height: 80,
+                decoration: BoxDecoration(
+                  color: colors.errorContainer,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(icon, size: 38, color: colors.error),
               ),
-              child: Icon(icon, size: 48, color: AppColors.error),
-            ),
-            const SizedBox(height: 16),
-            Text(
-              title ?? 'Something Went Wrong',
-              style: const TextStyle(
-                fontSize: 17,
-                fontWeight: FontWeight.bold,
-                color: AppColors.textPrimary,
+              const SizedBox(height: AppSpacing.md),
+              Text(
+                title ?? 'Something went wrong',
+                style: context.text.titleLarge,
+                textAlign: TextAlign.center,
               ),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              message,
-              style: TextStyle(
-                fontSize: 13,
-                color: Colors.grey.shade600,
-                height: 1.4,
+              const SizedBox(height: AppSpacing.sm),
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 320),
+                child: Text(
+                  message,
+                  style: context.text.bodyMedium
+                      ?.copyWith(color: colors.onSurfaceVariant),
+                  textAlign: TextAlign.center,
+                ),
               ),
-              textAlign: TextAlign.center,
-            ),
-            if (onRetry != null) ...[
-              const SizedBox(height: 20),
-              GoldenButton(
-                label: 'Try Again',
-                icon: Icons.refresh_rounded,
-                isFullWidth: false,
-                variant: GoldenButtonVariant.outlined,
-                onPressed: onRetry,
-              ),
+              if (onRetry != null) ...[
+                const SizedBox(height: AppSpacing.lg - 4),
+                GoldenButton(
+                  label: 'Try Again',
+                  icon: Icons.refresh_rounded,
+                  isFullWidth: false,
+                  variant: GoldenButtonVariant.outlined,
+                  onPressed: onRetry,
+                ),
+              ],
             ],
-          ],
+          ),
         ),
       ),
     );

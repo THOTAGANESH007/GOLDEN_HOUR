@@ -9,6 +9,12 @@ class AppSpacing {
   static const double xl = 32.0;
   static const double xxl = 48.0;
 
+  /// Horizontal page gutter. Every screen's content aligns to this.
+  static const double gutter = 20.0;
+
+  /// Vertical gap between sections on a screen.
+  static const double sectionGap = 28.0;
+
   // Common Paddings
   static const EdgeInsets screenPadding = EdgeInsets.symmetric(horizontal: 20.0, vertical: 16.0);
   static const EdgeInsets cardPadding = EdgeInsets.all(16.0);

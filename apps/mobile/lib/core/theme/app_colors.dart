@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 
 class AppColors {
   // Brand & Emergency
-  static const Color primary = Color(0xFFE53E3E);      // Emergency Crimson Red
+  // Emergency Crimson Red. #DC2626 (not #E53E3E) so white text on it meets
+  // WCAG AA 4.5:1 (4.83:1 vs 4.13:1).
+  static const Color primary = Color(0xFFDC2626);
   static const Color primaryDark = Color(0xFFC53030);
   static const Color primaryLight = Color(0xFFFFF5F5);
 

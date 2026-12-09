@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
-import '../../../core/theme/app_colors.dart';
+
+import '../../core/theme/app_spacing.dart';
+import '../../core/theme/app_tokens.dart';
 import 'golden_button.dart';
 
+/// Shown when a list/screen has no content yet. Always explain what will
+/// appear here and, when possible, offer the action that fills it.
 class EmptyStateWidget extends StatelessWidget {
   final IconData icon;
   final String title;
@@ -22,46 +26,43 @@ class EmptyStateWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+    // Scrolls instead of overflowing when the host gives little height
+    // (small phones, large text, SliverFillRemaining under a header).
     return Center(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 24),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.xl, vertical: AppSpacing.lg),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
           children: [
             Container(
-              padding: const EdgeInsets.all(24),
+              width: 88,
+              height: 88,
               decoration: BoxDecoration(
-                color: AppColors.primary.withValues(alpha: 0.08),
+                color: colors.primary.withValues(alpha: 0.08),
                 shape: BoxShape.circle,
               ),
-              child: Icon(
-                icon,
-                size: 56,
-                color: AppColors.primary,
-              ),
+              child: Icon(icon, size: 40, color: colors.primary),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: AppSpacing.lg - 4),
             Text(
               title,
               textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-                color: AppColors.textPrimary,
-              ),
+              style: context.text.titleLarge,
             ),
-            const SizedBox(height: 8),
-            Text(
-              description,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 13,
-                color: Colors.grey.shade600,
-                height: 1.45,
+            const SizedBox(height: AppSpacing.sm),
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 320),
+              child: Text(
+                description,
+                textAlign: TextAlign.center,
+                style: context.text.bodyMedium
+                    ?.copyWith(color: colors.onSurfaceVariant),
               ),
             ),
             if (buttonLabel != null && onButtonPressed != null) ...[
-              const SizedBox(height: 24),
+              const SizedBox(height: AppSpacing.lg),
               GoldenButton(
                 label: buttonLabel!,
                 icon: buttonIcon,

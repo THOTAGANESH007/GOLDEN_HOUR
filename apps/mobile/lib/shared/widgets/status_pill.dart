@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
-import '../../../core/theme/app_colors.dart';
+
+import '../../core/theme/app_spacing.dart';
+import '../../core/theme/app_tokens.dart';
 
 enum StatusPillType { success, warning, error, info, neutral }
 
+/// Small status label ("Active", "Delivered", "Expired"…).
 class StatusPill extends StatelessWidget {
   final String label;
   final IconData? icon;
@@ -17,60 +20,36 @@ class StatusPill extends StatelessWidget {
     this.isSolid = false,
   });
 
+  AppTone get _tone => switch (type) {
+        StatusPillType.success => AppTone.success,
+        StatusPillType.warning => AppTone.warning,
+        StatusPillType.error => AppTone.error,
+        StatusPillType.info => AppTone.info,
+        StatusPillType.neutral => AppTone.neutral,
+      };
+
   @override
   Widget build(BuildContext context) {
-    Color baseColor;
-    Color lightColor;
-
-    switch (type) {
-      case StatusPillType.success:
-        baseColor = AppColors.success;
-        lightColor = AppColors.successLight;
-        break;
-      case StatusPillType.warning:
-        baseColor = AppColors.warning;
-        lightColor = AppColors.warningLight;
-        break;
-      case StatusPillType.error:
-        baseColor = AppColors.error;
-        lightColor = AppColors.errorLight;
-        break;
-      case StatusPillType.info:
-        baseColor = AppColors.info;
-        lightColor = AppColors.infoLight;
-        break;
-      case StatusPillType.neutral:
-        baseColor = Colors.grey.shade700;
-        lightColor = Colors.grey.shade100;
-        break;
-    }
-
-    final backgroundColor = isSolid ? baseColor : lightColor;
-    final textColor = isSolid ? Colors.white : baseColor;
-    final borderColor = isSolid ? baseColor : baseColor.withValues(alpha: 0.35);
+    final c = context.tone(_tone);
+    final bg = isSolid ? c.solid : c.background;
+    final fg = isSolid ? c.onSolid : c.foreground;
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        color: backgroundColor,
-        borderRadius: BorderRadius.circular(6),
-        border: Border.all(color: borderColor),
+        color: bg,
+        borderRadius: BorderRadius.circular(AppSpacing.radiusRound),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           if (icon != null) ...[
-            Icon(icon, size: 12, color: textColor),
-            const SizedBox(width: 4),
+            Icon(icon, size: 12, color: fg),
+            const SizedBox(width: AppSpacing.xs),
           ],
           Text(
             label,
-            style: TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.bold,
-              color: textColor,
-              letterSpacing: 0.2,
-            ),
+            style: context.text.labelSmall?.copyWith(color: fg),
           ),
         ],
       ),
