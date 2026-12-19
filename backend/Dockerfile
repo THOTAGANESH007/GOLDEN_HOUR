@@ -19,5 +19,5 @@ EXPOSE 8000
 # Make entrypoint executable
 RUN chmod +x entrypoint.sh
 
-# Start: run entrypoint script (Alembic -> Celery background worker -> Uvicorn)
+# Start: run entrypoint script (Alembic -> Celery worker + beat -> Uvicorn)
 ENTRYPOINT ["/app/entrypoint.sh"]
