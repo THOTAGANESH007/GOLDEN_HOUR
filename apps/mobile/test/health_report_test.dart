@@ -158,7 +158,7 @@ void main() {
   });
 
   group('Phase 5 Widget & Integration Tests', () {
-    testWidgets('Export Report button on ProfileHomeScreen triggers navigation to HealthReportScreen',
+    testWidgets('Health report quick action on ProfileHomeScreen opens HealthReportScreen',
         (tester) async {
       tester.view.physicalSize = const Size(1080, 2400);
       tester.view.devicePixelRatio = 2.0;
@@ -239,13 +239,8 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      final exportBtn = find.text('Export Report');
+      final exportBtn = find.text('Health report');
       expect(exportBtn, findsOneWidget);
-      await tester.scrollUntilVisible(
-        exportBtn,
-        200,
-        scrollable: find.byType(Scrollable).first,
-      );
       await tester.tap(exportBtn);
       await tester.pumpAndSettle();
 

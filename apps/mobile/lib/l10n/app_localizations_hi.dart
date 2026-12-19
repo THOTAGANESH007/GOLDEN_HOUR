@@ -348,4 +348,271 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get hubSettingsSubtitle => 'थीम, भाषा और खाता';
+
+  @override
+  String homeGreeting(String name) {
+    return 'नमस्ते, $name';
+  }
+
+  @override
+  String get homeGreetingFallback => 'स्वागत है';
+
+  @override
+  String get homeStatusReady => 'आपकी आपातकालीन प्रोफ़ाइल तैयार है';
+
+  @override
+  String get homeStatusIncomplete =>
+      'आपकी आपातकालीन प्रोफ़ाइल में कुछ जानकारी बाकी है';
+
+  @override
+  String get homeReadiness => 'आपातकालीन तैयारी';
+
+  @override
+  String homeReadinessPercent(int score) {
+    return '$score%';
+  }
+
+  @override
+  String homeMissing(String items) {
+    return 'बाकी: $items';
+  }
+
+  @override
+  String get homeQrActive => 'QR टैग सक्रिय है';
+
+  @override
+  String get homeQrPaused => 'QR टैग रुका हुआ है';
+
+  @override
+  String get homeQrActiveHint =>
+      'बचावकर्मी इसे स्कैन करके आपकी चिकित्सा जानकारी देख सकते हैं';
+
+  @override
+  String get homeQrPausedHint =>
+      'जब तक आप इसे चालू नहीं करते, बचावकर्मी आपकी जानकारी नहीं देख सकते';
+
+  @override
+  String get homeShowQr => 'QR दिखाएँ';
+
+  @override
+  String get homeMedicalId => 'मेडिकल आईडी';
+
+  @override
+  String homeAgeYears(int age) {
+    return '$age वर्ष';
+  }
+
+  @override
+  String homeBloodGroupLabel(String group) {
+    return 'ब्लड ग्रुप $group';
+  }
+
+  @override
+  String get homeSetupTitle => 'अपना मेडिकल सेटअप पूरा करें';
+
+  @override
+  String get homeSetupMessage =>
+      'चेकलिस्ट पूरी करें ताकि बचावकर्मियों के पास आपकी ज़रूरी जानकारी हो।';
+
+  @override
+  String get homeSetupAction => 'चेकलिस्ट खोलें';
+
+  @override
+  String get homeNudgeMessage =>
+      'अपनी प्रोफ़ाइल पूरी करें ताकि बचावकर्मी आपकी जान बचा सकें';
+
+  @override
+  String get homeNudgeLater => 'बाद में';
+
+  @override
+  String get homeNudgeCompleteNow => 'अभी पूरा करें';
+
+  @override
+  String get homeQuickActions => 'त्वरित कार्य';
+
+  @override
+  String get homeActionNearby => 'पास की मदद';
+
+  @override
+  String get homeActionFirstAid => 'प्राथमिक उपचार';
+
+  @override
+  String get homeActionLocation => 'लाइव लोकेशन';
+
+  @override
+  String get homeActionHealthReport => 'स्वास्थ्य रिपोर्ट';
+
+  @override
+  String get homeMedicalInfo => 'ज़रूरी चिकित्सा जानकारी';
+
+  @override
+  String get homeAllergies => 'एलर्जी';
+
+  @override
+  String get homeConditions => 'बीमारियाँ';
+
+  @override
+  String get homeMedications => 'दवाइयाँ';
+
+  @override
+  String get homeNoneRecorded => 'कोई दर्ज नहीं';
+
+  @override
+  String homeMoreCount(int count) {
+    return '+$count और';
+  }
+
+  @override
+  String get homeEdit => 'बदलें';
+
+  @override
+  String get homeContacts => 'आपातकालीन संपर्क';
+
+  @override
+  String get homeSeeAll => 'सभी देखें';
+
+  @override
+  String get homeContactsEmptyTitle => 'अभी कोई आपातकालीन संपर्क नहीं';
+
+  @override
+  String get homeContactsEmptyMessage =>
+      'आपका QR स्कैन होते ही इन लोगों को आपकी लोकेशन तुरंत मिल जाती है।';
+
+  @override
+  String get homePrimary => 'मुख्य';
+
+  @override
+  String get contactsTitle => 'आपातकालीन संपर्क';
+
+  @override
+  String contactsSubtitle(int count, int max) {
+    return '$max में से $count · QR स्कैन होने पर सूचना मिलती है';
+  }
+
+  @override
+  String get contactsAdd => 'संपर्क जोड़ें';
+
+  @override
+  String get contactsGroups => 'संपर्क समूह';
+
+  @override
+  String contactsLimitReached(int max) {
+    return 'आप अधिकतम $max संपर्क जोड़ सकते हैं';
+  }
+
+  @override
+  String contactsCall(String name) {
+    return '$name को कॉल करें';
+  }
+
+  @override
+  String contactsRemove(String name) {
+    return '$name को हटाएँ';
+  }
+
+  @override
+  String get contactsRemoveTitle => 'संपर्क हटाएँ?';
+
+  @override
+  String contactsRemoveMessage(String name) {
+    return 'आपात स्थिति में $name को अब सूचना नहीं मिलेगी।';
+  }
+
+  @override
+  String get contactsRemoveConfirm => 'हटाएँ';
+
+  @override
+  String get contactsCancel => 'रद्द करें';
+
+  @override
+  String contactsRemoved(String name) {
+    return '$name को हटा दिया गया';
+  }
+
+  @override
+  String get contactsRemoveFailed =>
+      'संपर्क नहीं हटाया जा सका। फिर कोशिश करें।';
+
+  @override
+  String get contactsWhatsApp => 'WhatsApp';
+
+  @override
+  String get contactsScanAlerts => 'स्कैन अलर्ट';
+
+  @override
+  String get addContactTitle => 'आपातकालीन संपर्क जोड़ें';
+
+  @override
+  String get addContactSubtitle =>
+      'आपका QR स्कैन होने पर उन्हें आपकी लाइव लोकेशन के साथ अलर्ट मिलेगा।';
+
+  @override
+  String get addContactName => 'पूरा नाम';
+
+  @override
+  String get addContactNameHint => 'जैसे रमेश थोटा';
+
+  @override
+  String get addContactRelation => 'रिश्ता';
+
+  @override
+  String get addContactPhone => 'मोबाइल नंबर';
+
+  @override
+  String get addContactPhoneHint => '98765 43210';
+
+  @override
+  String get addContactWhatsapp => 'WhatsApp अलर्ट';
+
+  @override
+  String get addContactWhatsappSubtitle =>
+      'WhatsApp पर लोकेशन और अस्पताल अलर्ट भेजें';
+
+  @override
+  String get addContactScanAlerts => 'तुरंत स्कैन अलर्ट';
+
+  @override
+  String get addContactScanAlertsSubtitle =>
+      'बचावकर्मी के QR स्कैन करते ही उन्हें सूचित करें';
+
+  @override
+  String get addContactSave => 'संपर्क सेव करें';
+
+  @override
+  String get addContactMissingFields => 'नाम और फ़ोन नंबर दर्ज करें';
+
+  @override
+  String get addContactInvalidPhone => 'सही 10 अंकों का मोबाइल नंबर दर्ज करें';
+
+  @override
+  String addContactAdded(String name) {
+    return '$name को आपातकालीन संपर्कों में जोड़ा गया';
+  }
+
+  @override
+  String get addContactFailed => 'संपर्क नहीं जोड़ा जा सका। फिर कोशिश करें।';
+
+  @override
+  String get relationSpouse => 'जीवनसाथी';
+
+  @override
+  String get relationParent => 'माता/पिता';
+
+  @override
+  String get relationChild => 'संतान';
+
+  @override
+  String get relationSibling => 'भाई/बहन';
+
+  @override
+  String get relationFriend => 'मित्र';
+
+  @override
+  String get relationDoctor => 'डॉक्टर';
+
+  @override
+  String get relationGuardian => 'अभिभावक';
+
+  @override
+  String get relationOther => 'अन्य';
 }

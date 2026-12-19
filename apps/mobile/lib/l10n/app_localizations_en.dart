@@ -346,4 +346,270 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hubSettingsSubtitle => 'Theme, language and account';
+
+  @override
+  String homeGreeting(String name) {
+    return 'Hi, $name';
+  }
+
+  @override
+  String get homeGreetingFallback => 'Welcome';
+
+  @override
+  String get homeStatusReady => 'Your emergency profile is ready';
+
+  @override
+  String get homeStatusIncomplete =>
+      'A few details are missing from your emergency profile';
+
+  @override
+  String get homeReadiness => 'Emergency readiness';
+
+  @override
+  String homeReadinessPercent(int score) {
+    return '$score%';
+  }
+
+  @override
+  String homeMissing(String items) {
+    return 'Missing: $items';
+  }
+
+  @override
+  String get homeQrActive => 'QR tag active';
+
+  @override
+  String get homeQrPaused => 'QR tag paused';
+
+  @override
+  String get homeQrActiveHint =>
+      'Responders can scan it to see your medical info';
+
+  @override
+  String get homeQrPausedHint =>
+      'Responders can\'t see your info until you turn it on';
+
+  @override
+  String get homeShowQr => 'Show QR';
+
+  @override
+  String get homeMedicalId => 'Medical ID';
+
+  @override
+  String homeAgeYears(int age) {
+    return '$age yrs';
+  }
+
+  @override
+  String homeBloodGroupLabel(String group) {
+    return 'Blood group $group';
+  }
+
+  @override
+  String get homeSetupTitle => 'Finish your medical setup';
+
+  @override
+  String get homeSetupMessage =>
+      'Complete the checklist so first responders have your lifesaving details.';
+
+  @override
+  String get homeSetupAction => 'Open checklist';
+
+  @override
+  String get homeNudgeMessage =>
+      'Complete your profile to help responders save your life';
+
+  @override
+  String get homeNudgeLater => 'Later';
+
+  @override
+  String get homeNudgeCompleteNow => 'Complete now';
+
+  @override
+  String get homeQuickActions => 'Quick actions';
+
+  @override
+  String get homeActionNearby => 'Nearby help';
+
+  @override
+  String get homeActionFirstAid => 'First aid';
+
+  @override
+  String get homeActionLocation => 'Live location';
+
+  @override
+  String get homeActionHealthReport => 'Health report';
+
+  @override
+  String get homeMedicalInfo => 'Critical medical info';
+
+  @override
+  String get homeAllergies => 'Allergies';
+
+  @override
+  String get homeConditions => 'Conditions';
+
+  @override
+  String get homeMedications => 'Medications';
+
+  @override
+  String get homeNoneRecorded => 'None recorded';
+
+  @override
+  String homeMoreCount(int count) {
+    return '+$count more';
+  }
+
+  @override
+  String get homeEdit => 'Edit';
+
+  @override
+  String get homeContacts => 'Emergency contacts';
+
+  @override
+  String get homeSeeAll => 'See all';
+
+  @override
+  String get homeContactsEmptyTitle => 'No emergency contacts yet';
+
+  @override
+  String get homeContactsEmptyMessage =>
+      'When your QR is scanned, these people get your location instantly.';
+
+  @override
+  String get homePrimary => 'Primary';
+
+  @override
+  String get contactsTitle => 'Emergency contacts';
+
+  @override
+  String contactsSubtitle(int count, int max) {
+    return '$count of $max · alerted when your QR is scanned';
+  }
+
+  @override
+  String get contactsAdd => 'Add contact';
+
+  @override
+  String get contactsGroups => 'Contact groups';
+
+  @override
+  String contactsLimitReached(int max) {
+    return 'You can add up to $max contacts';
+  }
+
+  @override
+  String contactsCall(String name) {
+    return 'Call $name';
+  }
+
+  @override
+  String contactsRemove(String name) {
+    return 'Remove $name';
+  }
+
+  @override
+  String get contactsRemoveTitle => 'Remove contact?';
+
+  @override
+  String contactsRemoveMessage(String name) {
+    return '$name will no longer be alerted in an emergency.';
+  }
+
+  @override
+  String get contactsRemoveConfirm => 'Remove';
+
+  @override
+  String get contactsCancel => 'Cancel';
+
+  @override
+  String contactsRemoved(String name) {
+    return 'Removed $name';
+  }
+
+  @override
+  String get contactsRemoveFailed => 'Couldn\'t remove the contact. Try again.';
+
+  @override
+  String get contactsWhatsApp => 'WhatsApp';
+
+  @override
+  String get contactsScanAlerts => 'Scan alerts';
+
+  @override
+  String get addContactTitle => 'Add emergency contact';
+
+  @override
+  String get addContactSubtitle =>
+      'They\'ll get an alert with your live location when your QR is scanned.';
+
+  @override
+  String get addContactName => 'Full name';
+
+  @override
+  String get addContactNameHint => 'e.g. Ramesh Thota';
+
+  @override
+  String get addContactRelation => 'Relationship';
+
+  @override
+  String get addContactPhone => 'Mobile number';
+
+  @override
+  String get addContactPhoneHint => '98765 43210';
+
+  @override
+  String get addContactWhatsapp => 'WhatsApp alerts';
+
+  @override
+  String get addContactWhatsappSubtitle =>
+      'Send location and hospital alerts on WhatsApp';
+
+  @override
+  String get addContactScanAlerts => 'Instant scan alerts';
+
+  @override
+  String get addContactScanAlertsSubtitle =>
+      'Alert them as soon as a responder scans your QR';
+
+  @override
+  String get addContactSave => 'Save contact';
+
+  @override
+  String get addContactMissingFields => 'Enter a name and a phone number';
+
+  @override
+  String get addContactInvalidPhone => 'Enter a valid 10-digit mobile number';
+
+  @override
+  String addContactAdded(String name) {
+    return 'Added $name to emergency contacts';
+  }
+
+  @override
+  String get addContactFailed => 'Couldn\'t add the contact. Try again.';
+
+  @override
+  String get relationSpouse => 'Spouse';
+
+  @override
+  String get relationParent => 'Parent';
+
+  @override
+  String get relationChild => 'Child';
+
+  @override
+  String get relationSibling => 'Sibling';
+
+  @override
+  String get relationFriend => 'Friend';
+
+  @override
+  String get relationDoctor => 'Doctor';
+
+  @override
+  String get relationGuardian => 'Guardian';
+
+  @override
+  String get relationOther => 'Other';
 }

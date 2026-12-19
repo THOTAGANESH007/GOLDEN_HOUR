@@ -198,8 +198,7 @@ void main() {
 
       await tester.enterText(
           find.widgetWithText(TextField, 'Medication Name'), 'Metformin');
-      await tester.enterText(
-          find.widgetWithText(TextField, 'Dosage'), '500mg');
+      await tester.enterText(find.widgetWithText(TextField, 'Dosage'), '500mg');
       await tester.tap(find.text('Add Medication to List'));
       await tester.pump();
 
@@ -327,13 +326,37 @@ void main() {
         ),
       );
 
+      // Readiness card: who responders see, how complete, QR on/off.
+      expect(find.text('Hi, Ramesh'), findsOneWidget);
       expect(find.text('Dr. Ramesh Rao'), findsOneWidget);
       expect(find.text('B+'), findsOneWidget);
-      expect(find.text('Profile Readiness Score'), findsOneWidget);
+      expect(find.text('Emergency readiness'), findsOneWidget);
       expect(find.text('90%'), findsOneWidget);
+      expect(find.text('QR tag active'), findsOneWidget);
+      expect(find.text('Show QR'), findsOneWidget);
+      expect(find.text('Medical ID'), findsOneWidget);
+
+      // Quick actions.
+      for (final label in [
+        'Nearby help',
+        'First aid',
+        'Live location',
+        'Health report'
+      ]) {
+        expect(find.text(label), findsOneWidget, reason: label);
+      }
+
+      // Critical medical info and contacts further down.
+      final scrollable = find.byType(Scrollable).first;
+      await tester.scrollUntilVisible(find.text('Amlodipine · 5mg'), 200,
+          scrollable: scrollable);
+      expect(find.text('Penicillin'), findsOneWidget);
+      expect(find.text('Hypertension'), findsOneWidget);
       expect(find.text('Edit'), findsOneWidget);
-      expect(find.text('Offline Emergency Safety Guides'), findsOneWidget);
-      expect(find.text('Sunita Rao'), findsWidgets);
+      await tester.scrollUntilVisible(find.text('Sunita Rao'), 200,
+          scrollable: scrollable);
+      expect(find.text('Primary · Spouse · +919876500000'), findsOneWidget);
+      expect(find.byTooltip('Call Sunita Rao'), findsOneWidget);
     });
   });
 }

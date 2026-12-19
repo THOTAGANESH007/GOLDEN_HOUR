@@ -354,4 +354,274 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get hubSettingsSubtitle => 'Tema, idioma y cuenta';
+
+  @override
+  String homeGreeting(String name) {
+    return 'Hola, $name';
+  }
+
+  @override
+  String get homeGreetingFallback => 'Bienvenido';
+
+  @override
+  String get homeStatusReady => 'Tu perfil de emergencia está listo';
+
+  @override
+  String get homeStatusIncomplete =>
+      'Faltan algunos datos en tu perfil de emergencia';
+
+  @override
+  String get homeReadiness => 'Preparación para emergencias';
+
+  @override
+  String homeReadinessPercent(int score) {
+    return '$score %';
+  }
+
+  @override
+  String homeMissing(String items) {
+    return 'Falta: $items';
+  }
+
+  @override
+  String get homeQrActive => 'Etiqueta QR activa';
+
+  @override
+  String get homeQrPaused => 'Etiqueta QR en pausa';
+
+  @override
+  String get homeQrActiveHint =>
+      'Los socorristas pueden escanearla para ver tu información médica';
+
+  @override
+  String get homeQrPausedHint =>
+      'Los socorristas no verán tu información hasta que la actives';
+
+  @override
+  String get homeShowQr => 'Mostrar QR';
+
+  @override
+  String get homeMedicalId => 'ID médica';
+
+  @override
+  String homeAgeYears(int age) {
+    return '$age años';
+  }
+
+  @override
+  String homeBloodGroupLabel(String group) {
+    return 'Grupo sanguíneo $group';
+  }
+
+  @override
+  String get homeSetupTitle => 'Completa tu configuración médica';
+
+  @override
+  String get homeSetupMessage =>
+      'Completa la lista para que los socorristas tengan tus datos vitales.';
+
+  @override
+  String get homeSetupAction => 'Abrir lista';
+
+  @override
+  String get homeNudgeMessage =>
+      'Completa tu perfil para que los socorristas puedan salvarte la vida';
+
+  @override
+  String get homeNudgeLater => 'Más tarde';
+
+  @override
+  String get homeNudgeCompleteNow => 'Completar ahora';
+
+  @override
+  String get homeQuickActions => 'Acciones rápidas';
+
+  @override
+  String get homeActionNearby => 'Ayuda cercana';
+
+  @override
+  String get homeActionFirstAid => 'Primeros auxilios';
+
+  @override
+  String get homeActionLocation => 'Ubicación en vivo';
+
+  @override
+  String get homeActionHealthReport => 'Informe de salud';
+
+  @override
+  String get homeMedicalInfo => 'Información médica clave';
+
+  @override
+  String get homeAllergies => 'Alergias';
+
+  @override
+  String get homeConditions => 'Afecciones';
+
+  @override
+  String get homeMedications => 'Medicamentos';
+
+  @override
+  String get homeNoneRecorded => 'Nada registrado';
+
+  @override
+  String homeMoreCount(int count) {
+    return '+$count más';
+  }
+
+  @override
+  String get homeEdit => 'Editar';
+
+  @override
+  String get homeContacts => 'Contactos de emergencia';
+
+  @override
+  String get homeSeeAll => 'Ver todo';
+
+  @override
+  String get homeContactsEmptyTitle => 'Aún no hay contactos de emergencia';
+
+  @override
+  String get homeContactsEmptyMessage =>
+      'Cuando escanean tu QR, estas personas reciben tu ubicación al instante.';
+
+  @override
+  String get homePrimary => 'Principal';
+
+  @override
+  String get contactsTitle => 'Contactos de emergencia';
+
+  @override
+  String contactsSubtitle(int count, int max) {
+    return '$count de $max · reciben aviso cuando escanean tu QR';
+  }
+
+  @override
+  String get contactsAdd => 'Añadir contacto';
+
+  @override
+  String get contactsGroups => 'Grupos de contactos';
+
+  @override
+  String contactsLimitReached(int max) {
+    return 'Puedes añadir hasta $max contactos';
+  }
+
+  @override
+  String contactsCall(String name) {
+    return 'Llamar a $name';
+  }
+
+  @override
+  String contactsRemove(String name) {
+    return 'Quitar a $name';
+  }
+
+  @override
+  String get contactsRemoveTitle => '¿Quitar contacto?';
+
+  @override
+  String contactsRemoveMessage(String name) {
+    return '$name ya no recibirá avisos en una emergencia.';
+  }
+
+  @override
+  String get contactsRemoveConfirm => 'Quitar';
+
+  @override
+  String get contactsCancel => 'Cancelar';
+
+  @override
+  String contactsRemoved(String name) {
+    return 'Se quitó a $name';
+  }
+
+  @override
+  String get contactsRemoveFailed =>
+      'No se pudo quitar el contacto. Inténtalo de nuevo.';
+
+  @override
+  String get contactsWhatsApp => 'WhatsApp';
+
+  @override
+  String get contactsScanAlerts => 'Avisos de escaneo';
+
+  @override
+  String get addContactTitle => 'Añadir contacto de emergencia';
+
+  @override
+  String get addContactSubtitle =>
+      'Recibirán un aviso con tu ubicación en vivo cuando escaneen tu QR.';
+
+  @override
+  String get addContactName => 'Nombre completo';
+
+  @override
+  String get addContactNameHint => 'p. ej. Ramesh Thota';
+
+  @override
+  String get addContactRelation => 'Relación';
+
+  @override
+  String get addContactPhone => 'Número de móvil';
+
+  @override
+  String get addContactPhoneHint => '98765 43210';
+
+  @override
+  String get addContactWhatsapp => 'Avisos por WhatsApp';
+
+  @override
+  String get addContactWhatsappSubtitle =>
+      'Enviar ubicación y avisos de hospital por WhatsApp';
+
+  @override
+  String get addContactScanAlerts => 'Avisos instantáneos de escaneo';
+
+  @override
+  String get addContactScanAlertsSubtitle =>
+      'Avisarles en cuanto un socorrista escanee tu QR';
+
+  @override
+  String get addContactSave => 'Guardar contacto';
+
+  @override
+  String get addContactMissingFields =>
+      'Introduce un nombre y un número de teléfono';
+
+  @override
+  String get addContactInvalidPhone =>
+      'Introduce un número móvil válido de 10 dígitos';
+
+  @override
+  String addContactAdded(String name) {
+    return '$name se añadió a los contactos de emergencia';
+  }
+
+  @override
+  String get addContactFailed =>
+      'No se pudo añadir el contacto. Inténtalo de nuevo.';
+
+  @override
+  String get relationSpouse => 'Cónyuge';
+
+  @override
+  String get relationParent => 'Padre/Madre';
+
+  @override
+  String get relationChild => 'Hijo/a';
+
+  @override
+  String get relationSibling => 'Hermano/a';
+
+  @override
+  String get relationFriend => 'Amigo/a';
+
+  @override
+  String get relationDoctor => 'Médico';
+
+  @override
+  String get relationGuardian => 'Tutor';
+
+  @override
+  String get relationOther => 'Otro';
 }

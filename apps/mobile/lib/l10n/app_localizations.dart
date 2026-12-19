@@ -753,6 +753,468 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Theme, language and account'**
   String get hubSettingsSubtitle;
+
+  /// No description provided for @homeGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi, {name}'**
+  String homeGreeting(String name);
+
+  /// No description provided for @homeGreetingFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome'**
+  String get homeGreetingFallback;
+
+  /// No description provided for @homeStatusReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Your emergency profile is ready'**
+  String get homeStatusReady;
+
+  /// No description provided for @homeStatusIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'A few details are missing from your emergency profile'**
+  String get homeStatusIncomplete;
+
+  /// No description provided for @homeReadiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency readiness'**
+  String get homeReadiness;
+
+  /// No description provided for @homeReadinessPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{score}%'**
+  String homeReadinessPercent(int score);
+
+  /// No description provided for @homeMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing: {items}'**
+  String homeMissing(String items);
+
+  /// No description provided for @homeQrActive.
+  ///
+  /// In en, this message translates to:
+  /// **'QR tag active'**
+  String get homeQrActive;
+
+  /// No description provided for @homeQrPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'QR tag paused'**
+  String get homeQrPaused;
+
+  /// No description provided for @homeQrActiveHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Responders can scan it to see your medical info'**
+  String get homeQrActiveHint;
+
+  /// No description provided for @homeQrPausedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Responders can\'t see your info until you turn it on'**
+  String get homeQrPausedHint;
+
+  /// No description provided for @homeShowQr.
+  ///
+  /// In en, this message translates to:
+  /// **'Show QR'**
+  String get homeShowQr;
+
+  /// No description provided for @homeMedicalId.
+  ///
+  /// In en, this message translates to:
+  /// **'Medical ID'**
+  String get homeMedicalId;
+
+  /// No description provided for @homeAgeYears.
+  ///
+  /// In en, this message translates to:
+  /// **'{age} yrs'**
+  String homeAgeYears(int age);
+
+  /// No description provided for @homeBloodGroupLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Blood group {group}'**
+  String homeBloodGroupLabel(String group);
+
+  /// No description provided for @homeSetupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish your medical setup'**
+  String get homeSetupTitle;
+
+  /// No description provided for @homeSetupMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete the checklist so first responders have your lifesaving details.'**
+  String get homeSetupMessage;
+
+  /// No description provided for @homeSetupAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Open checklist'**
+  String get homeSetupAction;
+
+  /// No description provided for @homeNudgeMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete your profile to help responders save your life'**
+  String get homeNudgeMessage;
+
+  /// No description provided for @homeNudgeLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get homeNudgeLater;
+
+  /// No description provided for @homeNudgeCompleteNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete now'**
+  String get homeNudgeCompleteNow;
+
+  /// No description provided for @homeQuickActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick actions'**
+  String get homeQuickActions;
+
+  /// No description provided for @homeActionNearby.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearby help'**
+  String get homeActionNearby;
+
+  /// No description provided for @homeActionFirstAid.
+  ///
+  /// In en, this message translates to:
+  /// **'First aid'**
+  String get homeActionFirstAid;
+
+  /// No description provided for @homeActionLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Live location'**
+  String get homeActionLocation;
+
+  /// No description provided for @homeActionHealthReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Health report'**
+  String get homeActionHealthReport;
+
+  /// No description provided for @homeMedicalInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Critical medical info'**
+  String get homeMedicalInfo;
+
+  /// No description provided for @homeAllergies.
+  ///
+  /// In en, this message translates to:
+  /// **'Allergies'**
+  String get homeAllergies;
+
+  /// No description provided for @homeConditions.
+  ///
+  /// In en, this message translates to:
+  /// **'Conditions'**
+  String get homeConditions;
+
+  /// No description provided for @homeMedications.
+  ///
+  /// In en, this message translates to:
+  /// **'Medications'**
+  String get homeMedications;
+
+  /// No description provided for @homeNoneRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'None recorded'**
+  String get homeNoneRecorded;
+
+  /// No description provided for @homeMoreCount.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count} more'**
+  String homeMoreCount(int count);
+
+  /// No description provided for @homeEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get homeEdit;
+
+  /// No description provided for @homeContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency contacts'**
+  String get homeContacts;
+
+  /// No description provided for @homeSeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get homeSeeAll;
+
+  /// No description provided for @homeContactsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No emergency contacts yet'**
+  String get homeContactsEmptyTitle;
+
+  /// No description provided for @homeContactsEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'When your QR is scanned, these people get your location instantly.'**
+  String get homeContactsEmptyMessage;
+
+  /// No description provided for @homePrimary.
+  ///
+  /// In en, this message translates to:
+  /// **'Primary'**
+  String get homePrimary;
+
+  /// No description provided for @contactsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency contacts'**
+  String get contactsTitle;
+
+  /// No description provided for @contactsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {max} · alerted when your QR is scanned'**
+  String contactsSubtitle(int count, int max);
+
+  /// No description provided for @contactsAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add contact'**
+  String get contactsAdd;
+
+  /// No description provided for @contactsGroups.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact groups'**
+  String get contactsGroups;
+
+  /// No description provided for @contactsLimitReached.
+  ///
+  /// In en, this message translates to:
+  /// **'You can add up to {max} contacts'**
+  String contactsLimitReached(int max);
+
+  /// No description provided for @contactsCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Call {name}'**
+  String contactsCall(String name);
+
+  /// No description provided for @contactsRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}'**
+  String contactsRemove(String name);
+
+  /// No description provided for @contactsRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove contact?'**
+  String get contactsRemoveTitle;
+
+  /// No description provided for @contactsRemoveMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} will no longer be alerted in an emergency.'**
+  String contactsRemoveMessage(String name);
+
+  /// No description provided for @contactsRemoveConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get contactsRemoveConfirm;
+
+  /// No description provided for @contactsCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get contactsCancel;
+
+  /// No description provided for @contactsRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed {name}'**
+  String contactsRemoved(String name);
+
+  /// No description provided for @contactsRemoveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t remove the contact. Try again.'**
+  String get contactsRemoveFailed;
+
+  /// No description provided for @contactsWhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp'**
+  String get contactsWhatsApp;
+
+  /// No description provided for @contactsScanAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan alerts'**
+  String get contactsScanAlerts;
+
+  /// No description provided for @addContactTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add emergency contact'**
+  String get addContactTitle;
+
+  /// No description provided for @addContactSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'They\'ll get an alert with your live location when your QR is scanned.'**
+  String get addContactSubtitle;
+
+  /// No description provided for @addContactName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get addContactName;
+
+  /// No description provided for @addContactNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Ramesh Thota'**
+  String get addContactNameHint;
+
+  /// No description provided for @addContactRelation.
+  ///
+  /// In en, this message translates to:
+  /// **'Relationship'**
+  String get addContactRelation;
+
+  /// No description provided for @addContactPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile number'**
+  String get addContactPhone;
+
+  /// No description provided for @addContactPhoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'98765 43210'**
+  String get addContactPhoneHint;
+
+  /// No description provided for @addContactWhatsapp.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp alerts'**
+  String get addContactWhatsapp;
+
+  /// No description provided for @addContactWhatsappSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send location and hospital alerts on WhatsApp'**
+  String get addContactWhatsappSubtitle;
+
+  /// No description provided for @addContactScanAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Instant scan alerts'**
+  String get addContactScanAlerts;
+
+  /// No description provided for @addContactScanAlertsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert them as soon as a responder scans your QR'**
+  String get addContactScanAlertsSubtitle;
+
+  /// No description provided for @addContactSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save contact'**
+  String get addContactSave;
+
+  /// No description provided for @addContactMissingFields.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name and a phone number'**
+  String get addContactMissingFields;
+
+  /// No description provided for @addContactInvalidPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid 10-digit mobile number'**
+  String get addContactInvalidPhone;
+
+  /// No description provided for @addContactAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added {name} to emergency contacts'**
+  String addContactAdded(String name);
+
+  /// No description provided for @addContactFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t add the contact. Try again.'**
+  String get addContactFailed;
+
+  /// No description provided for @relationSpouse.
+  ///
+  /// In en, this message translates to:
+  /// **'Spouse'**
+  String get relationSpouse;
+
+  /// No description provided for @relationParent.
+  ///
+  /// In en, this message translates to:
+  /// **'Parent'**
+  String get relationParent;
+
+  /// No description provided for @relationChild.
+  ///
+  /// In en, this message translates to:
+  /// **'Child'**
+  String get relationChild;
+
+  /// No description provided for @relationSibling.
+  ///
+  /// In en, this message translates to:
+  /// **'Sibling'**
+  String get relationSibling;
+
+  /// No description provided for @relationFriend.
+  ///
+  /// In en, this message translates to:
+  /// **'Friend'**
+  String get relationFriend;
+
+  /// No description provided for @relationDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor'**
+  String get relationDoctor;
+
+  /// No description provided for @relationGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'Guardian'**
+  String get relationGuardian;
+
+  /// No description provided for @relationOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get relationOther;
 }
 
 class _AppLocalizationsDelegate

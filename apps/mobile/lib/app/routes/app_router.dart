@@ -17,6 +17,7 @@ import '../../features/offline_guides/presentation/guide_detail_screen.dart';
 import '../../features/offline_guides/presentation/guides_screen.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
 import '../../features/profile/presentation/contact_group_screen.dart';
+import '../../features/profile/presentation/emergency_contacts_screen.dart';
 import '../../features/profile/presentation/edit_profile_screen.dart';
 import '../../features/profile/presentation/health_report_screen.dart';
 import '../../features/profile/presentation/privacy_settings_screen.dart';
@@ -256,6 +257,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             child: GuideDetailScreen(guideId: guideId),
           );
         },
+      ),
+      GoRoute(
+        path: '/contacts',
+        pageBuilder: (context, state) => _buildSmoothTransition(
+          state: state,
+          child: const EmergencyContactsScreen(),
+        ),
       ),
       GoRoute(
         path: '/contacts/groups',

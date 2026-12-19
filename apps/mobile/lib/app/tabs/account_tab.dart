@@ -20,7 +20,7 @@ class AccountTab extends ConsumerWidget {
             subtitle: l.hubEmergencyContactsSubtitle,
             icon: Icons.contact_phone_rounded,
             tone: AppTone.emergency,
-            route: '/contacts/groups',
+            route: '/contacts',
           ),
           HubItem(
             title: l.hubFamily,

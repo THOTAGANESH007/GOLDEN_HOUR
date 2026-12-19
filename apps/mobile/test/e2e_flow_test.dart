@@ -185,8 +185,8 @@ void main() {
 
       expect(find.text('Vikram Malhotra'), findsWidgets);
       expect(find.text('100%'), findsOneWidget);
-      expect(find.text('View Emergency QR Code'), findsOneWidget);
-      expect(find.text('Critical Medical Summary'), findsOneWidget);
+      expect(find.text('Show QR'), findsOneWidget);
+      expect(find.text('Critical medical info'), findsOneWidget);
     });
 
     testWidgets('E2E Stage 3: Universal Emergency QR Code Generation & Action Triggers',

@@ -108,5 +108,176 @@
   "hubForum": "Community forum",
   "hubForumSubtitle": "Learn from others and share experiences",
   "hubSettings": "Settings",
-  "hubSettingsSubtitle": "Theme, language and account"
+  "hubSettingsSubtitle": "Theme, language and account",
+  "homeGreeting": "Hi, {name}",
+  "@homeGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeGreetingFallback": "Welcome",
+  "homeStatusReady": "Your emergency profile is ready",
+  "homeStatusIncomplete": "A few details are missing from your emergency profile",
+  "homeReadiness": "Emergency readiness",
+  "homeReadinessPercent": "{score}%",
+  "@homeReadinessPercent": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "homeMissing": "Missing: {items}",
+  "@homeMissing": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "homeQrActive": "QR tag active",
+  "homeQrPaused": "QR tag paused",
+  "homeQrActiveHint": "Responders can scan it to see your medical info",
+  "homeQrPausedHint": "Responders can't see your info until you turn it on",
+  "homeShowQr": "Show QR",
+  "homeMedicalId": "Medical ID",
+  "homeAgeYears": "{age} yrs",
+  "@homeAgeYears": {
+    "placeholders": {
+      "age": {
+        "type": "int"
+      }
+    }
+  },
+  "homeBloodGroupLabel": "Blood group {group}",
+  "@homeBloodGroupLabel": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "homeSetupTitle": "Finish your medical setup",
+  "homeSetupMessage": "Complete the checklist so first responders have your lifesaving details.",
+  "homeSetupAction": "Open checklist",
+  "homeNudgeMessage": "Complete your profile to help responders save your life",
+  "homeNudgeLater": "Later",
+  "homeNudgeCompleteNow": "Complete now",
+  "homeQuickActions": "Quick actions",
+  "homeActionNearby": "Nearby help",
+  "homeActionFirstAid": "First aid",
+  "homeActionLocation": "Live location",
+  "homeActionHealthReport": "Health report",
+  "homeMedicalInfo": "Critical medical info",
+  "homeAllergies": "Allergies",
+  "homeConditions": "Conditions",
+  "homeMedications": "Medications",
+  "homeNoneRecorded": "None recorded",
+  "homeMoreCount": "+{count} more",
+  "@homeMoreCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeEdit": "Edit",
+  "homeContacts": "Emergency contacts",
+  "homeSeeAll": "See all",
+  "homeContactsEmptyTitle": "No emergency contacts yet",
+  "homeContactsEmptyMessage": "When your QR is scanned, these people get your location instantly.",
+  "homePrimary": "Primary",
+  "contactsTitle": "Emergency contacts",
+  "contactsSubtitle": "{count} of {max} · alerted when your QR is scanned",
+  "@contactsSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "contactsAdd": "Add contact",
+  "contactsGroups": "Contact groups",
+  "contactsLimitReached": "You can add up to {max} contacts",
+  "@contactsLimitReached": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "contactsCall": "Call {name}",
+  "@contactsCall": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "contactsRemove": "Remove {name}",
+  "@contactsRemove": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "contactsRemoveTitle": "Remove contact?",
+  "contactsRemoveMessage": "{name} will no longer be alerted in an emergency.",
+  "@contactsRemoveMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "contactsRemoveConfirm": "Remove",
+  "contactsCancel": "Cancel",
+  "contactsRemoved": "Removed {name}",
+  "@contactsRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "contactsRemoveFailed": "Couldn't remove the contact. Try again.",
+  "contactsWhatsApp": "WhatsApp",
+  "contactsScanAlerts": "Scan alerts",
+  "addContactTitle": "Add emergency contact",
+  "addContactSubtitle": "They'll get an alert with your live location when your QR is scanned.",
+  "addContactName": "Full name",
+  "addContactNameHint": "e.g. Ramesh Thota",
+  "addContactRelation": "Relationship",
+  "addContactPhone": "Mobile number",
+  "addContactPhoneHint": "98765 43210",
+  "addContactWhatsapp": "WhatsApp alerts",
+  "addContactWhatsappSubtitle": "Send location and hospital alerts on WhatsApp",
+  "addContactScanAlerts": "Instant scan alerts",
+  "addContactScanAlertsSubtitle": "Alert them as soon as a responder scans your QR",
+  "addContactSave": "Save contact",
+  "addContactMissingFields": "Enter a name and a phone number",
+  "addContactInvalidPhone": "Enter a valid 10-digit mobile number",
+  "addContactAdded": "Added {name} to emergency contacts",
+  "@addContactAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "addContactFailed": "Couldn't add the contact. Try again.",
+  "relationSpouse": "Spouse",
+  "relationParent": "Parent",
+  "relationChild": "Child",
+  "relationSibling": "Sibling",
+  "relationFriend": "Friend",
+  "relationDoctor": "Doctor",
+  "relationGuardian": "Guardian",
+  "relationOther": "Other"
 }
