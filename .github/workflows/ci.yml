@@ -12,6 +12,11 @@ on:
       - main
       - next-updates
   workflow_dispatch:
+    inputs:
+      publish_release:
+        description: 'Publish a versioned GitHub release (semantic-release) from main'
+        type: boolean
+        default: false
 
 # Pin the toolchain to the version the app is developed and tested with, so a
 # new Flutter release can't break CI on its own. Bump deliberately.
@@ -465,7 +470,9 @@ jobs:
   semantic-release:
     name: Semantic Release
     needs: [build-mobile, docker-backend]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # Releases are manual: Actions -> Golden Hour CI/CD Pipeline -> Run workflow
+    # on main with "publish_release" ticked. Pushes only build and test.
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_release && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
@@ -506,7 +513,7 @@ jobs:
   release:
     name: Publish GitHub Release
     needs: [build-mobile, docker-backend]
-    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
