@@ -3,9 +3,8 @@ Unit tests for Nearby Emergency Services & Blood Banks Finder API (Phase 13):
 - Returns places strictly sorted ascending by distance_meters
 - Redis cache stores raw results with 1-hour TTL (3600s) and returns cached results without calling Places API again
 """
-import json
 import unittest
-from unittest.mock import AsyncMock, MagicMock, patch
+from unittest.mock import AsyncMock, patch
 import uuid
 
 from httpx import ASGITransport, AsyncClient

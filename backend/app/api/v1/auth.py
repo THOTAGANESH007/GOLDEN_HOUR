@@ -138,7 +138,7 @@ async def google_auth(body: GoogleAuthRequest, db: AsyncSession = Depends(get_db
 @router.post("/refresh", response_model=TokenResponse)
 async def refresh_token(body: RefreshRequest, db: AsyncSession = Depends(get_db)):
     """Rotate refresh token → new access + refresh token pair."""
-    from jose import JWTError
+    from jwt import InvalidTokenError as JWTError
     credentials_exc = HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid refresh token"
     )

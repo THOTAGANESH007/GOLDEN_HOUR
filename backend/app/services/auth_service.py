@@ -6,7 +6,7 @@ import secrets
 import uuid
 from datetime import datetime, timedelta, timezone
 
-from jose import jwt
+import jwt
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -61,7 +61,7 @@ def create_refresh_token(user_id: uuid.UUID) -> str:
 
 
 def decode_token(token: str) -> dict:
-    """Decode and validate a JWT. Raises JWTError on failure."""
+    """Decode and validate a JWT. Raises jwt.InvalidTokenError on failure."""
     return jwt.decode(token, settings.secret_key, algorithms=[settings.algorithm])
 
 

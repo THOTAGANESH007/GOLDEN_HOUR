@@ -13,7 +13,7 @@ import uuid
 
 from fastapi import Depends
 from httpx import ASGITransport, AsyncClient
-from jose import jwt
+import jwt
 
 from app.config import get_settings
 from app.database import get_db
