@@ -182,3 +182,26 @@ class TestProfileNudgeTasks(unittest.IsolatedAsyncioTestCase):
             beat["daily-profile-nudges"]["task"],
             "app.tasks.nudge_tasks.send_daily_profile_nudges",
         )
+
+
+def test_beat_schedule_runs_in_india_time():
+    """Nudges fire at 9:00 AM IST and the admin report at 10:00 PM IST."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+
+    conf = celery_app.conf
+    assert conf.timezone == "Asia/Kolkata"
+    nudges = conf.beat_schedule["daily-profile-nudges"]["schedule"]
+    report = conf.beat_schedule["nightly-admin-report"]["schedule"]
+    assert (nudges.hour, nudges.minute) == ({9}, {0})
+    assert (report.hour, report.minute) == ({22}, {0})
+
+    # 08:59 IST -> nudges due in one minute (i.e. 03:30 UTC, not 09:00 UTC).
+    ist = ZoneInfo("Asia/Kolkata")
+    nudges = nudges.__class__(hour=9, minute=0, app=celery_app)
+    just_before = datetime(2026, 12, 20, 8, 59, tzinfo=ist)
+    last_run = datetime(2026, 12, 19, 9, 0, tzinfo=ist)
+    nudges.nowfun = lambda: just_before
+    is_due, next_in = nudges.is_due(last_run)
+    assert not is_due
+    assert 0 < next_in <= 60

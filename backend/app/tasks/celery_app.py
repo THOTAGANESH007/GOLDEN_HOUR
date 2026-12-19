@@ -25,7 +25,8 @@ celery_config = dict(
     task_serializer="json",
     accept_content=["json"],
     result_serializer="json",
-    timezone="UTC",
+    # Schedule times below are India time; Celery still stores/sends in UTC.
+    timezone="Asia/Kolkata",
     enable_utc=True,
     task_acks_late=True,                 # Only ack after success/failure
     task_reject_on_worker_lost=True,     # Re-queue if worker dies
@@ -35,11 +36,11 @@ celery_config = dict(
     beat_schedule={
         "nightly-admin-report": {
             "task": "app.tasks.report_tasks.send_nightly_admin_report",
-            "schedule": crontab(hour=1, minute=0),
+            "schedule": crontab(hour=22, minute=0),  # 10:00 PM IST
         },
         "daily-profile-nudges": {
             "task": "app.tasks.nudge_tasks.send_daily_profile_nudges",
-            "schedule": crontab(hour=9, minute=0),
+            "schedule": crontab(hour=9, minute=0),  # 9:00 AM IST
         },
     },
 )

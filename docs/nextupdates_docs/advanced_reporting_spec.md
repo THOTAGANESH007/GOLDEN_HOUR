@@ -25,5 +25,5 @@
 
 ## 4. Scheduled Nightly Report
 - Admin configuration in `Settings`: `nightly_report_enabled: bool = False`, `nightly_report_email: str = ""`.
-- Celery Beat / Worker task `app.tasks.report_tasks.send_nightly_admin_report` runs daily at 01:00 UTC when `NIGHTLY_REPORT_ENABLED=true`, summarizes previous 24h SOS & growth metrics as CSV attachment/summary, and delivers via Resend email API to `NIGHTLY_REPORT_EMAIL`.
+- Celery Beat / Worker task `app.tasks.report_tasks.send_nightly_admin_report` runs daily at 10:00 PM IST when `NIGHTLY_REPORT_ENABLED=true`, summarizes previous 24h SOS & growth metrics as CSV attachment/summary, and delivers via Resend email API to `NIGHTLY_REPORT_EMAIL`.
 
