@@ -59,6 +59,7 @@ jobs:
       - name: Lint Mobile (Flutter Analyze)
         working-directory: apps/mobile
         run: |
+          [ -f .env ] || cp .env.example .env   # .env is a bundled asset; the real one is git-ignored
           flutter pub get
           flutter analyze --no-fatal-infos
 
@@ -89,6 +90,7 @@ jobs:
       - name: Run Flutter Tests with Coverage
         working-directory: apps/mobile
         run: |
+          [ -f .env ] || cp .env.example .env   # .env is a bundled asset; the real one is git-ignored
           flutter pub get
           flutter test --coverage
 
@@ -395,6 +397,18 @@ jobs:
             echo "Release keystore configured successfully."
           else
             echo "KEYSTORE_BASE64 secret not set; build will use fallback debug signing."
+          fi
+
+      - name: Write App Config (.env)
+        working-directory: apps/mobile
+        env:
+          MOBILE_ENV: ${{ secrets.MOBILE_ENV }}
+        run: |
+          if [ -n "$MOBILE_ENV" ]; then
+            printf '%s\n' "$MOBILE_ENV" > .env
+          else
+            echo "::warning::MOBILE_ENV secret not set; building with .env.example defaults."
+            cp .env.example .env
           fi
 
       - name: Build Android Release APK
