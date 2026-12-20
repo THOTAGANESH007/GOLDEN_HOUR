@@ -6,20 +6,7 @@ plugins {
     id("kotlin-android")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
-    id("com.google.gms.google-services") apply false
-}
-
-// Firebase config (google-services.json) is git-ignored. Locally it is
-// required; on CI without the GOOGLE_SERVICES_JSON secret the build still
-// runs as a compile check, but that APK has no Firebase (push) config.
-if (file("google-services.json").exists()) {
-    apply(plugin = "com.google.gms.google-services")
-} else if (System.getenv("CI") == "true") {
-    logger.warn("google-services.json not found: building without Firebase config (CI compile check).")
-} else {
-    throw GradleException(
-        "android/app/google-services.json is missing. Download it from the Firebase console.",
-    )
+    id("com.google.gms.google-services")
 }
 
 val keystoreProperties = Properties()
