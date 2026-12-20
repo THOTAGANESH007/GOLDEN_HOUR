@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/widgets/widgets.dart';
 import '../../../auth/domain/auth_provider.dart';
+import '../../../../core/localization/l10n.dart';
 
 /// Log out and the DPDPA "right to erasure" account deletion, each behind a
 /// confirmation dialog.
@@ -22,19 +23,19 @@ class _AccountActionsCardState extends ConsumerState<AccountActionsCard> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Log Out?'),
-        content: const Text(
-          'Are you sure you want to log out of Golden Hour? You will need to verify your phone number with OTP to log back in.',
+        title: Text(context.l10n.settingsLogOut),
+        content: Text(
+          context.l10n.settingsAreYouSureYouWant,
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.contactsCancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(ctx, true),
             style: FilledButton.styleFrom(backgroundColor: AppColors.primary),
-            child: const Text('Log Out'),
+            child: Text(context.l10n.logOut),
           ),
         ],
       ),
@@ -50,30 +51,30 @@ class _AccountActionsCardState extends ConsumerState<AccountActionsCard> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Row(
+        title: Row(
           children: [
-            Icon(Icons.warning_amber_rounded, color: AppColors.error),
-            SizedBox(width: 8),
-            Text('Delete Account?'),
+            const Icon(Icons.warning_amber_rounded, color: AppColors.error),
+            const SizedBox(width: 8),
+            Text(context.l10n.settingsDeleteAccount),
           ],
         ),
-        content: const Column(
+        content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Under the Digital Personal Data Protection Act (DPDPA 2023) Right to Erasure, deleting your account will permanently wipe:',
-              style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
+              context.l10n.settingsUnderTheDigitalPersonalData,
+              style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
             ),
-            SizedBox(height: 8),
-            Text('• Your entire medical profile and emergency contacts'),
-            Text('• All encrypted medical records & uploaded documents'),
-            Text('• Your emergency QR code (scanners will show invalid)'),
-            Text('• All emergency scan history and responder logs'),
-            SizedBox(height: 12),
+            const SizedBox(height: 8),
+            Text(context.l10n.settingsYourEntireMedicalProfileAnd),
+            Text(context.l10n.settingsAllEncryptedMedicalRecordsUploaded),
+            Text(context.l10n.settingsYourEmergencyQrCodeScanners),
+            Text(context.l10n.settingsAllEmergencyScanHistoryAnd),
+            const SizedBox(height: 12),
             Text(
-              'This action cannot be undone.',
-              style: TextStyle(
+              context.l10n.settingsThisActionCannotBeUndone,
+              style: const TextStyle(
                   color: AppColors.error, fontWeight: FontWeight.bold),
             ),
           ],
@@ -81,12 +82,12 @@ class _AccountActionsCardState extends ConsumerState<AccountActionsCard> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.contactsCancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(ctx, true),
             style: FilledButton.styleFrom(backgroundColor: AppColors.error),
-            child: const Text('Permanently Delete'),
+            child: Text(context.l10n.settingsPermanentlyDelete),
           ),
         ],
       ),
@@ -102,9 +103,8 @@ class _AccountActionsCardState extends ConsumerState<AccountActionsCard> {
     final messenger = ScaffoldMessenger.of(context);
     if (success) {
       messenger.showSnackBar(
-        const SnackBar(
-          content: Text(
-              'Your account and all personal data have been completely deleted.'),
+        SnackBar(
+          content: Text(context.l10n.settingsYourAccountAndAllPersonal),
           backgroundColor: AppColors.textPrimary,
         ),
       );
@@ -113,7 +113,8 @@ class _AccountActionsCardState extends ConsumerState<AccountActionsCard> {
       final error = ref.read(authNotifierProvider).errorMessage;
       messenger.showSnackBar(
         SnackBar(
-          content: Text(error ?? 'Failed to delete account. Please try again.'),
+          content:
+              Text(error ?? context.l10n.settingsFailedToDeleteAccountPlease),
           backgroundColor: AppColors.error,
         ),
       );
@@ -127,9 +128,8 @@ class _AccountActionsCardState extends ConsumerState<AccountActionsCard> {
         AppListRow(
           icon: Icons.logout_rounded,
           tone: AppTone.neutral,
-          title: 'Log Out',
-          subtitle:
-              'Sign out of this device. Your emergency QR will remain active.',
+          title: context.l10n.logOut,
+          subtitle: context.l10n.logOutSubtitle,
           showChevron: false,
           onTap: _confirmLogout,
         ),
@@ -146,9 +146,8 @@ class _AccountActionsCardState extends ConsumerState<AccountActionsCard> {
                 )
               : null,
           destructive: true,
-          title: 'Delete Account',
-          subtitle:
-              'DPDPA Right to Erasure: Permanently delete all profile and medical data',
+          title: context.l10n.deleteAccount,
+          subtitle: context.l10n.settingsDpdpaRightToErasurePermanently,
           showChevron: false,
           onTap: _isDeletingAccount ? null : _confirmDeleteAccount,
         ),

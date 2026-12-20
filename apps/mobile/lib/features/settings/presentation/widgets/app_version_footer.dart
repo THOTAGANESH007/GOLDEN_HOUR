@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/localization/l10n.dart';
 
 /// Tagline plus the real app version and build number (read from the
 /// installed package, so it can't drift from pubspec.yaml).
@@ -20,7 +21,7 @@ class AppVersionFooter extends StatelessWidget {
                   color: AppColors.primary, size: 16),
               const SizedBox(width: 6),
               Text(
-                'Golden Hour — Every Second Counts',
+                context.l10n.settingsGoldenHourEverySecondCounts,
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
@@ -36,15 +37,16 @@ class AppVersionFooter extends StatelessWidget {
               final info = snap.data;
               return Text(
                 info == null
-                    ? 'App Version'
-                    : 'App Version ${info.version} (Build ${info.buildNumber})',
+                    ? context.l10n.settingsAppVersion
+                    : context.l10n.settingsAppVersionInfoVersionBuild(
+                        info.version, info.buildNumber),
                 style: TextStyle(fontSize: 11, color: Colors.grey.shade500),
               );
             },
           ),
           const SizedBox(height: 4),
           Text(
-            'DPDPA 2023 Compliant • Secure 256-bit AES Vault',
+            context.l10n.settingsDpdpa2023CompliantSecure256,
             style: TextStyle(fontSize: 10, color: Colors.grey.shade400),
           ),
         ],

@@ -624,4 +624,123 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get relationOther => 'Otro';
+
+  @override
+  String get settingsBack => 'Atrás';
+
+  @override
+  String get settingsMedicalResponderDisclaimer =>
+      'Aviso para socorristas médicos';
+
+  @override
+  String get settingsGoodSamaritanProtectionAndEmergency =>
+      'Protección del buen samaritano y reglas de triaje de emergencia';
+
+  @override
+  String get settingsLogOut => '¿Cerrar sesión?';
+
+  @override
+  String get settingsAreYouSureYouWant =>
+      '¿Seguro que quieres cerrar sesión en Golden Hour? Tendrás que verificar tu número de teléfono con un OTP para volver a entrar.';
+
+  @override
+  String get settingsDeleteAccount => '¿Eliminar la cuenta?';
+
+  @override
+  String get settingsUnderTheDigitalPersonalData =>
+      'Según el derecho de supresión de la Ley de Protección de Datos Personales Digitales (DPDPA 2023), eliminar tu cuenta borrará de forma permanente:';
+
+  @override
+  String get settingsYourEntireMedicalProfileAnd =>
+      '• Todo tu perfil médico y tus contactos de emergencia';
+
+  @override
+  String get settingsAllEncryptedMedicalRecordsUploaded =>
+      '• Todos los registros médicos cifrados y documentos subidos';
+
+  @override
+  String get settingsYourEmergencyQrCodeScanners =>
+      '• Tu código QR de emergencia (al escanearlo aparecerá como no válido)';
+
+  @override
+  String get settingsAllEmergencyScanHistoryAnd =>
+      '• Todo el historial de escaneos de emergencia y registros de socorristas';
+
+  @override
+  String get settingsThisActionCannotBeUndone =>
+      'Esta acción no se puede deshacer.';
+
+  @override
+  String get settingsPermanentlyDelete => 'Eliminar definitivamente';
+
+  @override
+  String get settingsYourAccountAndAllPersonal =>
+      'Tu cuenta y todos tus datos personales se han eliminado por completo.';
+
+  @override
+  String get settingsFailedToDeleteAccountPlease =>
+      'No se pudo eliminar la cuenta. Inténtalo de nuevo.';
+
+  @override
+  String get settingsDpdpaRightToErasurePermanently =>
+      'Derecho de supresión DPDPA: eliminar definitivamente todos los datos del perfil y médicos';
+
+  @override
+  String settingsTitleTheme(String title) {
+    return 'Tema $title';
+  }
+
+  @override
+  String settingsLangNameLanguage(String name) {
+    return 'Idioma $name';
+  }
+
+  @override
+  String settingsAccentColorOptionName(String name) {
+    return 'Color de acento: $name';
+  }
+
+  @override
+  String get settingsGoldenHourEverySecondCounts =>
+      'Golden Hour — Cada segundo cuenta';
+
+  @override
+  String get settingsAppVersion => 'Versión de la app';
+
+  @override
+  String settingsAppVersionInfoVersionBuild(String version, String build) {
+    return 'Versión de la app $version (compilación $build)';
+  }
+
+  @override
+  String get settingsDpdpa2023CompliantSecure256 =>
+      'Cumple DPDPA 2023 • Bóveda AES de 256 bits';
+
+  @override
+  String get settingsPatientAccount => 'Cuenta de paciente';
+
+  @override
+  String get settingsDpdpaVerifiedAccount => 'Cuenta verificada DPDPA';
+
+  @override
+  String get settingsRegisteredPatient => 'Paciente registrado';
+
+  @override
+  String get settingsWearOsCompanion => 'Wear OS y app para reloj';
+
+  @override
+  String get settingsWearOsCompanionSubtitle =>
+      'Vincula tu reloj, muestra el QR en la muñeca y activa el SOS';
+
+  @override
+  String get legalPrivacyPolicyBody =>
+      'Golden Hour cumple la Ley de Protección de Datos Personales Digitales de 2023 (DPDPA):\n\n1. Limitación de la finalidad: los datos personales y médicos se recopilan únicamente para el triaje de emergencias y la identificación en la atención de traumatismos.\n\n2. Consentimiento lícito: todo tratamiento de datos se basa en un consentimiento explícito, específico y afirmativo obtenido durante el registro.\n\n3. Derecho de supresión: los pacientes pueden borrar todos sus datos en cualquier momento con el botón Eliminar cuenta.\n\n4. Localización y seguridad de los datos: los registros de salud sensibles se guardan cifrados con una estricta seguridad a nivel de fila (RLS).';
+
+  @override
+  String get legalResponderDisclaimerBody =>
+      'AVISO IMPORTANTE DE TRIAJE MÉDICO:\n\n• Golden Hour es una plataforma de identificación de emergencias y orientación de primeros auxilios; no sustituye al diagnóstico clínico.\n\n• Los paramédicos y socorristas deben actuar según su propio criterio clínico.\n\n• Los socorristas y buenos samaritanos que ayudan al paciente están protegidos por las Directrices del Buen Samaritano del Tribunal Supremo de la India y por la sección 134A de la Ley de Vehículos de Motor (Enmienda) de 2019.';
+
+  @override
+  String get legalTermsBody =>
+      'Términos del servicio de Golden Hour:\n\n1. Exactitud de la información: el paciente es responsable de mantener correctos y actualizados su grupo sanguíneo, alergias, medicamentos y contactos de emergencia.\n\n2. Disponibilidad: aunque Golden Hour busca un 99,9 % de disponibilidad, los avisos dependen de las pasarelas de los operadores móviles (SMS/WhatsApp) y de la conexión a internet del dispositivo.\n\n3. Servicios de emergencia: en la India, llama siempre al 112 o al 108 de inmediato ante situaciones de riesgo vital.';
 }

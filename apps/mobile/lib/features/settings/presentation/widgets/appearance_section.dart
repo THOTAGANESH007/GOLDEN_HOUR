@@ -4,8 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/localization/locale_provider.dart';
 import '../../../../core/theme/theme_customizer.dart';
 import '../../../../core/theme/theme_provider.dart';
-import '../../../../l10n/app_localizations.dart';
 import 'settings_account_card.dart';
+import '../../../../core/localization/l10n.dart';
 
 /// Theme mode, accent colour and app language.
 class AppearanceSection extends ConsumerWidget {
@@ -20,7 +20,7 @@ class AppearanceSection extends ConsumerWidget {
     final currentLocale = ref.watch(localeProvider);
     final supportedLanguages = ref.watch(supportedLanguagesProvider);
     final activeLanguage = AppLocales.fromCode(currentLocale.languageCode);
-    final l10n = AppLocalizations.of(context);
+    final l10n = context.l10n;
     final theme = Theme.of(context);
     final muted = theme.colorScheme.onSurface.withValues(alpha: 0.7);
     final divider = Divider(
@@ -34,7 +34,7 @@ class AppearanceSection extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SettingsSectionLabel('APPEARANCE & THEME'),
+        SettingsSectionLabel(l10n.appearanceAndTheme),
         Card(
           elevation: 0,
           shape: RoundedRectangleBorder(
@@ -64,16 +64,16 @@ class AppearanceSection extends ConsumerWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text(
-                            'Theme Mode',
-                            style: TextStyle(
+                          Text(
+                            context.l10n.themeMode,
+                            style: const TextStyle(
                                 fontSize: 14, fontWeight: FontWeight.w600),
                           ),
                           Text(
                             switch (themeMode) {
-                              ThemeMode.system => 'System Default',
-                              ThemeMode.dark => 'High-Contrast Dark',
-                              ThemeMode.light => 'Daylight Light',
+                              ThemeMode.system => context.l10n.systemDefault,
+                              ThemeMode.dark => context.l10n.highContrastDark,
+                              ThemeMode.light => context.l10n.daylightLight,
                             },
                             style: TextStyle(fontSize: 12, color: muted),
                           ),
@@ -85,23 +85,34 @@ class AppearanceSection extends ConsumerWidget {
                 const SizedBox(height: 14),
                 _SegmentedTrack(
                   children: [
-                    for (final (title, icon, mode) in [
+                    for (final (id, label, icon, mode) in [
                       (
                         'System',
+                        l10n.system,
                         Icons.brightness_auto_rounded,
                         ThemeMode.system
                       ),
-                      ('Light', Icons.light_mode_rounded, ThemeMode.light),
-                      ('Dark', Icons.dark_mode_rounded, ThemeMode.dark),
+                      (
+                        'Light',
+                        l10n.light,
+                        Icons.light_mode_rounded,
+                        ThemeMode.light
+                      ),
+                      (
+                        'Dark',
+                        l10n.dark,
+                        Icons.dark_mode_rounded,
+                        ThemeMode.dark
+                      ),
                     ])
                       _SegmentButton(
-                        key: ValueKey('theme_mode_$title'),
-                        semanticLabel: '$title theme',
+                        key: ValueKey('theme_mode_$id'),
+                        semanticLabel: l10n.settingsTitleTheme(label),
                         selected: themeMode == mode,
                         accent: theme.colorScheme.primary,
                         onTap: () => setMode(mode),
                         leading: Icon(icon, size: 16),
-                        label: title,
+                        label: label,
                         fontSize: 13,
                       ),
                   ],
@@ -114,10 +125,10 @@ class AppearanceSection extends ConsumerWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text(
-                      'Accent Color',
-                      style:
-                          TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+                    Text(
+                      context.l10n.accentColor,
+                      style: const TextStyle(
+                          fontSize: 14, fontWeight: FontWeight.w600),
                     ),
                     Text(
                       activeOption.name,
@@ -161,7 +172,7 @@ class AppearanceSection extends ConsumerWidget {
                         Icon(Icons.translate_rounded, size: 18, color: muted),
                         const SizedBox(width: 8),
                         Text(
-                          l10n?.language ?? 'Language',
+                          l10n.language,
                           style: const TextStyle(
                               fontSize: 14, fontWeight: FontWeight.w600),
                         ),
@@ -183,7 +194,8 @@ class AppearanceSection extends ConsumerWidget {
                     for (final lang in supportedLanguages)
                       _SegmentButton(
                         key: ValueKey('language_${lang.code}'),
-                        semanticLabel: '${lang.name} language',
+                        semanticLabel:
+                            context.l10n.settingsLangNameLanguage(lang.name),
                         selected: lang.code == currentLocale.languageCode,
                         accent: activeAccent,
                         onTap: () => ref
@@ -320,7 +332,7 @@ class _AccentSwatch extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: 'Accent color: ${option.name}',
+      label: context.l10n.settingsAccentColorOptionName(option.name),
       button: true,
       selected: selected,
       child: GestureDetector(

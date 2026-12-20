@@ -612,4 +612,123 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get relationOther => 'Other';
+
+  @override
+  String get settingsBack => 'Back';
+
+  @override
+  String get settingsMedicalResponderDisclaimer =>
+      'Medical Responder Disclaimer';
+
+  @override
+  String get settingsGoodSamaritanProtectionAndEmergency =>
+      'Good Samaritan protection and emergency triage rules';
+
+  @override
+  String get settingsLogOut => 'Log Out?';
+
+  @override
+  String get settingsAreYouSureYouWant =>
+      'Are you sure you want to log out of Golden Hour? You will need to verify your phone number with OTP to log back in.';
+
+  @override
+  String get settingsDeleteAccount => 'Delete Account?';
+
+  @override
+  String get settingsUnderTheDigitalPersonalData =>
+      'Under the Digital Personal Data Protection Act (DPDPA 2023) Right to Erasure, deleting your account will permanently wipe:';
+
+  @override
+  String get settingsYourEntireMedicalProfileAnd =>
+      '• Your entire medical profile and emergency contacts';
+
+  @override
+  String get settingsAllEncryptedMedicalRecordsUploaded =>
+      '• All encrypted medical records & uploaded documents';
+
+  @override
+  String get settingsYourEmergencyQrCodeScanners =>
+      '• Your emergency QR code (scanners will show invalid)';
+
+  @override
+  String get settingsAllEmergencyScanHistoryAnd =>
+      '• All emergency scan history and responder logs';
+
+  @override
+  String get settingsThisActionCannotBeUndone =>
+      'This action cannot be undone.';
+
+  @override
+  String get settingsPermanentlyDelete => 'Permanently Delete';
+
+  @override
+  String get settingsYourAccountAndAllPersonal =>
+      'Your account and all personal data have been completely deleted.';
+
+  @override
+  String get settingsFailedToDeleteAccountPlease =>
+      'Failed to delete account. Please try again.';
+
+  @override
+  String get settingsDpdpaRightToErasurePermanently =>
+      'DPDPA Right to Erasure: Permanently delete all profile and medical data';
+
+  @override
+  String settingsTitleTheme(String title) {
+    return '$title theme';
+  }
+
+  @override
+  String settingsLangNameLanguage(String name) {
+    return '$name language';
+  }
+
+  @override
+  String settingsAccentColorOptionName(String name) {
+    return 'Accent color: $name';
+  }
+
+  @override
+  String get settingsGoldenHourEverySecondCounts =>
+      'Golden Hour — Every Second Counts';
+
+  @override
+  String get settingsAppVersion => 'App Version';
+
+  @override
+  String settingsAppVersionInfoVersionBuild(String version, String build) {
+    return 'App Version $version (Build $build)';
+  }
+
+  @override
+  String get settingsDpdpa2023CompliantSecure256 =>
+      'DPDPA 2023 Compliant • Secure 256-bit AES Vault';
+
+  @override
+  String get settingsPatientAccount => 'Patient Account';
+
+  @override
+  String get settingsDpdpaVerifiedAccount => 'DPDPA Verified Account';
+
+  @override
+  String get settingsRegisteredPatient => 'Registered Patient';
+
+  @override
+  String get settingsWearOsCompanion => 'Wear OS & Watch Companion';
+
+  @override
+  String get settingsWearOsCompanionSubtitle =>
+      'Pair smartwatch, wrist QR display & SOS trigger';
+
+  @override
+  String get legalPrivacyPolicyBody =>
+      'Golden Hour complies with the Digital Personal Data Protection Act, 2023 (DPDPA):\n\n1. Purpose Limitation: Personal and medical data is collected strictly for emergency triage and trauma response identification.\n\n2. Lawful Consent: All data processing is rooted in explicit, unbundled affirmative consent captured during onboarding.\n\n3. Right to Erasure: Patients have an absolute right to wipe their entire data record at any time via the Delete Account button.\n\n4. Data Localization & Security: Sensitive health records are stored encrypted at rest with strict Row Level Security (RLS).';
+
+  @override
+  String get legalResponderDisclaimerBody =>
+      'IMPORTANT MEDICAL TRIAGE ADVISORY:\n\n• Golden Hour is an emergency identification and first-aid advisory platform, not a substitute for clinical diagnostics.\n\n• Paramedics and responders must exercise independent clinical discretion.\n\n• Responders and Good Samaritans assisting the patient are protected under the Supreme Court of India Good Samaritan Guidelines and Motor Vehicles (Amendment) Act 2019 Section 134A.';
+
+  @override
+  String get legalTermsBody =>
+      'Golden Hour Terms of Service:\n\n1. Accuracy of Information: The patient is responsible for keeping their blood group, allergies, medications, and emergency contacts accurate and updated.\n\n2. Availability: While Golden Hour strives for 99.9% uptime, network dispatches depend on cellular carrier gateways (SMS/WhatsApp) and device internet connectivity.\n\n3. Emergency Services: Always dial 112 or 108 in India immediately in life-threatening trauma situations.';
 }

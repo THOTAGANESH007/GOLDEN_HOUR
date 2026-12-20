@@ -1215,6 +1215,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Other'**
   String get relationOther;
+
+  /// No description provided for @settingsBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get settingsBack;
+
+  /// No description provided for @settingsMedicalResponderDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Medical Responder Disclaimer'**
+  String get settingsMedicalResponderDisclaimer;
+
+  /// No description provided for @settingsGoodSamaritanProtectionAndEmergency.
+  ///
+  /// In en, this message translates to:
+  /// **'Good Samaritan protection and emergency triage rules'**
+  String get settingsGoodSamaritanProtectionAndEmergency;
+
+  /// No description provided for @settingsLogOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Log Out?'**
+  String get settingsLogOut;
+
+  /// No description provided for @settingsAreYouSureYouWant.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to log out of Golden Hour? You will need to verify your phone number with OTP to log back in.'**
+  String get settingsAreYouSureYouWant;
+
+  /// No description provided for @settingsDeleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Account?'**
+  String get settingsDeleteAccount;
+
+  /// No description provided for @settingsUnderTheDigitalPersonalData.
+  ///
+  /// In en, this message translates to:
+  /// **'Under the Digital Personal Data Protection Act (DPDPA 2023) Right to Erasure, deleting your account will permanently wipe:'**
+  String get settingsUnderTheDigitalPersonalData;
+
+  /// No description provided for @settingsYourEntireMedicalProfileAnd.
+  ///
+  /// In en, this message translates to:
+  /// **'• Your entire medical profile and emergency contacts'**
+  String get settingsYourEntireMedicalProfileAnd;
+
+  /// No description provided for @settingsAllEncryptedMedicalRecordsUploaded.
+  ///
+  /// In en, this message translates to:
+  /// **'• All encrypted medical records & uploaded documents'**
+  String get settingsAllEncryptedMedicalRecordsUploaded;
+
+  /// No description provided for @settingsYourEmergencyQrCodeScanners.
+  ///
+  /// In en, this message translates to:
+  /// **'• Your emergency QR code (scanners will show invalid)'**
+  String get settingsYourEmergencyQrCodeScanners;
+
+  /// No description provided for @settingsAllEmergencyScanHistoryAnd.
+  ///
+  /// In en, this message translates to:
+  /// **'• All emergency scan history and responder logs'**
+  String get settingsAllEmergencyScanHistoryAnd;
+
+  /// No description provided for @settingsThisActionCannotBeUndone.
+  ///
+  /// In en, this message translates to:
+  /// **'This action cannot be undone.'**
+  String get settingsThisActionCannotBeUndone;
+
+  /// No description provided for @settingsPermanentlyDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanently Delete'**
+  String get settingsPermanentlyDelete;
+
+  /// No description provided for @settingsYourAccountAndAllPersonal.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account and all personal data have been completely deleted.'**
+  String get settingsYourAccountAndAllPersonal;
+
+  /// No description provided for @settingsFailedToDeleteAccountPlease.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to delete account. Please try again.'**
+  String get settingsFailedToDeleteAccountPlease;
+
+  /// No description provided for @settingsDpdpaRightToErasurePermanently.
+  ///
+  /// In en, this message translates to:
+  /// **'DPDPA Right to Erasure: Permanently delete all profile and medical data'**
+  String get settingsDpdpaRightToErasurePermanently;
+
+  /// No description provided for @settingsTitleTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} theme'**
+  String settingsTitleTheme(String title);
+
+  /// No description provided for @settingsLangNameLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} language'**
+  String settingsLangNameLanguage(String name);
+
+  /// No description provided for @settingsAccentColorOptionName.
+  ///
+  /// In en, this message translates to:
+  /// **'Accent color: {name}'**
+  String settingsAccentColorOptionName(String name);
+
+  /// No description provided for @settingsGoldenHourEverySecondCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Golden Hour — Every Second Counts'**
+  String get settingsGoldenHourEverySecondCounts;
+
+  /// No description provided for @settingsAppVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'App Version'**
+  String get settingsAppVersion;
+
+  /// No description provided for @settingsAppVersionInfoVersionBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'App Version {version} (Build {build})'**
+  String settingsAppVersionInfoVersionBuild(String version, String build);
+
+  /// No description provided for @settingsDpdpa2023CompliantSecure256.
+  ///
+  /// In en, this message translates to:
+  /// **'DPDPA 2023 Compliant • Secure 256-bit AES Vault'**
+  String get settingsDpdpa2023CompliantSecure256;
+
+  /// No description provided for @settingsPatientAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient Account'**
+  String get settingsPatientAccount;
+
+  /// No description provided for @settingsDpdpaVerifiedAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'DPDPA Verified Account'**
+  String get settingsDpdpaVerifiedAccount;
+
+  /// No description provided for @settingsRegisteredPatient.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered Patient'**
+  String get settingsRegisteredPatient;
+
+  /// No description provided for @settingsWearOsCompanion.
+  ///
+  /// In en, this message translates to:
+  /// **'Wear OS & Watch Companion'**
+  String get settingsWearOsCompanion;
+
+  /// No description provided for @settingsWearOsCompanionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pair smartwatch, wrist QR display & SOS trigger'**
+  String get settingsWearOsCompanionSubtitle;
+
+  /// No description provided for @legalPrivacyPolicyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Golden Hour complies with the Digital Personal Data Protection Act, 2023 (DPDPA):\n\n1. Purpose Limitation: Personal and medical data is collected strictly for emergency triage and trauma response identification.\n\n2. Lawful Consent: All data processing is rooted in explicit, unbundled affirmative consent captured during onboarding.\n\n3. Right to Erasure: Patients have an absolute right to wipe their entire data record at any time via the Delete Account button.\n\n4. Data Localization & Security: Sensitive health records are stored encrypted at rest with strict Row Level Security (RLS).'**
+  String get legalPrivacyPolicyBody;
+
+  /// No description provided for @legalResponderDisclaimerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'IMPORTANT MEDICAL TRIAGE ADVISORY:\n\n• Golden Hour is an emergency identification and first-aid advisory platform, not a substitute for clinical diagnostics.\n\n• Paramedics and responders must exercise independent clinical discretion.\n\n• Responders and Good Samaritans assisting the patient are protected under the Supreme Court of India Good Samaritan Guidelines and Motor Vehicles (Amendment) Act 2019 Section 134A.'**
+  String get legalResponderDisclaimerBody;
+
+  /// No description provided for @legalTermsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Golden Hour Terms of Service:\n\n1. Accuracy of Information: The patient is responsible for keeping their blood group, allergies, medications, and emergency contacts accurate and updated.\n\n2. Availability: While Golden Hour strives for 99.9% uptime, network dispatches depend on cellular carrier gateways (SMS/WhatsApp) and device internet connectivity.\n\n3. Emergency Services: Always dial 112 or 108 in India immediately in life-threatening trauma situations.'**
+  String get legalTermsBody;
 }
 
 class _AppLocalizationsDelegate

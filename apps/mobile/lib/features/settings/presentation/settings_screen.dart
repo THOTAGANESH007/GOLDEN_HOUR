@@ -10,6 +10,7 @@ import 'widgets/app_version_footer.dart';
 import 'widgets/appearance_section.dart';
 import 'widgets/legal_info_sheet.dart';
 import 'widgets/settings_account_card.dart';
+import '../../../core/localization/l10n.dart';
 
 /// Account, legal documents, safety shortcuts, appearance and account
 /// actions (log out / delete).
@@ -18,15 +19,16 @@ class SettingsScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
     final phone = ref.watch(authNotifierProvider.select((s) => s.phone));
     final fullName =
         ref.watch(profileNotifierProvider.select((s) => s.profile?.fullName));
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Settings & Privacy'),
+        title: Text(context.l10n.settingsTitle),
         leading: IconButton(
-          tooltip: 'Back',
+          tooltip: context.l10n.settingsBack,
           icon: const Icon(Icons.arrow_back_rounded),
           onPressed: () => context.pop(),
         ),
@@ -38,73 +40,72 @@ class SettingsScreen extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               SettingsAccountCard(
-                phone: phone ?? 'Registered Patient',
+                phone: phone ?? l.settingsRegisteredPatient,
                 fullName: fullName,
               ),
               const SizedBox(height: 20),
-              const SettingsSectionLabel('LEGAL & COMPLIANCE (INDIA DPDPA)'),
+              SettingsSectionLabel(l.legalAndCompliance),
               AppListGroup(
                 children: [
                   _legalRow(
                     context,
-                    title: 'DPDPA 2023 Privacy Policy',
-                    subtitle:
-                        'Purpose limitation, data minimization, consent records',
+                    title: context.l10n.dpdpaPolicyTitle,
+                    subtitle: context.l10n.dpdpaPolicySubtitle,
                     icon: Icons.shield_outlined,
                     sheetIcon: Icons.shield_rounded,
                     tone: AppTone.success,
-                    body: LegalTexts.privacyPolicy,
+                    body: l.legalPrivacyPolicyBody,
                   ),
                   _legalRow(
                     context,
-                    title: 'Medical Responder Disclaimer',
-                    subtitle:
-                        'Good Samaritan protection and emergency triage rules',
+                    title: context.l10n.settingsMedicalResponderDisclaimer,
+                    subtitle: context
+                        .l10n.settingsGoodSamaritanProtectionAndEmergency,
                     icon: Icons.medical_services_outlined,
                     sheetIcon: Icons.medical_services_rounded,
                     tone: AppTone.emergency,
-                    body: LegalTexts.responderDisclaimer,
+                    body: l.legalResponderDisclaimerBody,
                   ),
                   _legalRow(
                     context,
-                    title: 'Terms of Service',
-                    subtitle: 'Golden Hour platform terms and limitations',
+                    title: context.l10n.termsOfService,
+                    subtitle: context.l10n.termsOfServiceSubtitle,
                     icon: Icons.description_outlined,
                     sheetIcon: Icons.description_rounded,
                     tone: AppTone.info,
-                    body: LegalTexts.termsOfService,
+                    body: l.legalTermsBody,
                   ),
                 ],
               ),
               const SizedBox(height: 20),
-              const SettingsSectionLabel('EMERGENCY SAFETY PROTOCOLS'),
+              SettingsSectionLabel(l.emergencySafetyProtocols),
               AppListGroup(
                 children: [
-                  for (final (title, subtitle, icon, tone, route) in const [
+                  for (final (title, subtitle, icon, tone, route) in [
                     (
-                      'Offline Emergency Safety Guides',
-                      'Step-by-step guidance available without internet',
+                      l.offlineSafetyGuides,
+                      l.offlineSafetyGuidesSubtitle,
                       Icons.menu_book_rounded,
                       AppTone.warning,
                       '/guides',
                     ),
                     (
-                      'Safety Contact Groups',
-                      'Organize contacts & broadcast emergency alerts',
+                      l.safetyContactGroups,
+                      l.safetyContactGroupsSubtitle,
                       Icons.groups_rounded,
                       AppTone.emergency,
                       '/contacts/groups',
                     ),
                     (
-                      'Live Emergency Radar & Map',
-                      'Real-time responder radar & safe-zone alerts',
+                      l.liveEmergencyRadar,
+                      l.liveEmergencyRadarSubtitle,
                       Icons.radar_rounded,
                       AppTone.info,
                       '/location/map',
                     ),
                     (
-                      'Wear OS & Watch Companion',
-                      'Pair smartwatch, wrist QR display & SOS trigger',
+                      l.settingsWearOsCompanion,
+                      l.settingsWearOsCompanionSubtitle,
                       Icons.watch_rounded,
                       AppTone.emergency,
                       '/wearable',
@@ -122,7 +123,7 @@ class SettingsScreen extends ConsumerWidget {
               const SizedBox(height: 20),
               const AppearanceSection(),
               const SizedBox(height: 20),
-              const SettingsSectionLabel('ACCOUNT ACTIONS'),
+              SettingsSectionLabel(l.accountActions),
               const AccountActionsCard(),
               const SizedBox(height: 32),
               const AppVersionFooter(),

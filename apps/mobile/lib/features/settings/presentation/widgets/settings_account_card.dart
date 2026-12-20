@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/localization/l10n.dart';
 
 /// The signed-in user's name, phone number and verification badge.
 class SettingsAccountCard extends StatelessWidget {
@@ -41,7 +42,7 @@ class SettingsAccountCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  name ?? 'Patient Account',
+                  name ?? context.l10n.settingsPatientAccount,
                   style: const TextStyle(
                       fontWeight: FontWeight.bold, fontSize: 15),
                 ),
@@ -66,9 +67,9 @@ class SettingsAccountCard extends StatelessWidget {
                     border: Border.all(
                         color: AppColors.success.withValues(alpha: 0.3)),
                   ),
-                  child: const Text(
-                    'DPDPA Verified Account',
-                    style: TextStyle(
+                  child: Text(
+                    context.l10n.settingsDpdpaVerifiedAccount,
+                    style: const TextStyle(
                       fontSize: 10,
                       fontWeight: FontWeight.bold,
                       color: AppColors.success,

@@ -279,5 +279,67 @@
   "relationFriend": "Friend",
   "relationDoctor": "Doctor",
   "relationGuardian": "Guardian",
-  "relationOther": "Other"
+  "relationOther": "Other",
+  "settingsBack": "Back",
+  "settingsMedicalResponderDisclaimer": "Medical Responder Disclaimer",
+  "settingsGoodSamaritanProtectionAndEmergency": "Good Samaritan protection and emergency triage rules",
+  "settingsLogOut": "Log Out?",
+  "settingsAreYouSureYouWant": "Are you sure you want to log out of Golden Hour? You will need to verify your phone number with OTP to log back in.",
+  "settingsDeleteAccount": "Delete Account?",
+  "settingsUnderTheDigitalPersonalData": "Under the Digital Personal Data Protection Act (DPDPA 2023) Right to Erasure, deleting your account will permanently wipe:",
+  "settingsYourEntireMedicalProfileAnd": "• Your entire medical profile and emergency contacts",
+  "settingsAllEncryptedMedicalRecordsUploaded": "• All encrypted medical records & uploaded documents",
+  "settingsYourEmergencyQrCodeScanners": "• Your emergency QR code (scanners will show invalid)",
+  "settingsAllEmergencyScanHistoryAnd": "• All emergency scan history and responder logs",
+  "settingsThisActionCannotBeUndone": "This action cannot be undone.",
+  "settingsPermanentlyDelete": "Permanently Delete",
+  "settingsYourAccountAndAllPersonal": "Your account and all personal data have been completely deleted.",
+  "settingsFailedToDeleteAccountPlease": "Failed to delete account. Please try again.",
+  "settingsDpdpaRightToErasurePermanently": "DPDPA Right to Erasure: Permanently delete all profile and medical data",
+  "settingsTitleTheme": "{title} theme",
+  "@settingsTitleTheme": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsLangNameLanguage": "{name} language",
+  "@settingsLangNameLanguage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsAccentColorOptionName": "Accent color: {name}",
+  "@settingsAccentColorOptionName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsGoldenHourEverySecondCounts": "Golden Hour — Every Second Counts",
+  "settingsAppVersion": "App Version",
+  "settingsAppVersionInfoVersionBuild": "App Version {version} (Build {build})",
+  "@settingsAppVersionInfoVersionBuild": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "build": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsDpdpa2023CompliantSecure256": "DPDPA 2023 Compliant • Secure 256-bit AES Vault",
+  "settingsPatientAccount": "Patient Account",
+  "settingsDpdpaVerifiedAccount": "DPDPA Verified Account",
+  "settingsRegisteredPatient": "Registered Patient",
+  "settingsWearOsCompanion": "Wear OS & Watch Companion",
+  "settingsWearOsCompanionSubtitle": "Pair smartwatch, wrist QR display & SOS trigger",
+  "legalPrivacyPolicyBody": "Golden Hour complies with the Digital Personal Data Protection Act, 2023 (DPDPA):\n\n1. Purpose Limitation: Personal and medical data is collected strictly for emergency triage and trauma response identification.\n\n2. Lawful Consent: All data processing is rooted in explicit, unbundled affirmative consent captured during onboarding.\n\n3. Right to Erasure: Patients have an absolute right to wipe their entire data record at any time via the Delete Account button.\n\n4. Data Localization & Security: Sensitive health records are stored encrypted at rest with strict Row Level Security (RLS).",
+  "legalResponderDisclaimerBody": "IMPORTANT MEDICAL TRIAGE ADVISORY:\n\n• Golden Hour is an emergency identification and first-aid advisory platform, not a substitute for clinical diagnostics.\n\n• Paramedics and responders must exercise independent clinical discretion.\n\n• Responders and Good Samaritans assisting the patient are protected under the Supreme Court of India Good Samaritan Guidelines and Motor Vehicles (Amendment) Act 2019 Section 134A.",
+  "legalTermsBody": "Golden Hour Terms of Service:\n\n1. Accuracy of Information: The patient is responsible for keeping their blood group, allergies, medications, and emergency contacts accurate and updated.\n\n2. Availability: While Golden Hour strives for 99.9% uptime, network dispatches depend on cellular carrier gateways (SMS/WhatsApp) and device internet connectivity.\n\n3. Emergency Services: Always dial 112 or 108 in India immediately in life-threatening trauma situations."
 }
