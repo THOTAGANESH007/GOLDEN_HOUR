@@ -29,18 +29,10 @@ export default tseslint.config(
   },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended, prettierConfig],
-    files: ['cypress/**/*.ts'],
+    files: ['e2e/**/*.ts', 'playwright.config.ts'],
     languageOptions: {
       ecmaVersion: 2020,
-      globals: {
-        ...globals.browser,
-        cy: 'readonly',
-        Cypress: 'readonly',
-        describe: 'readonly',
-        it: 'readonly',
-        beforeEach: 'readonly',
-        expect: 'readonly',
-      },
+      globals: { ...globals.node },
     },
   },
 );

@@ -14,7 +14,7 @@ The **Golden Hour Admin Portal** (`apps/admin-web`) provides operations teams, s
 
 ```text
 apps/admin-web/
-├── cypress/e2e/            # End-to-end Cypress specifications
+├── e2e/                    # End-to-end Playwright tests (*.e2e.ts)
 ├── src/
 │   ├── components/         # ProtectedRoute, RequireRole, UserEditModal, PostEditor
 │   ├── layouts/            # AdminLayout (AppBar, Tenant Scope switcher, Sidebar)
@@ -113,11 +113,10 @@ Unauthenticated requests auto-redirect to `/login`. Expired access tokens automa
 - **Unit, Integration & Accessibility Tests:**
   - Backend: `cd backend && pytest`
   - Frontend: `cd apps/admin-web && npm run lint && npm test && npm run build`
-- **End-to-End Cypress Tests:**
+- **End-to-End Playwright Tests** (Chrome + Safari/WebKit, backend mocked):
   ```bash
   cd apps/admin-web
-  npm run build
-  npx vite preview --port 3000 &
-  npx cypress run
+  npx playwright install chromium webkit   # first time only
+  npm run e2e                              # builds, serves on :4173, runs the suite
   ```
-- **GitHub Actions (`.github/workflows/ci.yml`):** Dedicated `admin-web-lint`, `admin-web-test`, `admin-web-e2e`, `admin-web-build`, and `admin-web-docker` (GHCR) jobs.
+- **GitHub Actions (`.github/workflows/ci.yml`):** Dedicated `admin-web-lint`, `admin-web-test`, `admin-web-e2e` (Playwright) and `admin-web-build` jobs.
