@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:golden_hour/features/auth/data/auth_repository.dart';
 import 'package:golden_hour/features/auth/domain/auth_provider.dart';
 import 'package:golden_hour/features/auth/domain/auth_state.dart';
@@ -47,6 +48,16 @@ class MockProfileNotifier extends ProfileNotifier {
 }
 
 void main() {
+  setUp(() {
+    PackageInfo.setMockInitialValues(
+      appName: 'Golden Hour',
+      packageName: 'com.goldenhr.golden_hour',
+      version: '1.0.4',
+      buildNumber: '5',
+      buildSignature: '',
+    );
+  });
+
   group('Module 7 — Settings Screen Tests', () {
     testWidgets('SettingsScreen renders account, QR toggle, legal, and danger zone',
         (tester) async {
@@ -112,7 +123,8 @@ void main() {
 
       // Footer
       expect(find.text('Golden Hour — Every Second Counts'), findsOneWidget);
-      expect(find.textContaining('App Version 1.0.0'), findsOneWidget);
+      // Real installed version, not a hard-coded string.
+      expect(find.text('App Version 1.0.4 (Build 5)'), findsOneWidget);
     });
 
     testWidgets('Tapping Medical Responder Disclaimer opens modal sheet',

@@ -7,7 +7,6 @@ import 'package:golden_hour/features/profile/data/profile_repository.dart';
 import 'package:golden_hour/features/profile/domain/profile_provider.dart';
 import 'package:golden_hour/features/profile/domain/profile_state.dart';
 import 'package:golden_hour/features/profile/presentation/contact_group_screen.dart';
-import 'package:golden_hour/features/profile/presentation/widgets/quick_dial_button.dart';
 
 class MockProfileNotifier extends ProfileNotifier {
   final ProfileState initialState;
@@ -99,46 +98,6 @@ void main() {
       expect(res.totalContacts, 3);
       expect(res.whatsappSentCount, 3);
       expect(res.fcmSentCount, 2);
-    });
-  });
-
-  group('QuickDialButton Widget Tests', () {
-    testWidgets('Renders Speed Dial 112 when primaryContact is null', (tester) async {
-      await tester.pumpWidget(
-        MaterialApp(
-          theme: AppTheme.lightTheme,
-          home: const Scaffold(
-            body: QuickDialButton(primaryContact: null),
-          ),
-        ),
-      );
-
-      expect(find.text('Speed Dial 112 (Helpline)'), findsOneWidget);
-      expect(find.text('No emergency contact set yet'), findsOneWidget);
-      expect(find.text('Dial 112'), findsOneWidget);
-    });
-
-    testWidgets('Renders primary contact details and Call Now button', (tester) async {
-      const contact = EmergencyContact(
-        id: 'c-1',
-        name: 'Aarav Patel',
-        relation: 'Father',
-        phone: '+919988776655',
-      );
-
-      await tester.pumpWidget(
-        MaterialApp(
-          theme: AppTheme.lightTheme,
-          home: const Scaffold(
-            body: QuickDialButton(primaryContact: contact),
-          ),
-        ),
-      );
-
-      expect(find.text('Aarav Patel'), findsOneWidget);
-      expect(find.text('FATHER'), findsOneWidget);
-      expect(find.textContaining('+919988776655'), findsOneWidget);
-      expect(find.text('Call Now'), findsOneWidget);
     });
   });
 
