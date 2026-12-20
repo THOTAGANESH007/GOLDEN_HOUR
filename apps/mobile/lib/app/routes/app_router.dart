@@ -26,6 +26,7 @@ import '../../features/profile/presentation/wizard/profile_wizard_screen.dart';
 import '../../features/qr/presentation/qr_display_screen.dart';
 import '../../features/qr/presentation/qr_preview_webview.dart';
 import '../../features/qr/presentation/qr_share_screen.dart';
+import '../../features/scan_history/data/scan_models.dart';
 import '../../features/scan_history/presentation/scan_detail_screen.dart';
 import '../../features/scan_history/presentation/scan_history_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
@@ -228,9 +229,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: '/scan-history/detail',
         pageBuilder: (context, state) {
           final scanId = state.uri.queryParameters['id'] ?? '';
+          final initial = state.extra;
           return _buildSmoothTransition(
             state: state,
-            child: ScanDetailScreen(scanId: scanId),
+            child: ScanDetailScreen(
+              scanId: scanId,
+              // The history list passes the item so details show instantly.
+              initialEvent: initial is ScanHistoryItem ? initial : null,
+            ),
           );
         },
       ),

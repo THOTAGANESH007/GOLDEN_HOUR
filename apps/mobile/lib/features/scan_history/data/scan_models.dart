@@ -52,8 +52,7 @@ class ScanHistoryItem {
       whatsappSent: json['whatsapp_sent'] as bool? ?? false,
       fcmSent: json['fcm_sent'] as bool? ?? false,
       emailSent: json['email_sent'] as bool? ?? false,
-      notificationSuppressed:
-          json['notification_suppressed'] as bool? ?? false,
+      notificationSuppressed: json['notification_suppressed'] as bool? ?? false,
       isFalseAlarm: json['is_false_alarm'] as bool? ?? false,
       scannedAt: json['scanned_at'] != null
           ? DateTime.tryParse(json['scanned_at'].toString()) ?? DateTime.now()

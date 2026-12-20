@@ -7,6 +7,7 @@ import 'package:golden_hour/features/scan_history/domain/scan_history_provider.d
 import 'package:golden_hour/features/scan_history/domain/scan_history_state.dart';
 import 'package:golden_hour/features/scan_history/presentation/scan_detail_screen.dart';
 import 'package:golden_hour/features/scan_history/presentation/scan_history_screen.dart';
+import 'package:golden_hour/features/scan_history/presentation/widgets/false_alarm_section.dart';
 
 class MockScanHistoryNotifier extends ScanHistoryNotifier {
   MockScanHistoryNotifier(ScanHistoryState initialState)
@@ -266,6 +267,45 @@ void main() {
       expect(find.text('Hitec City, Hyderabad'), findsOneWidget);
       expect(find.text('Open in Google Maps'), findsOneWidget);
       expect(find.text('Emergency Alert Broadcasts'), findsOneWidget);
+      expect(find.text('Mark as False Alarm'), findsOneWidget);
+    });
+  });
+
+  group('False alarm cooldown', () {
+    Widget host(ScanHistoryItem event) => ProviderScope(
+          overrides: [
+            scanHistoryNotifierProvider.overrideWith(
+                (ref) => MockScanHistoryNotifier(const ScanHistoryState())),
+          ],
+          child: MaterialApp(
+            home: Scaffold(body: FalseAlarmSection(event: event)),
+          ),
+        );
+
+    ScanHistoryItem scanAgo(String id, int seconds) => ScanHistoryItem(
+          id: id,
+          qrUid: 'GOLDEN99',
+          scannedAt: DateTime.now().subtract(Duration(seconds: seconds)),
+        );
+
+    testWidgets('locks for 60s after the scan, then unlocks', (tester) async {
+      await tester.pumpWidget(host(scanAgo('s1', 50)));
+      expect(find.textContaining('False Alarm (Available in'), findsOneWidget);
+
+      await tester.pump(const Duration(seconds: 11));
+      expect(find.text('Mark as False Alarm'), findsOneWidget);
+    });
+
+    testWidgets('restarts the cooldown when a newer event arrives',
+        (tester) async {
+      // Opened with an old event (already unlocked)…
+      await tester.pumpWidget(host(scanAgo('old', 600)));
+      expect(find.text('Mark as False Alarm'), findsOneWidget);
+
+      // …then the screen receives a scan from 5 seconds ago.
+      await tester.pumpWidget(host(scanAgo('new', 5)));
+      expect(find.textContaining('False Alarm (Available in'), findsOneWidget);
+      await tester.pump(const Duration(seconds: 56));
       expect(find.text('Mark as False Alarm'), findsOneWidget);
     });
   });
