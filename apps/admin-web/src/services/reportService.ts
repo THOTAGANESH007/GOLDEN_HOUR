@@ -1,4 +1,5 @@
 import { saveAs } from 'file-saver';
+import { API_BASE_URL } from './apiClient';
 
 export type ReportType = 'sos' | 'response-times' | 'users' | 'devices';
 export type ExportFormat = 'csv' | 'xlsx';
@@ -28,7 +29,7 @@ export function buildReportUrl(options: {
   end?: string;
   apiBaseUrl?: string;
 }): string {
-  const base = (options.apiBaseUrl ?? 'http://localhost:8000/api/v1').replace(/\/$/, '');
+  const base = (options.apiBaseUrl ?? API_BASE_URL).replace(/\/$/, '');
   const params = new URLSearchParams();
   params.set('format', options.format);
   if (options.start && options.start.trim()) {

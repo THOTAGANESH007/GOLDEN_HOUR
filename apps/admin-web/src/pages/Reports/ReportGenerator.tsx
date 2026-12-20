@@ -5,6 +5,7 @@ import {
   ReportDownloadOptions,
   ReportType,
 } from '../../services/reportService';
+import { API_BASE_URL } from '../../services/apiClient';
 
 interface ReportGeneratorProps {
   apiBaseUrl?: string;
@@ -37,7 +38,7 @@ const REPORT_TYPE_OPTIONS: Array<{ value: ReportType; label: string; description
 ];
 
 export default function ReportGenerator({
-  apiBaseUrl = 'http://localhost:8000/api/v1',
+  apiBaseUrl = API_BASE_URL,
   authToken,
   tenantId,
   onDownload,

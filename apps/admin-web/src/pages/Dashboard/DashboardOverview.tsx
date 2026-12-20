@@ -1,4 +1,5 @@
 import { Box, Card, CardContent, Typography } from '@mui/material';
+import { API_BASE_URL } from '../../services/apiClient';
 
 export default function DashboardOverview() {
   return (
@@ -79,8 +80,8 @@ export default function DashboardOverview() {
             }}
           >
             <Typography variant="body2">
-              Ready for local dispatch telemetry. Start backend API on{' '}
-              <code>http://localhost:8000</code> or open the <strong>Forum</strong> tab in the
+              Ready for local dispatch telemetry. Start the backend API at{' '}
+              <code>{API_BASE_URL}</code> or open the <strong>Forum</strong> tab in the
               sidebar to moderate community threads.
             </Typography>
           </Box>

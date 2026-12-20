@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { TenantItem } from '../pages/Tenants/types';
+import { API_BASE_URL } from '../services/apiClient';
 
 export interface HealthStatus {
   status: string;
@@ -53,7 +54,7 @@ export const useAdminStore = create<AdminStoreState>((set) => ({
   fetchHealth: async () => {
     set({ healthLoading: true });
     try {
-      const res = await fetch('http://localhost:8000/health');
+      const res = await fetch(`${API_BASE_URL.replace(/\/api\/v1\/?$/, '')}/health`);
       if (res.ok) {
         const data = (await res.json()) as HealthStatus;
         set({ health: data, healthLoading: false });

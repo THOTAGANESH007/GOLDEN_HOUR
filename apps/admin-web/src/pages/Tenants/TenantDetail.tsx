@@ -1,5 +1,6 @@
 import { FormEvent, useState } from 'react';
 import { TenantItem, TenantStatus } from './types';
+import { API_BASE_URL } from '../../services/apiClient';
 
 interface TenantDetailProps {
   tenant: TenantItem;
@@ -11,7 +12,7 @@ interface TenantDetailProps {
 
 export default function TenantDetail({
   tenant: initialTenant,
-  apiBaseUrl = 'http://localhost:8000/api/v1',
+  apiBaseUrl = API_BASE_URL,
   authToken,
   onBack,
   onUpdated,

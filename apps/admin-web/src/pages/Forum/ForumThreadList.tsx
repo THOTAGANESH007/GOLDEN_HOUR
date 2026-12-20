@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { API_BASE_URL } from '../../services/apiClient';
 
 export interface ForumThreadItem {
   id: string;
@@ -18,7 +19,7 @@ interface ForumThreadListProps {
 
 export default function ForumThreadList({
   threads: initialThreads,
-  apiBaseUrl = 'http://localhost:8000/api/v1',
+  apiBaseUrl = API_BASE_URL,
   onSelectThread,
 }: ForumThreadListProps) {
   const [threads, setThreads] = useState<ForumThreadItem[]>(initialThreads ?? []);

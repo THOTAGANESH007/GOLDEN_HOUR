@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { TenantItem } from './types';
+import { API_BASE_URL } from '../../services/apiClient';
 
 interface TenantListProps {
   tenants?: TenantItem[];
@@ -11,7 +12,7 @@ interface TenantListProps {
 
 export default function TenantList({
   tenants: initialTenants,
-  apiBaseUrl = 'http://localhost:8000/api/v1',
+  apiBaseUrl = API_BASE_URL,
   authToken,
   onCreateTenant,
   onSelectTenant,

@@ -1,5 +1,6 @@
 import { FormEvent, useState } from 'react';
 import { TenantItem, TenantStatus } from './types';
+import { API_BASE_URL } from '../../services/apiClient';
 
 interface TenantCreateProps {
   apiBaseUrl?: string;
@@ -9,7 +10,7 @@ interface TenantCreateProps {
 }
 
 export default function TenantCreate({
-  apiBaseUrl = 'http://localhost:8000/api/v1',
+  apiBaseUrl = API_BASE_URL,
   authToken,
   onCancel,
   onCreated,

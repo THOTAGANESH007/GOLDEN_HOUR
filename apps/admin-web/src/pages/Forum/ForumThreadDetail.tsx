@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import ReactMarkdown from 'react-markdown';
 import PostEditor from '../../components/PostEditor';
+import { API_BASE_URL } from '../../services/apiClient';
 
 export interface ForumPostItem {
   id: string;
@@ -33,7 +34,7 @@ interface ForumThreadDetailProps {
 export default function ForumThreadDetail({
   threadId,
   initialThread,
-  apiBaseUrl = 'http://localhost:8000/api/v1',
+  apiBaseUrl = API_BASE_URL,
   onBack,
   onDeletePost,
   onEditPost,
