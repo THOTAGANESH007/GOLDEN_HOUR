@@ -54,6 +54,7 @@ class _ForumScreenState extends ConsumerState<ForumScreen> {
                 ),
                 const SizedBox(height: 12),
                 DropdownButtonFormField<String>(
+                  isExpanded: true,
                   initialValue: category,
                   decoration:
                       InputDecoration(labelText: context.l10n.forumCategory),

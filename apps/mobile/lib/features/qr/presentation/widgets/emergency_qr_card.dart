@@ -64,14 +64,15 @@ class EmergencyQrCard extends StatelessWidget {
                   const Icon(Icons.health_and_safety_rounded,
                       color: AppColors.primary, size: 18),
                   const SizedBox(width: 6),
-                  Text(
-                    context.l10n.idCardGoldenHourEmergencyId,
-                    style: const TextStyle(
-                      color: AppColors.primary,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 11,
-                      letterSpacing: 0.6,
-                    ),
+                  Flexible(
+                    child: Text(context.l10n.idCardGoldenHourEmergencyId,
+                        style: const TextStyle(
+                          color: AppColors.primary,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 11,
+                          letterSpacing: 0.6,
+                        ),
+                        textAlign: TextAlign.center),
                   ),
                 ],
               ),

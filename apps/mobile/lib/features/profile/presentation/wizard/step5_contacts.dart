@@ -196,6 +196,7 @@ class _Step5ContactsState extends State<Step5Contacts> {
                       children: [
                         Expanded(
                           child: DropdownButtonFormField<String>(
+                            isExpanded: true,
                             initialValue: _selectedRelation,
                             decoration: InputDecoration(
                               labelText: context.l10n.addContactRelation,

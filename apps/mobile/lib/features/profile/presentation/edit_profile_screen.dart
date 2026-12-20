@@ -216,6 +216,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                   child: Column(
                     children: [
                       DropdownButtonFormField<String>(
+                        isExpanded: true,
                         initialValue: _bloodGroup,
                         decoration: InputDecoration(
                           labelText: context.l10n.wizardStepBloodGroup,

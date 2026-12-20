@@ -187,14 +187,17 @@ class _BroadcastAllBanner extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 8),
-          FilledButton(
-            style: FilledButton.styleFrom(
-              backgroundColor: AppColors.error,
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-              minimumSize: const Size(48, 40),
+          Flexible(
+            child: FilledButton(
+              style: FilledButton.styleFrom(
+                backgroundColor: AppColors.error,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                minimumSize: const Size(48, 40),
+              ),
+              onPressed: onBroadcast,
+              child: Text(context.l10n.profileBroadcast),
             ),
-            onPressed: onBroadcast,
-            child: Text(context.l10n.profileBroadcast),
           ),
         ],
       ),

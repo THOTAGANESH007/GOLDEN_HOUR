@@ -160,16 +160,19 @@ class ScanAlertCard extends StatelessWidget {
                   ),
                 ),
                 if (!isFalse)
-                  TextButton(
-                    onPressed: onMarkFalseAlarm,
-                    style: TextButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(horizontal: 8),
-                      minimumSize: const Size(48, 40),
-                    ),
-                    child: Text(
-                      context.l10n.notificationsFalseAlarm2,
-                      style: const TextStyle(
-                          fontSize: 12, color: AppColors.warning),
+                  Flexible(
+                    child: TextButton(
+                      onPressed: onMarkFalseAlarm,
+                      style: TextButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                        minimumSize: const Size(48, 40),
+                      ),
+                      child: Text(
+                        context.l10n.notificationsFalseAlarm2,
+                        textAlign: TextAlign.end,
+                        style: const TextStyle(
+                            fontSize: 12, color: AppColors.warning),
+                      ),
                     ),
                   ),
               ],
@@ -211,9 +214,13 @@ class _ChannelBadge extends StatelessWidget {
         children: [
           Icon(icon, size: 13, color: color),
           const SizedBox(width: 4),
-          Text(label,
-              style: TextStyle(
-                  fontSize: 10, fontWeight: FontWeight.w600, color: color)),
+          Flexible(
+            child: Text(label,
+                style: TextStyle(
+                    fontSize: 10, fontWeight: FontWeight.w600, color: color),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis),
+          ),
         ],
       ),
     );

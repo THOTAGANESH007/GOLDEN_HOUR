@@ -29,11 +29,13 @@ class ScanSummaryCard extends StatelessWidget {
               const Icon(Icons.shield_outlined,
                   color: AppColors.primary, size: 20),
               const SizedBox(width: 8),
-              Text(
-                context.l10n.scanHistoryResponderScanAudit,
-                style: theme.textTheme.titleSmall?.copyWith(
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.primary,
+              Expanded(
+                child: Text(
+                  context.l10n.scanHistoryResponderScanAudit,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.primary,
+                  ),
                 ),
               ),
             ],
@@ -257,18 +259,25 @@ class ScanHistoryCard extends StatelessWidget {
               const SizedBox(height: 10),
               Row(
                 children: [
-                  _ChannelBadge(
-                    icon: Icons.chat_bubble_outline_rounded,
-                    label: context.l10n.contactsWhatsApp,
-                    sent: item.whatsappSent,
+                  Expanded(
+                    child: Wrap(
+                      spacing: 8,
+                      runSpacing: 6,
+                      children: [
+                        _ChannelBadge(
+                          icon: Icons.chat_bubble_outline_rounded,
+                          label: context.l10n.contactsWhatsApp,
+                          sent: item.whatsappSent,
+                        ),
+                        _ChannelBadge(
+                          icon: Icons.notifications_none_rounded,
+                          label: 'FCM Push',
+                          sent: item.fcmSent,
+                        ),
+                      ],
+                    ),
                   ),
                   const SizedBox(width: 8),
-                  _ChannelBadge(
-                    icon: Icons.notifications_none_rounded,
-                    label: 'FCM Push',
-                    sent: item.fcmSent,
-                  ),
-                  const Spacer(),
                   Text(
                     context.l10n.scanHistoryDetails,
                     style: const TextStyle(

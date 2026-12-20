@@ -188,12 +188,17 @@ class _QRShareScreenState extends ConsumerState<QRShareScreen> {
                             const Icon(Icons.health_and_safety_rounded,
                                 color: AppColors.primary, size: 24),
                             const SizedBox(width: 8),
-                            Text(
-                              'GOLDEN HOUR',
-                              style: theme.textTheme.titleMedium?.copyWith(
-                                color: AppColors.primary,
-                                fontWeight: FontWeight.w900,
-                                letterSpacing: 1.0,
+                            Flexible(
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  'GOLDEN HOUR',
+                                  style: theme.textTheme.titleMedium?.copyWith(
+                                    color: AppColors.primary,
+                                    fontWeight: FontWeight.w900,
+                                    letterSpacing: 1.0,
+                                  ),
+                                ),
                               ),
                             ),
                           ],

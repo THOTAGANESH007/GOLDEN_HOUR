@@ -28,5 +28,7 @@ String missingFieldLabel(AppLocalizations l, String field) => switch (field) {
       'chronic_conditions' => l.homeConditions,
       'medications' => l.homeMedications,
       'emergency_contacts' => l.homeContacts,
+      'insurance' => l.insuranceHealthInsurance,
+      'doctor_phone' => l.profileDoctorContactNumber,
       _ => field.replaceAll('_', ' '),
     };

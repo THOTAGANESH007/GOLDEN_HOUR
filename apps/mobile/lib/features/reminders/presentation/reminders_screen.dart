@@ -273,41 +273,46 @@ class _ReminderCard extends StatelessWidget {
                   .toList(),
             ),
             const SizedBox(height: 10),
-            Row(
-              children: [
-                if (takenCount > 0)
-                  Padding(
-                    padding: const EdgeInsets.only(right: 12),
-                    child: Text(
-                      context.l10n.remindersDosesTaken(takenCount),
-                      style: const TextStyle(
-                        fontSize: 12,
-                        color: AppColors.success,
-                        fontWeight: FontWeight.w600,
+            SizedBox(
+              width: double.infinity,
+              child: Wrap(
+                alignment: WrapAlignment.end,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 8,
+                runSpacing: 4,
+                children: [
+                  if (takenCount > 0)
+                    Padding(
+                      padding: const EdgeInsets.only(right: 4),
+                      child: Text(
+                        context.l10n.remindersDosesTaken(takenCount),
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: AppColors.success,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ),
+                  OutlinedButton.icon(
+                    onPressed: onSnooze,
+                    icon: const Icon(Icons.snooze_rounded, size: 16),
+                    label: Text(context.l10n
+                        .remindersSnoozeReminderSnoozeminutesM(
+                            reminder.snoozeMinutes)),
                   ),
-                const Spacer(),
-                OutlinedButton.icon(
-                  onPressed: onSnooze,
-                  icon: const Icon(Icons.snooze_rounded, size: 16),
-                  label: Text(context.l10n
-                      .remindersSnoozeReminderSnoozeminutesM(
-                          reminder.snoozeMinutes)),
-                ),
-                const SizedBox(width: 8),
-                FilledButton.icon(
-                  onPressed: onMarkTaken,
-                  icon: const Icon(Icons.check_rounded, size: 16),
-                  label: Text(context.l10n.remindersTaken2),
-                ),
-                IconButton(
-                  tooltip: context.l10n.remindersDeleteReminder,
-                  icon: const Icon(Icons.delete_outline_rounded,
-                      color: AppColors.error),
-                  onPressed: onDelete,
-                ),
-              ],
+                  FilledButton.icon(
+                    onPressed: onMarkTaken,
+                    icon: const Icon(Icons.check_rounded, size: 16),
+                    label: Text(context.l10n.remindersTaken2),
+                  ),
+                  IconButton(
+                    tooltip: context.l10n.remindersDeleteReminder,
+                    icon: const Icon(Icons.delete_outline_rounded,
+                        color: AppColors.error),
+                    onPressed: onDelete,
+                  ),
+                ],
+              ),
             ),
           ],
         ),

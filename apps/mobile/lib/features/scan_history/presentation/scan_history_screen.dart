@@ -83,11 +83,14 @@ class _ScanHistoryScreenState extends ConsumerState<ScanHistoryScreen> {
                           const Icon(Icons.history_toggle_off_rounded,
                               size: 18, color: AppColors.primary),
                           const SizedBox(width: 6),
-                          Text(
-                            context.l10n.scanHistoryAllActivityStateTotalcount(
-                                state.totalCount),
-                            style: const TextStyle(
-                                fontWeight: FontWeight.bold, fontSize: 14),
+                          Expanded(
+                            child: Text(
+                              context.l10n
+                                  .scanHistoryAllActivityStateTotalcount(
+                                      state.totalCount),
+                              style: const TextStyle(
+                                  fontWeight: FontWeight.bold, fontSize: 14),
+                            ),
                           ),
                         ],
                       ),

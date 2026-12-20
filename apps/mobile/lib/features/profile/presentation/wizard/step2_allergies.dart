@@ -178,9 +178,11 @@ class _Step2AllergiesState extends State<Step2Allergies> {
                 ),
               ),
               const SizedBox(width: 8),
-              FilledButton(
-                onPressed: _addCustomAllergy,
-                child: Text(context.l10n.profileAdd),
+              Flexible(
+                child: FilledButton(
+                  onPressed: _addCustomAllergy,
+                  child: Text(context.l10n.profileAdd),
+                ),
               ),
             ],
           ),

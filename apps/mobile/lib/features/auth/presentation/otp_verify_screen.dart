@@ -105,14 +105,16 @@ class _OtpVerifyScreenState extends ConsumerState<OtpVerifyScreen> {
               // Subtitle with target phone
               Row(
                 children: [
-                  Text(
-                    context.l10n.authSent6DigitCodeTo,
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: Theme.of(context)
-                          .colorScheme
-                          .onSurface
-                          .withValues(alpha: 0.7),
+                  Flexible(
+                    child: Text(
+                      context.l10n.authSent6DigitCodeTo,
+                      style: TextStyle(
+                        fontSize: 14,
+                        color: Theme.of(context)
+                            .colorScheme
+                            .onSurface
+                            .withValues(alpha: 0.7),
+                      ),
                     ),
                   ),
                   Flexible(
@@ -271,17 +273,19 @@ class _OtpVerifyScreenState extends ConsumerState<OtpVerifyScreen> {
                                 .withValues(alpha: 0.6),
                           ),
                           const SizedBox(width: 6),
-                          Text(
-                            context.l10n.authResendCodeIn(
-                                countdown.toString().padLeft(2, '0')),
-                            style: TextStyle(
-                              fontSize: 14,
-                              color: Theme.of(context)
-                                  .colorScheme
-                                  .onSurface
-                                  .withValues(alpha: 0.6),
-                              fontWeight: FontWeight.w600,
-                            ),
+                          Flexible(
+                            child: Text(
+                                context.l10n.authResendCodeIn(
+                                    countdown.toString().padLeft(2, '0')),
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  color: Theme.of(context)
+                                      .colorScheme
+                                      .onSurface
+                                      .withValues(alpha: 0.6),
+                                  fontWeight: FontWeight.w600,
+                                ),
+                                textAlign: TextAlign.center),
                           ),
                         ],
                       )

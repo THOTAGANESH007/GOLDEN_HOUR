@@ -83,12 +83,14 @@ class _ThreadDetailScreenState extends ConsumerState<ThreadDetailScreen> {
                                       mainAxisAlignment:
                                           MainAxisAlignment.spaceBetween,
                                       children: [
-                                        Text(
-                                          context.l10n.forumCommunityMember,
-                                          style: theme.textTheme.labelMedium
-                                              ?.copyWith(
-                                            color: AppColors.primary,
-                                            fontWeight: FontWeight.bold,
+                                        Flexible(
+                                          child: Text(
+                                            context.l10n.forumCommunityMember,
+                                            style: theme.textTheme.labelMedium
+                                                ?.copyWith(
+                                              color: AppColors.primary,
+                                              fontWeight: FontWeight.bold,
+                                            ),
                                           ),
                                         ),
                                         if (post.isEdited)
@@ -133,9 +135,11 @@ class _ThreadDetailScreenState extends ConsumerState<ThreadDetailScreen> {
                     ),
                   ),
                   const SizedBox(width: 8),
-                  FilledButton(
-                    onPressed: state.isSubmitting ? null : _sendReply,
-                    child: Text(context.l10n.forumReply),
+                  Flexible(
+                    child: FilledButton(
+                      onPressed: state.isSubmitting ? null : _sendReply,
+                      child: Text(context.l10n.forumReply),
+                    ),
                   ),
                 ],
               ),

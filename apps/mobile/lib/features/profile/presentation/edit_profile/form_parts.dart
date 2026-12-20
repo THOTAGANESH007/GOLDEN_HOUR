@@ -103,7 +103,10 @@ class _TagListFieldState extends State<TagListField> {
               ),
             ),
             const SizedBox(width: 8),
-            FilledButton(onPressed: _add, child: Text(context.l10n.profileAdd)),
+            Flexible(
+              child: FilledButton(
+                  onPressed: _add, child: Text(context.l10n.profileAdd)),
+            ),
           ],
         ),
         if (widget.values.isNotEmpty) ...[

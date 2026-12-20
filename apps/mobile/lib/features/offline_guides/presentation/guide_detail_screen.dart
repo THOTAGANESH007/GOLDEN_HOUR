@@ -257,21 +257,23 @@ class _GuideDetailScreenState extends ConsumerState<GuideDetailScreen> {
                 const SizedBox(height: 6),
                 Row(
                   children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 3,
-                      ),
-                      decoration: BoxDecoration(
-                        color: catColor.withValues(alpha: 0.12),
-                        borderRadius: BorderRadius.circular(6),
-                      ),
-                      child: Text(
-                        guide.category,
-                        style: TextStyle(
-                          color: catColor,
-                          fontSize: 11,
-                          fontWeight: FontWeight.bold,
+                    Flexible(
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 3,
+                        ),
+                        decoration: BoxDecoration(
+                          color: catColor.withValues(alpha: 0.12),
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                        child: Text(
+                          guide.category,
+                          style: TextStyle(
+                            color: catColor,
+                            fontSize: 11,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ),
                     ),
@@ -284,14 +286,16 @@ class _GuideDetailScreenState extends ConsumerState<GuideDetailScreen> {
                           : AppColors.textSecondary,
                     ),
                     const SizedBox(width: 4),
-                    Text(
-                      context.l10n.offlineGuidesGuideReadtimeminutesMinRead(
-                          guide.readTimeMinutes),
-                      style: TextStyle(
-                        fontSize: 11,
-                        color: isDark
-                            ? AppColors.textSecondaryDark
-                            : AppColors.textSecondary,
+                    Flexible(
+                      child: Text(
+                        context.l10n.offlineGuidesGuideReadtimeminutesMinRead(
+                            guide.readTimeMinutes),
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: isDark
+                              ? AppColors.textSecondaryDark
+                              : AppColors.textSecondary,
+                        ),
                       ),
                     ),
                   ],

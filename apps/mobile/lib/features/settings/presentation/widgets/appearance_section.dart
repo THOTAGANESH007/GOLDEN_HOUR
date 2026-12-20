@@ -125,17 +125,21 @@ class AppearanceSection extends ConsumerWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      context.l10n.accentColor,
-                      style: const TextStyle(
-                          fontSize: 14, fontWeight: FontWeight.w600),
+                    Expanded(
+                      child: Text(
+                        context.l10n.accentColor,
+                        style: const TextStyle(
+                            fontSize: 14, fontWeight: FontWeight.w600),
+                      ),
                     ),
-                    Text(
-                      activeOption.name,
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                        color: activeAccent,
+                    Flexible(
+                      child: Text(
+                        activeOption.name,
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          color: activeAccent,
+                        ),
                       ),
                     ),
                   ],

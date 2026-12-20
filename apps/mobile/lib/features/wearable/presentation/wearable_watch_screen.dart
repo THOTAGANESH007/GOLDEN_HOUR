@@ -109,6 +109,7 @@ class _WearableWatchScreenState extends ConsumerState<WearableWatchScreen> {
               ),
               const SizedBox(height: 12),
               DropdownButtonFormField<String>(
+                isExpanded: true,
                 initialValue: _selectedPlatform,
                 decoration:
                     InputDecoration(labelText: context.l10n.wearablePlatform),
@@ -217,18 +218,22 @@ class _WearableWatchScreenState extends ConsumerState<WearableWatchScreen> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(
-                            context.l10n
-                                .wearablePairedWearablesStateDevicesLength(
-                                    state.devices.length),
-                            style: theme.textTheme.titleMedium?.copyWith(
-                              fontWeight: FontWeight.bold,
+                          Expanded(
+                            child: Text(
+                              context.l10n
+                                  .wearablePairedWearablesStateDevicesLength(
+                                      state.devices.length),
+                              style: theme.textTheme.titleMedium?.copyWith(
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                           ),
-                          FilledButton.tonalIcon(
-                            onPressed: _showPairDialog,
-                            icon: const Icon(Icons.add_rounded, size: 18),
-                            label: Text(context.l10n.wearablePairWatch),
+                          Flexible(
+                            child: FilledButton.tonalIcon(
+                              onPressed: _showPairDialog,
+                              icon: const Icon(Icons.add_rounded, size: 18),
+                              label: Text(context.l10n.wearablePairWatch),
+                            ),
                           ),
                         ],
                       ),
@@ -338,9 +343,11 @@ class _ConnectionStatusBanner extends StatelessWidget {
               ),
             ),
             if (!isConnected)
-              TextButton(
-                onPressed: onPairTap,
-                child: Text(context.l10n.wearableConnect),
+              Flexible(
+                child: TextButton(
+                  onPressed: onPairTap,
+                  child: Text(context.l10n.wearableConnect),
+                ),
               ),
           ],
         ),
@@ -398,78 +405,81 @@ class MinimalWatchFaceWidget extends StatelessWidget {
             ),
           ],
         ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(
-                  Icons.circle,
-                  size: 8,
-                  color: isConnected ? AppColors.success : AppColors.error,
-                ),
-                const SizedBox(width: 6),
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
-                  decoration: BoxDecoration(
-                    color: AppColors.primary,
-                    borderRadius: BorderRadius.circular(12),
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.circle,
+                    size: 8,
+                    color: isConnected ? AppColors.success : AppColors.error,
                   ),
-                  child: Text(
-                    context.l10n.wearableBloodBloodgroup(bloodGroup),
+                  const SizedBox(width: 6),
+                  Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
+                    decoration: BoxDecoration(
+                      color: AppColors.primary,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Text(
+                      context.l10n.wearableBloodBloodgroup(bloodGroup),
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 11,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Container(
+                padding: const EdgeInsets.all(6),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: QrImageView(
+                  data: qrData,
+                  size: 104,
+                  backgroundColor: Colors.white,
+                ),
+              ),
+              const SizedBox(height: 10),
+              SizedBox(
+                height: 36,
+                child: FilledButton.icon(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: AppColors.error,
+                    padding: const EdgeInsets.symmetric(horizontal: 14),
+                  ),
+                  onPressed: isTriggeringSos ? null : onSosPressed,
+                  icon: isTriggeringSos
+                      ? const SizedBox(
+                          width: 14,
+                          height: 14,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: Colors.white,
+                          ),
+                        )
+                      : const Icon(Icons.sos_rounded, size: 18),
+                  label: Text(
+                    context.l10n.wearableSosAlert,
                     style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 11,
-                      fontWeight: FontWeight.w800,
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
                     ),
                   ),
                 ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            Container(
-              padding: const EdgeInsets.all(6),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(10),
               ),
-              child: QrImageView(
-                data: qrData,
-                size: 104,
-                backgroundColor: Colors.white,
-              ),
-            ),
-            const SizedBox(height: 10),
-            SizedBox(
-              height: 36,
-              child: FilledButton.icon(
-                style: FilledButton.styleFrom(
-                  backgroundColor: AppColors.error,
-                  padding: const EdgeInsets.symmetric(horizontal: 14),
-                ),
-                onPressed: isTriggeringSos ? null : onSosPressed,
-                icon: isTriggeringSos
-                    ? const SizedBox(
-                        width: 14,
-                        height: 14,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: Colors.white,
-                        ),
-                      )
-                    : const Icon(Icons.sos_rounded, size: 18),
-                label: Text(
-                  context.l10n.wearableSosAlert,
-                  style: const TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

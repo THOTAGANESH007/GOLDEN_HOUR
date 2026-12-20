@@ -20,13 +20,14 @@ class AppVersionFooter extends StatelessWidget {
               const Icon(Icons.favorite_rounded,
                   color: AppColors.primary, size: 16),
               const SizedBox(width: 6),
-              Text(
-                context.l10n.settingsGoldenHourEverySecondCounts,
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.grey.shade700,
-                ),
+              Flexible(
+                child: Text(context.l10n.settingsGoldenHourEverySecondCounts,
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.grey.shade700,
+                    ),
+                    textAlign: TextAlign.center),
               ),
             ],
           ),

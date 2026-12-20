@@ -176,9 +176,11 @@ class _Step3ConditionsState extends State<Step3Conditions> {
                 ),
               ),
               const SizedBox(width: 8),
-              FilledButton(
-                onPressed: _addCustomCondition,
-                child: Text(context.l10n.profileAdd),
+              Flexible(
+                child: FilledButton(
+                  onPressed: _addCustomCondition,
+                  child: Text(context.l10n.profileAdd),
+                ),
               ),
             ],
           ),

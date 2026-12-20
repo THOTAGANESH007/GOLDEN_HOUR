@@ -162,13 +162,14 @@ class _PhoneInputScreenState extends ConsumerState<PhoneInputScreen> {
                       children: [
                         _buildGoogleIcon(),
                         const SizedBox(width: 12),
-                        Text(
-                          context.l10n.authContinueWithGoogle,
-                          style: const TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: 0.1,
-                          ),
+                        Flexible(
+                          child: Text(context.l10n.authContinueWithGoogle,
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w700,
+                                letterSpacing: 0.1,
+                              ),
+                              textAlign: TextAlign.center),
                         ),
                       ],
                     ),
@@ -182,18 +183,20 @@ class _PhoneInputScreenState extends ConsumerState<PhoneInputScreen> {
                     Expanded(
                         child: Divider(
                             color: AppColors.border.withValues(alpha: 0.7))),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      child: Text(
-                        context.l10n.authOrContinueWithPhone,
-                        style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 0.8,
-                          color: Theme.of(context)
-                              .colorScheme
-                              .onSurface
-                              .withValues(alpha: 0.5),
+                    Flexible(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        child: Text(
+                          context.l10n.authOrContinueWithPhone,
+                          style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 0.8,
+                            color: Theme.of(context)
+                                .colorScheme
+                                .onSurface
+                                .withValues(alpha: 0.5),
+                          ),
                         ),
                       ),
                     ),
@@ -387,15 +390,16 @@ class _PhoneInputScreenState extends ConsumerState<PhoneInputScreen> {
                             .withValues(alpha: 0.5),
                       ),
                       const SizedBox(width: 6),
-                      Text(
-                        context.l10n.authEndToEndEncryptedMedical,
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: Theme.of(context)
-                              .colorScheme
-                              .onSurface
-                              .withValues(alpha: 0.5),
-                        ),
+                      Flexible(
+                        child: Text(context.l10n.authEndToEndEncryptedMedical,
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .onSurface
+                                  .withValues(alpha: 0.5),
+                            ),
+                            textAlign: TextAlign.center),
                       ),
                     ],
                   ),

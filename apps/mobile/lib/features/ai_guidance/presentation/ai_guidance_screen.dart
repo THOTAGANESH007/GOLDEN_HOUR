@@ -94,14 +94,17 @@ class _AiGuidanceScreenState extends ConsumerState<AiGuidanceScreen> {
                             ),
                           ),
                         ),
-                        TextButton.icon(
-                          onPressed: _callEmergency,
-                          icon: const Icon(Icons.call_rounded, size: 16),
-                          label: Text(context.l10n.aiGuidanceCall112),
-                          style: TextButton.styleFrom(
-                            foregroundColor: AppColors.error,
-                            padding: const EdgeInsets.symmetric(horizontal: 8),
-                            minimumSize: const Size(0, 32),
+                        Flexible(
+                          child: TextButton.icon(
+                            onPressed: _callEmergency,
+                            icon: const Icon(Icons.call_rounded, size: 16),
+                            label: Text(context.l10n.aiGuidanceCall112),
+                            style: TextButton.styleFrom(
+                              foregroundColor: AppColors.error,
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 8),
+                              minimumSize: const Size(0, 32),
+                            ),
                           ),
                         ),
                       ],

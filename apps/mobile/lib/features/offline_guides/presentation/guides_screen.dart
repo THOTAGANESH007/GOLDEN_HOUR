@@ -321,47 +321,53 @@ class _GuideCard extends StatelessWidget {
                     // Badges Row
                     Row(
                       children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 6,
-                            vertical: 2,
-                          ),
-                          decoration: BoxDecoration(
-                            color: catColor.withValues(alpha: 0.1),
-                            borderRadius: BorderRadius.circular(6),
-                          ),
-                          child: Text(
-                            guide.category,
-                            style: TextStyle(
-                              color: catColor,
-                              fontSize: 10,
-                              fontWeight: FontWeight.bold,
+                        Flexible(
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 6,
+                              vertical: 2,
+                            ),
+                            decoration: BoxDecoration(
+                              color: catColor.withValues(alpha: 0.1),
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                            child: Text(
+                              guide.category,
+                              style: TextStyle(
+                                color: catColor,
+                                fontSize: 10,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                           ),
                         ),
                         const SizedBox(width: 8),
-                        Row(
-                          children: [
-                            Icon(
-                              Icons.access_time_rounded,
-                              size: 11,
-                              color: isDark
-                                  ? AppColors.textSecondaryDark
-                                  : AppColors.textSecondary,
-                            ),
-                            const SizedBox(width: 3),
-                            Text(
-                              context.l10n
-                                  .offlineGuidesGuideReadtimeminutesMinRead(
-                                      guide.readTimeMinutes),
-                              style: TextStyle(
-                                fontSize: 10,
+                        Flexible(
+                          child: Row(
+                            children: [
+                              Icon(
+                                Icons.access_time_rounded,
+                                size: 11,
                                 color: isDark
                                     ? AppColors.textSecondaryDark
                                     : AppColors.textSecondary,
                               ),
-                            ),
-                          ],
+                              const SizedBox(width: 3),
+                              Flexible(
+                                child: Text(
+                                  context.l10n
+                                      .offlineGuidesGuideReadtimeminutesMinRead(
+                                          guide.readTimeMinutes),
+                                  style: TextStyle(
+                                    fontSize: 10,
+                                    color: isDark
+                                        ? AppColors.textSecondaryDark
+                                        : AppColors.textSecondary,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                         const Spacer(),
                         const Icon(

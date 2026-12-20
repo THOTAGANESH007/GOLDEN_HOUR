@@ -225,17 +225,21 @@ class _AddReminderScreenState extends ConsumerState<AddReminderScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      context.l10n.remindersReminderTimes,
-                      style: theme.textTheme.titleSmall?.copyWith(
-                        fontWeight: FontWeight.bold,
+                    Expanded(
+                      child: Text(
+                        context.l10n.remindersReminderTimes,
+                        style: theme.textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ),
-                    TextButton.icon(
-                      key: const Key('add_time_button'),
-                      onPressed: _pickTime,
-                      icon: const Icon(Icons.add_circle_outline, size: 18),
-                      label: Text(context.l10n.remindersAddTime),
+                    Flexible(
+                      child: TextButton.icon(
+                        key: const Key('add_time_button'),
+                        onPressed: _pickTime,
+                        icon: const Icon(Icons.add_circle_outline, size: 18),
+                        label: Text(context.l10n.remindersAddTime),
+                      ),
                     ),
                   ],
                 ),

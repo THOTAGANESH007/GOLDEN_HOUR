@@ -176,6 +176,7 @@ class _AddContactSheetState extends ConsumerState<_AddContactSheet> {
             ),
             const SizedBox(height: AppSpacing.md),
             DropdownButtonFormField<String>(
+              isExpanded: true,
               initialValue: _relation,
               decoration: InputDecoration(
                 labelText: l.addContactRelation,

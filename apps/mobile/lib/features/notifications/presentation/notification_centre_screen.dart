@@ -88,11 +88,11 @@ class _NotificationCentreScreenState
         title: Text(context.l10n.notificationsNotificationCentre),
         actions: [
           if (state.unreadCount > 0)
-            TextButton.icon(
+            IconButton(
               key: const Key('mark_all_read_button'),
+              tooltip: context.l10n.notificationsMarkAllRead,
               onPressed: notifier.markAllRead,
-              icon: const Icon(Icons.done_all_rounded, size: 18),
-              label: Text(context.l10n.notificationsMarkAllRead),
+              icon: const Icon(Icons.done_all_rounded),
             ),
         ],
       ),
@@ -101,7 +101,9 @@ class _NotificationCentreScreenState
           children: [
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              child: Row(
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 8,
                 children: [
                   FilterChip(
                     key: const Key('inbox_filter_all'),
@@ -109,7 +111,6 @@ class _NotificationCentreScreenState
                     selected: !state.unreadOnly,
                     onSelected: (_) => notifier.setUnreadOnly(false),
                   ),
-                  const SizedBox(width: 8),
                   FilterChip(
                     key: const Key('inbox_filter_unread'),
                     label: Text(context.l10n
@@ -192,11 +193,13 @@ class _NotificationCentreScreenState
                                       const Icon(Icons.done_rounded,
                                           color: Colors.white),
                                       const SizedBox(width: 6),
-                                      Text(
-                                        context.l10n.notificationsMarkRead,
-                                        style: const TextStyle(
-                                          color: Colors.white,
-                                          fontWeight: FontWeight.bold,
+                                      Flexible(
+                                        child: Text(
+                                          context.l10n.notificationsMarkRead,
+                                          style: const TextStyle(
+                                            color: Colors.white,
+                                            fontWeight: FontWeight.bold,
+                                          ),
                                         ),
                                       ),
                                     ],

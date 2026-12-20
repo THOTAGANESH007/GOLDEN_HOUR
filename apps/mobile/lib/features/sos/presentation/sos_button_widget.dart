@@ -218,13 +218,18 @@ class _SosButtonWidgetState extends ConsumerState<SosButtonWidget> {
                             color: Colors.white,
                             size: 28,
                           ),
-                          Text(
-                            context.l10n.sosHold3s,
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 9,
-                              fontWeight: FontWeight.w800,
-                              letterSpacing: 0.5,
+                          Flexible(
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                context.l10n.sosHold3s,
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 9,
+                                  fontWeight: FontWeight.w800,
+                                  letterSpacing: 0.5,
+                                ),
+                              ),
                             ),
                           ),
                         ],

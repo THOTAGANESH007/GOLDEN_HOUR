@@ -116,28 +116,31 @@ class Step1BloodGroup extends StatelessWidget {
                         : null,
                   ),
                   child: Center(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          group,
-                          style: TextStyle(
-                            fontSize: group.length > 3 ? 16 : 22,
-                            fontWeight: FontWeight.bold,
-                            color: isSelected
-                                ? Colors.white
-                                : theme.colorScheme.onSurface,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            group,
+                            style: TextStyle(
+                              fontSize: group.length > 3 ? 16 : 22,
+                              fontWeight: FontWeight.bold,
+                              color: isSelected
+                                  ? Colors.white
+                                  : theme.colorScheme.onSurface,
+                            ),
                           ),
-                        ),
-                        if (isSelected) ...[
-                          const SizedBox(height: 4),
-                          const Icon(
-                            Icons.check_circle_rounded,
-                            size: 16,
-                            color: Colors.white,
-                          ),
+                          if (isSelected) ...[
+                            const SizedBox(height: 4),
+                            const Icon(
+                              Icons.check_circle_rounded,
+                              size: 16,
+                              color: Colors.white,
+                            ),
+                          ],
                         ],
-                      ],
+                      ),
                     ),
                   ),
                 ),

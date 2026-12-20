@@ -152,26 +152,29 @@ class PlaceDetailCard extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 10),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  if (place.phone != null && place.phone!.isNotEmpty) ...[
-                    OutlinedButton.icon(
-                      key: Key('call_place_${place.placeId}'),
-                      onPressed: () =>
-                          _launch(context, Uri.parse('tel:${place.phone}')),
-                      icon: const Icon(Icons.call_rounded, size: 16),
-                      label: Text(context.l10n.nearbyCall),
+              SizedBox(
+                width: double.infinity,
+                child: Wrap(
+                  alignment: WrapAlignment.end,
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    if (place.phone != null && place.phone!.isNotEmpty)
+                      OutlinedButton.icon(
+                        key: Key('call_place_${place.placeId}'),
+                        onPressed: () =>
+                            _launch(context, Uri.parse('tel:${place.phone}')),
+                        icon: const Icon(Icons.call_rounded, size: 16),
+                        label: Text(context.l10n.nearbyCall),
+                      ),
+                    FilledButton.icon(
+                      key: Key('directions_place_${place.placeId}'),
+                      onPressed: () => _launch(context, place.directionsUri),
+                      icon: const Icon(Icons.directions_rounded, size: 16),
+                      label: Text(context.l10n.nearbyGetDirections),
                     ),
-                    const SizedBox(width: 8),
                   ],
-                  FilledButton.icon(
-                    key: Key('directions_place_${place.placeId}'),
-                    onPressed: () => _launch(context, place.directionsUri),
-                    icon: const Icon(Icons.directions_rounded, size: 16),
-                    label: Text(context.l10n.nearbyGetDirections),
-                  ),
-                ],
+                ),
               ),
             ],
           ),

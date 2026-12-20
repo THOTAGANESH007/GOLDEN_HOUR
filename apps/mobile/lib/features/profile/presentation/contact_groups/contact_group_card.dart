@@ -108,27 +108,33 @@ class ContactGroupCard extends StatelessWidget {
           const SizedBox(height: 14),
           const Divider(height: 1),
           const SizedBox(height: 8),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              TextButton.icon(
-                icon: const Icon(Icons.people_outline, size: 16),
-                label: Text(context.l10n
-                    .profileMembersGroupContactsLength(group.contacts.length)),
-                onPressed: onManageMembers,
-              ),
-              OutlinedButton.icon(
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: AppColors.error,
-                  side: const BorderSide(color: AppColors.error),
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+          SizedBox(
+            width: double.infinity,
+            child: Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 8,
+              runSpacing: 4,
+              children: [
+                TextButton.icon(
+                  icon: const Icon(Icons.people_outline, size: 16),
+                  label: Text(context.l10n.profileMembersGroupContactsLength(
+                      group.contacts.length)),
+                  onPressed: onManageMembers,
                 ),
-                icon: const Icon(Icons.campaign_outlined, size: 16),
-                label: Text(context.l10n.profileBroadcast),
-                onPressed: onBroadcast,
-              ),
-            ],
+                OutlinedButton.icon(
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: AppColors.error,
+                    side: const BorderSide(color: AppColors.error),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  ),
+                  icon: const Icon(Icons.campaign_outlined, size: 16),
+                  label: Text(context.l10n.profileBroadcast),
+                  onPressed: onBroadcast,
+                ),
+              ],
+            ),
           ),
         ],
       ),
