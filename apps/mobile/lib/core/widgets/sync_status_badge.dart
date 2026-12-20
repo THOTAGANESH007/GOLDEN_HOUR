@@ -5,6 +5,7 @@ import '../services/network_monitor.dart';
 import '../services/sync_queue.dart';
 import '../services/sync_worker.dart';
 import '../theme/app_colors.dart';
+import '../localization/l10n.dart';
 
 class SyncStatusBadge extends ConsumerWidget {
   const SyncStatusBadge({super.key});
@@ -26,17 +27,30 @@ class SyncStatusBadge extends ConsumerWidget {
       effectiveState = SyncState.synced;
     }
 
+    final l = context.l10n;
     final (IconData icon, String label, Color color) = switch (effectiveState) {
-      SyncState.syncing => (Icons.sync_rounded, 'Syncing', AppColors.info),
-      SyncState.offline => (Icons.cloud_off_rounded, 'Offline', AppColors.warning),
-      SyncState.error => (Icons.sync_problem_rounded, 'Retry', AppColors.error),
-      SyncState.synced => (Icons.cloud_done_rounded, 'Synced', AppColors.success),
+      SyncState.syncing => (Icons.sync_rounded, l.syncSyncing, AppColors.info),
+      SyncState.offline => (
+          Icons.cloud_off_rounded,
+          l.syncOffline,
+          AppColors.warning
+        ),
+      SyncState.error => (
+          Icons.sync_problem_rounded,
+          l.syncRetry,
+          AppColors.error
+        ),
+      SyncState.synced => (
+          Icons.cloud_done_rounded,
+          l.syncSynced,
+          AppColors.success
+        ),
     };
 
     return Tooltip(
       message: pendingCount > 0
-          ? '$label • $pendingCount pending change${pendingCount == 1 ? '' : 's'} (tap to sync)'
-          : '$label • Up to date',
+          ? l.syncPendingTooltip(label, pendingCount)
+          : l.syncUpToDateTooltip(label),
       child: InkWell(
         onTap: () => ref.read(syncWorkerProvider).processQueue(),
         borderRadius: BorderRadius.circular(16),
@@ -86,4 +100,3 @@ class SyncStatusBadge extends ConsumerWidget {
     );
   }
 }
-

@@ -6,6 +6,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../data/reminder_models.dart';
 import '../domain/reminder_provider.dart';
+import '../../../core/localization/l10n.dart';
 
 class RemindersScreen extends ConsumerStatefulWidget {
   const RemindersScreen({super.key});
@@ -56,13 +57,13 @@ class _RemindersScreenState extends ConsumerState<RemindersScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Medication Reminders'),
+        title: Text(context.l10n.remindersMedicationReminders),
       ),
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('add_reminder_fab'),
         onPressed: () => context.push('/reminders/add'),
         icon: const Icon(Icons.add_alarm_rounded),
-        label: const Text('Add Reminder'),
+        label: Text(context.l10n.remindersAddReminder),
       ),
       body: SafeArea(
         child: RefreshIndicator(
@@ -84,7 +85,7 @@ class _RemindersScreenState extends ConsumerState<RemindersScreen> {
                         ),
                         const SizedBox(height: 16),
                         Text(
-                          'No Medication Reminders Yet',
+                          context.l10n.remindersNoMedicationRemindersYet,
                           textAlign: TextAlign.center,
                           style: theme.textTheme.titleMedium?.copyWith(
                             fontWeight: FontWeight.bold,
@@ -92,7 +93,7 @@ class _RemindersScreenState extends ConsumerState<RemindersScreen> {
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          'Schedule daily pill alerts linked to your emergency medication list with Taken & Snooze actions.',
+                          context.l10n.remindersScheduleDailyPillAlertsLinked,
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             color: theme.colorScheme.onSurface
@@ -104,7 +105,8 @@ class _RemindersScreenState extends ConsumerState<RemindersScreen> {
                           child: FilledButton.icon(
                             onPressed: () => context.push('/reminders/add'),
                             icon: const Icon(Icons.add_alarm_rounded),
-                            label: const Text('Schedule First Reminder'),
+                            label: Text(
+                                context.l10n.remindersScheduleFirstReminder),
                           ),
                         ),
                       ],
@@ -142,8 +144,9 @@ class _RemindersScreenState extends ConsumerState<RemindersScreen> {
                             if (context.mounted && log != null) {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
-                                  content: Text(
-                                      'Marked ${reminder.medicationName} as Taken'),
+                                  content: Text(context.l10n
+                                      .remindersMarkedReminderMedicationnameAsTaken(
+                                          reminder.medicationName)),
                                   backgroundColor: AppColors.success,
                                 ),
                               );
@@ -164,8 +167,10 @@ class _RemindersScreenState extends ConsumerState<RemindersScreen> {
                             if (context.mounted) {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
-                                  content: Text(
-                                      'Snoozed ${reminder.medicationName} for ${reminder.snoozeMinutes} min'),
+                                  content: Text(context.l10n
+                                      .remindersSnoozedReminderMedicationnameForReminder(
+                                          reminder.medicationName,
+                                          reminder.snoozeMinutes)),
                                 ),
                               );
                             }
@@ -202,8 +207,7 @@ class _ReminderCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final takenCount =
-        reminder.logs.where((l) => l.status == 'taken').length;
+    final takenCount = reminder.logs.where((l) => l.status == 'taken').length;
 
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
@@ -233,7 +237,9 @@ class _ReminderCard extends StatelessWidget {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        '$daysSummary • Snooze ${reminder.snoozeMinutes} min',
+                        context.l10n
+                            .remindersDayssummarySnoozeReminderSnoozeminutesMin(
+                                daysSummary, reminder.snoozeMinutes),
                         style: TextStyle(
                           fontSize: 12,
                           color: theme.colorScheme.onSurface
@@ -273,7 +279,7 @@ class _ReminderCard extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.only(right: 12),
                     child: Text(
-                      '$takenCount dose${takenCount == 1 ? '' : 's'} taken',
+                      context.l10n.remindersDosesTaken(takenCount),
                       style: const TextStyle(
                         fontSize: 12,
                         color: AppColors.success,
@@ -285,16 +291,18 @@ class _ReminderCard extends StatelessWidget {
                 OutlinedButton.icon(
                   onPressed: onSnooze,
                   icon: const Icon(Icons.snooze_rounded, size: 16),
-                  label: Text('Snooze ${reminder.snoozeMinutes}m'),
+                  label: Text(context.l10n
+                      .remindersSnoozeReminderSnoozeminutesM(
+                          reminder.snoozeMinutes)),
                 ),
                 const SizedBox(width: 8),
                 FilledButton.icon(
                   onPressed: onMarkTaken,
                   icon: const Icon(Icons.check_rounded, size: 16),
-                  label: const Text('Taken'),
+                  label: Text(context.l10n.remindersTaken2),
                 ),
                 IconButton(
-                  tooltip: 'Delete Reminder',
+                  tooltip: context.l10n.remindersDeleteReminder,
                   icon: const Icon(Icons.delete_outline_rounded,
                       color: AppColors.error),
                   onPressed: onDelete,

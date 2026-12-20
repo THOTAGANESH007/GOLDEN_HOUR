@@ -6,6 +6,7 @@ import 'package:image_picker/image_picker.dart';
 import '../../../core/theme/app_colors.dart';
 import '../data/document_models.dart';
 import '../domain/document_provider.dart';
+import '../../../core/localization/l10n.dart';
 
 class UploadDocumentBottomSheet extends ConsumerStatefulWidget {
   const UploadDocumentBottomSheet({super.key});
@@ -126,15 +127,15 @@ class _UploadDocumentBottomSheetState
   Future<void> _upload() async {
     if (_pickedFilePath == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please select a file to upload')),
+        SnackBar(content: Text(context.l10n.documentsPleaseSelectAFileTo)),
       );
       return;
     }
 
     if (_pickedFileSize != null && _pickedFileSize! > 10 * 1024 * 1024) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('File too large — maximum limit is 10 MB'),
+        SnackBar(
+          content: Text(context.l10n.documentsFileTooLargeMaximumLimit),
           backgroundColor: AppColors.error,
         ),
       );
@@ -158,8 +159,8 @@ class _UploadDocumentBottomSheetState
     if (success) {
       Navigator.pop(context);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('✅ Document uploaded securely!'),
+        SnackBar(
+          content: Text(context.l10n.documentsDocumentUploadedSecurely),
           backgroundColor: AppColors.success,
         ),
       );
@@ -167,7 +168,7 @@ class _UploadDocumentBottomSheetState
       final err = ref.read(documentNotifierProvider).errorMessage;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(err ?? 'Failed to upload document'),
+          content: Text(err ?? context.l10n.documentsFailedToUploadDocument),
           backgroundColor: AppColors.error,
         ),
       );
@@ -194,7 +195,7 @@ class _UploadDocumentBottomSheetState
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Upload Medical Document',
+                context.l10n.documentsUploadMedicalDocument,
                 style: theme.textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
@@ -212,21 +213,21 @@ class _UploadDocumentBottomSheetState
             children: [
               _buildSourceButton(
                 icon: Icons.camera_alt_rounded,
-                label: 'Camera',
+                label: context.l10n.documentsCamera,
                 color: AppColors.primary,
                 onTap: _isPicking ? null : _pickFromCamera,
               ),
               const SizedBox(width: 12),
               _buildSourceButton(
                 icon: Icons.photo_library_rounded,
-                label: 'Gallery',
+                label: context.l10n.documentsGallery,
                 color: AppColors.info,
                 onTap: _isPicking ? null : _pickFromGallery,
               ),
               const SizedBox(width: 12),
               _buildSourceButton(
                 icon: Icons.picture_as_pdf_rounded,
-                label: 'PDF / File',
+                label: context.l10n.documentsPdfFile,
                 color: AppColors.secondary,
                 onTap: _isPicking ? null : _pickFromFileManager,
               ),
@@ -269,7 +270,7 @@ class _UploadDocumentBottomSheetState
 
           // Document Category Selector
           Text(
-            'Document Category',
+            context.l10n.documentsDocumentCategory,
             style: theme.textTheme.labelMedium?.copyWith(
               fontWeight: FontWeight.w600,
             ),
@@ -283,13 +284,18 @@ class _UploadDocumentBottomSheetState
                 return Padding(
                   padding: const EdgeInsets.only(right: 8),
                   child: FilterChip(
-                    avatar: Icon(type.icon, size: 16, color: isSelected ? Colors.white : type.color),
+                    avatar: Icon(type.icon,
+                        size: 16,
+                        color: isSelected ? Colors.white : type.color),
                     label: Text(type.label),
                     selected: isSelected,
                     selectedColor: type.color,
                     labelStyle: TextStyle(
-                      color: isSelected ? Colors.white : theme.colorScheme.onSurface,
-                      fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                      color: isSelected
+                          ? Colors.white
+                          : theme.colorScheme.onSurface,
+                      fontWeight:
+                          isSelected ? FontWeight.bold : FontWeight.normal,
                       fontSize: 12,
                     ),
                     onSelected: (_) => setState(() => _selectedType = type),
@@ -304,10 +310,10 @@ class _UploadDocumentBottomSheetState
           // File Name Input
           TextField(
             controller: _nameController,
-            decoration: const InputDecoration(
-              labelText: 'Document Name',
-              hintText: 'e.g. Cardiologist Prescription - Oct 2026',
-              prefixIcon: Icon(Icons.drive_file_rename_outline),
+            decoration: InputDecoration(
+              labelText: context.l10n.documentsDocumentName,
+              hintText: context.l10n.documentsEGCardiologistPrescriptionOct,
+              prefixIcon: const Icon(Icons.drive_file_rename_outline),
             ),
           ),
 
@@ -326,7 +332,9 @@ class _UploadDocumentBottomSheetState
                     ),
                   )
                 : const Icon(Icons.cloud_upload_rounded),
-            label: Text(isUploading ? 'Uploading to Secure Cloud...' : 'Upload Document'),
+            label: Text(isUploading
+                ? context.l10n.documentsUploadingToSecureCloud
+                : context.l10n.documentsUploadDocument),
             style: FilledButton.styleFrom(
               minimumSize: const Size.fromHeight(48),
             ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_tokens.dart';
+import '../../core/localization/l10n.dart';
 
 /// Centered spinner with an optional message. For lists and cards prefer
 /// skeletons (`SkeletonBox` / `SkeletonListRow`) so the layout doesn't jump.
@@ -19,7 +20,7 @@ class GoldenLoadingIndicator extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Semantics(
-        label: message ?? 'Loading',
+        label: message ?? context.l10n.commonLoading,
         liveRegion: true,
         child: Column(
           mainAxisSize: MainAxisSize.min,

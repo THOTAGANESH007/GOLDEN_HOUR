@@ -8,6 +8,7 @@ import '../../profile/data/profile_models.dart';
 import '../../profile/domain/profile_provider.dart';
 import '../data/reminder_models.dart';
 import '../domain/reminder_provider.dart';
+import '../../../core/localization/l10n.dart';
 
 class AddReminderScreen extends ConsumerStatefulWidget {
   final MedicationItem? initialMedication;
@@ -128,7 +129,9 @@ class _AddReminderScreenState extends ConsumerState<AddReminderScreen> {
     if (created != null) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Scheduled reminder for ${created.medicationName}'),
+          content: Text(context.l10n
+              .remindersScheduledReminderForCreatedMedicationname(
+                  created.medicationName)),
           backgroundColor: AppColors.success,
         ),
       );
@@ -155,7 +158,7 @@ class _AddReminderScreenState extends ConsumerState<AddReminderScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Add Medication Reminder'),
+        title: Text(context.l10n.remindersAddMedicationReminder),
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -167,7 +170,7 @@ class _AddReminderScreenState extends ConsumerState<AddReminderScreen> {
               children: [
                 if (profileMeds.isNotEmpty) ...[
                   Text(
-                    'Link Existing Profile Medication',
+                    context.l10n.remindersLinkExistingProfileMedication,
                     style: theme.textTheme.titleSmall?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
@@ -179,8 +182,8 @@ class _AddReminderScreenState extends ConsumerState<AddReminderScreen> {
                     children: profileMeds
                         .map(
                           (med) => ActionChip(
-                            avatar: const Icon(Icons.medication_rounded,
-                                size: 16),
+                            avatar:
+                                const Icon(Icons.medication_rounded, size: 16),
                             label: Text(
                               med.dosage.isNotEmpty
                                   ? '${med.name} (${med.dosage})'
@@ -196,14 +199,14 @@ class _AddReminderScreenState extends ConsumerState<AddReminderScreen> {
                 TextFormField(
                   key: const Key('reminder_med_name_field'),
                   controller: _nameController,
-                  decoration: const InputDecoration(
-                    labelText: 'Medication Name *',
-                    hintText: 'e.g., Metformin',
-                    prefixIcon: Icon(Icons.medication_outlined),
+                  decoration: InputDecoration(
+                    labelText: context.l10n.remindersMedicationName,
+                    hintText: context.l10n.remindersEGMetformin,
+                    prefixIcon: const Icon(Icons.medication_outlined),
                   ),
                   validator: (val) {
                     if (val == null || val.trim().isEmpty) {
-                      return 'Medication name is required';
+                      return context.l10n.remindersMedicationNameIsRequired;
                     }
                     return null;
                   },
@@ -212,10 +215,10 @@ class _AddReminderScreenState extends ConsumerState<AddReminderScreen> {
                 TextFormField(
                   key: const Key('reminder_dosage_field'),
                   controller: _dosageController,
-                  decoration: const InputDecoration(
-                    labelText: 'Dosage (optional)',
-                    hintText: 'e.g., 500mg',
-                    prefixIcon: Icon(Icons.science_outlined),
+                  decoration: InputDecoration(
+                    labelText: context.l10n.remindersDosageOptional,
+                    hintText: context.l10n.remindersEG500mg,
+                    prefixIcon: const Icon(Icons.science_outlined),
                   ),
                 ),
                 const SizedBox(height: 20),
@@ -223,7 +226,7 @@ class _AddReminderScreenState extends ConsumerState<AddReminderScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'Reminder Times',
+                      context.l10n.remindersReminderTimes,
                       style: theme.textTheme.titleSmall?.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
@@ -232,7 +235,7 @@ class _AddReminderScreenState extends ConsumerState<AddReminderScreen> {
                       key: const Key('add_time_button'),
                       onPressed: _pickTime,
                       icon: const Icon(Icons.add_circle_outline, size: 18),
-                      label: const Text('Add Time'),
+                      label: Text(context.l10n.remindersAddTime),
                     ),
                   ],
                 ),
@@ -258,7 +261,7 @@ class _AddReminderScreenState extends ConsumerState<AddReminderScreen> {
                 ),
                 const SizedBox(height: 20),
                 Text(
-                  'Repeat Days',
+                  context.l10n.remindersRepeatDays,
                   style: theme.textTheme.titleSmall?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
@@ -289,7 +292,7 @@ class _AddReminderScreenState extends ConsumerState<AddReminderScreen> {
                 ),
                 const SizedBox(height: 20),
                 Text(
-                  'Snooze Duration',
+                  context.l10n.remindersSnoozeDuration,
                   style: theme.textTheme.titleSmall?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
@@ -300,7 +303,7 @@ class _AddReminderScreenState extends ConsumerState<AddReminderScreen> {
                   children: _snoozeOptions
                       .map(
                         (mins) => ChoiceChip(
-                          label: Text('$mins min'),
+                          label: Text(context.l10n.remindersMinsMin(mins)),
                           selected: _snoozeMinutes == mins,
                           onSelected: (_) {
                             setState(() => _snoozeMinutes = mins);
@@ -342,7 +345,9 @@ class _AddReminderScreenState extends ConsumerState<AddReminderScreen> {
                         )
                       : const Icon(Icons.alarm_on_rounded),
                   label: Text(
-                    state.isSaving ? 'Scheduling...' : 'Save Reminder',
+                    state.isSaving
+                        ? context.l10n.remindersScheduling
+                        : context.l10n.remindersSaveReminder,
                   ),
                 ),
               ],

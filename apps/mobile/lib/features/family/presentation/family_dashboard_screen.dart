@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../domain/family_provider.dart';
+import '../../../core/localization/l10n.dart';
 
 class FamilyDashboardScreen extends ConsumerStatefulWidget {
   final String memberUserId;
@@ -35,7 +36,7 @@ class _FamilyDashboardScreenState extends ConsumerState<FamilyDashboardScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Shared Safety Profile'),
+        title: Text(context.l10n.familySharedSafetyProfile),
       ),
       body: SafeArea(
         child: state.isLoading && profile == null
@@ -51,7 +52,7 @@ class _FamilyDashboardScreenState extends ConsumerState<FamilyDashboardScreen> {
                     ),
                   )
                 : profile == null
-                    ? const Center(child: Text('Profile unavailable'))
+                    ? Center(child: Text(context.l10n.familyProfileUnavailable))
                     : ListView(
                         padding: AppSpacing.screenPadding,
                         children: [
@@ -81,7 +82,8 @@ class _FamilyDashboardScreenState extends ConsumerState<FamilyDashboardScreen> {
                                       children: [
                                         Text(
                                           profile.fullName ??
-                                              'Protected Name (Private)',
+                                              context.l10n
+                                                  .familyProtectedNamePrivate,
                                           style: theme.textTheme.titleMedium
                                               ?.copyWith(
                                             fontWeight: FontWeight.bold,
@@ -89,7 +91,9 @@ class _FamilyDashboardScreenState extends ConsumerState<FamilyDashboardScreen> {
                                         ),
                                         const SizedBox(height: 4),
                                         Text(
-                                          'Read-Only Access • Role: ${profile.role.toUpperCase()}',
+                                          context.l10n
+                                              .familyReadOnlyAccessRoleProfile(
+                                                  profile.role.toUpperCase()),
                                           style: const TextStyle(
                                             color: AppColors.primary,
                                             fontSize: 12,
@@ -112,29 +116,43 @@ class _FamilyDashboardScreenState extends ConsumerState<FamilyDashboardScreen> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  const Text(
-                                    'Emergency Medical Info',
-                                    style: TextStyle(
+                                  Text(
+                                    context.l10n.profileEmergencyMedicalInfo,
+                                    style: const TextStyle(
                                       fontWeight: FontWeight.bold,
                                       fontSize: 16,
                                     ),
                                   ),
                                   const SizedBox(height: 10),
                                   Text(
-                                    'Allergies: ${profile.allergies.isEmpty ? 'None listed' : profile.allergies.join(', ')}',
+                                    context.l10n.idCardAllergiesLine(
+                                        profile.allergies.isEmpty
+                                            ? context.l10n.idCardNoneListed
+                                            : profile.allergies.join(', ')),
                                   ),
                                   const SizedBox(height: 6),
                                   Text(
-                                    'Conditions: ${profile.chronicConditions.isEmpty ? 'None listed' : profile.chronicConditions.join(', ')}',
+                                    context.l10n.familyConditionsLine(profile
+                                            .chronicConditions.isEmpty
+                                        ? context.l10n.idCardNoneListed
+                                        : profile.chronicConditions.join(', ')),
                                   ),
                                   const SizedBox(height: 6),
                                   Text(
-                                    'Medications: ${profile.medications.isEmpty ? 'None listed' : profile.medications.map((m) => '${m.name} (${m.dosage})').join(', ')}',
+                                    context.l10n.familyMedicationsLine(
+                                        profile.medications.isEmpty
+                                            ? context.l10n.idCardNoneListed
+                                            : profile.medications
+                                                .map((m) =>
+                                                    '${m.name} (${m.dosage})')
+                                                .join(', ')),
                                   ),
                                   if (profile.doctorName != null) ...[
                                     const SizedBox(height: 6),
                                     Text(
-                                      'Primary Doctor: ${profile.doctorName} ${profile.doctorPhone ?? ''}',
+                                      context.l10n.familyDoctorLine(
+                                          '${profile.doctorName}',
+                                          profile.doctorPhone ?? ''),
                                     ),
                                   ],
                                 ],
@@ -154,9 +172,10 @@ class _FamilyDashboardScreenState extends ConsumerState<FamilyDashboardScreen> {
                                     color: AppColors.success,
                                   ),
                                 ),
-                                title: const Text(
-                                  'Live Shared Location',
-                                  style: TextStyle(fontWeight: FontWeight.bold),
+                                title: Text(
+                                  context.l10n.familyLiveSharedLocation,
+                                  style: const TextStyle(
+                                      fontWeight: FontWeight.bold),
                                 ),
                                 subtitle: Text(
                                   '${profile.liveLocation!.latitude.toStringAsFixed(4)}, '
@@ -185,20 +204,22 @@ class _FamilyDashboardScreenState extends ConsumerState<FamilyDashboardScreen> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  const Text(
-                                    'Recent QR Scan Alerts',
-                                    style: TextStyle(
+                                  Text(
+                                    context.l10n.familyRecentQrScanAlerts,
+                                    style: const TextStyle(
                                       fontWeight: FontWeight.bold,
                                       fontSize: 16,
                                     ),
                                   ),
                                   const SizedBox(height: 8),
                                   if (!profile.isGuardian)
-                                    const Text(
-                                      'Scan history is only visible to Guardian-level family members.',
+                                    Text(
+                                      context
+                                          .l10n.familyScanHistoryIsOnlyVisible,
                                     )
                                   else if (profile.recentScans.isEmpty)
-                                    const Text('No recent QR scans recorded.')
+                                    Text(context
+                                        .l10n.familyNoRecentQrScansRecorded)
                                   else
                                     ...profile.recentScans.map(
                                       (scan) => ListTile(
@@ -208,13 +229,16 @@ class _FamilyDashboardScreenState extends ConsumerState<FamilyDashboardScreen> {
                                           color: AppColors.primary,
                                         ),
                                         title: Text(
-                                          scan.locationArea ?? 'Location N/A',
+                                          scan.locationArea ??
+                                              context.l10n.familyLocationNA,
                                           style: const TextStyle(
                                             fontWeight: FontWeight.w600,
                                           ),
                                         ),
                                         subtitle: Text(
-                                          'Responder: ${scan.responderName ?? 'Unknown'}',
+                                          context.l10n.familyResponderLine(
+                                              scan.responderName ??
+                                                  context.l10n.commonUnknown),
                                         ),
                                       ),
                                     ),

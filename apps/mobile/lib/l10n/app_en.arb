@@ -1267,5 +1267,310 @@
   "aiPromptBleeding": "Deep cut with heavy bleeding",
   "aiPromptBurn": "Hot oil burn on hand",
   "aiPromptChoking": "Person choking and unable to speak",
-  "aiPromptFainted": "Someone fainted and is unresponsive"
+  "aiPromptFainted": "Someone fainted and is unresponsive",
+  "documentsMedicalDocuments": "Medical Documents",
+  "documentsUploadDocument": "Upload Document",
+  "documentsEncryptedConfidentialUploadedRecordsAre": "Encrypted & Confidential: Uploaded records are strictly private and NEVER exposed on the public QR scan endpoint.",
+  "documentsAllDocuments": "All Documents",
+  "documentsSavedDocumentsFiltereddocsLength": "Saved Documents ({count})",
+  "@documentsSavedDocumentsFiltereddocsLength": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "documentsNoDocumentsFound": "No Documents Found",
+  "documentsKeepYourPrescriptionsBloodTests": "Keep your prescriptions, blood tests, and health insurance cards readily accessible in one secure vault.",
+  "documentsUploadYourFirstDocument": "Upload Your First Document",
+  "documentsDeleteDocument": "Delete Document?",
+  "documentsAreYouSureYouWant": "Are you sure you want to delete \"{name}\"? This cannot be undone.",
+  "@documentsAreYouSureYouWant": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "documentsShare": "Share",
+  "documentsDocumentUrlIsNotAvailable": "Document URL is not available",
+  "documentsFailedToLoadImagePreview": "Failed to load image preview",
+  "documentsPleaseSelectAFileTo": "Please select a file to upload",
+  "documentsFileTooLargeMaximumLimit": "File too large — maximum limit is 10 MB",
+  "documentsDocumentUploadedSecurely": "✅ Document uploaded securely!",
+  "documentsFailedToUploadDocument": "Failed to upload document",
+  "documentsUploadMedicalDocument": "Upload Medical Document",
+  "documentsCamera": "Camera",
+  "documentsGallery": "Gallery",
+  "documentsPdfFile": "PDF / File",
+  "documentsDocumentCategory": "Document Category",
+  "documentsDocumentName": "Document Name",
+  "documentsEGCardiologistPrescriptionOct": "e.g. Cardiologist Prescription - Oct 2026",
+  "documentsUploadingToSecureCloud": "Uploading to Secure Cloud...",
+  "familySharedSafetyProfile": "Shared Safety Profile",
+  "familyProfileUnavailable": "Profile unavailable",
+  "familyProtectedNamePrivate": "Protected Name (Private)",
+  "familyReadOnlyAccessRoleProfile": "Read-Only Access • Role: {role}",
+  "@familyReadOnlyAccessRoleProfile": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "familyLiveSharedLocation": "Live Shared Location",
+  "familyRecentQrScanAlerts": "Recent QR Scan Alerts",
+  "familyScanHistoryIsOnlyVisible": "Scan history is only visible to Guardian-level family members.",
+  "familyNoRecentQrScansRecorded": "No recent QR scans recorded.",
+  "familyLocationNA": "Location N/A",
+  "familyFamilyDashboard": "Family Dashboard",
+  "familyInviteFamily": "Invite Family",
+  "familyProfilesSharedWithMeState": "Profiles Shared With Me ({count})",
+  "@familyProfilesSharedWithMeState": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "familyNoSharedFamilyProfilesYet": "No shared family profiles yet. Ask a family member to invite you or accept their invite code.",
+  "familyMyLinkedFamilyMembersState": "My Linked Family Members ({count})",
+  "@familyMyLinkedFamilyMembersState": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "familyShareReadOnlyAccessTo": "Share read-only access to your emergency medical profile with trusted family members.",
+  "familyInviteAFamilyMember": "Invite a Family Member",
+  "familyRevokeAccess": "Revoke Access",
+  "familyRoleLinkRoleTouppercaseStatus": "Role: {role} • Status: {status}",
+  "@familyRoleLinkRoleTouppercaseStatus": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "familyDecline": "Decline",
+  "familyAccept": "Accept",
+  "familyViewSafetyDashboard": "View Safety Dashboard",
+  "familyInviteReadyForCreatedInvitedcontact": "Invite ready for {contact}",
+  "@familyInviteReadyForCreatedInvitedcontact": {
+    "placeholders": {
+      "contact": {
+        "type": "String"
+      }
+    }
+  },
+  "familyInviteFamilyMember": "Invite Family Member",
+  "familyPhoneOrEmail": "Phone or Email *",
+  "family919900001111OrFamilyExampleCom": "+919900001111 or family@example.com",
+  "familyEnterAValidPhoneNumber": "Enter a valid phone number or email",
+  "familyNameOptional": "Name (optional)",
+  "familyEGMeeraSpouse": "e.g., Meera (Spouse)",
+  "familyPermissionLevel": "Permission Level",
+  "familyViewer": "Viewer",
+  "familyGuardianViewsProfileRecentScan": "Guardian: Views profile, recent scan history, live location, and receives QR scan & SOS alerts.",
+  "familyViewerReadOnlyAccessTo": "Viewer: Read-only access to medical summary & live location if shared.",
+  "familyCreatingInvite": "Creating Invite...",
+  "familyCreateFamilyInvite": "Create Family Invite",
+  "familyShareQrOrInviteLink": "Share QR or Invite Link",
+  "familyShareInviteLink": "Share Invite Link",
+  "forumNewCommunityDiscussion": "New Community Discussion",
+  "forumThreadTitle": "Thread Title",
+  "forumEGCarryingIceQr": "e.g. Carrying ICE QR cards while cycling",
+  "forumCategory": "Category",
+  "forumSafetyTips": "Safety Tips",
+  "forumFirstAid": "First Aid",
+  "forumGeneral": "General",
+  "forumOpeningMessage": "Opening Message",
+  "forumShareHelpfulTipsOrQuestions": "Share helpful tips or questions...",
+  "forumPostThread": "Post Thread",
+  "forumCommunityForum": "Community Forum",
+  "forumNewThread": "New Thread",
+  "forumSearchSafetyDiscussions": "Search safety discussions...",
+  "forumNoDiscussionsYetStartA": "No discussions yet. Start a community safety thread!",
+  "forumThreadCategoryTouppercaseThreadPostcount": "{category} • {count} replies",
+  "@forumThreadCategoryTouppercaseThreadPostcount": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "forumDiscussion": "Discussion",
+  "forumThreadNotFound": "Thread not found",
+  "forumCommunityMember": "Community Member",
+  "forumEdited": "Edited",
+  "forumWriteASupportiveReply": "Write a supportive reply...",
+  "forumReply": "Reply",
+  "remindersScheduledReminderForCreatedMedicationname": "Scheduled reminder for {name}",
+  "@remindersScheduledReminderForCreatedMedicationname": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remindersAddMedicationReminder": "Add Medication Reminder",
+  "remindersLinkExistingProfileMedication": "Link Existing Profile Medication",
+  "remindersMedicationName": "Medication Name *",
+  "remindersEGMetformin": "e.g., Metformin",
+  "remindersMedicationNameIsRequired": "Medication name is required",
+  "remindersDosageOptional": "Dosage (optional)",
+  "remindersEG500mg": "e.g., 500mg",
+  "remindersReminderTimes": "Reminder Times",
+  "remindersAddTime": "Add Time",
+  "remindersRepeatDays": "Repeat Days",
+  "remindersSnoozeDuration": "Snooze Duration",
+  "remindersMinsMin": "{minutes} min",
+  "@remindersMinsMin": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "remindersScheduling": "Scheduling...",
+  "remindersSaveReminder": "Save Reminder",
+  "remindersMedicationReminders": "Medication Reminders",
+  "remindersAddReminder": "Add Reminder",
+  "remindersNoMedicationRemindersYet": "No Medication Reminders Yet",
+  "remindersScheduleDailyPillAlertsLinked": "Schedule daily pill alerts linked to your emergency medication list with Taken & Snooze actions.",
+  "remindersScheduleFirstReminder": "Schedule First Reminder",
+  "remindersMarkedReminderMedicationnameAsTaken": "Marked {name} as Taken",
+  "@remindersMarkedReminderMedicationnameAsTaken": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remindersSnoozedReminderMedicationnameForReminder": "Snoozed {name} for {minutes} min",
+  "@remindersSnoozedReminderMedicationnameForReminder": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "remindersDayssummarySnoozeReminderSnoozeminutesMin": "{days} • Snooze {minutes} min",
+  "@remindersDayssummarySnoozeReminderSnoozeminutesMin": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "remindersSnoozeReminderSnoozeminutesM": "Snooze {minutes}m",
+  "@remindersSnoozeReminderSnoozeminutesM": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "remindersTaken2": "Taken",
+  "remindersDeleteReminder": "Delete Reminder",
+  "timelineIncidentSafetyTimeline": "Incident & Safety Timeline",
+  "timelineNoSafetyOrMedicalEvents": "No safety or medical events recorded yet.",
+  "timelineLoading": "Loading...",
+  "timelineLoadMoreEvents": "Load More Events",
+  "commonSomethingWentWrong": "Something went wrong",
+  "commonTryAgain": "Try Again",
+  "commonLoading": "Loading",
+  "commonLabelBadgecountNew": "{label}, {count} new",
+  "@commonLabelBadgecountNew": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncSyncing": "Syncing",
+  "syncOffline": "Offline",
+  "syncRetry": "Retry",
+  "syncSynced": "Synced",
+  "syncPendingTooltip": "{label} • {count, plural, =1{1 pending change} other{{count} pending changes}} (tap to sync)",
+  "@syncPendingTooltip": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "count": {
+        "type": "num",
+        "format": "compact"
+      }
+    }
+  },
+  "syncUpToDateTooltip": "{label} • Up to date",
+  "@syncUpToDateTooltip": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "remindersDosesTaken": "{count, plural, =1{1 dose taken} other{{count} doses taken}}",
+  "@remindersDosesTaken": {
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "compact"
+      }
+    }
+  },
+  "familyConditionsLine": "Conditions: {list}",
+  "@familyConditionsLine": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "familyMedicationsLine": "Medications: {list}",
+  "@familyMedicationsLine": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "familyDoctorLine": "Primary Doctor: {name} {phone}",
+  "@familyDoctorLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "familyResponderLine": "Responder: {name}",
+  "@familyResponderLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "commonUnknown": "Unknown"
 }

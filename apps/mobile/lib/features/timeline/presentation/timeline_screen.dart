@@ -6,6 +6,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../data/timeline_models.dart';
 import '../domain/timeline_provider.dart';
+import '../../../core/localization/l10n.dart';
 
 class TimelineScreen extends ConsumerStatefulWidget {
   const TimelineScreen({super.key});
@@ -57,7 +58,7 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Incident & Safety Timeline'),
+        title: Text(context.l10n.timelineIncidentSafetyTimeline),
       ),
       body: SafeArea(
         child: Column(
@@ -72,7 +73,7 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen> {
                     padding: const EdgeInsets.only(right: 8),
                     child: FilterChip(
                       key: const Key('timeline_filter_all'),
-                      label: const Text('All'),
+                      label: Text(context.l10n.notificationsAll),
                       selected: state.selectedType == null,
                       onSelected: (_) => notifier.setFilter(null),
                     ),
@@ -107,7 +108,8 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen> {
                               if (state.errorMessage != null)
                                 Text(
                                   state.errorMessage!,
-                                  style: const TextStyle(color: AppColors.error),
+                                  style:
+                                      const TextStyle(color: AppColors.error),
                                 ),
                               const SizedBox(height: 48),
                               const Icon(
@@ -116,16 +118,16 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen> {
                                 color: AppColors.primary,
                               ),
                               const SizedBox(height: 12),
-                              const Text(
-                                'No safety or medical events recorded yet.',
+                              Text(
+                                context.l10n.timelineNoSafetyOrMedicalEvents,
                                 textAlign: TextAlign.center,
                               ),
                             ],
                           )
                         : ListView.builder(
                             padding: AppSpacing.screenPadding,
-                            itemCount: state.events.length +
-                                (state.hasMore ? 1 : 0),
+                            itemCount:
+                                state.events.length + (state.hasMore ? 1 : 0),
                             itemBuilder: (context, index) {
                               if (index == state.events.length) {
                                 return Padding(
@@ -137,8 +139,8 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen> {
                                         : notifier.loadMore,
                                     child: Text(
                                       state.isLoadingMore
-                                          ? 'Loading...'
-                                          : 'Load More Events',
+                                          ? context.l10n.timelineLoading
+                                          : context.l10n.timelineLoadMoreEvents,
                                     ),
                                   ),
                                 );

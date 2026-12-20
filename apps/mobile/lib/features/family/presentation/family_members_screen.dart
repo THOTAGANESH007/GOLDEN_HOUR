@@ -6,6 +6,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../data/family_models.dart';
 import '../domain/family_provider.dart';
+import '../../../core/localization/l10n.dart';
 
 class FamilyMembersScreen extends ConsumerStatefulWidget {
   const FamilyMembersScreen({super.key});
@@ -31,7 +32,7 @@ class _FamilyMembersScreenState extends ConsumerState<FamilyMembersScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Family Dashboard'),
+        title: Text(context.l10n.familyFamilyDashboard),
       ),
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('invite_family_fab'),
@@ -42,7 +43,7 @@ class _FamilyMembersScreenState extends ConsumerState<FamilyMembersScreen> {
           }
         },
         icon: const Icon(Icons.person_add_alt_1_rounded),
-        label: const Text('Invite Family'),
+        label: Text(context.l10n.familyInviteFamily),
       ),
       body: SafeArea(
         child: RefreshIndicator(
@@ -68,18 +69,19 @@ class _FamilyMembersScreenState extends ConsumerState<FamilyMembersScreen> {
                         ),
                       ),
                     Text(
-                      'Profiles Shared With Me (${state.sharedProfiles.length})',
+                      context.l10n.familyProfilesSharedWithMeState(
+                          state.sharedProfiles.length),
                       style: theme.textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                     const SizedBox(height: 8),
                     if (state.sharedProfiles.isEmpty)
-                      const Card(
+                      Card(
                         child: Padding(
-                          padding: EdgeInsets.all(16),
+                          padding: const EdgeInsets.all(16),
                           child: Text(
-                            'No shared family profiles yet. Ask a family member to invite you or accept their invite code.',
+                            context.l10n.familyNoSharedFamilyProfilesYet,
                           ),
                         ),
                       )
@@ -99,7 +101,8 @@ class _FamilyMembersScreenState extends ConsumerState<FamilyMembersScreen> {
                       ),
                     const SizedBox(height: 24),
                     Text(
-                      'My Linked Family Members (${state.members.length})',
+                      context.l10n.familyMyLinkedFamilyMembersState(
+                          state.members.length),
                       style: theme.textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
@@ -112,15 +115,16 @@ class _FamilyMembersScreenState extends ConsumerState<FamilyMembersScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Text(
-                                'Share read-only access to your emergency medical profile with trusted family members.',
+                              Text(
+                                context.l10n.familyShareReadOnlyAccessTo,
                               ),
                               const SizedBox(height: 12),
                               FilledButton.icon(
                                 onPressed: () => context.push('/family/invite'),
                                 icon:
                                     const Icon(Icons.person_add_alt_1_rounded),
-                                label: const Text('Invite a Family Member'),
+                                label: Text(
+                                    context.l10n.familyInviteAFamilyMember),
                               ),
                             ],
                           ),
@@ -159,7 +163,7 @@ class _FamilyMembersScreenState extends ConsumerState<FamilyMembersScreen> {
                             ),
                             trailing: IconButton(
                               key: Key('revoke_link_${member.id}'),
-                              tooltip: 'Revoke Access',
+                              tooltip: context.l10n.familyRevokeAccess,
                               icon: const Icon(
                                 Icons.person_remove_outlined,
                                 color: AppColors.error,
@@ -231,7 +235,8 @@ class _SharedProfileCard extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        'Role: ${link.role.toUpperCase()} • Status: ${link.status.toUpperCase()}',
+                        context.l10n.familyRoleLinkRoleTouppercaseStatus(
+                            link.role.toUpperCase(), link.status.toUpperCase()),
                         style: const TextStyle(fontSize: 12),
                       ),
                     ],
@@ -246,14 +251,14 @@ class _SharedProfileCard extends StatelessWidget {
                 children: [
                   OutlinedButton(
                     onPressed: onDecline,
-                    child: const Text('Decline'),
+                    child: Text(context.l10n.familyDecline),
                   ),
                   const SizedBox(width: 8),
                   FilledButton.icon(
                     key: Key('accept_invite_${link.id}'),
                     onPressed: onAccept,
                     icon: const Icon(Icons.check_rounded, size: 16),
-                    label: const Text('Accept'),
+                    label: Text(context.l10n.familyAccept),
                   ),
                 ],
               )
@@ -264,7 +269,7 @@ class _SharedProfileCard extends StatelessWidget {
                   key: Key('view_dashboard_${link.userId}'),
                   onPressed: onOpenDashboard,
                   icon: const Icon(Icons.dashboard_outlined, size: 16),
-                  label: const Text('View Safety Dashboard'),
+                  label: Text(context.l10n.familyViewSafetyDashboard),
                 ),
               ),
           ],

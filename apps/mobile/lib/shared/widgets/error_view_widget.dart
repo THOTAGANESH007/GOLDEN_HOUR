@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_tokens.dart';
 import 'golden_button.dart';
+import '../../core/localization/l10n.dart';
 
 /// Full-area error state with an optional retry.
 class ErrorViewWidget extends StatelessWidget {
@@ -41,7 +42,7 @@ class ErrorViewWidget extends StatelessWidget {
               ),
               const SizedBox(height: AppSpacing.md),
               Text(
-                title ?? 'Something went wrong',
+                title ?? context.l10n.commonSomethingWentWrong,
                 style: context.text.titleLarge,
                 textAlign: TextAlign.center,
               ),
@@ -58,7 +59,7 @@ class ErrorViewWidget extends StatelessWidget {
               if (onRetry != null) ...[
                 const SizedBox(height: AppSpacing.lg - 4),
                 GoldenButton(
-                  label: 'Try Again',
+                  label: context.l10n.commonTryAgain,
                   icon: Icons.refresh_rounded,
                   isFullWidth: false,
                   variant: GoldenButtonVariant.outlined,

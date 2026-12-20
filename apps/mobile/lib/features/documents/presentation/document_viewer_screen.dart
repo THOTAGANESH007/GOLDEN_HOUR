@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import '../../../core/theme/app_colors.dart';
 import '../data/document_models.dart';
+import '../../../core/localization/l10n.dart';
 
 class DocumentViewerScreen extends StatefulWidget {
   final DocumentItem document;
@@ -81,12 +82,12 @@ class _DocumentViewerScreenState extends State<DocumentViewerScreen> {
           if (doc.publicUrl != null) ...[
             IconButton(
               icon: const Icon(Icons.share_rounded),
-              tooltip: 'Share',
+              tooltip: context.l10n.documentsShare,
               onPressed: _shareDocument,
             ),
             IconButton(
               icon: const Icon(Icons.open_in_browser_rounded),
-              tooltip: 'Open in Browser',
+              tooltip: context.l10n.qrOpenInBrowser,
               onPressed: _openExternal,
             ),
           ],
@@ -94,8 +95,8 @@ class _DocumentViewerScreenState extends State<DocumentViewerScreen> {
       ),
       body: SafeArea(
         child: doc.publicUrl == null || doc.publicUrl!.isEmpty
-            ? const Center(
-                child: Text('Document URL is not available'),
+            ? Center(
+                child: Text(context.l10n.documentsDocumentUrlIsNotAvailable),
               )
             : doc.isPdf
                 ? Stack(
@@ -116,13 +117,14 @@ class _DocumentViewerScreenState extends State<DocumentViewerScreen> {
                         imageUrl: doc.publicUrl!,
                         placeholder: (_, __) =>
                             const Center(child: CircularProgressIndicator()),
-                        errorWidget: (_, __, ___) => const Column(
+                        errorWidget: (_, __, ___) => Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Icon(Icons.broken_image_rounded,
+                            const Icon(Icons.broken_image_rounded,
                                 size: 54, color: AppColors.error),
-                            SizedBox(height: 12),
-                            Text('Failed to load image preview'),
+                            const SizedBox(height: 12),
+                            Text(
+                                context.l10n.documentsFailedToLoadImagePreview),
                           ],
                         ),
                       ),

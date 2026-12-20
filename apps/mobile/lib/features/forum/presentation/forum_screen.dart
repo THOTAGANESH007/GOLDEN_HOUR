@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../domain/forum_provider.dart';
+import '../../../core/localization/l10n.dart';
 
 class ForumScreen extends ConsumerStatefulWidget {
   const ForumScreen({super.key});
@@ -39,26 +40,33 @@ class _ForumScreenState extends ConsumerState<ForumScreen> {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (context, setDialogState) => AlertDialog(
-          title: const Text('New Community Discussion'),
+          title: Text(context.l10n.forumNewCommunityDiscussion),
           content: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 TextField(
                   controller: titleCtrl,
-                  decoration: const InputDecoration(
-                    labelText: 'Thread Title',
-                    hintText: 'e.g. Carrying ICE QR cards while cycling',
+                  decoration: InputDecoration(
+                    labelText: context.l10n.forumThreadTitle,
+                    hintText: context.l10n.forumEGCarryingIceQr,
                   ),
                 ),
                 const SizedBox(height: 12),
                 DropdownButtonFormField<String>(
                   initialValue: category,
-                  decoration: const InputDecoration(labelText: 'Category'),
-                  items: const [
-                    DropdownMenuItem(value: 'safety', child: Text('Safety Tips')),
-                    DropdownMenuItem(value: 'first_aid', child: Text('First Aid')),
-                    DropdownMenuItem(value: 'general', child: Text('General')),
+                  decoration:
+                      InputDecoration(labelText: context.l10n.forumCategory),
+                  items: [
+                    DropdownMenuItem(
+                        value: 'safety',
+                        child: Text(context.l10n.forumSafetyTips)),
+                    DropdownMenuItem(
+                        value: 'first_aid',
+                        child: Text(context.l10n.forumFirstAid)),
+                    DropdownMenuItem(
+                        value: 'general',
+                        child: Text(context.l10n.forumGeneral)),
                   ],
                   onChanged: (val) {
                     if (val != null) setDialogState(() => category = val);
@@ -68,9 +76,9 @@ class _ForumScreenState extends ConsumerState<ForumScreen> {
                 TextField(
                   controller: contentCtrl,
                   maxLines: 3,
-                  decoration: const InputDecoration(
-                    labelText: 'Opening Message',
-                    hintText: 'Share helpful tips or questions...',
+                  decoration: InputDecoration(
+                    labelText: context.l10n.forumOpeningMessage,
+                    hintText: context.l10n.forumShareHelpfulTipsOrQuestions,
                   ),
                 ),
               ],
@@ -79,11 +87,11 @@ class _ForumScreenState extends ConsumerState<ForumScreen> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('Cancel'),
+              child: Text(context.l10n.contactsCancel),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('Post Thread'),
+              child: Text(context.l10n.forumPostThread),
             ),
           ],
         ),
@@ -108,7 +116,7 @@ class _ForumScreenState extends ConsumerState<ForumScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Community Forum'),
+        title: Text(context.l10n.forumCommunityForum),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_rounded),
           onPressed: () => context.pop(),
@@ -117,7 +125,7 @@ class _ForumScreenState extends ConsumerState<ForumScreen> {
       floatingActionButton: FloatingActionButton.extended(
         onPressed: _showCreateThreadDialog,
         icon: const Icon(Icons.add_comment_rounded),
-        label: const Text('New Thread'),
+        label: Text(context.l10n.forumNewThread),
       ),
       body: SafeArea(
         child: Column(
@@ -127,7 +135,7 @@ class _ForumScreenState extends ConsumerState<ForumScreen> {
               child: TextField(
                 controller: _searchController,
                 decoration: InputDecoration(
-                  hintText: 'Search safety discussions...',
+                  hintText: context.l10n.forumSearchSafetyDiscussions,
                   prefixIcon: const Icon(Icons.search_rounded),
                   border: const OutlineInputBorder(),
                   suffixIcon: IconButton(
@@ -150,7 +158,7 @@ class _ForumScreenState extends ConsumerState<ForumScreen> {
                           child: Padding(
                             padding: AppSpacing.screenPadding,
                             child: Text(
-                              'No discussions yet. Start a community safety thread!',
+                              context.l10n.forumNoDiscussionsYetStartA,
                               textAlign: TextAlign.center,
                               style: theme.textTheme.bodyMedium,
                             ),
@@ -183,7 +191,10 @@ class _ForumScreenState extends ConsumerState<ForumScreen> {
                                     ),
                                   ),
                                   subtitle: Text(
-                                    '${thread.category.toUpperCase()} • ${thread.postCount} replies',
+                                    context.l10n
+                                        .forumThreadCategoryTouppercaseThreadPostcount(
+                                            thread.category.toUpperCase(),
+                                            thread.postCount),
                                     style: const TextStyle(fontSize: 12),
                                   ),
                                   trailing: const Icon(
@@ -203,4 +214,3 @@ class _ForumScreenState extends ConsumerState<ForumScreen> {
     );
   }
 }
-

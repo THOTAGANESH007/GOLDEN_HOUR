@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../domain/forum_provider.dart';
+import '../../../core/localization/l10n.dart';
 
 class ThreadDetailScreen extends ConsumerStatefulWidget {
   final String threadId;
@@ -52,7 +53,7 @@ class _ThreadDetailScreenState extends ConsumerState<ThreadDetailScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(thread?.title ?? 'Discussion'),
+        title: Text(thread?.title ?? context.l10n.forumDiscussion),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_rounded),
           onPressed: () => context.pop(),
@@ -65,7 +66,7 @@ class _ThreadDetailScreenState extends ConsumerState<ThreadDetailScreen> {
               child: state.isLoading && thread == null
                   ? const Center(child: CircularProgressIndicator())
                   : thread == null
-                      ? const Center(child: Text('Thread not found'))
+                      ? Center(child: Text(context.l10n.forumThreadNotFound))
                       : ListView.builder(
                           padding: const EdgeInsets.all(16),
                           itemCount: thread.posts.length,
@@ -83,7 +84,7 @@ class _ThreadDetailScreenState extends ConsumerState<ThreadDetailScreen> {
                                           MainAxisAlignment.spaceBetween,
                                       children: [
                                         Text(
-                                          'Community Member',
+                                          context.l10n.forumCommunityMember,
                                           style: theme.textTheme.labelMedium
                                               ?.copyWith(
                                             color: AppColors.primary,
@@ -92,7 +93,7 @@ class _ThreadDetailScreenState extends ConsumerState<ThreadDetailScreen> {
                                         ),
                                         if (post.isEdited)
                                           Text(
-                                            'Edited',
+                                            context.l10n.forumEdited,
                                             style: theme.textTheme.labelSmall,
                                           ),
                                       ],
@@ -124,9 +125,9 @@ class _ThreadDetailScreenState extends ConsumerState<ThreadDetailScreen> {
                   Expanded(
                     child: TextField(
                       controller: _replyController,
-                      decoration: const InputDecoration(
-                        hintText: 'Write a supportive reply...',
-                        border: OutlineInputBorder(),
+                      decoration: InputDecoration(
+                        hintText: context.l10n.forumWriteASupportiveReply,
+                        border: const OutlineInputBorder(),
                         isDense: true,
                       ),
                     ),
@@ -134,7 +135,7 @@ class _ThreadDetailScreenState extends ConsumerState<ThreadDetailScreen> {
                   const SizedBox(width: 8),
                   FilledButton(
                     onPressed: state.isSubmitting ? null : _sendReply,
-                    child: const Text('Reply'),
+                    child: Text(context.l10n.forumReply),
                   ),
                 ],
               ),
@@ -145,4 +146,3 @@ class _ThreadDetailScreenState extends ConsumerState<ThreadDetailScreen> {
     );
   }
 }
-

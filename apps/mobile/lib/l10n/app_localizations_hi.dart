@@ -2472,4 +2472,467 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get aiPromptFainted => 'कोई बेहोश हो गया है और जवाब नहीं दे रहा';
+
+  @override
+  String get documentsMedicalDocuments => 'मेडिकल दस्तावेज़';
+
+  @override
+  String get documentsUploadDocument => 'दस्तावेज़ अपलोड करें';
+
+  @override
+  String get documentsEncryptedConfidentialUploadedRecordsAre =>
+      'एन्क्रिप्टेड और गोपनीय: अपलोड किए गए रिकॉर्ड पूरी तरह निजी हैं और सार्वजनिक QR स्कैन पर कभी नहीं दिखते।';
+
+  @override
+  String get documentsAllDocuments => 'सभी दस्तावेज़';
+
+  @override
+  String documentsSavedDocumentsFiltereddocsLength(int count) {
+    return 'सेव किए गए दस्तावेज़ ($count)';
+  }
+
+  @override
+  String get documentsNoDocumentsFound => 'कोई दस्तावेज़ नहीं मिला';
+
+  @override
+  String get documentsKeepYourPrescriptionsBloodTests =>
+      'अपने पर्चे, ब्लड टेस्ट और स्वास्थ्य बीमा कार्ड एक सुरक्षित जगह पर आसानी से उपलब्ध रखें।';
+
+  @override
+  String get documentsUploadYourFirstDocument =>
+      'अपना पहला दस्तावेज़ अपलोड करें';
+
+  @override
+  String get documentsDeleteDocument => 'दस्तावेज़ हटाएँ?';
+
+  @override
+  String documentsAreYouSureYouWant(String name) {
+    return 'क्या आप \"$name\" हटाना चाहते हैं? यह पूर्ववत नहीं होगा।';
+  }
+
+  @override
+  String get documentsShare => 'शेयर करें';
+
+  @override
+  String get documentsDocumentUrlIsNotAvailable =>
+      'दस्तावेज़ का URL उपलब्ध नहीं है';
+
+  @override
+  String get documentsFailedToLoadImagePreview =>
+      'इमेज पूर्वावलोकन लोड नहीं हो सका';
+
+  @override
+  String get documentsPleaseSelectAFileTo =>
+      'कृपया अपलोड करने के लिए फ़ाइल चुनें';
+
+  @override
+  String get documentsFileTooLargeMaximumLimit =>
+      'फ़ाइल बहुत बड़ी है — अधिकतम सीमा 10 MB है';
+
+  @override
+  String get documentsDocumentUploadedSecurely =>
+      '✅ दस्तावेज़ सुरक्षित रूप से अपलोड हो गया!';
+
+  @override
+  String get documentsFailedToUploadDocument => 'दस्तावेज़ अपलोड नहीं हो सका';
+
+  @override
+  String get documentsUploadMedicalDocument => 'मेडिकल दस्तावेज़ अपलोड करें';
+
+  @override
+  String get documentsCamera => 'कैमरा';
+
+  @override
+  String get documentsGallery => 'गैलरी';
+
+  @override
+  String get documentsPdfFile => 'PDF / फ़ाइल';
+
+  @override
+  String get documentsDocumentCategory => 'दस्तावेज़ की श्रेणी';
+
+  @override
+  String get documentsDocumentName => 'दस्तावेज़ का नाम';
+
+  @override
+  String get documentsEGCardiologistPrescriptionOct =>
+      'जैसे हृदय रोग विशेषज्ञ का पर्चा - अक्टूबर 2026';
+
+  @override
+  String get documentsUploadingToSecureCloud =>
+      'सुरक्षित क्लाउड पर अपलोड हो रहा है...';
+
+  @override
+  String get familySharedSafetyProfile => 'साझा सुरक्षा प्रोफ़ाइल';
+
+  @override
+  String get familyProfileUnavailable => 'प्रोफ़ाइल उपलब्ध नहीं है';
+
+  @override
+  String get familyProtectedNamePrivate => 'सुरक्षित नाम (निजी)';
+
+  @override
+  String familyReadOnlyAccessRoleProfile(String role) {
+    return 'केवल देखने की अनुमति • भूमिका: $role';
+  }
+
+  @override
+  String get familyLiveSharedLocation => 'लाइव साझा लोकेशन';
+
+  @override
+  String get familyRecentQrScanAlerts => 'हाल के QR स्कैन अलर्ट';
+
+  @override
+  String get familyScanHistoryIsOnlyVisible =>
+      'स्कैन इतिहास केवल अभिभावक स्तर के परिवार सदस्यों को दिखता है।';
+
+  @override
+  String get familyNoRecentQrScansRecorded => 'हाल में कोई QR स्कैन दर्ज नहीं।';
+
+  @override
+  String get familyLocationNA => 'लोकेशन उपलब्ध नहीं';
+
+  @override
+  String get familyFamilyDashboard => 'परिवार डैशबोर्ड';
+
+  @override
+  String get familyInviteFamily => 'परिवार को आमंत्रित करें';
+
+  @override
+  String familyProfilesSharedWithMeState(int count) {
+    return 'मेरे साथ साझा प्रोफ़ाइल ($count)';
+  }
+
+  @override
+  String get familyNoSharedFamilyProfilesYet =>
+      'अभी कोई साझा परिवार प्रोफ़ाइल नहीं। परिवार के किसी सदस्य से आमंत्रण भेजने को कहें या उनका आमंत्रण कोड स्वीकार करें।';
+
+  @override
+  String familyMyLinkedFamilyMembersState(int count) {
+    return 'मेरे जुड़े परिवार सदस्य ($count)';
+  }
+
+  @override
+  String get familyShareReadOnlyAccessTo =>
+      'भरोसेमंद परिवार सदस्यों को अपनी आपातकालीन मेडिकल प्रोफ़ाइल देखने की अनुमति दें।';
+
+  @override
+  String get familyInviteAFamilyMember => 'परिवार के सदस्य को आमंत्रित करें';
+
+  @override
+  String get familyRevokeAccess => 'अनुमति हटाएँ';
+
+  @override
+  String familyRoleLinkRoleTouppercaseStatus(String role, String status) {
+    return 'भूमिका: $role • स्थिति: $status';
+  }
+
+  @override
+  String get familyDecline => 'अस्वीकार करें';
+
+  @override
+  String get familyAccept => 'स्वीकार करें';
+
+  @override
+  String get familyViewSafetyDashboard => 'सुरक्षा डैशबोर्ड देखें';
+
+  @override
+  String familyInviteReadyForCreatedInvitedcontact(String contact) {
+    return '$contact के लिए आमंत्रण तैयार है';
+  }
+
+  @override
+  String get familyInviteFamilyMember => 'परिवार के सदस्य को आमंत्रित करें';
+
+  @override
+  String get familyPhoneOrEmail => 'फ़ोन या ईमेल *';
+
+  @override
+  String get family919900001111OrFamilyExampleCom =>
+      '+919900001111 या family@example.com';
+
+  @override
+  String get familyEnterAValidPhoneNumber => 'सही फ़ोन नंबर या ईमेल दर्ज करें';
+
+  @override
+  String get familyNameOptional => 'नाम (वैकल्पिक)';
+
+  @override
+  String get familyEGMeeraSpouse => 'जैसे मीरा (पत्नी)';
+
+  @override
+  String get familyPermissionLevel => 'अनुमति स्तर';
+
+  @override
+  String get familyViewer => 'दर्शक';
+
+  @override
+  String get familyGuardianViewsProfileRecentScan =>
+      'अभिभावक: प्रोफ़ाइल, हाल के स्कैन और लाइव लोकेशन देखता है, और QR स्कैन व SOS अलर्ट पाता है।';
+
+  @override
+  String get familyViewerReadOnlyAccessTo =>
+      'दर्शक: चिकित्सा सारांश और (अगर साझा हो तो) लाइव लोकेशन केवल देख सकता है।';
+
+  @override
+  String get familyCreatingInvite => 'आमंत्रण बन रहा है...';
+
+  @override
+  String get familyCreateFamilyInvite => 'परिवार आमंत्रण बनाएँ';
+
+  @override
+  String get familyShareQrOrInviteLink => 'QR या आमंत्रण लिंक शेयर करें';
+
+  @override
+  String get familyShareInviteLink => 'आमंत्रण लिंक शेयर करें';
+
+  @override
+  String get forumNewCommunityDiscussion => 'नई सामुदायिक चर्चा';
+
+  @override
+  String get forumThreadTitle => 'चर्चा का शीर्षक';
+
+  @override
+  String get forumEGCarryingIceQr =>
+      'जैसे साइकिल चलाते समय ICE QR कार्ड साथ रखना';
+
+  @override
+  String get forumCategory => 'श्रेणी';
+
+  @override
+  String get forumSafetyTips => 'सुरक्षा सुझाव';
+
+  @override
+  String get forumFirstAid => 'प्राथमिक उपचार';
+
+  @override
+  String get forumGeneral => 'सामान्य';
+
+  @override
+  String get forumOpeningMessage => 'पहला संदेश';
+
+  @override
+  String get forumShareHelpfulTipsOrQuestions =>
+      'उपयोगी सुझाव या सवाल शेयर करें...';
+
+  @override
+  String get forumPostThread => 'चर्चा पोस्ट करें';
+
+  @override
+  String get forumCommunityForum => 'सामुदायिक फ़ोरम';
+
+  @override
+  String get forumNewThread => 'नई चर्चा';
+
+  @override
+  String get forumSearchSafetyDiscussions => 'सुरक्षा चर्चाएँ खोजें...';
+
+  @override
+  String get forumNoDiscussionsYetStartA =>
+      'अभी कोई चर्चा नहीं। सुरक्षा पर पहली चर्चा शुरू करें!';
+
+  @override
+  String forumThreadCategoryTouppercaseThreadPostcount(
+      String category, int count) {
+    return '$category • $count जवाब';
+  }
+
+  @override
+  String get forumDiscussion => 'चर्चा';
+
+  @override
+  String get forumThreadNotFound => 'चर्चा नहीं मिली';
+
+  @override
+  String get forumCommunityMember => 'समुदाय सदस्य';
+
+  @override
+  String get forumEdited => 'संपादित';
+
+  @override
+  String get forumWriteASupportiveReply => 'सहयोगी जवाब लिखें...';
+
+  @override
+  String get forumReply => 'जवाब दें';
+
+  @override
+  String remindersScheduledReminderForCreatedMedicationname(String name) {
+    return '$name के लिए रिमाइंडर सेट हो गया';
+  }
+
+  @override
+  String get remindersAddMedicationReminder => 'दवा रिमाइंडर जोड़ें';
+
+  @override
+  String get remindersLinkExistingProfileMedication =>
+      'प्रोफ़ाइल की मौजूदा दवा जोड़ें';
+
+  @override
+  String get remindersMedicationName => 'दवा का नाम *';
+
+  @override
+  String get remindersEGMetformin => 'जैसे Metformin';
+
+  @override
+  String get remindersMedicationNameIsRequired => 'दवा का नाम ज़रूरी है';
+
+  @override
+  String get remindersDosageOptional => 'खुराक (वैकल्पिक)';
+
+  @override
+  String get remindersEG500mg => 'जैसे 500mg';
+
+  @override
+  String get remindersReminderTimes => 'रिमाइंडर का समय';
+
+  @override
+  String get remindersAddTime => 'समय जोड़ें';
+
+  @override
+  String get remindersRepeatDays => 'किन दिनों दोहराएँ';
+
+  @override
+  String get remindersSnoozeDuration => 'स्नूज़ अवधि';
+
+  @override
+  String remindersMinsMin(int minutes) {
+    return '$minutes मिनट';
+  }
+
+  @override
+  String get remindersScheduling => 'सेट हो रहा है...';
+
+  @override
+  String get remindersSaveReminder => 'रिमाइंडर सेव करें';
+
+  @override
+  String get remindersMedicationReminders => 'दवा रिमाइंडर';
+
+  @override
+  String get remindersAddReminder => 'रिमाइंडर जोड़ें';
+
+  @override
+  String get remindersNoMedicationRemindersYet => 'अभी कोई दवा रिमाइंडर नहीं';
+
+  @override
+  String get remindersScheduleDailyPillAlertsLinked =>
+      'अपनी आपातकालीन दवा सूची से जुड़े रोज़ाना दवा अलर्ट सेट करें, जिनमें \"ली गई\" और \"स्नूज़\" विकल्प हों।';
+
+  @override
+  String get remindersScheduleFirstReminder => 'पहला रिमाइंडर सेट करें';
+
+  @override
+  String remindersMarkedReminderMedicationnameAsTaken(String name) {
+    return '$name ली गई के रूप में दर्ज';
+  }
+
+  @override
+  String remindersSnoozedReminderMedicationnameForReminder(
+      String name, int minutes) {
+    return '$name को $minutes मिनट के लिए स्नूज़ किया';
+  }
+
+  @override
+  String remindersDayssummarySnoozeReminderSnoozeminutesMin(
+      String days, int minutes) {
+    return '$days • स्नूज़ $minutes मिनट';
+  }
+
+  @override
+  String remindersSnoozeReminderSnoozeminutesM(int minutes) {
+    return 'स्नूज़ $minutes मिनट';
+  }
+
+  @override
+  String get remindersTaken2 => 'ली गई';
+
+  @override
+  String get remindersDeleteReminder => 'रिमाइंडर हटाएँ';
+
+  @override
+  String get timelineIncidentSafetyTimeline => 'घटना और सुरक्षा टाइमलाइन';
+
+  @override
+  String get timelineNoSafetyOrMedicalEvents =>
+      'अभी तक कोई सुरक्षा या चिकित्सा घटना दर्ज नहीं।';
+
+  @override
+  String get timelineLoading => 'लोड हो रहा है...';
+
+  @override
+  String get timelineLoadMoreEvents => 'और घटनाएँ देखें';
+
+  @override
+  String get commonSomethingWentWrong => 'कुछ गड़बड़ हो गई';
+
+  @override
+  String get commonTryAgain => 'फिर कोशिश करें';
+
+  @override
+  String get commonLoading => 'लोड हो रहा है';
+
+  @override
+  String commonLabelBadgecountNew(String label, int count) {
+    return '$label, $count नए';
+  }
+
+  @override
+  String get syncSyncing => 'सिंक हो रहा है';
+
+  @override
+  String get syncOffline => 'ऑफ़लाइन';
+
+  @override
+  String get syncRetry => 'फिर कोशिश करें';
+
+  @override
+  String get syncSynced => 'सिंक हो गया';
+
+  @override
+  String syncPendingTooltip(String label, num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    return '$label • $countString बदलाव बाकी (सिंक करने के लिए टैप करें)';
+  }
+
+  @override
+  String syncUpToDateTooltip(String label) {
+    return '$label • सब अपडेट है';
+  }
+
+  @override
+  String remindersDosesTaken(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString खुराक ली गई';
+  }
+
+  @override
+  String familyConditionsLine(String list) {
+    return 'बीमारियाँ: $list';
+  }
+
+  @override
+  String familyMedicationsLine(String list) {
+    return 'दवाइयाँ: $list';
+  }
+
+  @override
+  String familyDoctorLine(String name, String phone) {
+    return 'मुख्य डॉक्टर: $name $phone';
+  }
+
+  @override
+  String familyResponderLine(String name) {
+    return 'बचावकर्मी: $name';
+  }
+
+  @override
+  String get commonUnknown => 'अज्ञात';
 }

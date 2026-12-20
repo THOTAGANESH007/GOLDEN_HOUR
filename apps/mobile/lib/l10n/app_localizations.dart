@@ -4397,6 +4397,777 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Someone fainted and is unresponsive'**
   String get aiPromptFainted;
+
+  /// No description provided for @documentsMedicalDocuments.
+  ///
+  /// In en, this message translates to:
+  /// **'Medical Documents'**
+  String get documentsMedicalDocuments;
+
+  /// No description provided for @documentsUploadDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload Document'**
+  String get documentsUploadDocument;
+
+  /// No description provided for @documentsEncryptedConfidentialUploadedRecordsAre.
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypted & Confidential: Uploaded records are strictly private and NEVER exposed on the public QR scan endpoint.'**
+  String get documentsEncryptedConfidentialUploadedRecordsAre;
+
+  /// No description provided for @documentsAllDocuments.
+  ///
+  /// In en, this message translates to:
+  /// **'All Documents'**
+  String get documentsAllDocuments;
+
+  /// No description provided for @documentsSavedDocumentsFiltereddocsLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved Documents ({count})'**
+  String documentsSavedDocumentsFiltereddocsLength(int count);
+
+  /// No description provided for @documentsNoDocumentsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No Documents Found'**
+  String get documentsNoDocumentsFound;
+
+  /// No description provided for @documentsKeepYourPrescriptionsBloodTests.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your prescriptions, blood tests, and health insurance cards readily accessible in one secure vault.'**
+  String get documentsKeepYourPrescriptionsBloodTests;
+
+  /// No description provided for @documentsUploadYourFirstDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload Your First Document'**
+  String get documentsUploadYourFirstDocument;
+
+  /// No description provided for @documentsDeleteDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Document?'**
+  String get documentsDeleteDocument;
+
+  /// No description provided for @documentsAreYouSureYouWant.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete \"{name}\"? This cannot be undone.'**
+  String documentsAreYouSureYouWant(String name);
+
+  /// No description provided for @documentsShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get documentsShare;
+
+  /// No description provided for @documentsDocumentUrlIsNotAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Document URL is not available'**
+  String get documentsDocumentUrlIsNotAvailable;
+
+  /// No description provided for @documentsFailedToLoadImagePreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load image preview'**
+  String get documentsFailedToLoadImagePreview;
+
+  /// No description provided for @documentsPleaseSelectAFileTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a file to upload'**
+  String get documentsPleaseSelectAFileTo;
+
+  /// No description provided for @documentsFileTooLargeMaximumLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'File too large — maximum limit is 10 MB'**
+  String get documentsFileTooLargeMaximumLimit;
+
+  /// No description provided for @documentsDocumentUploadedSecurely.
+  ///
+  /// In en, this message translates to:
+  /// **'✅ Document uploaded securely!'**
+  String get documentsDocumentUploadedSecurely;
+
+  /// No description provided for @documentsFailedToUploadDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to upload document'**
+  String get documentsFailedToUploadDocument;
+
+  /// No description provided for @documentsUploadMedicalDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload Medical Document'**
+  String get documentsUploadMedicalDocument;
+
+  /// No description provided for @documentsCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get documentsCamera;
+
+  /// No description provided for @documentsGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Gallery'**
+  String get documentsGallery;
+
+  /// No description provided for @documentsPdfFile.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF / File'**
+  String get documentsPdfFile;
+
+  /// No description provided for @documentsDocumentCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Document Category'**
+  String get documentsDocumentCategory;
+
+  /// No description provided for @documentsDocumentName.
+  ///
+  /// In en, this message translates to:
+  /// **'Document Name'**
+  String get documentsDocumentName;
+
+  /// No description provided for @documentsEGCardiologistPrescriptionOct.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Cardiologist Prescription - Oct 2026'**
+  String get documentsEGCardiologistPrescriptionOct;
+
+  /// No description provided for @documentsUploadingToSecureCloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading to Secure Cloud...'**
+  String get documentsUploadingToSecureCloud;
+
+  /// No description provided for @familySharedSafetyProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared Safety Profile'**
+  String get familySharedSafetyProfile;
+
+  /// No description provided for @familyProfileUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile unavailable'**
+  String get familyProfileUnavailable;
+
+  /// No description provided for @familyProtectedNamePrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Protected Name (Private)'**
+  String get familyProtectedNamePrivate;
+
+  /// No description provided for @familyReadOnlyAccessRoleProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Read-Only Access • Role: {role}'**
+  String familyReadOnlyAccessRoleProfile(String role);
+
+  /// No description provided for @familyLiveSharedLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Live Shared Location'**
+  String get familyLiveSharedLocation;
+
+  /// No description provided for @familyRecentQrScanAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent QR Scan Alerts'**
+  String get familyRecentQrScanAlerts;
+
+  /// No description provided for @familyScanHistoryIsOnlyVisible.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan history is only visible to Guardian-level family members.'**
+  String get familyScanHistoryIsOnlyVisible;
+
+  /// No description provided for @familyNoRecentQrScansRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'No recent QR scans recorded.'**
+  String get familyNoRecentQrScansRecorded;
+
+  /// No description provided for @familyLocationNA.
+  ///
+  /// In en, this message translates to:
+  /// **'Location N/A'**
+  String get familyLocationNA;
+
+  /// No description provided for @familyFamilyDashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Family Dashboard'**
+  String get familyFamilyDashboard;
+
+  /// No description provided for @familyInviteFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite Family'**
+  String get familyInviteFamily;
+
+  /// No description provided for @familyProfilesSharedWithMeState.
+  ///
+  /// In en, this message translates to:
+  /// **'Profiles Shared With Me ({count})'**
+  String familyProfilesSharedWithMeState(int count);
+
+  /// No description provided for @familyNoSharedFamilyProfilesYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No shared family profiles yet. Ask a family member to invite you or accept their invite code.'**
+  String get familyNoSharedFamilyProfilesYet;
+
+  /// No description provided for @familyMyLinkedFamilyMembersState.
+  ///
+  /// In en, this message translates to:
+  /// **'My Linked Family Members ({count})'**
+  String familyMyLinkedFamilyMembersState(int count);
+
+  /// No description provided for @familyShareReadOnlyAccessTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Share read-only access to your emergency medical profile with trusted family members.'**
+  String get familyShareReadOnlyAccessTo;
+
+  /// No description provided for @familyInviteAFamilyMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite a Family Member'**
+  String get familyInviteAFamilyMember;
+
+  /// No description provided for @familyRevokeAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke Access'**
+  String get familyRevokeAccess;
+
+  /// No description provided for @familyRoleLinkRoleTouppercaseStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Role: {role} • Status: {status}'**
+  String familyRoleLinkRoleTouppercaseStatus(String role, String status);
+
+  /// No description provided for @familyDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get familyDecline;
+
+  /// No description provided for @familyAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get familyAccept;
+
+  /// No description provided for @familyViewSafetyDashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'View Safety Dashboard'**
+  String get familyViewSafetyDashboard;
+
+  /// No description provided for @familyInviteReadyForCreatedInvitedcontact.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite ready for {contact}'**
+  String familyInviteReadyForCreatedInvitedcontact(String contact);
+
+  /// No description provided for @familyInviteFamilyMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite Family Member'**
+  String get familyInviteFamilyMember;
+
+  /// No description provided for @familyPhoneOrEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone or Email *'**
+  String get familyPhoneOrEmail;
+
+  /// No description provided for @family919900001111OrFamilyExampleCom.
+  ///
+  /// In en, this message translates to:
+  /// **'+919900001111 or family@example.com'**
+  String get family919900001111OrFamilyExampleCom;
+
+  /// No description provided for @familyEnterAValidPhoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid phone number or email'**
+  String get familyEnterAValidPhoneNumber;
+
+  /// No description provided for @familyNameOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Name (optional)'**
+  String get familyNameOptional;
+
+  /// No description provided for @familyEGMeeraSpouse.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g., Meera (Spouse)'**
+  String get familyEGMeeraSpouse;
+
+  /// No description provided for @familyPermissionLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Permission Level'**
+  String get familyPermissionLevel;
+
+  /// No description provided for @familyViewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Viewer'**
+  String get familyViewer;
+
+  /// No description provided for @familyGuardianViewsProfileRecentScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Guardian: Views profile, recent scan history, live location, and receives QR scan & SOS alerts.'**
+  String get familyGuardianViewsProfileRecentScan;
+
+  /// No description provided for @familyViewerReadOnlyAccessTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Viewer: Read-only access to medical summary & live location if shared.'**
+  String get familyViewerReadOnlyAccessTo;
+
+  /// No description provided for @familyCreatingInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating Invite...'**
+  String get familyCreatingInvite;
+
+  /// No description provided for @familyCreateFamilyInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Family Invite'**
+  String get familyCreateFamilyInvite;
+
+  /// No description provided for @familyShareQrOrInviteLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Share QR or Invite Link'**
+  String get familyShareQrOrInviteLink;
+
+  /// No description provided for @familyShareInviteLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Invite Link'**
+  String get familyShareInviteLink;
+
+  /// No description provided for @forumNewCommunityDiscussion.
+  ///
+  /// In en, this message translates to:
+  /// **'New Community Discussion'**
+  String get forumNewCommunityDiscussion;
+
+  /// No description provided for @forumThreadTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Thread Title'**
+  String get forumThreadTitle;
+
+  /// No description provided for @forumEGCarryingIceQr.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Carrying ICE QR cards while cycling'**
+  String get forumEGCarryingIceQr;
+
+  /// No description provided for @forumCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get forumCategory;
+
+  /// No description provided for @forumSafetyTips.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety Tips'**
+  String get forumSafetyTips;
+
+  /// No description provided for @forumFirstAid.
+  ///
+  /// In en, this message translates to:
+  /// **'First Aid'**
+  String get forumFirstAid;
+
+  /// No description provided for @forumGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get forumGeneral;
+
+  /// No description provided for @forumOpeningMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening Message'**
+  String get forumOpeningMessage;
+
+  /// No description provided for @forumShareHelpfulTipsOrQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Share helpful tips or questions...'**
+  String get forumShareHelpfulTipsOrQuestions;
+
+  /// No description provided for @forumPostThread.
+  ///
+  /// In en, this message translates to:
+  /// **'Post Thread'**
+  String get forumPostThread;
+
+  /// No description provided for @forumCommunityForum.
+  ///
+  /// In en, this message translates to:
+  /// **'Community Forum'**
+  String get forumCommunityForum;
+
+  /// No description provided for @forumNewThread.
+  ///
+  /// In en, this message translates to:
+  /// **'New Thread'**
+  String get forumNewThread;
+
+  /// No description provided for @forumSearchSafetyDiscussions.
+  ///
+  /// In en, this message translates to:
+  /// **'Search safety discussions...'**
+  String get forumSearchSafetyDiscussions;
+
+  /// No description provided for @forumNoDiscussionsYetStartA.
+  ///
+  /// In en, this message translates to:
+  /// **'No discussions yet. Start a community safety thread!'**
+  String get forumNoDiscussionsYetStartA;
+
+  /// No description provided for @forumThreadCategoryTouppercaseThreadPostcount.
+  ///
+  /// In en, this message translates to:
+  /// **'{category} • {count} replies'**
+  String forumThreadCategoryTouppercaseThreadPostcount(
+      String category, int count);
+
+  /// No description provided for @forumDiscussion.
+  ///
+  /// In en, this message translates to:
+  /// **'Discussion'**
+  String get forumDiscussion;
+
+  /// No description provided for @forumThreadNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Thread not found'**
+  String get forumThreadNotFound;
+
+  /// No description provided for @forumCommunityMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Community Member'**
+  String get forumCommunityMember;
+
+  /// No description provided for @forumEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'Edited'**
+  String get forumEdited;
+
+  /// No description provided for @forumWriteASupportiveReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a supportive reply...'**
+  String get forumWriteASupportiveReply;
+
+  /// No description provided for @forumReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply'**
+  String get forumReply;
+
+  /// No description provided for @remindersScheduledReminderForCreatedMedicationname.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled reminder for {name}'**
+  String remindersScheduledReminderForCreatedMedicationname(String name);
+
+  /// No description provided for @remindersAddMedicationReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Medication Reminder'**
+  String get remindersAddMedicationReminder;
+
+  /// No description provided for @remindersLinkExistingProfileMedication.
+  ///
+  /// In en, this message translates to:
+  /// **'Link Existing Profile Medication'**
+  String get remindersLinkExistingProfileMedication;
+
+  /// No description provided for @remindersMedicationName.
+  ///
+  /// In en, this message translates to:
+  /// **'Medication Name *'**
+  String get remindersMedicationName;
+
+  /// No description provided for @remindersEGMetformin.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g., Metformin'**
+  String get remindersEGMetformin;
+
+  /// No description provided for @remindersMedicationNameIsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Medication name is required'**
+  String get remindersMedicationNameIsRequired;
+
+  /// No description provided for @remindersDosageOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Dosage (optional)'**
+  String get remindersDosageOptional;
+
+  /// No description provided for @remindersEG500mg.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g., 500mg'**
+  String get remindersEG500mg;
+
+  /// No description provided for @remindersReminderTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder Times'**
+  String get remindersReminderTimes;
+
+  /// No description provided for @remindersAddTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Time'**
+  String get remindersAddTime;
+
+  /// No description provided for @remindersRepeatDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat Days'**
+  String get remindersRepeatDays;
+
+  /// No description provided for @remindersSnoozeDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Snooze Duration'**
+  String get remindersSnoozeDuration;
+
+  /// No description provided for @remindersMinsMin.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String remindersMinsMin(int minutes);
+
+  /// No description provided for @remindersScheduling.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduling...'**
+  String get remindersScheduling;
+
+  /// No description provided for @remindersSaveReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Reminder'**
+  String get remindersSaveReminder;
+
+  /// No description provided for @remindersMedicationReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Medication Reminders'**
+  String get remindersMedicationReminders;
+
+  /// No description provided for @remindersAddReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Reminder'**
+  String get remindersAddReminder;
+
+  /// No description provided for @remindersNoMedicationRemindersYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No Medication Reminders Yet'**
+  String get remindersNoMedicationRemindersYet;
+
+  /// No description provided for @remindersScheduleDailyPillAlertsLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule daily pill alerts linked to your emergency medication list with Taken & Snooze actions.'**
+  String get remindersScheduleDailyPillAlertsLinked;
+
+  /// No description provided for @remindersScheduleFirstReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule First Reminder'**
+  String get remindersScheduleFirstReminder;
+
+  /// No description provided for @remindersMarkedReminderMedicationnameAsTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked {name} as Taken'**
+  String remindersMarkedReminderMedicationnameAsTaken(String name);
+
+  /// No description provided for @remindersSnoozedReminderMedicationnameForReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Snoozed {name} for {minutes} min'**
+  String remindersSnoozedReminderMedicationnameForReminder(
+      String name, int minutes);
+
+  /// No description provided for @remindersDayssummarySnoozeReminderSnoozeminutesMin.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} • Snooze {minutes} min'**
+  String remindersDayssummarySnoozeReminderSnoozeminutesMin(
+      String days, int minutes);
+
+  /// No description provided for @remindersSnoozeReminderSnoozeminutesM.
+  ///
+  /// In en, this message translates to:
+  /// **'Snooze {minutes}m'**
+  String remindersSnoozeReminderSnoozeminutesM(int minutes);
+
+  /// No description provided for @remindersTaken2.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken'**
+  String get remindersTaken2;
+
+  /// No description provided for @remindersDeleteReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Reminder'**
+  String get remindersDeleteReminder;
+
+  /// No description provided for @timelineIncidentSafetyTimeline.
+  ///
+  /// In en, this message translates to:
+  /// **'Incident & Safety Timeline'**
+  String get timelineIncidentSafetyTimeline;
+
+  /// No description provided for @timelineNoSafetyOrMedicalEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'No safety or medical events recorded yet.'**
+  String get timelineNoSafetyOrMedicalEvents;
+
+  /// No description provided for @timelineLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading...'**
+  String get timelineLoading;
+
+  /// No description provided for @timelineLoadMoreEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Load More Events'**
+  String get timelineLoadMoreEvents;
+
+  /// No description provided for @commonSomethingWentWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get commonSomethingWentWrong;
+
+  /// No description provided for @commonTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try Again'**
+  String get commonTryAgain;
+
+  /// No description provided for @commonLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get commonLoading;
+
+  /// No description provided for @commonLabelBadgecountNew.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}, {count} new'**
+  String commonLabelBadgecountNew(String label, int count);
+
+  /// No description provided for @syncSyncing.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing'**
+  String get syncSyncing;
+
+  /// No description provided for @syncOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get syncOffline;
+
+  /// No description provided for @syncRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get syncRetry;
+
+  /// No description provided for @syncSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'Synced'**
+  String get syncSynced;
+
+  /// No description provided for @syncPendingTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} • {count, plural, =1{1 pending change} other{{count} pending changes}} (tap to sync)'**
+  String syncPendingTooltip(String label, num count);
+
+  /// No description provided for @syncUpToDateTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} • Up to date'**
+  String syncUpToDateTooltip(String label);
+
+  /// No description provided for @remindersDosesTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 dose taken} other{{count} doses taken}}'**
+  String remindersDosesTaken(num count);
+
+  /// No description provided for @familyConditionsLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Conditions: {list}'**
+  String familyConditionsLine(String list);
+
+  /// No description provided for @familyMedicationsLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Medications: {list}'**
+  String familyMedicationsLine(String list);
+
+  /// No description provided for @familyDoctorLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Primary Doctor: {name} {phone}'**
+  String familyDoctorLine(String name, String phone);
+
+  /// No description provided for @familyResponderLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Responder: {name}'**
+  String familyResponderLine(String name);
+
+  /// No description provided for @commonUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get commonUnknown;
 }
 
 class _AppLocalizationsDelegate

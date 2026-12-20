@@ -9,6 +9,7 @@ import '../data/document_models.dart';
 import '../domain/document_provider.dart';
 import 'document_viewer_screen.dart';
 import 'upload_document_bottom_sheet.dart';
+import '../../../core/localization/l10n.dart';
 
 class DocumentsScreen extends ConsumerWidget {
   const DocumentsScreen({super.key});
@@ -21,7 +22,7 @@ class DocumentsScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Medical Documents'),
+        title: Text(context.l10n.documentsMedicalDocuments),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_rounded),
           onPressed: () => context.pop(),
@@ -29,7 +30,7 @@ class DocumentsScreen extends ConsumerWidget {
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh_rounded),
-            tooltip: 'Refresh',
+            tooltip: context.l10n.nearbyRefresh,
             onPressed: () =>
                 ref.read(documentNotifierProvider.notifier).loadDocuments(),
           ),
@@ -38,7 +39,7 @@ class DocumentsScreen extends ConsumerWidget {
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => UploadDocumentBottomSheet.show(context),
         icon: const Icon(Icons.upload_file_rounded),
-        label: const Text('Upload Document'),
+        label: Text(context.l10n.documentsUploadDocument),
       ),
       body: SafeArea(
         child: RefreshIndicator(
@@ -67,7 +68,8 @@ class DocumentsScreen extends ConsumerWidget {
                       const SizedBox(width: 12),
                       Expanded(
                         child: Text(
-                          'Encrypted & Confidential: Uploaded records are strictly private and NEVER exposed on the public QR scan endpoint.',
+                          context.l10n
+                              .documentsEncryptedConfidentialUploadedRecordsAre,
                           style: theme.textTheme.bodySmall?.copyWith(
                             color: theme.colorScheme.onSurface
                                 .withValues(alpha: 0.8),
@@ -87,7 +89,7 @@ class DocumentsScreen extends ConsumerWidget {
                   child: Row(
                     children: [
                       FilterChip(
-                        label: const Text('All Documents'),
+                        label: Text(context.l10n.documentsAllDocuments),
                         selected: docState.selectedFilter == 'all',
                         onSelected: (_) => ref
                             .read(documentNotifierProvider.notifier)
@@ -95,15 +97,13 @@ class DocumentsScreen extends ConsumerWidget {
                       ),
                       const SizedBox(width: 8),
                       ...DocumentType.values.map((type) {
-                        final isSelected =
-                            docState.selectedFilter == type.key;
+                        final isSelected = docState.selectedFilter == type.key;
                         return Padding(
                           padding: const EdgeInsets.only(right: 8),
                           child: FilterChip(
                             label: Text(type.label),
                             selected: isSelected,
-                            selectedColor:
-                                type.color.withValues(alpha: 0.2),
+                            selectedColor: type.color.withValues(alpha: 0.2),
                             checkmarkColor: type.color,
                             onSelected: (_) => ref
                                 .read(documentNotifierProvider.notifier)
@@ -122,7 +122,8 @@ class DocumentsScreen extends ConsumerWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'Saved Documents (${filteredDocs.length})',
+                      context.l10n.documentsSavedDocumentsFiltereddocsLength(
+                          filteredDocs.length),
                       style: theme.textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
@@ -140,10 +141,10 @@ class DocumentsScreen extends ConsumerWidget {
                 if (filteredDocs.isEmpty && !docState.isLoading)
                   EmptyStateWidget(
                     icon: Icons.folder_open_rounded,
-                    title: 'No Documents Found',
+                    title: context.l10n.documentsNoDocumentsFound,
                     description:
-                        'Keep your prescriptions, blood tests, and health insurance cards readily accessible in one secure vault.',
-                    buttonLabel: 'Upload Your First Document',
+                        context.l10n.documentsKeepYourPrescriptionsBloodTests,
+                    buttonLabel: context.l10n.documentsUploadYourFirstDocument,
                     buttonIcon: Icons.add_rounded,
                     onButtonPressed: () =>
                         UploadDocumentBottomSheet.show(context),
@@ -255,20 +256,20 @@ class DocumentsScreen extends ConsumerWidget {
                   final confirm = await showDialog<bool>(
                     context: context,
                     builder: (ctx) => AlertDialog(
-                      title: const Text('Delete Document?'),
+                      title: Text(context.l10n.documentsDeleteDocument),
                       content: Text(
-                        'Are you sure you want to delete "${doc.fileName}"? This cannot be undone.',
+                        context.l10n.documentsAreYouSureYouWant(doc.fileName),
                       ),
                       actions: [
                         TextButton(
                           onPressed: () => Navigator.pop(ctx, false),
-                          child: const Text('Cancel'),
+                          child: Text(context.l10n.contactsCancel),
                         ),
                         ElevatedButton(
                           onPressed: () => Navigator.pop(ctx, true),
                           style: ElevatedButton.styleFrom(
                               backgroundColor: AppColors.error),
-                          child: const Text('Delete'),
+                          child: Text(context.l10n.delete),
                         ),
                       ],
                     ),

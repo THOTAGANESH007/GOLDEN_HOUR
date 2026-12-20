@@ -2472,4 +2472,476 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aiPromptFainted => 'Someone fainted and is unresponsive';
+
+  @override
+  String get documentsMedicalDocuments => 'Medical Documents';
+
+  @override
+  String get documentsUploadDocument => 'Upload Document';
+
+  @override
+  String get documentsEncryptedConfidentialUploadedRecordsAre =>
+      'Encrypted & Confidential: Uploaded records are strictly private and NEVER exposed on the public QR scan endpoint.';
+
+  @override
+  String get documentsAllDocuments => 'All Documents';
+
+  @override
+  String documentsSavedDocumentsFiltereddocsLength(int count) {
+    return 'Saved Documents ($count)';
+  }
+
+  @override
+  String get documentsNoDocumentsFound => 'No Documents Found';
+
+  @override
+  String get documentsKeepYourPrescriptionsBloodTests =>
+      'Keep your prescriptions, blood tests, and health insurance cards readily accessible in one secure vault.';
+
+  @override
+  String get documentsUploadYourFirstDocument => 'Upload Your First Document';
+
+  @override
+  String get documentsDeleteDocument => 'Delete Document?';
+
+  @override
+  String documentsAreYouSureYouWant(String name) {
+    return 'Are you sure you want to delete \"$name\"? This cannot be undone.';
+  }
+
+  @override
+  String get documentsShare => 'Share';
+
+  @override
+  String get documentsDocumentUrlIsNotAvailable =>
+      'Document URL is not available';
+
+  @override
+  String get documentsFailedToLoadImagePreview =>
+      'Failed to load image preview';
+
+  @override
+  String get documentsPleaseSelectAFileTo => 'Please select a file to upload';
+
+  @override
+  String get documentsFileTooLargeMaximumLimit =>
+      'File too large — maximum limit is 10 MB';
+
+  @override
+  String get documentsDocumentUploadedSecurely =>
+      '✅ Document uploaded securely!';
+
+  @override
+  String get documentsFailedToUploadDocument => 'Failed to upload document';
+
+  @override
+  String get documentsUploadMedicalDocument => 'Upload Medical Document';
+
+  @override
+  String get documentsCamera => 'Camera';
+
+  @override
+  String get documentsGallery => 'Gallery';
+
+  @override
+  String get documentsPdfFile => 'PDF / File';
+
+  @override
+  String get documentsDocumentCategory => 'Document Category';
+
+  @override
+  String get documentsDocumentName => 'Document Name';
+
+  @override
+  String get documentsEGCardiologistPrescriptionOct =>
+      'e.g. Cardiologist Prescription - Oct 2026';
+
+  @override
+  String get documentsUploadingToSecureCloud => 'Uploading to Secure Cloud...';
+
+  @override
+  String get familySharedSafetyProfile => 'Shared Safety Profile';
+
+  @override
+  String get familyProfileUnavailable => 'Profile unavailable';
+
+  @override
+  String get familyProtectedNamePrivate => 'Protected Name (Private)';
+
+  @override
+  String familyReadOnlyAccessRoleProfile(String role) {
+    return 'Read-Only Access • Role: $role';
+  }
+
+  @override
+  String get familyLiveSharedLocation => 'Live Shared Location';
+
+  @override
+  String get familyRecentQrScanAlerts => 'Recent QR Scan Alerts';
+
+  @override
+  String get familyScanHistoryIsOnlyVisible =>
+      'Scan history is only visible to Guardian-level family members.';
+
+  @override
+  String get familyNoRecentQrScansRecorded => 'No recent QR scans recorded.';
+
+  @override
+  String get familyLocationNA => 'Location N/A';
+
+  @override
+  String get familyFamilyDashboard => 'Family Dashboard';
+
+  @override
+  String get familyInviteFamily => 'Invite Family';
+
+  @override
+  String familyProfilesSharedWithMeState(int count) {
+    return 'Profiles Shared With Me ($count)';
+  }
+
+  @override
+  String get familyNoSharedFamilyProfilesYet =>
+      'No shared family profiles yet. Ask a family member to invite you or accept their invite code.';
+
+  @override
+  String familyMyLinkedFamilyMembersState(int count) {
+    return 'My Linked Family Members ($count)';
+  }
+
+  @override
+  String get familyShareReadOnlyAccessTo =>
+      'Share read-only access to your emergency medical profile with trusted family members.';
+
+  @override
+  String get familyInviteAFamilyMember => 'Invite a Family Member';
+
+  @override
+  String get familyRevokeAccess => 'Revoke Access';
+
+  @override
+  String familyRoleLinkRoleTouppercaseStatus(String role, String status) {
+    return 'Role: $role • Status: $status';
+  }
+
+  @override
+  String get familyDecline => 'Decline';
+
+  @override
+  String get familyAccept => 'Accept';
+
+  @override
+  String get familyViewSafetyDashboard => 'View Safety Dashboard';
+
+  @override
+  String familyInviteReadyForCreatedInvitedcontact(String contact) {
+    return 'Invite ready for $contact';
+  }
+
+  @override
+  String get familyInviteFamilyMember => 'Invite Family Member';
+
+  @override
+  String get familyPhoneOrEmail => 'Phone or Email *';
+
+  @override
+  String get family919900001111OrFamilyExampleCom =>
+      '+919900001111 or family@example.com';
+
+  @override
+  String get familyEnterAValidPhoneNumber =>
+      'Enter a valid phone number or email';
+
+  @override
+  String get familyNameOptional => 'Name (optional)';
+
+  @override
+  String get familyEGMeeraSpouse => 'e.g., Meera (Spouse)';
+
+  @override
+  String get familyPermissionLevel => 'Permission Level';
+
+  @override
+  String get familyViewer => 'Viewer';
+
+  @override
+  String get familyGuardianViewsProfileRecentScan =>
+      'Guardian: Views profile, recent scan history, live location, and receives QR scan & SOS alerts.';
+
+  @override
+  String get familyViewerReadOnlyAccessTo =>
+      'Viewer: Read-only access to medical summary & live location if shared.';
+
+  @override
+  String get familyCreatingInvite => 'Creating Invite...';
+
+  @override
+  String get familyCreateFamilyInvite => 'Create Family Invite';
+
+  @override
+  String get familyShareQrOrInviteLink => 'Share QR or Invite Link';
+
+  @override
+  String get familyShareInviteLink => 'Share Invite Link';
+
+  @override
+  String get forumNewCommunityDiscussion => 'New Community Discussion';
+
+  @override
+  String get forumThreadTitle => 'Thread Title';
+
+  @override
+  String get forumEGCarryingIceQr => 'e.g. Carrying ICE QR cards while cycling';
+
+  @override
+  String get forumCategory => 'Category';
+
+  @override
+  String get forumSafetyTips => 'Safety Tips';
+
+  @override
+  String get forumFirstAid => 'First Aid';
+
+  @override
+  String get forumGeneral => 'General';
+
+  @override
+  String get forumOpeningMessage => 'Opening Message';
+
+  @override
+  String get forumShareHelpfulTipsOrQuestions =>
+      'Share helpful tips or questions...';
+
+  @override
+  String get forumPostThread => 'Post Thread';
+
+  @override
+  String get forumCommunityForum => 'Community Forum';
+
+  @override
+  String get forumNewThread => 'New Thread';
+
+  @override
+  String get forumSearchSafetyDiscussions => 'Search safety discussions...';
+
+  @override
+  String get forumNoDiscussionsYetStartA =>
+      'No discussions yet. Start a community safety thread!';
+
+  @override
+  String forumThreadCategoryTouppercaseThreadPostcount(
+      String category, int count) {
+    return '$category • $count replies';
+  }
+
+  @override
+  String get forumDiscussion => 'Discussion';
+
+  @override
+  String get forumThreadNotFound => 'Thread not found';
+
+  @override
+  String get forumCommunityMember => 'Community Member';
+
+  @override
+  String get forumEdited => 'Edited';
+
+  @override
+  String get forumWriteASupportiveReply => 'Write a supportive reply...';
+
+  @override
+  String get forumReply => 'Reply';
+
+  @override
+  String remindersScheduledReminderForCreatedMedicationname(String name) {
+    return 'Scheduled reminder for $name';
+  }
+
+  @override
+  String get remindersAddMedicationReminder => 'Add Medication Reminder';
+
+  @override
+  String get remindersLinkExistingProfileMedication =>
+      'Link Existing Profile Medication';
+
+  @override
+  String get remindersMedicationName => 'Medication Name *';
+
+  @override
+  String get remindersEGMetformin => 'e.g., Metformin';
+
+  @override
+  String get remindersMedicationNameIsRequired => 'Medication name is required';
+
+  @override
+  String get remindersDosageOptional => 'Dosage (optional)';
+
+  @override
+  String get remindersEG500mg => 'e.g., 500mg';
+
+  @override
+  String get remindersReminderTimes => 'Reminder Times';
+
+  @override
+  String get remindersAddTime => 'Add Time';
+
+  @override
+  String get remindersRepeatDays => 'Repeat Days';
+
+  @override
+  String get remindersSnoozeDuration => 'Snooze Duration';
+
+  @override
+  String remindersMinsMin(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get remindersScheduling => 'Scheduling...';
+
+  @override
+  String get remindersSaveReminder => 'Save Reminder';
+
+  @override
+  String get remindersMedicationReminders => 'Medication Reminders';
+
+  @override
+  String get remindersAddReminder => 'Add Reminder';
+
+  @override
+  String get remindersNoMedicationRemindersYet => 'No Medication Reminders Yet';
+
+  @override
+  String get remindersScheduleDailyPillAlertsLinked =>
+      'Schedule daily pill alerts linked to your emergency medication list with Taken & Snooze actions.';
+
+  @override
+  String get remindersScheduleFirstReminder => 'Schedule First Reminder';
+
+  @override
+  String remindersMarkedReminderMedicationnameAsTaken(String name) {
+    return 'Marked $name as Taken';
+  }
+
+  @override
+  String remindersSnoozedReminderMedicationnameForReminder(
+      String name, int minutes) {
+    return 'Snoozed $name for $minutes min';
+  }
+
+  @override
+  String remindersDayssummarySnoozeReminderSnoozeminutesMin(
+      String days, int minutes) {
+    return '$days • Snooze $minutes min';
+  }
+
+  @override
+  String remindersSnoozeReminderSnoozeminutesM(int minutes) {
+    return 'Snooze ${minutes}m';
+  }
+
+  @override
+  String get remindersTaken2 => 'Taken';
+
+  @override
+  String get remindersDeleteReminder => 'Delete Reminder';
+
+  @override
+  String get timelineIncidentSafetyTimeline => 'Incident & Safety Timeline';
+
+  @override
+  String get timelineNoSafetyOrMedicalEvents =>
+      'No safety or medical events recorded yet.';
+
+  @override
+  String get timelineLoading => 'Loading...';
+
+  @override
+  String get timelineLoadMoreEvents => 'Load More Events';
+
+  @override
+  String get commonSomethingWentWrong => 'Something went wrong';
+
+  @override
+  String get commonTryAgain => 'Try Again';
+
+  @override
+  String get commonLoading => 'Loading';
+
+  @override
+  String commonLabelBadgecountNew(String label, int count) {
+    return '$label, $count new';
+  }
+
+  @override
+  String get syncSyncing => 'Syncing';
+
+  @override
+  String get syncOffline => 'Offline';
+
+  @override
+  String get syncRetry => 'Retry';
+
+  @override
+  String get syncSynced => 'Synced';
+
+  @override
+  String syncPendingTooltip(String label, num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString pending changes',
+      one: '1 pending change',
+    );
+    return '$label • $_temp0 (tap to sync)';
+  }
+
+  @override
+  String syncUpToDateTooltip(String label) {
+    return '$label • Up to date';
+  }
+
+  @override
+  String remindersDosesTaken(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString doses taken',
+      one: '1 dose taken',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String familyConditionsLine(String list) {
+    return 'Conditions: $list';
+  }
+
+  @override
+  String familyMedicationsLine(String list) {
+    return 'Medications: $list';
+  }
+
+  @override
+  String familyDoctorLine(String name, String phone) {
+    return 'Primary Doctor: $name $phone';
+  }
+
+  @override
+  String familyResponderLine(String name) {
+    return 'Responder: $name';
+  }
+
+  @override
+  String get commonUnknown => 'Unknown';
 }

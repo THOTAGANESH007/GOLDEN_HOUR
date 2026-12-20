@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_tokens.dart';
 import 'icon_badge.dart';
+import '../../core/localization/l10n.dart';
 
 /// A compact square action (icon + label) for grids of shortcuts.
 class QuickActionTile extends StatelessWidget {
@@ -37,7 +38,9 @@ class QuickActionTile extends StatelessWidget {
     // TalkBack/VoiceOver).
     return Semantics(
       button: true,
-      label: (badgeCount ?? 0) > 0 ? '$label, $badgeCount new' : label,
+      label: (badgeCount ?? 0) > 0
+          ? context.l10n.commonLabelBadgecountNew(label, badgeCount!)
+          : label,
       onTap: onTap,
       excludeSemantics: true,
       child: Material(
