@@ -76,7 +76,8 @@ class LocationNotifier extends StateNotifier<LocationSharingState> {
     if (!serviceEnabled) {
       state = state.copyWith(
         isLoading: false,
-        errorMessage: 'Location services are disabled on this device. Please enable GPS.',
+        errorMessage:
+            'Location services are disabled on this device. Please enable GPS.',
       );
       return false;
     }
@@ -85,7 +86,8 @@ class LocationNotifier extends StateNotifier<LocationSharingState> {
     if (initialLocation == null) {
       state = state.copyWith(
         isLoading: false,
-        errorMessage: 'Unable to acquire initial GPS fix. Check location permissions.',
+        errorMessage:
+            'Unable to acquire initial GPS fix. Check location permissions.',
       );
       return false;
     }
@@ -101,7 +103,8 @@ class LocationNotifier extends StateNotifier<LocationSharingState> {
 
     // Establish default safe zone center around initial location if unset
     var currentSafeZone = state.safeZone;
-    if (currentSafeZone.centerLatitude == null || currentSafeZone.centerLongitude == null) {
+    if (currentSafeZone.centerLatitude == null ||
+        currentSafeZone.centerLongitude == null) {
       currentSafeZone = currentSafeZone.copyWith(
         centerLatitude: userLoc.latitude,
         centerLongitude: userLoc.longitude,
@@ -131,7 +134,8 @@ class LocationNotifier extends StateNotifier<LocationSharingState> {
       onError: (err) {
         state = state.copyWith(
           connectionState: 'error',
-          errorMessage: 'WebSocket disconnected, streaming over secure REST channel.',
+          errorMessage:
+              'WebSocket disconnected, streaming over secure REST channel.',
         );
       },
       onDone: () {

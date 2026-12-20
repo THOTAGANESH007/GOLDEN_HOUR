@@ -148,4 +148,3 @@ class LocationSharingState {
         errorMessage: errorMessage,
       );
 }
-
