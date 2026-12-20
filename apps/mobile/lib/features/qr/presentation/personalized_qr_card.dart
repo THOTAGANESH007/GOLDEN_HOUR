@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../../../core/localization/l10n.dart';
 
 class PersonalizedQrCard extends StatelessWidget {
   final String fullName;
@@ -83,7 +84,7 @@ class PersonalizedQrCard extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      'ID: $qrUid',
+                      context.l10n.qrIdQruid(qrUid),
                       style: const TextStyle(
                         color: Colors.black54,
                         fontFamily: 'monospace',
@@ -127,9 +128,9 @@ class PersonalizedQrCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 10),
-          const Text(
-            'SCAN FOR EMERGENCY MEDICAL PROFILE',
-            style: TextStyle(
+          Text(
+            context.l10n.qrScanForEmergencyMedicalProfile,
+            style: const TextStyle(
               color: AppColors.primary,
               fontSize: 11,
               fontWeight: FontWeight.bold,

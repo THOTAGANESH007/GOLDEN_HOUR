@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../data/profile_models.dart';
 import '../../domain/profile_provider.dart';
+import '../../../../core/localization/l10n.dart';
 
 /// Opens the sheet to tick which emergency contacts belong to [group].
 Future<void> showGroupMembersSheet(BuildContext context, ContactGroup group) {
@@ -57,7 +58,7 @@ class _GroupMembersSheet extends ConsumerWidget {
             children: [
               Expanded(
                 child: Text(
-                  'Manage "${group.name}" Members',
+                  context.l10n.profileManageGroupNameMembers(group.name),
                   style: theme.textTheme.titleMedium
                       ?.copyWith(fontWeight: FontWeight.bold),
                 ),
@@ -71,16 +72,16 @@ class _GroupMembersSheet extends ConsumerWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            'Select contacts that belong to this emergency safety group:',
+            context.l10n.profileSelectContactsThatBelongTo,
             style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurface.withValues(alpha: 0.6)),
           ),
           const SizedBox(height: 16),
           Expanded(
             child: allContacts.isEmpty
-                ? const Center(
-                    child: Text(
-                        'No emergency contacts found. Add contacts first.'),
+                ? Center(
+                    child:
+                        Text(context.l10n.profileNoEmergencyContactsFoundAdd),
                   )
                 : ListView.separated(
                     itemCount: allContacts.length,
@@ -105,7 +106,7 @@ class _GroupMembersSheet extends ConsumerWidget {
             height: 46,
             child: FilledButton(
               onPressed: () => Navigator.of(context).pop(),
-              child: const Text('Done'),
+              child: Text(context.l10n.nfcDone),
             ),
           ),
         ],

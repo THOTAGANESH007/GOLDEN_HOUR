@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/localization/l10n.dart';
 
 /// A titled card that groups related fields on the Edit Profile form.
 class FormSection extends StatelessWidget {
@@ -102,7 +103,7 @@ class _TagListFieldState extends State<TagListField> {
               ),
             ),
             const SizedBox(width: 8),
-            FilledButton(onPressed: _add, child: const Text('Add')),
+            FilledButton(onPressed: _add, child: Text(context.l10n.profileAdd)),
           ],
         ),
         if (widget.values.isNotEmpty) ...[
@@ -163,13 +164,13 @@ class OrganDonorTile extends StatelessWidget {
             size: 22,
           ),
         ),
-        title: const Text(
-          'Registered Organ Donor',
-          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+        title: Text(
+          context.l10n.profileRegisteredOrganDonor,
+          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
         ),
-        subtitle: const Text(
-          'Displays verified donor status on emergency scan',
-          style: TextStyle(fontSize: 12),
+        subtitle: Text(
+          context.l10n.profileDisplaysVerifiedDonorStatusOn,
+          style: const TextStyle(fontSize: 12),
         ),
         value: value,
         activeThumbColor: AppColors.primary,

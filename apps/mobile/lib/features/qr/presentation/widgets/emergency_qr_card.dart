@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/localization/l10n.dart';
 
 /// The printable emergency ID: optional photo, the QR code, blood group,
 /// name and QR UID. This exact widget is captured for "Download QR Card".
@@ -57,15 +58,15 @@ class EmergencyQrCard extends StatelessWidget {
                 border:
                     Border.all(color: AppColors.primary.withValues(alpha: 0.2)),
               ),
-              child: const Row(
+              child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.health_and_safety_rounded,
+                  const Icon(Icons.health_and_safety_rounded,
                       color: AppColors.primary, size: 18),
-                  SizedBox(width: 6),
+                  const SizedBox(width: 6),
                   Text(
-                    'GOLDEN HOUR EMERGENCY ID',
-                    style: TextStyle(
+                    context.l10n.idCardGoldenHourEmergencyId,
+                    style: const TextStyle(
                       color: AppColors.primary,
                       fontWeight: FontWeight.bold,
                       fontSize: 11,
@@ -92,7 +93,7 @@ class EmergencyQrCard extends StatelessWidget {
                     ],
                   ),
                   child: Semantics(
-                    label: 'Emergency QR code',
+                    label: context.l10n.qrEmergencyQrCode2,
                     image: true,
                     child: QrImageView(
                       data: url,
@@ -112,9 +113,10 @@ class EmergencyQrCard extends StatelessWidget {
                 ),
               )
             else
-              const SizedBox(
+              SizedBox(
                 height: 230,
-                child: Center(child: Text('QR Code not generated yet')),
+                child:
+                    Center(child: Text(context.l10n.qrQrCodeNotGeneratedYet)),
               ),
             const SizedBox(height: 20),
             Container(
@@ -126,9 +128,9 @@ class EmergencyQrCard extends StatelessWidget {
               ),
               child: Column(
                 children: [
-                  const Text(
-                    'BLOOD GROUP',
-                    style: TextStyle(
+                  Text(
+                    context.l10n.qrBloodGroup,
+                    style: const TextStyle(
                       color: Colors.white70,
                       fontSize: 11,
                       fontWeight: FontWeight.bold,
@@ -157,7 +159,7 @@ class EmergencyQrCard extends StatelessWidget {
             ),
             const SizedBox(height: 2),
             Text(
-              'UID: ${qrUid ?? 'N/A'}',
+              context.l10n.qrUidLabel(qrUid ?? context.l10n.commonNotAvailable),
               style: TextStyle(
                 fontFamily: 'monospace',
                 fontSize: 13,

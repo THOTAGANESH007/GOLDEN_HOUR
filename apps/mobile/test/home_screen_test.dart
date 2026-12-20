@@ -187,7 +187,8 @@ void main() {
       expect(find.text('Finish your medical setup'), findsOneWidget);
       // Only one prompt at a time: the profile nudge waits for setup.
       expect(find.byKey(const Key('profile_nudge_banner')), findsNothing);
-      expect(find.text('Missing: blood group'), findsOneWidget);
+      // Backend field names are shown as translated labels.
+      expect(find.text('Missing: Blood Group'), findsOneWidget);
       expect(find.text('A few details are missing from your emergency profile'),
           findsOneWidget);
 
@@ -335,6 +336,8 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('नमस्ते, Ganesh'), findsOneWidget);
+      // Missing profile fields are translated too (backend sends 'allergies').
+      expect(find.text('बाकी: एलर्जी'), findsOneWidget);
       // Scroll the whole page; any RenderFlex overflow fails the test.
       for (final text in [
         'त्वरित कार्य',

@@ -8,6 +8,7 @@ import 'package:image_picker/image_picker.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_tokens.dart';
 import '../../domain/profile_provider.dart';
+import '../../../../core/localization/l10n.dart';
 
 /// Picks a photo from the camera or gallery and returns a cropped file
 /// path, or null if the user cancelled.
@@ -31,6 +32,7 @@ class _ProfilePhotoEditorState extends ConsumerState<ProfilePhotoEditor> {
   bool _busy = false;
 
   Future<String?> _pickAndCrop(ImageSource source) async {
+    final l = context.l10n;
     final picked = await ImagePicker().pickImage(
       source: source,
       maxWidth: 512,
@@ -45,7 +47,7 @@ class _ProfilePhotoEditorState extends ConsumerState<ProfilePhotoEditor> {
       maxHeight: 512,
       uiSettings: [
         AndroidUiSettings(
-          toolbarTitle: 'Crop Profile Photo',
+          toolbarTitle: l.profileCropProfilePhoto,
           toolbarColor: AppColors.primary,
           toolbarWidgetColor: Colors.white,
           initAspectRatio: CropAspectRatioPreset.square,
@@ -54,7 +56,7 @@ class _ProfilePhotoEditorState extends ConsumerState<ProfilePhotoEditor> {
           aspectRatioPresets: [CropAspectRatioPreset.square],
         ),
         IOSUiSettings(
-          title: 'Crop Profile Photo',
+          title: l.profileCropProfilePhoto,
           cropStyle: CropStyle.circle,
           aspectRatioPresets: [CropAspectRatioPreset.square],
         ),
@@ -64,6 +66,7 @@ class _ProfilePhotoEditorState extends ConsumerState<ProfilePhotoEditor> {
   }
 
   Future<void> _pickAndUpload(ImageSource source) async {
+    final l = context.l10n;
     final messenger = ScaffoldMessenger.of(context);
     try {
       final path = await (widget.pickerOverride ?? _pickAndCrop)(source);
@@ -82,8 +85,8 @@ class _ProfilePhotoEditorState extends ConsumerState<ProfilePhotoEditor> {
       messenger.showSnackBar(
         SnackBar(
           content: Text(ok
-              ? 'Profile photo updated successfully!'
-              : (err ?? 'Failed to upload photo')),
+              ? l.profileProfilePhotoUpdatedSuccessfully
+              : (err ?? l.profilePhotoUploadFailed)),
           backgroundColor: ok ? AppColors.success : AppColors.error,
         ),
       );
@@ -92,7 +95,7 @@ class _ProfilePhotoEditorState extends ConsumerState<ProfilePhotoEditor> {
       setState(() => _busy = false);
       messenger.showSnackBar(
         SnackBar(
-          content: Text('Error selecting image: $e'),
+          content: Text(l.profileErrorSelectingImageE('$e')),
           backgroundColor: AppColors.error,
         ),
       );
@@ -148,7 +151,7 @@ class _ProfilePhotoEditorState extends ConsumerState<ProfilePhotoEditor> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  'Profile Photo',
+                  context.l10n.profileProfilePhoto,
                   style: Theme.of(ctx)
                       .textTheme
                       .titleLarge
@@ -157,23 +160,23 @@ class _ProfilePhotoEditorState extends ConsumerState<ProfilePhotoEditor> {
                 const SizedBox(height: 16),
                 option(
                   icon: Icons.camera_alt_rounded,
-                  title: 'Take a photo',
-                  subtitle: 'Use device camera',
+                  title: context.l10n.profileTakeAPhoto,
+                  subtitle: context.l10n.profileUseDeviceCamera,
                   onTap: () => _pickAndUpload(ImageSource.camera),
                 ),
                 option(
                   key: const Key('pick_photo_gallery'),
                   icon: Icons.photo_library_rounded,
-                  title: 'Choose from gallery',
-                  subtitle: 'Select existing photo',
+                  title: context.l10n.profileChooseFromGallery,
+                  subtitle: context.l10n.profileSelectExistingPhoto,
                   onTap: () => _pickAndUpload(ImageSource.gallery),
                 ),
                 if (hasPhoto)
                   option(
                     key: const Key('remove_photo_tile'),
                     icon: Icons.delete_outline_rounded,
-                    title: 'Remove photo',
-                    subtitle: 'Revert to default initials',
+                    title: context.l10n.profileRemovePhoto,
+                    subtitle: context.l10n.profileRevertToDefaultInitials,
                     destructive: true,
                     onTap: _remove,
                   ),
@@ -267,7 +270,9 @@ class _ProfilePhotoEditorState extends ConsumerState<ProfilePhotoEditor> {
             onPressed: onEdit,
             icon: const Icon(Icons.add_a_photo_outlined, size: 16),
             label: Text(
-              hasRemote ? 'Change Profile Photo' : 'Add Profile Photo',
+              hasRemote
+                  ? context.l10n.profileChangeProfilePhoto
+                  : context.l10n.profileAddProfilePhoto,
               style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
             ),
           ),

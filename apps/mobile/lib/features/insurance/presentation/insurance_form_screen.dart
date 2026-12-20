@@ -6,6 +6,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../profile/domain/profile_provider.dart';
 import '../data/insurance_models.dart';
+import '../../../core/localization/l10n.dart';
 
 class Step5Insurance extends StatefulWidget {
   final InsuranceInfo? initialInsurance;
@@ -60,14 +61,12 @@ class _Step5InsuranceState extends State<Step5Insurance> {
       InsuranceInfo(
         providerName: provider,
         policyNumber: policy,
-        groupNumber: _groupCtrl.text.trim().isNotEmpty
-            ? _groupCtrl.text.trim()
-            : null,
+        groupNumber:
+            _groupCtrl.text.trim().isNotEmpty ? _groupCtrl.text.trim() : null,
         validUntil:
             _validCtrl.text.trim().isNotEmpty ? _validCtrl.text.trim() : null,
-        holderName: _holderCtrl.text.trim().isNotEmpty
-            ? _holderCtrl.text.trim()
-            : null,
+        holderName:
+            _holderCtrl.text.trim().isNotEmpty ? _holderCtrl.text.trim() : null,
       ),
     );
   }
@@ -79,26 +78,27 @@ class _Step5InsuranceState extends State<Step5Insurance> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Row(
+          Row(
             children: [
-              CircleAvatar(
+              const CircleAvatar(
                 backgroundColor: AppColors.infoLight,
                 child: Icon(Icons.health_and_safety_rounded,
                     color: AppColors.info),
               ),
-              SizedBox(width: 12),
+              const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Health Insurance (Optional)',
-                      style:
-                          TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+                      context.l10n.insuranceHealthInsuranceOptional,
+                      style: const TextStyle(
+                          fontWeight: FontWeight.bold, fontSize: 18),
                     ),
                     Text(
-                      'Helps hospitals initiate cashless emergency admissions faster.',
-                      style: TextStyle(fontSize: 12),
+                      context.l10n
+                          .insuranceHelpsHospitalsInitiateCashlessEmergency,
+                      style: const TextStyle(fontSize: 12),
                     ),
                   ],
                 ),
@@ -109,44 +109,44 @@ class _Step5InsuranceState extends State<Step5Insurance> {
           TextField(
             controller: _providerCtrl,
             onChanged: (_) => _emitChange(),
-            decoration: const InputDecoration(
-              labelText: 'Insurance Provider',
-              hintText: 'e.g., Star Health Insurance',
+            decoration: InputDecoration(
+              labelText: context.l10n.insuranceInsuranceProvider,
+              hintText: context.l10n.insuranceEGStarHealthInsurance,
             ),
           ),
           const SizedBox(height: 12),
           TextField(
             controller: _policyCtrl,
             onChanged: (_) => _emitChange(),
-            decoration: const InputDecoration(
-              labelText: 'Policy Number',
-              hintText: 'e.g., SH-8842-9910',
+            decoration: InputDecoration(
+              labelText: context.l10n.insurancePolicyNumber,
+              hintText: context.l10n.insuranceEGSh88429910,
             ),
           ),
           const SizedBox(height: 12),
           TextField(
             controller: _groupCtrl,
             onChanged: (_) => _emitChange(),
-            decoration: const InputDecoration(
-              labelText: 'Group Number (optional)',
-              hintText: 'e.g., CORP-42',
+            decoration: InputDecoration(
+              labelText: context.l10n.insuranceGroupNumberOptional,
+              hintText: context.l10n.insuranceEGCorp42,
             ),
           ),
           const SizedBox(height: 12),
           TextField(
             controller: _validCtrl,
             onChanged: (_) => _emitChange(),
-            decoration: const InputDecoration(
-              labelText: 'Valid Until (optional)',
-              hintText: 'YYYY-MM-DD or MM/YYYY',
+            decoration: InputDecoration(
+              labelText: context.l10n.insuranceValidUntilOptional,
+              hintText: context.l10n.insuranceYyyyMmDdOrMm,
             ),
           ),
           const SizedBox(height: 12),
           TextField(
             controller: _holderCtrl,
             onChanged: (_) => _emitChange(),
-            decoration: const InputDecoration(
-              labelText: 'Policy Holder Name (optional)',
+            decoration: InputDecoration(
+              labelText: context.l10n.insurancePolicyHolderNameOptional,
             ),
           ),
         ],
@@ -213,8 +213,8 @@ class _InsuranceFormScreenState extends ConsumerState<InsuranceFormScreen> {
     if (!mounted) return;
     if (ok) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Insurance details saved'),
+        SnackBar(
+          content: Text(context.l10n.insuranceInsuranceDetailsSaved),
           backgroundColor: AppColors.success,
         ),
       );
@@ -239,7 +239,7 @@ class _InsuranceFormScreenState extends ConsumerState<InsuranceFormScreen> {
     }
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Health Insurance')),
+      appBar: AppBar(title: Text(context.l10n.insuranceHealthInsurance)),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: AppSpacing.screenPadding,
@@ -251,54 +251,54 @@ class _InsuranceFormScreenState extends ConsumerState<InsuranceFormScreen> {
                 TextFormField(
                   key: const Key('insurance_provider_field'),
                   controller: _providerCtrl,
-                  decoration: const InputDecoration(
-                    labelText: 'Insurance Provider *',
-                    hintText: 'e.g., Star Health Insurance',
-                    prefixIcon: Icon(Icons.business_outlined),
+                  decoration: InputDecoration(
+                    labelText: context.l10n.insuranceInsuranceProvider2,
+                    hintText: context.l10n.insuranceEGStarHealthInsurance,
+                    prefixIcon: const Icon(Icons.business_outlined),
                   ),
                   validator: (val) => val == null || val.trim().isEmpty
-                      ? 'Provider name is required'
+                      ? context.l10n.insuranceProviderRequired
                       : null,
                 ),
                 const SizedBox(height: 12),
                 TextFormField(
                   key: const Key('insurance_policy_field'),
                   controller: _policyCtrl,
-                  decoration: const InputDecoration(
-                    labelText: 'Policy Number *',
-                    hintText: 'e.g., SH-8842-9910',
-                    prefixIcon: Icon(Icons.confirmation_number_outlined),
+                  decoration: InputDecoration(
+                    labelText: context.l10n.insurancePolicyNumber2,
+                    hintText: context.l10n.insuranceEGSh88429910,
+                    prefixIcon: const Icon(Icons.confirmation_number_outlined),
                   ),
                   validator: (val) => val == null || val.trim().isEmpty
-                      ? 'Policy number is required'
+                      ? context.l10n.insurancePolicyRequired
                       : null,
                 ),
                 const SizedBox(height: 12),
                 TextFormField(
                   key: const Key('insurance_group_field'),
                   controller: _groupCtrl,
-                  decoration: const InputDecoration(
-                    labelText: 'Group Number (optional)',
-                    prefixIcon: Icon(Icons.group_work_outlined),
+                  decoration: InputDecoration(
+                    labelText: context.l10n.insuranceGroupNumberOptional,
+                    prefixIcon: const Icon(Icons.group_work_outlined),
                   ),
                 ),
                 const SizedBox(height: 12),
                 TextFormField(
                   key: const Key('insurance_valid_field'),
                   controller: _validCtrl,
-                  decoration: const InputDecoration(
-                    labelText: 'Valid Until (optional)',
-                    hintText: 'YYYY-MM-DD or MM/YYYY',
-                    prefixIcon: Icon(Icons.event_available_outlined),
+                  decoration: InputDecoration(
+                    labelText: context.l10n.insuranceValidUntilOptional,
+                    hintText: context.l10n.insuranceYyyyMmDdOrMm,
+                    prefixIcon: const Icon(Icons.event_available_outlined),
                   ),
                 ),
                 const SizedBox(height: 12),
                 TextFormField(
                   key: const Key('insurance_holder_field'),
                   controller: _holderCtrl,
-                  decoration: const InputDecoration(
-                    labelText: 'Policy Holder Name (optional)',
-                    prefixIcon: Icon(Icons.person_outline_rounded),
+                  decoration: InputDecoration(
+                    labelText: context.l10n.insurancePolicyHolderNameOptional,
+                    prefixIcon: const Icon(Icons.person_outline_rounded),
                   ),
                 ),
                 const SizedBox(height: 24),
@@ -307,7 +307,9 @@ class _InsuranceFormScreenState extends ConsumerState<InsuranceFormScreen> {
                   onPressed: profileState.isSaving ? null : _save,
                   icon: const Icon(Icons.save_rounded),
                   label: Text(
-                    profileState.isSaving ? 'Saving...' : 'Save Insurance',
+                    profileState.isSaving
+                        ? context.l10n.insuranceSaving
+                        : context.l10n.insuranceSaveInsurance,
                   ),
                 ),
               ],

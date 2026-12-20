@@ -97,12 +97,14 @@ class _AppShellState extends ConsumerState<AppShell> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        message.notification?.title ?? 'Emergency Alert',
+                        message.notification?.title ??
+                            context.l10n.appEmergencyAlert,
                         style: context.text.titleSmall
                             ?.copyWith(color: tokens.onEmergency),
                       ),
                       Text(
-                        message.notification?.body ?? 'Your QR was scanned.',
+                        message.notification?.body ??
+                            context.l10n.appYourQrWasScanned,
                         style: context.text.bodySmall
                             ?.copyWith(color: tokens.onEmergency),
                       ),
@@ -112,7 +114,7 @@ class _AppShellState extends ConsumerState<AppShell> {
               ],
             ),
             action: SnackBarAction(
-              label: 'VIEW',
+              label: context.l10n.appView,
               textColor: tokens.onEmergency,
               onPressed: () => context.push('/scan-history'),
             ),

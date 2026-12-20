@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../domain/profile_provider.dart';
+import '../../../core/localization/l10n.dart';
 
 class PrivacySettingsScreen extends ConsumerStatefulWidget {
   const PrivacySettingsScreen({super.key});
@@ -36,7 +37,7 @@ class _PrivacySettingsScreenState extends ConsumerState<PrivacySettingsScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Privacy & Visibility Controls'),
+        title: Text(context.l10n.profilePrivacyVisibilityControls),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_rounded),
           onPressed: () => context.pop(),
@@ -71,14 +72,14 @@ class _PrivacySettingsScreenState extends ConsumerState<PrivacySettingsScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'DPDPA 2023 Compliant',
+                            context.l10n.profileDpdpa2023Compliant,
                             style: theme.textTheme.titleMedium?.copyWith(
                               fontWeight: FontWeight.bold,
                             ),
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            'Control exactly what information is visible to emergency first responders when they scan your physical QR code or medical tag.',
+                            context.l10n.profileControlExactlyWhatInformationIs,
                             style: theme.textTheme.bodySmall?.copyWith(
                               color: theme.colorScheme.onSurface
                                   .withValues(alpha: 0.75),
@@ -92,31 +93,31 @@ class _PrivacySettingsScreenState extends ConsumerState<PrivacySettingsScreen> {
                 ),
               ),
               const SizedBox(height: 24),
-
               Text(
-                'Public QR Scan Field Visibility',
+                context.l10n.profilePublicQrScanFieldVisibility,
                 style: theme.textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
               ),
               const SizedBox(height: 12),
-
               Card(
                 child: Column(
                   children: [
                     SwitchListTile(
                       secondary: const Icon(Icons.person_rounded,
                           color: AppColors.primary),
-                      title: const Text('Show Full Legal Name',
-                          style: TextStyle(fontWeight: FontWeight.w600)),
-                      subtitle: const Text(
-                        'Allows responders to address you by name and verify identity at the hospital.',
-                        style: TextStyle(fontSize: 12),
+                      title: Text(context.l10n.profileShowFullLegalName,
+                          style: const TextStyle(fontWeight: FontWeight.w600)),
+                      subtitle: Text(
+                        context.l10n.profileAllowsRespondersToAddressYou,
+                        style: const TextStyle(fontSize: 12),
                       ),
                       value: _showName,
                       onChanged: (val) {
                         setState(() => _showName = val);
-                        ref.read(profileNotifierProvider.notifier).updatePrivacy(
+                        ref
+                            .read(profileNotifierProvider.notifier)
+                            .updatePrivacy(
                               showName: val,
                             );
                       },
@@ -125,16 +126,18 @@ class _PrivacySettingsScreenState extends ConsumerState<PrivacySettingsScreen> {
                     SwitchListTile(
                       secondary: const Icon(Icons.cake_rounded,
                           color: AppColors.secondary),
-                      title: const Text('Show Age',
-                          style: TextStyle(fontWeight: FontWeight.w600)),
-                      subtitle: const Text(
-                        'Helps paramedics know patient age for pediatric or geriatric drug dosages.',
-                        style: TextStyle(fontSize: 12),
+                      title: Text(context.l10n.profileShowAge,
+                          style: const TextStyle(fontWeight: FontWeight.w600)),
+                      subtitle: Text(
+                        context.l10n.profileHelpsParamedicsKnowPatientAge,
+                        style: const TextStyle(fontSize: 12),
                       ),
                       value: _showDob,
                       onChanged: (val) {
                         setState(() => _showDob = val);
-                        ref.read(profileNotifierProvider.notifier).updatePrivacy(
+                        ref
+                            .read(profileNotifierProvider.notifier)
+                            .updatePrivacy(
                               showDob: val,
                             );
                       },
@@ -143,16 +146,18 @@ class _PrivacySettingsScreenState extends ConsumerState<PrivacySettingsScreen> {
                     SwitchListTile(
                       secondary: const Icon(Icons.photo_camera_rounded,
                           color: AppColors.info),
-                      title: const Text('Show Profile Photo',
-                          style: TextStyle(fontWeight: FontWeight.w600)),
-                      subtitle: const Text(
-                        'Provides visual photo verification for unresponsive trauma patients.',
-                        style: TextStyle(fontSize: 12),
+                      title: Text(context.l10n.profileShowProfilePhoto,
+                          style: const TextStyle(fontWeight: FontWeight.w600)),
+                      subtitle: Text(
+                        context.l10n.profileProvidesVisualPhotoVerificationFor,
+                        style: const TextStyle(fontSize: 12),
                       ),
                       value: _showPhoto,
                       onChanged: (val) {
                         setState(() => _showPhoto = val);
-                        ref.read(profileNotifierProvider.notifier).updatePrivacy(
+                        ref
+                            .read(profileNotifierProvider.notifier)
+                            .updatePrivacy(
                               showPhoto: val,
                             );
                       },
@@ -162,16 +167,18 @@ class _PrivacySettingsScreenState extends ConsumerState<PrivacySettingsScreen> {
                       key: const Key('show_insurance_switch'),
                       secondary: const Icon(Icons.health_and_safety_outlined,
                           color: AppColors.success),
-                      title: const Text('Show Insurance Information',
-                          style: TextStyle(fontWeight: FontWeight.w600)),
-                      subtitle: const Text(
-                        'Shares your insurance provider and policy number on emergency QR scans.',
-                        style: TextStyle(fontSize: 12),
+                      title: Text(context.l10n.profileShowInsuranceInformation,
+                          style: const TextStyle(fontWeight: FontWeight.w600)),
+                      subtitle: Text(
+                        context.l10n.profileSharesYourInsuranceProviderAnd,
+                        style: const TextStyle(fontSize: 12),
                       ),
                       value: _showInsurance,
                       onChanged: (val) {
                         setState(() => _showInsurance = val);
-                        ref.read(profileNotifierProvider.notifier).updatePrivacy(
+                        ref
+                            .read(profileNotifierProvider.notifier)
+                            .updatePrivacy(
                               showInsurance: val,
                             );
                       },
@@ -179,16 +186,14 @@ class _PrivacySettingsScreenState extends ConsumerState<PrivacySettingsScreen> {
                   ],
                 ),
               ),
-
               const SizedBox(height: 24),
               Text(
-                'Always Visible During Emergency Scans:',
+                context.l10n.profileAlwaysVisibleDuringEmergencyScans,
                 style: theme.textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
               ),
               const SizedBox(height: 8),
-
               Card(
                 child: Padding(
                   padding: const EdgeInsets.all(16),
@@ -197,32 +202,31 @@ class _PrivacySettingsScreenState extends ConsumerState<PrivacySettingsScreen> {
                       _buildNonConfigurableItem(
                         icon: Icons.bloodtype_rounded,
                         color: AppColors.primary,
-                        title: 'Blood Group & Rh Type',
-                        reason: 'Vital emergency identification parameter for critical care teams',
+                        title: context.l10n.profileBloodGroupRhType,
+                        reason: context.l10n.privacyBloodGroupHint,
                       ),
                       const SizedBox(height: 12),
                       _buildNonConfigurableItem(
                         icon: Icons.warning_amber_rounded,
                         color: AppColors.error,
-                        title: 'Severe Drug & Food Allergies',
-                        reason: 'Alerts responders to critical substance and food sensitivities',
+                        title: context.l10n.profileSevereDrugFoodAllergies,
+                        reason: context.l10n.privacyAllergiesHint,
                       ),
                       const SizedBox(height: 12),
                       _buildNonConfigurableItem(
                         icon: Icons.contact_emergency_rounded,
                         color: AppColors.success,
-                        title: 'Emergency Contacts',
-                        reason: 'Essential to notify loved ones and next of kin',
+                        title: context.l10n.emergencyContacts,
+                        reason: context.l10n.privacyContactsHint,
                       ),
                     ],
                   ),
                 ),
               ),
-
               const SizedBox(height: 24),
               Center(
                 child: Text(
-                  'Changes are saved instantly to your secure cloud profile.',
+                  context.l10n.profileChangesAreSavedInstantlyTo,
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
                   ),

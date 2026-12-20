@@ -12,6 +12,7 @@ import '../../../shared/widgets/widgets.dart';
 import '../../profile/domain/profile_provider.dart';
 import '../domain/qr_provider.dart';
 import 'widgets/emergency_qr_card.dart';
+import '../../../core/localization/l10n.dart';
 
 /// The user's emergency QR: show it, share or preview it, write it to an
 /// NFC tag, download it as a PNG card, or regenerate it.
@@ -30,6 +31,7 @@ class _QRDisplayScreenState extends ConsumerState<QRDisplayScreen> {
   bool _downloading = false;
 
   Future<void> _downloadCard() async {
+    final l = context.l10n;
     final messenger = ScaffoldMessenger.of(context);
     setState(() => _downloading = true);
     try {
@@ -45,14 +47,14 @@ class _QRDisplayScreenState extends ConsumerState<QRDisplayScreen> {
         await File('${dir.path}/$name').writeAsBytes(png);
       }
       messenger.showSnackBar(
-        const SnackBar(
-          content: Text('Personalized QR Card saved as PNG'),
+        SnackBar(
+          content: Text(l.qrPersonalizedQrCardSavedAs),
           backgroundColor: AppColors.success,
         ),
       );
     } catch (e) {
       messenger.showSnackBar(
-        SnackBar(content: Text('Failed to download QR card: $e')),
+        SnackBar(content: Text(l.qrFailedToDownloadQrCard('$e'))),
       );
     } finally {
       if (mounted) setState(() => _downloading = false);
@@ -60,22 +62,23 @@ class _QRDisplayScreenState extends ConsumerState<QRDisplayScreen> {
   }
 
   Future<void> _confirmRegenerate() async {
+    final l = context.l10n;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Regenerate QR Code?'),
-        content: const Text(
-          'This will permanently deactivate your existing QR code. Any physical stickers, cards, or keychains with the previous QR code will immediately stop working.',
+        title: Text(l.qrRegenerateQrCode),
+        content: Text(
+          l.qrThisWillPermanentlyDeactivateYour,
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancel'),
+            child: Text(l.contactsCancel),
           ),
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx, true),
             style: ElevatedButton.styleFrom(backgroundColor: AppColors.error),
-            child: const Text('Yes, Regenerate'),
+            child: Text(l.qrYesRegenerate),
           ),
         ],
       ),
@@ -87,9 +90,8 @@ class _QRDisplayScreenState extends ConsumerState<QRDisplayScreen> {
     final err = ref.read(qrNotifierProvider).errorMessage;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(ok
-            ? 'New QR code generated! Old QR is invalidated.'
-            : (err ?? 'Failed to regenerate QR code.')),
+        content: Text(
+            ok ? l.qrNewQrCodeGeneratedOld : (err ?? l.qrRegenerateFailed)),
         backgroundColor: ok ? AppColors.success : AppColors.error,
       ),
     );
@@ -107,7 +109,7 @@ class _QRDisplayScreenState extends ConsumerState<QRDisplayScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Emergency QR Code'),
+        title: Text(context.l10n.qrEmergencyQrCode),
         leading: IconButton(
           tooltip: MaterialLocalizations.of(context).backButtonTooltip,
           icon: const Icon(Icons.arrow_back_rounded),
@@ -116,13 +118,13 @@ class _QRDisplayScreenState extends ConsumerState<QRDisplayScreen> {
         actions: [
           IconButton(
             icon: const Icon(Icons.visibility_outlined),
-            tooltip: 'Preview Responder Page',
+            tooltip: context.l10n.qrPreviewResponderPage,
             onPressed:
                 previewPath == null ? null : () => context.push(previewPath),
           ),
           IconButton(
             icon: const Icon(Icons.share_rounded),
-            tooltip: 'Share QR',
+            tooltip: context.l10n.qrShareQr,
             onPressed:
                 qr.qrUrl != null ? () => context.push('/qr/share') : null,
           ),
@@ -137,20 +139,18 @@ class _QRDisplayScreenState extends ConsumerState<QRDisplayScreen> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     if (qr.isOffline) ...[
-                      const InfoBanner(
+                      InfoBanner(
                         tone: AppTone.warning,
                         icon: Icons.offline_bolt_rounded,
-                        message:
-                            'Viewing offline cached QR code. Available without internet.',
+                        message: context.l10n.qrViewingOfflineCachedQrCode,
                       ),
                       const SizedBox(height: 16),
                     ],
                     if (!isQrActive) ...[
-                      const InfoBanner(
+                      InfoBanner(
                         tone: AppTone.error,
                         icon: Icons.warning_amber_rounded,
-                        message:
-                            'QR tag is currently DEACTIVATED. Scanning will return a deactivated notice to responders.',
+                        message: context.l10n.qrQrTagIsCurrentlyDeactivated,
                       ),
                       const SizedBox(height: 16),
                     ],
@@ -159,7 +159,8 @@ class _QRDisplayScreenState extends ConsumerState<QRDisplayScreen> {
                       child: EmergencyQrCard(
                         qrUrl: qr.qrUrl,
                         qrUid: qr.qrUid,
-                        fullName: profile?.fullName ?? 'Patient',
+                        fullName:
+                            profile?.fullName ?? context.l10n.commonPatient,
                         bloodGroup: profile?.bloodGroup ?? 'Unknown',
                         photoUrl: (profile?.showPhoto ?? false)
                             ? profile?.photoUrl
@@ -173,7 +174,7 @@ class _QRDisplayScreenState extends ConsumerState<QRDisplayScreen> {
                           child: FilledButton.icon(
                             onPressed: () => context.push('/qr/share'),
                             icon: const Icon(Icons.share_rounded),
-                            label: const Text('Share / Save'),
+                            label: Text(context.l10n.qrShareSave),
                             style: FilledButton.styleFrom(
                                 minimumSize: const Size.fromHeight(48)),
                           ),
@@ -185,7 +186,7 @@ class _QRDisplayScreenState extends ConsumerState<QRDisplayScreen> {
                                 ? null
                                 : () => context.push(previewPath),
                             icon: const Icon(Icons.preview_rounded),
-                            label: const Text('Preview Page'),
+                            label: Text(context.l10n.qrPreviewPage),
                             style: OutlinedButton.styleFrom(
                                 minimumSize: const Size.fromHeight(48)),
                           ),
@@ -198,7 +199,7 @@ class _QRDisplayScreenState extends ConsumerState<QRDisplayScreen> {
                           ? () => context.push('/nfc/write')
                           : null,
                       icon: const Icon(Icons.nfc_rounded),
-                      label: const Text('Write NFC Tag'),
+                      label: Text(context.l10n.nfcWriteNfcTag),
                       style: OutlinedButton.styleFrom(
                           minimumSize: const Size.fromHeight(48)),
                     ),
@@ -209,8 +210,8 @@ class _QRDisplayScreenState extends ConsumerState<QRDisplayScreen> {
                         onPressed: _downloading ? null : _downloadCard,
                         icon: const Icon(Icons.download_rounded),
                         label: Text(_downloading
-                            ? 'Generating PNG...'
-                            : 'Download QR Card'),
+                            ? context.l10n.qrGeneratingPng
+                            : context.l10n.qrDownloadQrCard),
                       ),
                     ],
                     const SizedBox(height: 12),
@@ -229,8 +230,8 @@ class _QRDisplayScreenState extends ConsumerState<QRDisplayScreen> {
                                 color: AppColors.error),
                         label: Text(
                           qr.isRegenerating
-                              ? 'Regenerating...'
-                              : 'Regenerate QR Code',
+                              ? context.l10n.qrRegenerating
+                              : context.l10n.qrRegenerateQrCode2,
                           style: const TextStyle(color: AppColors.error),
                         ),
                       ),

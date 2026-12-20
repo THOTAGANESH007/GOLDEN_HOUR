@@ -14,6 +14,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../profile/domain/profile_provider.dart';
 import '../domain/qr_provider.dart';
+import '../../../core/localization/l10n.dart';
 
 class QRShareScreen extends ConsumerStatefulWidget {
   const QRShareScreen({super.key});
@@ -66,8 +67,8 @@ class _QRShareScreenState extends ConsumerState<QRShareScreen> {
 
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('✅ QR Code saved to photo gallery!'),
+        SnackBar(
+          content: Text(context.l10n.qrQrCodeSavedToPhoto),
           backgroundColor: AppColors.success,
         ),
       );
@@ -75,7 +76,7 @@ class _QRShareScreenState extends ConsumerState<QRShareScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Failed to save: ${e.toString()}'),
+          content: Text(context.l10n.qrFailedToSaveETostring(e.toString())),
           backgroundColor: AppColors.error,
         ),
       );
@@ -85,6 +86,7 @@ class _QRShareScreenState extends ConsumerState<QRShareScreen> {
   }
 
   Future<void> _shareQrImage() async {
+    final l = context.l10n;
     setState(() => _isExporting = true);
     try {
       final pngBytes = await _captureCardPng();
@@ -104,15 +106,14 @@ class _QRShareScreenState extends ConsumerState<QRShareScreen> {
           );
       await Share.shareXFiles(
         [XFile(file.path)],
-        text:
-            'Here is my Golden Hour Emergency Medical QR Code. In an emergency, first responders can scan this to view my critical medical profile: $qrUrl',
-        subject: 'My Golden Hour Emergency QR Code',
+        text: l.qrHereIsMyGoldenHour(qrUrl),
+        subject: l.qrShareImageSubject,
       );
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Failed to share: ${e.toString()}'),
+          content: Text(l.qrFailedToShareETostring(e.toString())),
           backgroundColor: AppColors.error,
         ),
       );
@@ -129,8 +130,8 @@ class _QRShareScreenState extends ConsumerState<QRShareScreen> {
             hasQrImage: false,
           );
       await Share.share(
-        'Here is my Golden Hour Emergency Medical Link: $qrUrl',
-        subject: 'Emergency Medical Profile',
+        context.l10n.qrShareLinkText(qrUrl),
+        subject: context.l10n.qrShareLinkSubject,
       );
     }
   }
@@ -141,11 +142,11 @@ class _QRShareScreenState extends ConsumerState<QRShareScreen> {
     final qrState = ref.watch(qrNotifierProvider);
     final profile = ref.watch(profileNotifierProvider).profile;
     final bloodGroup = profile?.bloodGroup ?? 'Unknown';
-    final fullName = profile?.fullName ?? 'Patient';
+    final fullName = profile?.fullName ?? context.l10n.commonPatient;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Share Emergency QR'),
+        title: Text(context.l10n.qrShareEmergencyQr),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_rounded),
           onPressed: () => context.pop(),
@@ -198,9 +199,9 @@ class _QRShareScreenState extends ConsumerState<QRShareScreen> {
                           ],
                         ),
                         const SizedBox(height: 4),
-                        const Text(
-                          'EMERGENCY MEDICAL ID',
-                          style: TextStyle(
+                        Text(
+                          context.l10n.qrEmergencyMedicalId,
+                          style: const TextStyle(
                             fontSize: 10,
                             letterSpacing: 1.5,
                             fontWeight: FontWeight.bold,
@@ -225,9 +226,9 @@ class _QRShareScreenState extends ConsumerState<QRShareScreen> {
                             ),
                           )
                         else
-                          const SizedBox(
+                          SizedBox(
                             height: 190,
-                            child: Center(child: Text('No QR Data')),
+                            child: Center(child: Text(context.l10n.qrNoQrData)),
                           ),
 
                         const SizedBox(height: 14),
@@ -242,9 +243,9 @@ class _QRShareScreenState extends ConsumerState<QRShareScreen> {
                           ),
                           child: Column(
                             children: [
-                              const Text(
-                                'BLOOD GROUP',
-                                style: TextStyle(
+                              Text(
+                                context.l10n.qrBloodGroup,
+                                style: const TextStyle(
                                   color: Colors.white70,
                                   fontSize: 10,
                                   fontWeight: FontWeight.bold,
@@ -273,7 +274,7 @@ class _QRShareScreenState extends ConsumerState<QRShareScreen> {
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          'Scan with any smartphone camera',
+                          context.l10n.qrScanWithAnySmartphoneCamera,
                           style: TextStyle(
                             color: Colors.grey.shade600,
                             fontSize: 11,
@@ -305,7 +306,7 @@ class _QRShareScreenState extends ConsumerState<QRShareScreen> {
                                 ),
                               )
                             : const Icon(Icons.download_rounded),
-                        label: const Text('Save QR Card to Gallery (PNG)'),
+                        label: Text(context.l10n.qrSaveQrCardToGallery),
                         style: FilledButton.styleFrom(
                           minimumSize: const Size.fromHeight(48),
                         ),
@@ -314,7 +315,7 @@ class _QRShareScreenState extends ConsumerState<QRShareScreen> {
                       OutlinedButton.icon(
                         onPressed: _isExporting ? null : _shareQrImage,
                         icon: const Icon(Icons.share_rounded),
-                        label: const Text('Share QR Image to Family / Doctor'),
+                        label: Text(context.l10n.qrShareQrImageToFamily),
                         style: OutlinedButton.styleFrom(
                           minimumSize: const Size.fromHeight(48),
                         ),
@@ -323,7 +324,7 @@ class _QRShareScreenState extends ConsumerState<QRShareScreen> {
                       TextButton.icon(
                         onPressed: _shareQrLink,
                         icon: const Icon(Icons.link_rounded),
-                        label: const Text('Copy & Share Public Link'),
+                        label: Text(context.l10n.qrCopySharePublicLink),
                       ),
                     ],
                   ),

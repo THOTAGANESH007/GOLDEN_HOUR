@@ -478,5 +478,436 @@
         "type": "String"
       }
     }
-  }
+  },
+  "appEmergencyAlert": "Emergency Alert",
+  "appYourQrWasScanned": "Your QR was scanned.",
+  "appView": "VIEW",
+  "idCardEmergencyIdCardSavedAs": "Emergency ID Card saved as PNG",
+  "idCardExportFailedE": "Export failed: {error}",
+  "@idCardExportFailedE": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "idCardShareFailedE": "Share failed: {error}",
+  "@idCardShareFailedE": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "idCardDigitalEmergencyIdCard": "Digital Emergency ID Card",
+  "idCardEditInsurance": "Edit Insurance",
+  "idCardGoldenHourEmergencyId": "GOLDEN HOUR EMERGENCY ID",
+  "idCardBlood": "Blood: --",
+  "idCardPatientProfile": "Patient Profile",
+  "idCardInsuranceNotConfigured": "Insurance: Not configured",
+  "idCardDownloadIdCard": "Download ID Card",
+  "idCardShareCard": "Share Card",
+  "idCardAddToGoogleWalletComing": "Add to Google Wallet (Coming Soon)",
+  "idCardDownloadAsPngNowTo": "Download as PNG now to keep a quick-access lockscreen or wallet pass copy.",
+  "insuranceHealthInsuranceOptional": "Health Insurance (Optional)",
+  "insuranceHelpsHospitalsInitiateCashlessEmergency": "Helps hospitals initiate cashless emergency admissions faster.",
+  "insuranceInsuranceProvider": "Insurance Provider",
+  "insuranceEGStarHealthInsurance": "e.g., Star Health Insurance",
+  "insurancePolicyNumber": "Policy Number",
+  "insuranceEGSh88429910": "e.g., SH-8842-9910",
+  "insuranceGroupNumberOptional": "Group Number (optional)",
+  "insuranceEGCorp42": "e.g., CORP-42",
+  "insuranceValidUntilOptional": "Valid Until (optional)",
+  "insuranceYyyyMmDdOrMm": "YYYY-MM-DD or MM/YYYY",
+  "insurancePolicyHolderNameOptional": "Policy Holder Name (optional)",
+  "insuranceInsuranceDetailsSaved": "Insurance details saved",
+  "insuranceHealthInsurance": "Health Insurance",
+  "insuranceInsuranceProvider2": "Insurance Provider *",
+  "insurancePolicyNumber2": "Policy Number *",
+  "insuranceSaving": "Saving...",
+  "insuranceSaveInsurance": "Save Insurance",
+  "nfcVerifyNfcTag": "Verify NFC Tag",
+  "nfcTapNfcTagToVerify": "Tap NFC Tag to Verify Link",
+  "nfcExpectedProfileUidExpecteduid": "Expected profile UID: {uid}",
+  "@nfcExpectedProfileUidExpecteduid": {
+    "placeholders": {
+      "uid": {
+        "type": "String"
+      }
+    }
+  },
+  "nfcScanTagToInspectStored": "Scan tag to inspect stored emergency link",
+  "nfcScanning": "Scanning...",
+  "nfcScanNfcTag": "Scan NFC Tag",
+  "nfcVerifiedMatchesYourProfile": "Verified: Matches Your Profile",
+  "nfcScannedUrlDoesNotMatch": "Scanned URL Does Not Match",
+  "nfcNfcTagReady": "NFC Tag Ready!",
+  "nfcYourGoldenHourEmergencyProfile": "Your Golden Hour emergency profile link is now stored on the NFC tag:",
+  "nfcDone": "Done",
+  "nfcVerifyTag": "Verify Tag",
+  "nfcWriteNfcEmergencyTag": "Write NFC Emergency Tag",
+  "nfcReadVerifyTag": "Read & Verify Tag",
+  "nfcNfcIsTurnedOffOn": "NFC is turned off on this device. Enable NFC in System Settings to write tags.",
+  "nfcNfcHardwareIsNotSupported": "NFC hardware is not supported on this device.",
+  "nfcProgramEmergencyTag": "Program Emergency Tag",
+  "nfcEncodesNfcserviceBuildtagurlQruidInto": "Encodes {url} into an NDEF record.",
+  "@nfcEncodesNfcserviceBuildtagurlQruidInto": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "nfcGenerateYourQrCodeFirst": "Generate your QR code first before writing an NFC tag.",
+  "nfcWaitingForTag": "Waiting for Tag...",
+  "nfcWriteNfcTag": "Write NFC Tag",
+  "nfcCompatibleTagsNtag213Ntag215": "Compatible Tags (NTAG213 / NTAG215)",
+  "nfcWristband": "Wristband",
+  "nfcWalletCard": "Wallet Card",
+  "nfcKeychain": "Keychain",
+  "nfcHelmetSticker": "Helmet Sticker",
+  "profileBroadcastSentResWhatsappsentcountWhatsapp": "Broadcast sent! ({whatsapp} WhatsApp, {push} Push)",
+  "@profileBroadcastSentResWhatsappsentcountWhatsapp": {
+    "placeholders": {
+      "whatsapp": {
+        "type": "int"
+      },
+      "push": {
+        "type": "int"
+      }
+    }
+  },
+  "profileBroadcastFailed": "Broadcast failed",
+  "profileSendsAnAutomatedEmergencySafety": "Sends an automated emergency safety notification via WhatsApp and Push Notification to members of this group.",
+  "profileEmergencyNoteOptional": "Emergency Note (Optional)",
+  "profileEGMinorVehicleMishap": "e.g. Minor vehicle mishap, feeling dizzy",
+  "profileCurrentLocationLandmarkOptional": "Current Location / Landmark (Optional)",
+  "profileEGNearMetroStation": "e.g. Near Metro Station Gate 2, Jubilee Hills",
+  "profileBroadcasting": "Broadcasting...",
+  "profileSendEmergencyBroadcast": "Send Emergency Broadcast",
+  "profileNoMembersAssignedYet": "No members assigned yet",
+  "profileMembersGroupContactsLength": "Members ({count})",
+  "@profileMembersGroupContactsLength": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profileBroadcast": "Broadcast",
+  "profileDeleteGroup": "Delete Group?",
+  "profileAreYouSureYouWant": "Are you sure you want to delete the \"{name}\" group? Contacts in this group will not be deleted.",
+  "@profileAreYouSureYouWant": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "profileGroupDeleted": "Group deleted",
+  "profileFailedToDeleteGroup": "Failed to delete group",
+  "profileAddGroup": "Add Group",
+  "profileOrganizedSafetyGroupsGroupsLength": "Organized Safety Groups ({count})",
+  "@profileOrganizedSafetyGroupsGroupsLength": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profileNewGroup": "New Group",
+  "profileNoContactGroupsCreated": "No Contact Groups Created",
+  "profileGroupContactsIntoFamilyWorkplace": "Group contacts into \"Family\", \"Workplace\", or \"Neighbors\" for targeted emergency broadcasts.",
+  "profileCreateFirstGroup": "Create First Group",
+  "profileInstantEmergencyAlert": "Instant Emergency Alert",
+  "profileBroadcastAnAlertToAll": "Broadcast an alert to all contacts in 1 tap",
+  "profileFailedToSaveGroup": "Failed to save group",
+  "profileEditSafetyGroup": "Edit Safety Group",
+  "profileNewSafetyGroup": "New Safety Group",
+  "profileGroupName": "Group Name *",
+  "profileEGFamilyWorkplaceNeighbors": "e.g. Family, Workplace, Neighbors",
+  "profileDescriptionOptional": "Description (Optional)",
+  "profileEGPrimaryFamilyContacts": "e.g. Primary family contacts for emergencies",
+  "profileSaveChanges": "Save Changes",
+  "profileCreateGroup": "Create Group",
+  "profileManageGroupNameMembers": "Manage \"{name}\" Members",
+  "@profileManageGroupNameMembers": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "profileSelectContactsThatBelongTo": "Select contacts that belong to this emergency safety group:",
+  "profileNoEmergencyContactsFoundAdd": "No emergency contacts found. Add contacts first.",
+  "profileRegisteredOrganDonor": "Registered Organ Donor",
+  "profileDisplaysVerifiedDonorStatusOn": "Displays verified donor status on emergency scan",
+  "profileCropProfilePhoto": "Crop Profile Photo",
+  "profileProfilePhotoUpdatedSuccessfully": "Profile photo updated successfully!",
+  "profileErrorSelectingImageE": "Error selecting image: {error}",
+  "@profileErrorSelectingImageE": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "profileProfilePhoto": "Profile Photo",
+  "profileTakeAPhoto": "Take a photo",
+  "profileUseDeviceCamera": "Use device camera",
+  "profileChooseFromGallery": "Choose from gallery",
+  "profileSelectExistingPhoto": "Select existing photo",
+  "profileRemovePhoto": "Remove photo",
+  "profileRevertToDefaultInitials": "Revert to default initials",
+  "profileChangeProfilePhoto": "Change Profile Photo",
+  "profileAddProfilePhoto": "Add Profile Photo",
+  "profileProfileUpdatedSuccessfully": "Profile updated successfully!",
+  "profileEditPatientProfile": "Edit Patient Profile",
+  "profilePersonalInformation": "Personal Information",
+  "profileFullLegalName": "Full Legal Name",
+  "profileAgeYears": "Age (Years)",
+  "profileGender": "Gender",
+  "profileEmergencyMedicalInfo": "Emergency Medical Info",
+  "profileSurgicalHistoryImplants": "Surgical History & Implants",
+  "profilePastMajorSurgeries": "Past Major Surgeries",
+  "profileMedicalImplantsDevices": "Medical Implants / Devices",
+  "profilePrimaryPhysician": "Primary Physician",
+  "profileDoctorClinicName": "Doctor / Clinic Name",
+  "profileDoctorContactNumber": "Doctor Contact Number",
+  "profileSaveAllChanges": "Save All Changes",
+  "profileReportSavedInCacheFile": "Report saved in cache: {file}",
+  "@profileReportSavedInCacheFile": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "profileCouldNotSavePdfE": "Could not save PDF: {error}",
+  "@profileCouldNotSavePdfE": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "profileCouldNotSharePdfE": "Could not share PDF: {error}",
+  "@profileCouldNotSharePdfE": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "profileHealthReportPdf": "Health Report (PDF)",
+  "profileSaveToCache": "Save to Cache",
+  "profileSharePdf": "Share PDF",
+  "profileSavePdf": "Save PDF",
+  "profileShareEmail": "Share / Email",
+  "profilePrivacyVisibilityControls": "Privacy & Visibility Controls",
+  "profileDpdpa2023Compliant": "DPDPA 2023 Compliant",
+  "profileControlExactlyWhatInformationIs": "Control exactly what information is visible to emergency first responders when they scan your physical QR code or medical tag.",
+  "profilePublicQrScanFieldVisibility": "Public QR Scan Field Visibility",
+  "profileShowFullLegalName": "Show Full Legal Name",
+  "profileAllowsRespondersToAddressYou": "Allows responders to address you by name and verify identity at the hospital.",
+  "profileShowAge": "Show Age",
+  "profileHelpsParamedicsKnowPatientAge": "Helps paramedics know patient age for pediatric or geriatric drug dosages.",
+  "profileShowProfilePhoto": "Show Profile Photo",
+  "profileProvidesVisualPhotoVerificationFor": "Provides visual photo verification for unresponsive trauma patients.",
+  "profileShowInsuranceInformation": "Show Insurance Information",
+  "profileSharesYourInsuranceProviderAnd": "Shares your insurance provider and policy number on emergency QR scans.",
+  "profileAlwaysVisibleDuringEmergencyScans": "Always Visible During Emergency Scans:",
+  "profileBloodGroupRhType": "Blood Group & Rh Type",
+  "profileSevereDrugFoodAllergies": "Severe Drug & Food Allergies",
+  "profileChangesAreSavedInstantlyTo": "Changes are saved instantly to your secure cloud profile.",
+  "qrIdQruid": "ID: {id}",
+  "@qrIdQruid": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "qrScanForEmergencyMedicalProfile": "SCAN FOR EMERGENCY MEDICAL PROFILE",
+  "qrPersonalizedQrCardSavedAs": "Personalized QR Card saved as PNG",
+  "qrFailedToDownloadQrCard": "Failed to download QR card: {error}",
+  "@qrFailedToDownloadQrCard": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "qrRegenerateQrCode": "Regenerate QR Code?",
+  "qrThisWillPermanentlyDeactivateYour": "This will permanently deactivate your existing QR code. Any physical stickers, cards, or keychains with the previous QR code will immediately stop working.",
+  "qrYesRegenerate": "Yes, Regenerate",
+  "qrNewQrCodeGeneratedOld": "New QR code generated! Old QR is invalidated.",
+  "qrEmergencyQrCode": "Emergency QR Code",
+  "qrPreviewResponderPage": "Preview Responder Page",
+  "qrShareQr": "Share QR",
+  "qrViewingOfflineCachedQrCode": "Viewing offline cached QR code. Available without internet.",
+  "qrQrTagIsCurrentlyDeactivated": "QR tag is currently DEACTIVATED. Scanning will return a deactivated notice to responders.",
+  "qrShareSave": "Share / Save",
+  "qrPreviewPage": "Preview Page",
+  "qrGeneratingPng": "Generating PNG...",
+  "qrDownloadQrCard": "Download QR Card",
+  "qrRegenerating": "Regenerating...",
+  "qrRegenerateQrCode2": "Regenerate QR Code",
+  "qrResponderPagePreview": "Responder Page Preview",
+  "qrReload": "Reload",
+  "qrOpenInBrowser": "Open in Browser",
+  "qrUnableToLoadResponderPreview": "Unable to load responder preview",
+  "qrTargetTargeturlNpleaseVerifyYour": "Target: {url}\nPlease verify your internet connection or open in browser.",
+  "@qrTargetTargeturlNpleaseVerifyYour": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "qrRetry": "Retry",
+  "qrQrCodeSavedToPhoto": "✅ QR Code saved to photo gallery!",
+  "qrFailedToSaveETostring": "Failed to save: {error}",
+  "@qrFailedToSaveETostring": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "qrHereIsMyGoldenHour": "Here is my Golden Hour Emergency Medical QR Code. In an emergency, first responders can scan this to view my critical medical profile: {url}",
+  "@qrHereIsMyGoldenHour": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "qrFailedToShareETostring": "Failed to share: {error}",
+  "@qrFailedToShareETostring": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "qrShareEmergencyQr": "Share Emergency QR",
+  "qrEmergencyMedicalId": "EMERGENCY MEDICAL ID",
+  "qrNoQrData": "No QR Data",
+  "qrBloodGroup": "BLOOD GROUP",
+  "qrScanWithAnySmartphoneCamera": "Scan with any smartphone camera",
+  "qrSaveQrCardToGallery": "Save QR Card to Gallery (PNG)",
+  "qrShareQrImageToFamily": "Share QR Image to Family / Doctor",
+  "qrCopySharePublicLink": "Copy & Share Public Link",
+  "qrEmergencyQrCode2": "Emergency QR code",
+  "qrQrCodeNotGeneratedYet": "QR Code not generated yet",
+  "genderMale": "Male",
+  "genderFemale": "Female",
+  "genderNonBinary": "Non-binary",
+  "genderPreferNotToSay": "Prefer not to say",
+  "missingFieldAge": "Age",
+  "insuranceProviderRequired": "Provider name is required",
+  "insurancePolicyRequired": "Policy number is required",
+  "groupMenuManageMembers": "Manage Members",
+  "groupMenuEdit": "Edit Group",
+  "groupMenuDelete": "Delete Group",
+  "groupUpdated": "Group updated",
+  "groupCreated": "Group created",
+  "groupNameRequired": "Please enter a group name",
+  "commonNone": "None",
+  "commonNotAvailable": "N/A",
+  "commonPatient": "Patient",
+  "nfcStoredUrl": "Stored URL: {url}",
+  "@nfcStoredUrl": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "nfcDetectedUid": "Detected UID: {uid}",
+  "@nfcDetectedUid": {
+    "placeholders": {
+      "uid": {
+        "type": "String"
+      }
+    }
+  },
+  "nfcHoldTag": "Hold an NTAG213 / NTAG215 tag against the back of your phone...",
+  "nfcTagWritten": "Tag written successfully!",
+  "profilePhotoUploadFailed": "Failed to upload photo",
+  "profileUpdateFailed": "Failed to update profile",
+  "profileFullNameRequired": "Full name is required",
+  "profileValidAge": "Valid age 0-130",
+  "profileAgeHint": "e.g. 28",
+  "profileSurgeriesHint": "e.g. Appendectomy, CABG Bypass",
+  "profileImplantsHint": "e.g. Titanium plate, Pacemaker",
+  "idCardShareSubject": "Golden Hour Emergency ID Card",
+  "idCardAllergiesLine": "Allergies: {list}",
+  "@idCardAllergiesLine": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "idCardNoneListed": "None listed",
+  "idCardContactsLine": "Contacts: {list}",
+  "@idCardContactsLine": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "idCardInsuranceLine": "Insurance: {provider} • Policy {policy}",
+  "@idCardInsuranceLine": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      },
+      "policy": {
+        "type": "String"
+      }
+    }
+  },
+  "idCardInsuranceExpiry": " • Exp {date}",
+  "@idCardInsuranceExpiry": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "broadcastToGroup": "Broadcast to \"{name}\"",
+  "@broadcastToGroup": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "broadcastToAll": "Broadcast to All Contacts",
+  "privacyBloodGroupHint": "Vital emergency identification parameter for critical care teams",
+  "privacyAllergiesHint": "Alerts responders to critical substance and food sensitivities",
+  "privacyContactsHint": "Essential to notify loved ones and next of kin",
+  "qrUidLabel": "UID: {uid}",
+  "@qrUidLabel": {
+    "placeholders": {
+      "uid": {
+        "type": "String"
+      }
+    }
+  },
+  "qrShareImageSubject": "My Golden Hour Emergency QR Code",
+  "qrShareLinkText": "Here is my Golden Hour Emergency Medical Link: {url}",
+  "@qrShareLinkText": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "qrShareLinkSubject": "Emergency Medical Profile",
+  "qrRegenerateFailed": "Failed to regenerate QR code."
 }

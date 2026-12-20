@@ -103,8 +103,9 @@ class ProfileHomeScreen extends ConsumerWidget {
               ),
             ),
             const SizedBox(width: AppSpacing.sm + 2),
-            const Flexible(
-              child: Text('Golden Hour', overflow: TextOverflow.ellipsis),
+            Flexible(
+              child:
+                  Text(context.l10n.appTitle, overflow: TextOverflow.ellipsis),
             ),
           ],
         ),

@@ -1911,6 +1911,1381 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Resend code in {seconds}s'**
   String authResendCodeIn(String seconds);
+
+  /// No description provided for @appEmergencyAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency Alert'**
+  String get appEmergencyAlert;
+
+  /// No description provided for @appYourQrWasScanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Your QR was scanned.'**
+  String get appYourQrWasScanned;
+
+  /// No description provided for @appView.
+  ///
+  /// In en, this message translates to:
+  /// **'VIEW'**
+  String get appView;
+
+  /// No description provided for @idCardEmergencyIdCardSavedAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency ID Card saved as PNG'**
+  String get idCardEmergencyIdCardSavedAs;
+
+  /// No description provided for @idCardExportFailedE.
+  ///
+  /// In en, this message translates to:
+  /// **'Export failed: {error}'**
+  String idCardExportFailedE(String error);
+
+  /// No description provided for @idCardShareFailedE.
+  ///
+  /// In en, this message translates to:
+  /// **'Share failed: {error}'**
+  String idCardShareFailedE(String error);
+
+  /// No description provided for @idCardDigitalEmergencyIdCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Digital Emergency ID Card'**
+  String get idCardDigitalEmergencyIdCard;
+
+  /// No description provided for @idCardEditInsurance.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Insurance'**
+  String get idCardEditInsurance;
+
+  /// No description provided for @idCardGoldenHourEmergencyId.
+  ///
+  /// In en, this message translates to:
+  /// **'GOLDEN HOUR EMERGENCY ID'**
+  String get idCardGoldenHourEmergencyId;
+
+  /// No description provided for @idCardBlood.
+  ///
+  /// In en, this message translates to:
+  /// **'Blood: --'**
+  String get idCardBlood;
+
+  /// No description provided for @idCardPatientProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient Profile'**
+  String get idCardPatientProfile;
+
+  /// No description provided for @idCardInsuranceNotConfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance: Not configured'**
+  String get idCardInsuranceNotConfigured;
+
+  /// No description provided for @idCardDownloadIdCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Download ID Card'**
+  String get idCardDownloadIdCard;
+
+  /// No description provided for @idCardShareCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Card'**
+  String get idCardShareCard;
+
+  /// No description provided for @idCardAddToGoogleWalletComing.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to Google Wallet (Coming Soon)'**
+  String get idCardAddToGoogleWalletComing;
+
+  /// No description provided for @idCardDownloadAsPngNowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Download as PNG now to keep a quick-access lockscreen or wallet pass copy.'**
+  String get idCardDownloadAsPngNowTo;
+
+  /// No description provided for @insuranceHealthInsuranceOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Health Insurance (Optional)'**
+  String get insuranceHealthInsuranceOptional;
+
+  /// No description provided for @insuranceHelpsHospitalsInitiateCashlessEmergency.
+  ///
+  /// In en, this message translates to:
+  /// **'Helps hospitals initiate cashless emergency admissions faster.'**
+  String get insuranceHelpsHospitalsInitiateCashlessEmergency;
+
+  /// No description provided for @insuranceInsuranceProvider.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance Provider'**
+  String get insuranceInsuranceProvider;
+
+  /// No description provided for @insuranceEGStarHealthInsurance.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g., Star Health Insurance'**
+  String get insuranceEGStarHealthInsurance;
+
+  /// No description provided for @insurancePolicyNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Policy Number'**
+  String get insurancePolicyNumber;
+
+  /// No description provided for @insuranceEGSh88429910.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g., SH-8842-9910'**
+  String get insuranceEGSh88429910;
+
+  /// No description provided for @insuranceGroupNumberOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Group Number (optional)'**
+  String get insuranceGroupNumberOptional;
+
+  /// No description provided for @insuranceEGCorp42.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g., CORP-42'**
+  String get insuranceEGCorp42;
+
+  /// No description provided for @insuranceValidUntilOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid Until (optional)'**
+  String get insuranceValidUntilOptional;
+
+  /// No description provided for @insuranceYyyyMmDdOrMm.
+  ///
+  /// In en, this message translates to:
+  /// **'YYYY-MM-DD or MM/YYYY'**
+  String get insuranceYyyyMmDdOrMm;
+
+  /// No description provided for @insurancePolicyHolderNameOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Policy Holder Name (optional)'**
+  String get insurancePolicyHolderNameOptional;
+
+  /// No description provided for @insuranceInsuranceDetailsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance details saved'**
+  String get insuranceInsuranceDetailsSaved;
+
+  /// No description provided for @insuranceHealthInsurance.
+  ///
+  /// In en, this message translates to:
+  /// **'Health Insurance'**
+  String get insuranceHealthInsurance;
+
+  /// No description provided for @insuranceInsuranceProvider2.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance Provider *'**
+  String get insuranceInsuranceProvider2;
+
+  /// No description provided for @insurancePolicyNumber2.
+  ///
+  /// In en, this message translates to:
+  /// **'Policy Number *'**
+  String get insurancePolicyNumber2;
+
+  /// No description provided for @insuranceSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving...'**
+  String get insuranceSaving;
+
+  /// No description provided for @insuranceSaveInsurance.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Insurance'**
+  String get insuranceSaveInsurance;
+
+  /// No description provided for @nfcVerifyNfcTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify NFC Tag'**
+  String get nfcVerifyNfcTag;
+
+  /// No description provided for @nfcTapNfcTagToVerify.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap NFC Tag to Verify Link'**
+  String get nfcTapNfcTagToVerify;
+
+  /// No description provided for @nfcExpectedProfileUidExpecteduid.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected profile UID: {uid}'**
+  String nfcExpectedProfileUidExpecteduid(String uid);
+
+  /// No description provided for @nfcScanTagToInspectStored.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan tag to inspect stored emergency link'**
+  String get nfcScanTagToInspectStored;
+
+  /// No description provided for @nfcScanning.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanning...'**
+  String get nfcScanning;
+
+  /// No description provided for @nfcScanNfcTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan NFC Tag'**
+  String get nfcScanNfcTag;
+
+  /// No description provided for @nfcVerifiedMatchesYourProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified: Matches Your Profile'**
+  String get nfcVerifiedMatchesYourProfile;
+
+  /// No description provided for @nfcScannedUrlDoesNotMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanned URL Does Not Match'**
+  String get nfcScannedUrlDoesNotMatch;
+
+  /// No description provided for @nfcNfcTagReady.
+  ///
+  /// In en, this message translates to:
+  /// **'NFC Tag Ready!'**
+  String get nfcNfcTagReady;
+
+  /// No description provided for @nfcYourGoldenHourEmergencyProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Golden Hour emergency profile link is now stored on the NFC tag:'**
+  String get nfcYourGoldenHourEmergencyProfile;
+
+  /// No description provided for @nfcDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get nfcDone;
+
+  /// No description provided for @nfcVerifyTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify Tag'**
+  String get nfcVerifyTag;
+
+  /// No description provided for @nfcWriteNfcEmergencyTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Write NFC Emergency Tag'**
+  String get nfcWriteNfcEmergencyTag;
+
+  /// No description provided for @nfcReadVerifyTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Read & Verify Tag'**
+  String get nfcReadVerifyTag;
+
+  /// No description provided for @nfcNfcIsTurnedOffOn.
+  ///
+  /// In en, this message translates to:
+  /// **'NFC is turned off on this device. Enable NFC in System Settings to write tags.'**
+  String get nfcNfcIsTurnedOffOn;
+
+  /// No description provided for @nfcNfcHardwareIsNotSupported.
+  ///
+  /// In en, this message translates to:
+  /// **'NFC hardware is not supported on this device.'**
+  String get nfcNfcHardwareIsNotSupported;
+
+  /// No description provided for @nfcProgramEmergencyTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Program Emergency Tag'**
+  String get nfcProgramEmergencyTag;
+
+  /// No description provided for @nfcEncodesNfcserviceBuildtagurlQruidInto.
+  ///
+  /// In en, this message translates to:
+  /// **'Encodes {url} into an NDEF record.'**
+  String nfcEncodesNfcserviceBuildtagurlQruidInto(String url);
+
+  /// No description provided for @nfcGenerateYourQrCodeFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate your QR code first before writing an NFC tag.'**
+  String get nfcGenerateYourQrCodeFirst;
+
+  /// No description provided for @nfcWaitingForTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for Tag...'**
+  String get nfcWaitingForTag;
+
+  /// No description provided for @nfcWriteNfcTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Write NFC Tag'**
+  String get nfcWriteNfcTag;
+
+  /// No description provided for @nfcCompatibleTagsNtag213Ntag215.
+  ///
+  /// In en, this message translates to:
+  /// **'Compatible Tags (NTAG213 / NTAG215)'**
+  String get nfcCompatibleTagsNtag213Ntag215;
+
+  /// No description provided for @nfcWristband.
+  ///
+  /// In en, this message translates to:
+  /// **'Wristband'**
+  String get nfcWristband;
+
+  /// No description provided for @nfcWalletCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet Card'**
+  String get nfcWalletCard;
+
+  /// No description provided for @nfcKeychain.
+  ///
+  /// In en, this message translates to:
+  /// **'Keychain'**
+  String get nfcKeychain;
+
+  /// No description provided for @nfcHelmetSticker.
+  ///
+  /// In en, this message translates to:
+  /// **'Helmet Sticker'**
+  String get nfcHelmetSticker;
+
+  /// No description provided for @profileBroadcastSentResWhatsappsentcountWhatsapp.
+  ///
+  /// In en, this message translates to:
+  /// **'Broadcast sent! ({whatsapp} WhatsApp, {push} Push)'**
+  String profileBroadcastSentResWhatsappsentcountWhatsapp(
+      int whatsapp, int push);
+
+  /// No description provided for @profileBroadcastFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Broadcast failed'**
+  String get profileBroadcastFailed;
+
+  /// No description provided for @profileSendsAnAutomatedEmergencySafety.
+  ///
+  /// In en, this message translates to:
+  /// **'Sends an automated emergency safety notification via WhatsApp and Push Notification to members of this group.'**
+  String get profileSendsAnAutomatedEmergencySafety;
+
+  /// No description provided for @profileEmergencyNoteOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency Note (Optional)'**
+  String get profileEmergencyNoteOptional;
+
+  /// No description provided for @profileEGMinorVehicleMishap.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Minor vehicle mishap, feeling dizzy'**
+  String get profileEGMinorVehicleMishap;
+
+  /// No description provided for @profileCurrentLocationLandmarkOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Location / Landmark (Optional)'**
+  String get profileCurrentLocationLandmarkOptional;
+
+  /// No description provided for @profileEGNearMetroStation.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Near Metro Station Gate 2, Jubilee Hills'**
+  String get profileEGNearMetroStation;
+
+  /// No description provided for @profileBroadcasting.
+  ///
+  /// In en, this message translates to:
+  /// **'Broadcasting...'**
+  String get profileBroadcasting;
+
+  /// No description provided for @profileSendEmergencyBroadcast.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Emergency Broadcast'**
+  String get profileSendEmergencyBroadcast;
+
+  /// No description provided for @profileNoMembersAssignedYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No members assigned yet'**
+  String get profileNoMembersAssignedYet;
+
+  /// No description provided for @profileMembersGroupContactsLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Members ({count})'**
+  String profileMembersGroupContactsLength(int count);
+
+  /// No description provided for @profileBroadcast.
+  ///
+  /// In en, this message translates to:
+  /// **'Broadcast'**
+  String get profileBroadcast;
+
+  /// No description provided for @profileDeleteGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Group?'**
+  String get profileDeleteGroup;
+
+  /// No description provided for @profileAreYouSureYouWant.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete the \"{name}\" group? Contacts in this group will not be deleted.'**
+  String profileAreYouSureYouWant(String name);
+
+  /// No description provided for @profileGroupDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Group deleted'**
+  String get profileGroupDeleted;
+
+  /// No description provided for @profileFailedToDeleteGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to delete group'**
+  String get profileFailedToDeleteGroup;
+
+  /// No description provided for @profileAddGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Group'**
+  String get profileAddGroup;
+
+  /// No description provided for @profileOrganizedSafetyGroupsGroupsLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Organized Safety Groups ({count})'**
+  String profileOrganizedSafetyGroupsGroupsLength(int count);
+
+  /// No description provided for @profileNewGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'New Group'**
+  String get profileNewGroup;
+
+  /// No description provided for @profileNoContactGroupsCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'No Contact Groups Created'**
+  String get profileNoContactGroupsCreated;
+
+  /// No description provided for @profileGroupContactsIntoFamilyWorkplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Group contacts into \"Family\", \"Workplace\", or \"Neighbors\" for targeted emergency broadcasts.'**
+  String get profileGroupContactsIntoFamilyWorkplace;
+
+  /// No description provided for @profileCreateFirstGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Create First Group'**
+  String get profileCreateFirstGroup;
+
+  /// No description provided for @profileInstantEmergencyAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'Instant Emergency Alert'**
+  String get profileInstantEmergencyAlert;
+
+  /// No description provided for @profileBroadcastAnAlertToAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Broadcast an alert to all contacts in 1 tap'**
+  String get profileBroadcastAnAlertToAll;
+
+  /// No description provided for @profileFailedToSaveGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to save group'**
+  String get profileFailedToSaveGroup;
+
+  /// No description provided for @profileEditSafetyGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Safety Group'**
+  String get profileEditSafetyGroup;
+
+  /// No description provided for @profileNewSafetyGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'New Safety Group'**
+  String get profileNewSafetyGroup;
+
+  /// No description provided for @profileGroupName.
+  ///
+  /// In en, this message translates to:
+  /// **'Group Name *'**
+  String get profileGroupName;
+
+  /// No description provided for @profileEGFamilyWorkplaceNeighbors.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Family, Workplace, Neighbors'**
+  String get profileEGFamilyWorkplaceNeighbors;
+
+  /// No description provided for @profileDescriptionOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Description (Optional)'**
+  String get profileDescriptionOptional;
+
+  /// No description provided for @profileEGPrimaryFamilyContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Primary family contacts for emergencies'**
+  String get profileEGPrimaryFamilyContacts;
+
+  /// No description provided for @profileSaveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Changes'**
+  String get profileSaveChanges;
+
+  /// No description provided for @profileCreateGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Group'**
+  String get profileCreateGroup;
+
+  /// No description provided for @profileManageGroupNameMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage \"{name}\" Members'**
+  String profileManageGroupNameMembers(String name);
+
+  /// No description provided for @profileSelectContactsThatBelongTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Select contacts that belong to this emergency safety group:'**
+  String get profileSelectContactsThatBelongTo;
+
+  /// No description provided for @profileNoEmergencyContactsFoundAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'No emergency contacts found. Add contacts first.'**
+  String get profileNoEmergencyContactsFoundAdd;
+
+  /// No description provided for @profileRegisteredOrganDonor.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered Organ Donor'**
+  String get profileRegisteredOrganDonor;
+
+  /// No description provided for @profileDisplaysVerifiedDonorStatusOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Displays verified donor status on emergency scan'**
+  String get profileDisplaysVerifiedDonorStatusOn;
+
+  /// No description provided for @profileCropProfilePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop Profile Photo'**
+  String get profileCropProfilePhoto;
+
+  /// No description provided for @profileProfilePhotoUpdatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile photo updated successfully!'**
+  String get profileProfilePhotoUpdatedSuccessfully;
+
+  /// No description provided for @profileErrorSelectingImageE.
+  ///
+  /// In en, this message translates to:
+  /// **'Error selecting image: {error}'**
+  String profileErrorSelectingImageE(String error);
+
+  /// No description provided for @profileProfilePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile Photo'**
+  String get profileProfilePhoto;
+
+  /// No description provided for @profileTakeAPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get profileTakeAPhoto;
+
+  /// No description provided for @profileUseDeviceCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Use device camera'**
+  String get profileUseDeviceCamera;
+
+  /// No description provided for @profileChooseFromGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get profileChooseFromGallery;
+
+  /// No description provided for @profileSelectExistingPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Select existing photo'**
+  String get profileSelectExistingPhoto;
+
+  /// No description provided for @profileRemovePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get profileRemovePhoto;
+
+  /// No description provided for @profileRevertToDefaultInitials.
+  ///
+  /// In en, this message translates to:
+  /// **'Revert to default initials'**
+  String get profileRevertToDefaultInitials;
+
+  /// No description provided for @profileChangeProfilePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Change Profile Photo'**
+  String get profileChangeProfilePhoto;
+
+  /// No description provided for @profileAddProfilePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Profile Photo'**
+  String get profileAddProfilePhoto;
+
+  /// No description provided for @profileProfileUpdatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile updated successfully!'**
+  String get profileProfileUpdatedSuccessfully;
+
+  /// No description provided for @profileEditPatientProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Patient Profile'**
+  String get profileEditPatientProfile;
+
+  /// No description provided for @profilePersonalInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal Information'**
+  String get profilePersonalInformation;
+
+  /// No description provided for @profileFullLegalName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full Legal Name'**
+  String get profileFullLegalName;
+
+  /// No description provided for @profileAgeYears.
+  ///
+  /// In en, this message translates to:
+  /// **'Age (Years)'**
+  String get profileAgeYears;
+
+  /// No description provided for @profileGender.
+  ///
+  /// In en, this message translates to:
+  /// **'Gender'**
+  String get profileGender;
+
+  /// No description provided for @profileEmergencyMedicalInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency Medical Info'**
+  String get profileEmergencyMedicalInfo;
+
+  /// No description provided for @profileSurgicalHistoryImplants.
+  ///
+  /// In en, this message translates to:
+  /// **'Surgical History & Implants'**
+  String get profileSurgicalHistoryImplants;
+
+  /// No description provided for @profilePastMajorSurgeries.
+  ///
+  /// In en, this message translates to:
+  /// **'Past Major Surgeries'**
+  String get profilePastMajorSurgeries;
+
+  /// No description provided for @profileMedicalImplantsDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'Medical Implants / Devices'**
+  String get profileMedicalImplantsDevices;
+
+  /// No description provided for @profilePrimaryPhysician.
+  ///
+  /// In en, this message translates to:
+  /// **'Primary Physician'**
+  String get profilePrimaryPhysician;
+
+  /// No description provided for @profileDoctorClinicName.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor / Clinic Name'**
+  String get profileDoctorClinicName;
+
+  /// No description provided for @profileDoctorContactNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor Contact Number'**
+  String get profileDoctorContactNumber;
+
+  /// No description provided for @profileSaveAllChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save All Changes'**
+  String get profileSaveAllChanges;
+
+  /// No description provided for @profileReportSavedInCacheFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Report saved in cache: {file}'**
+  String profileReportSavedInCacheFile(String file);
+
+  /// No description provided for @profileCouldNotSavePdfE.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save PDF: {error}'**
+  String profileCouldNotSavePdfE(String error);
+
+  /// No description provided for @profileCouldNotSharePdfE.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not share PDF: {error}'**
+  String profileCouldNotSharePdfE(String error);
+
+  /// No description provided for @profileHealthReportPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Health Report (PDF)'**
+  String get profileHealthReportPdf;
+
+  /// No description provided for @profileSaveToCache.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to Cache'**
+  String get profileSaveToCache;
+
+  /// No description provided for @profileSharePdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Share PDF'**
+  String get profileSharePdf;
+
+  /// No description provided for @profileSavePdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Save PDF'**
+  String get profileSavePdf;
+
+  /// No description provided for @profileShareEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Share / Email'**
+  String get profileShareEmail;
+
+  /// No description provided for @profilePrivacyVisibilityControls.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy & Visibility Controls'**
+  String get profilePrivacyVisibilityControls;
+
+  /// No description provided for @profileDpdpa2023Compliant.
+  ///
+  /// In en, this message translates to:
+  /// **'DPDPA 2023 Compliant'**
+  String get profileDpdpa2023Compliant;
+
+  /// No description provided for @profileControlExactlyWhatInformationIs.
+  ///
+  /// In en, this message translates to:
+  /// **'Control exactly what information is visible to emergency first responders when they scan your physical QR code or medical tag.'**
+  String get profileControlExactlyWhatInformationIs;
+
+  /// No description provided for @profilePublicQrScanFieldVisibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Public QR Scan Field Visibility'**
+  String get profilePublicQrScanFieldVisibility;
+
+  /// No description provided for @profileShowFullLegalName.
+  ///
+  /// In en, this message translates to:
+  /// **'Show Full Legal Name'**
+  String get profileShowFullLegalName;
+
+  /// No description provided for @profileAllowsRespondersToAddressYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Allows responders to address you by name and verify identity at the hospital.'**
+  String get profileAllowsRespondersToAddressYou;
+
+  /// No description provided for @profileShowAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Show Age'**
+  String get profileShowAge;
+
+  /// No description provided for @profileHelpsParamedicsKnowPatientAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Helps paramedics know patient age for pediatric or geriatric drug dosages.'**
+  String get profileHelpsParamedicsKnowPatientAge;
+
+  /// No description provided for @profileShowProfilePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Show Profile Photo'**
+  String get profileShowProfilePhoto;
+
+  /// No description provided for @profileProvidesVisualPhotoVerificationFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Provides visual photo verification for unresponsive trauma patients.'**
+  String get profileProvidesVisualPhotoVerificationFor;
+
+  /// No description provided for @profileShowInsuranceInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Show Insurance Information'**
+  String get profileShowInsuranceInformation;
+
+  /// No description provided for @profileSharesYourInsuranceProviderAnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Shares your insurance provider and policy number on emergency QR scans.'**
+  String get profileSharesYourInsuranceProviderAnd;
+
+  /// No description provided for @profileAlwaysVisibleDuringEmergencyScans.
+  ///
+  /// In en, this message translates to:
+  /// **'Always Visible During Emergency Scans:'**
+  String get profileAlwaysVisibleDuringEmergencyScans;
+
+  /// No description provided for @profileBloodGroupRhType.
+  ///
+  /// In en, this message translates to:
+  /// **'Blood Group & Rh Type'**
+  String get profileBloodGroupRhType;
+
+  /// No description provided for @profileSevereDrugFoodAllergies.
+  ///
+  /// In en, this message translates to:
+  /// **'Severe Drug & Food Allergies'**
+  String get profileSevereDrugFoodAllergies;
+
+  /// No description provided for @profileChangesAreSavedInstantlyTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes are saved instantly to your secure cloud profile.'**
+  String get profileChangesAreSavedInstantlyTo;
+
+  /// No description provided for @qrIdQruid.
+  ///
+  /// In en, this message translates to:
+  /// **'ID: {id}'**
+  String qrIdQruid(String id);
+
+  /// No description provided for @qrScanForEmergencyMedicalProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'SCAN FOR EMERGENCY MEDICAL PROFILE'**
+  String get qrScanForEmergencyMedicalProfile;
+
+  /// No description provided for @qrPersonalizedQrCardSavedAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Personalized QR Card saved as PNG'**
+  String get qrPersonalizedQrCardSavedAs;
+
+  /// No description provided for @qrFailedToDownloadQrCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to download QR card: {error}'**
+  String qrFailedToDownloadQrCard(String error);
+
+  /// No description provided for @qrRegenerateQrCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Regenerate QR Code?'**
+  String get qrRegenerateQrCode;
+
+  /// No description provided for @qrThisWillPermanentlyDeactivateYour.
+  ///
+  /// In en, this message translates to:
+  /// **'This will permanently deactivate your existing QR code. Any physical stickers, cards, or keychains with the previous QR code will immediately stop working.'**
+  String get qrThisWillPermanentlyDeactivateYour;
+
+  /// No description provided for @qrYesRegenerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, Regenerate'**
+  String get qrYesRegenerate;
+
+  /// No description provided for @qrNewQrCodeGeneratedOld.
+  ///
+  /// In en, this message translates to:
+  /// **'New QR code generated! Old QR is invalidated.'**
+  String get qrNewQrCodeGeneratedOld;
+
+  /// No description provided for @qrEmergencyQrCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency QR Code'**
+  String get qrEmergencyQrCode;
+
+  /// No description provided for @qrPreviewResponderPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview Responder Page'**
+  String get qrPreviewResponderPage;
+
+  /// No description provided for @qrShareQr.
+  ///
+  /// In en, this message translates to:
+  /// **'Share QR'**
+  String get qrShareQr;
+
+  /// No description provided for @qrViewingOfflineCachedQrCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Viewing offline cached QR code. Available without internet.'**
+  String get qrViewingOfflineCachedQrCode;
+
+  /// No description provided for @qrQrTagIsCurrentlyDeactivated.
+  ///
+  /// In en, this message translates to:
+  /// **'QR tag is currently DEACTIVATED. Scanning will return a deactivated notice to responders.'**
+  String get qrQrTagIsCurrentlyDeactivated;
+
+  /// No description provided for @qrShareSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Share / Save'**
+  String get qrShareSave;
+
+  /// No description provided for @qrPreviewPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview Page'**
+  String get qrPreviewPage;
+
+  /// No description provided for @qrGeneratingPng.
+  ///
+  /// In en, this message translates to:
+  /// **'Generating PNG...'**
+  String get qrGeneratingPng;
+
+  /// No description provided for @qrDownloadQrCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Download QR Card'**
+  String get qrDownloadQrCard;
+
+  /// No description provided for @qrRegenerating.
+  ///
+  /// In en, this message translates to:
+  /// **'Regenerating...'**
+  String get qrRegenerating;
+
+  /// No description provided for @qrRegenerateQrCode2.
+  ///
+  /// In en, this message translates to:
+  /// **'Regenerate QR Code'**
+  String get qrRegenerateQrCode2;
+
+  /// No description provided for @qrResponderPagePreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Responder Page Preview'**
+  String get qrResponderPagePreview;
+
+  /// No description provided for @qrReload.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload'**
+  String get qrReload;
+
+  /// No description provided for @qrOpenInBrowser.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in Browser'**
+  String get qrOpenInBrowser;
+
+  /// No description provided for @qrUnableToLoadResponderPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load responder preview'**
+  String get qrUnableToLoadResponderPreview;
+
+  /// No description provided for @qrTargetTargeturlNpleaseVerifyYour.
+  ///
+  /// In en, this message translates to:
+  /// **'Target: {url}\nPlease verify your internet connection or open in browser.'**
+  String qrTargetTargeturlNpleaseVerifyYour(String url);
+
+  /// No description provided for @qrRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get qrRetry;
+
+  /// No description provided for @qrQrCodeSavedToPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'✅ QR Code saved to photo gallery!'**
+  String get qrQrCodeSavedToPhoto;
+
+  /// No description provided for @qrFailedToSaveETostring.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to save: {error}'**
+  String qrFailedToSaveETostring(String error);
+
+  /// No description provided for @qrHereIsMyGoldenHour.
+  ///
+  /// In en, this message translates to:
+  /// **'Here is my Golden Hour Emergency Medical QR Code. In an emergency, first responders can scan this to view my critical medical profile: {url}'**
+  String qrHereIsMyGoldenHour(String url);
+
+  /// No description provided for @qrFailedToShareETostring.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to share: {error}'**
+  String qrFailedToShareETostring(String error);
+
+  /// No description provided for @qrShareEmergencyQr.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Emergency QR'**
+  String get qrShareEmergencyQr;
+
+  /// No description provided for @qrEmergencyMedicalId.
+  ///
+  /// In en, this message translates to:
+  /// **'EMERGENCY MEDICAL ID'**
+  String get qrEmergencyMedicalId;
+
+  /// No description provided for @qrNoQrData.
+  ///
+  /// In en, this message translates to:
+  /// **'No QR Data'**
+  String get qrNoQrData;
+
+  /// No description provided for @qrBloodGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'BLOOD GROUP'**
+  String get qrBloodGroup;
+
+  /// No description provided for @qrScanWithAnySmartphoneCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan with any smartphone camera'**
+  String get qrScanWithAnySmartphoneCamera;
+
+  /// No description provided for @qrSaveQrCardToGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Save QR Card to Gallery (PNG)'**
+  String get qrSaveQrCardToGallery;
+
+  /// No description provided for @qrShareQrImageToFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Share QR Image to Family / Doctor'**
+  String get qrShareQrImageToFamily;
+
+  /// No description provided for @qrCopySharePublicLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy & Share Public Link'**
+  String get qrCopySharePublicLink;
+
+  /// No description provided for @qrEmergencyQrCode2.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency QR code'**
+  String get qrEmergencyQrCode2;
+
+  /// No description provided for @qrQrCodeNotGeneratedYet.
+  ///
+  /// In en, this message translates to:
+  /// **'QR Code not generated yet'**
+  String get qrQrCodeNotGeneratedYet;
+
+  /// No description provided for @genderMale.
+  ///
+  /// In en, this message translates to:
+  /// **'Male'**
+  String get genderMale;
+
+  /// No description provided for @genderFemale.
+  ///
+  /// In en, this message translates to:
+  /// **'Female'**
+  String get genderFemale;
+
+  /// No description provided for @genderNonBinary.
+  ///
+  /// In en, this message translates to:
+  /// **'Non-binary'**
+  String get genderNonBinary;
+
+  /// No description provided for @genderPreferNotToSay.
+  ///
+  /// In en, this message translates to:
+  /// **'Prefer not to say'**
+  String get genderPreferNotToSay;
+
+  /// No description provided for @missingFieldAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Age'**
+  String get missingFieldAge;
+
+  /// No description provided for @insuranceProviderRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider name is required'**
+  String get insuranceProviderRequired;
+
+  /// No description provided for @insurancePolicyRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Policy number is required'**
+  String get insurancePolicyRequired;
+
+  /// No description provided for @groupMenuManageMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage Members'**
+  String get groupMenuManageMembers;
+
+  /// No description provided for @groupMenuEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Group'**
+  String get groupMenuEdit;
+
+  /// No description provided for @groupMenuDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Group'**
+  String get groupMenuDelete;
+
+  /// No description provided for @groupUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Group updated'**
+  String get groupUpdated;
+
+  /// No description provided for @groupCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Group created'**
+  String get groupCreated;
+
+  /// No description provided for @groupNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a group name'**
+  String get groupNameRequired;
+
+  /// No description provided for @commonNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get commonNone;
+
+  /// No description provided for @commonNotAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'N/A'**
+  String get commonNotAvailable;
+
+  /// No description provided for @commonPatient.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient'**
+  String get commonPatient;
+
+  /// No description provided for @nfcStoredUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Stored URL: {url}'**
+  String nfcStoredUrl(String url);
+
+  /// No description provided for @nfcDetectedUid.
+  ///
+  /// In en, this message translates to:
+  /// **'Detected UID: {uid}'**
+  String nfcDetectedUid(String uid);
+
+  /// No description provided for @nfcHoldTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold an NTAG213 / NTAG215 tag against the back of your phone...'**
+  String get nfcHoldTag;
+
+  /// No description provided for @nfcTagWritten.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag written successfully!'**
+  String get nfcTagWritten;
+
+  /// No description provided for @profilePhotoUploadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to upload photo'**
+  String get profilePhotoUploadFailed;
+
+  /// No description provided for @profileUpdateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to update profile'**
+  String get profileUpdateFailed;
+
+  /// No description provided for @profileFullNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name is required'**
+  String get profileFullNameRequired;
+
+  /// No description provided for @profileValidAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid age 0-130'**
+  String get profileValidAge;
+
+  /// No description provided for @profileAgeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 28'**
+  String get profileAgeHint;
+
+  /// No description provided for @profileSurgeriesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Appendectomy, CABG Bypass'**
+  String get profileSurgeriesHint;
+
+  /// No description provided for @profileImplantsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Titanium plate, Pacemaker'**
+  String get profileImplantsHint;
+
+  /// No description provided for @idCardShareSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Golden Hour Emergency ID Card'**
+  String get idCardShareSubject;
+
+  /// No description provided for @idCardAllergiesLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Allergies: {list}'**
+  String idCardAllergiesLine(String list);
+
+  /// No description provided for @idCardNoneListed.
+  ///
+  /// In en, this message translates to:
+  /// **'None listed'**
+  String get idCardNoneListed;
+
+  /// No description provided for @idCardContactsLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Contacts: {list}'**
+  String idCardContactsLine(String list);
+
+  /// No description provided for @idCardInsuranceLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance: {provider} • Policy {policy}'**
+  String idCardInsuranceLine(String provider, String policy);
+
+  /// No description provided for @idCardInsuranceExpiry.
+  ///
+  /// In en, this message translates to:
+  /// **' • Exp {date}'**
+  String idCardInsuranceExpiry(String date);
+
+  /// No description provided for @broadcastToGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Broadcast to \"{name}\"'**
+  String broadcastToGroup(String name);
+
+  /// No description provided for @broadcastToAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Broadcast to All Contacts'**
+  String get broadcastToAll;
+
+  /// No description provided for @privacyBloodGroupHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Vital emergency identification parameter for critical care teams'**
+  String get privacyBloodGroupHint;
+
+  /// No description provided for @privacyAllergiesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts responders to critical substance and food sensitivities'**
+  String get privacyAllergiesHint;
+
+  /// No description provided for @privacyContactsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Essential to notify loved ones and next of kin'**
+  String get privacyContactsHint;
+
+  /// No description provided for @qrUidLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'UID: {uid}'**
+  String qrUidLabel(String uid);
+
+  /// No description provided for @qrShareImageSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'My Golden Hour Emergency QR Code'**
+  String get qrShareImageSubject;
+
+  /// No description provided for @qrShareLinkText.
+  ///
+  /// In en, this message translates to:
+  /// **'Here is my Golden Hour Emergency Medical Link: {url}'**
+  String qrShareLinkText(String url);
+
+  /// No description provided for @qrShareLinkSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency Medical Profile'**
+  String get qrShareLinkSubject;
+
+  /// No description provided for @qrRegenerateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to regenerate QR code.'**
+  String get qrRegenerateFailed;
 }
 
 class _AppLocalizationsDelegate

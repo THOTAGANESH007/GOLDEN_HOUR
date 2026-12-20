@@ -117,7 +117,8 @@ class PlatformNfcAdapter implements NfcAdapter {
 }
 
 class NfcService {
-  static const String canonicalResponderBaseUrl = 'https://goldenhr.pages.dev/p';
+  static const String canonicalResponderBaseUrl =
+      'https://goldenhr.pages.dev/p';
 
   static const Map<int, String> _uriPrefixMap = {
     0x00: '',
@@ -129,10 +130,12 @@ class NfcService {
 
   final NfcAdapter _adapter;
 
-  NfcService({NfcAdapter? adapter}) : _adapter = adapter ?? PlatformNfcAdapter();
+  NfcService({NfcAdapter? adapter})
+      : _adapter = adapter ?? PlatformNfcAdapter();
 
   /// Builds canonical tag URL (`https://goldenhr.pages.dev/p/{uid}`).
-  static String buildTagUrl(String uid, {String baseUrl = canonicalResponderBaseUrl}) {
+  static String buildTagUrl(String uid,
+      {String baseUrl = canonicalResponderBaseUrl}) {
     final cleanUid = uid.trim();
     final cleanBase = baseUrl.replaceAll(RegExp(r'/$'), '');
     return '$cleanBase/$cleanUid';
@@ -193,7 +196,8 @@ class NfcService {
           record.payload.isNotEmpty) {
         final code = record.payload[0];
         final prefix = _uriPrefixMap[code] ?? '';
-        final rest = utf8.decode(record.payload.sublist(1), allowMalformed: true);
+        final rest =
+            utf8.decode(record.payload.sublist(1), allowMalformed: true);
         return '$prefix$rest';
       }
       if (record.typeNameFormat == TypeNameFormat.absoluteUri &&

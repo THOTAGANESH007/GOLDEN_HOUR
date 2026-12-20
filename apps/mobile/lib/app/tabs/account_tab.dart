@@ -77,8 +77,7 @@ class AccountTab extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
-    final profile =
-        ref.watch(profileNotifierProvider.select((s) => s.profile));
+    final profile = ref.watch(profileNotifierProvider.select((s) => s.profile));
     final phone = ref.watch(authNotifierProvider.select((s) => s.phone));
     final name = (profile?.fullName?.trim().isNotEmpty ?? false)
         ? profile!.fullName!.trim()

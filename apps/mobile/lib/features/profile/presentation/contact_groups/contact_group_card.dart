@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/widgets/widgets.dart';
 import '../../data/profile_models.dart';
+import '../../../../core/localization/l10n.dart';
 
 /// One safety group: name, description, member chips, a menu (members,
 /// edit, delete) and quick Members / Broadcast buttons.
@@ -52,9 +53,11 @@ class ContactGroupCard extends StatelessWidget {
                 onSelected: (action) => action(),
                 itemBuilder: (_) => [
                   _menuItem(onManageMembers, Icons.person_add_outlined,
-                      'Manage Members'),
-                  _menuItem(onEdit, Icons.edit_outlined, 'Edit Group'),
-                  _menuItem(onDelete, Icons.delete_outline, 'Delete Group',
+                      context.l10n.groupMenuManageMembers),
+                  _menuItem(
+                      onEdit, Icons.edit_outlined, context.l10n.groupMenuEdit),
+                  _menuItem(onDelete, Icons.delete_outline,
+                      context.l10n.groupMenuDelete,
                       color: AppColors.error),
                 ],
               ),
@@ -71,7 +74,7 @@ class ContactGroupCard extends StatelessWidget {
           const SizedBox(height: 12),
           if (group.contacts.isEmpty)
             Text(
-              'No members assigned yet',
+              context.l10n.profileNoMembersAssignedYet,
               style: theme.textTheme.bodySmall?.copyWith(
                 fontStyle: FontStyle.italic,
                 color: muted.withValues(alpha: 0.4),
@@ -110,7 +113,8 @@ class ContactGroupCard extends StatelessWidget {
             children: [
               TextButton.icon(
                 icon: const Icon(Icons.people_outline, size: 16),
-                label: Text('Members (${group.contacts.length})'),
+                label: Text(context.l10n
+                    .profileMembersGroupContactsLength(group.contacts.length)),
                 onPressed: onManageMembers,
               ),
               OutlinedButton.icon(
@@ -121,7 +125,7 @@ class ContactGroupCard extends StatelessWidget {
                       const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 ),
                 icon: const Icon(Icons.campaign_outlined, size: 16),
-                label: const Text('Broadcast'),
+                label: Text(context.l10n.profileBroadcast),
                 onPressed: onBroadcast,
               ),
             ],

@@ -6,6 +6,7 @@ import 'package:webview_flutter/webview_flutter.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/app_colors.dart';
 import '../domain/qr_provider.dart';
+import '../../../core/localization/l10n.dart';
 
 class QRPreviewWebview extends ConsumerStatefulWidget {
   final String? initialUid;
@@ -66,7 +67,7 @@ class _QRPreviewWebviewState extends ConsumerState<QRPreviewWebview> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Responder Page Preview'),
+        title: Text(context.l10n.qrResponderPagePreview),
         leading: IconButton(
           icon: const Icon(Icons.close_rounded),
           onPressed: () => context.pop(),
@@ -74,12 +75,12 @@ class _QRPreviewWebviewState extends ConsumerState<QRPreviewWebview> {
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh_rounded),
-            tooltip: 'Reload',
+            tooltip: context.l10n.qrReload,
             onPressed: () => _controller.reload(),
           ),
           IconButton(
             icon: const Icon(Icons.open_in_browser_rounded),
-            tooltip: 'Open in Browser',
+            tooltip: context.l10n.qrOpenInBrowser,
             onPressed: _openExternalBrowser,
           ),
         ],
@@ -106,14 +107,15 @@ class _QRPreviewWebviewState extends ConsumerState<QRPreviewWebview> {
                       const Icon(Icons.wifi_off_rounded,
                           size: 56, color: AppColors.error),
                       const SizedBox(height: 16),
-                      const Text(
-                        'Unable to load responder preview',
-                        style: TextStyle(
+                      Text(
+                        context.l10n.qrUnableToLoadResponderPreview,
+                        style: const TextStyle(
                             fontSize: 16, fontWeight: FontWeight.bold),
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        'Target: $_targetUrl\nPlease verify your internet connection or open in browser.',
+                        context.l10n
+                            .qrTargetTargeturlNpleaseVerifyYour(_targetUrl),
                         textAlign: TextAlign.center,
                         style: const TextStyle(fontSize: 12),
                       ),
@@ -121,13 +123,13 @@ class _QRPreviewWebviewState extends ConsumerState<QRPreviewWebview> {
                       FilledButton.icon(
                         onPressed: () => _controller.reload(),
                         icon: const Icon(Icons.refresh_rounded),
-                        label: const Text('Retry'),
+                        label: Text(context.l10n.qrRetry),
                       ),
                       const SizedBox(height: 8),
                       OutlinedButton.icon(
                         onPressed: _openExternalBrowser,
                         icon: const Icon(Icons.open_in_new),
-                        label: const Text('Open in Browser'),
+                        label: Text(context.l10n.qrOpenInBrowser),
                       ),
                     ],
                   ),

@@ -6,6 +6,7 @@ import 'package:nfc_manager/nfc_manager.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../qr/domain/qr_provider.dart';
 import '../data/nfc_service.dart';
+import '../../../core/localization/l10n.dart';
 
 class NfcWriteScreen extends ConsumerStatefulWidget {
   const NfcWriteScreen({super.key});
@@ -36,10 +37,11 @@ class _NfcWriteScreenState extends ConsumerState<NfcWriteScreen> {
   }
 
   Future<void> _startWrite(String qrUid) async {
+    final l = context.l10n;
     setState(() {
       _isWriting = true;
       _errorMessage = null;
-      _statusMessage = 'Hold an NTAG213 / NTAG215 tag against the back of your phone...';
+      _statusMessage = l.nfcHoldTag;
     });
 
     try {
@@ -47,7 +49,7 @@ class _NfcWriteScreenState extends ConsumerState<NfcWriteScreen> {
       if (!mounted) return;
       setState(() {
         _isWriting = false;
-        _statusMessage = 'Tag written successfully!';
+        _statusMessage = l.nfcTagWritten;
       });
       await _showConfirmationDialog(qrUid);
     } catch (e) {
@@ -64,19 +66,20 @@ class _NfcWriteScreenState extends ConsumerState<NfcWriteScreen> {
     await showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Row(
+        title: Row(
           children: [
-            Icon(Icons.check_circle_rounded, color: AppColors.success, size: 28),
-            SizedBox(width: 10),
-            Expanded(child: Text('NFC Tag Ready!')),
+            const Icon(Icons.check_circle_rounded,
+                color: AppColors.success, size: 28),
+            const SizedBox(width: 10),
+            Expanded(child: Text(context.l10n.nfcNfcTagReady)),
           ],
         ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              'Your Golden Hour emergency profile link is now stored on the NFC tag:',
+            Text(
+              context.l10n.nfcYourGoldenHourEmergencyProfile,
             ),
             const SizedBox(height: 8),
             SelectableText(
@@ -93,7 +96,7 @@ class _NfcWriteScreenState extends ConsumerState<NfcWriteScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('Done'),
+            child: Text(context.l10n.nfcDone),
           ),
           ElevatedButton.icon(
             onPressed: () {
@@ -101,7 +104,7 @@ class _NfcWriteScreenState extends ConsumerState<NfcWriteScreen> {
               context.push('/nfc/read');
             },
             icon: const Icon(Icons.verified_outlined, size: 18),
-            label: const Text('Verify Tag'),
+            label: Text(context.l10n.nfcVerifyTag),
           ),
         ],
       ),
@@ -122,11 +125,11 @@ class _NfcWriteScreenState extends ConsumerState<NfcWriteScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Write NFC Emergency Tag'),
+        title: Text(context.l10n.nfcWriteNfcEmergencyTag),
         actions: [
           IconButton(
             icon: const Icon(Icons.nfc_rounded),
-            tooltip: 'Read & Verify Tag',
+            tooltip: context.l10n.nfcReadVerifyTag,
             onPressed: () => context.push('/nfc/read'),
           ),
         ],
@@ -156,15 +159,14 @@ class _NfcWriteScreenState extends ConsumerState<NfcWriteScreen> {
                       Expanded(
                         child: Text(
                           _availability == NfcAvailability.disabled
-                              ? 'NFC is turned off on this device. Enable NFC in System Settings to write tags.'
-                              : 'NFC hardware is not supported on this device.',
+                              ? context.l10n.nfcNfcIsTurnedOffOn
+                              : context.l10n.nfcNfcHardwareIsNotSupported,
                           style: const TextStyle(fontSize: 13),
                         ),
                       ),
                     ],
                   ),
                 ),
-
               Card(
                 child: Padding(
                   padding: const EdgeInsets.all(20),
@@ -189,7 +191,7 @@ class _NfcWriteScreenState extends ConsumerState<NfcWriteScreen> {
                       ),
                       const SizedBox(height: 16),
                       Text(
-                        'Program Emergency Tag',
+                        context.l10n.nfcProgramEmergencyTag,
                         style: theme.textTheme.titleMedium?.copyWith(
                           fontWeight: FontWeight.bold,
                         ),
@@ -197,12 +199,15 @@ class _NfcWriteScreenState extends ConsumerState<NfcWriteScreen> {
                       const SizedBox(height: 6),
                       Text(
                         qrUid != null && qrUid.isNotEmpty
-                            ? 'Encodes ${NfcService.buildTagUrl(qrUid)} into an NDEF record.'
-                            : 'Generate your QR code first before writing an NFC tag.',
+                            ? context.l10n
+                                .nfcEncodesNfcserviceBuildtagurlQruidInto(
+                                    NfcService.buildTagUrl(qrUid))
+                            : context.l10n.nfcGenerateYourQrCodeFirst,
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 13,
-                          color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
+                          color: theme.colorScheme.onSurface
+                              .withValues(alpha: 0.7),
                         ),
                       ),
                       const SizedBox(height: 18),
@@ -257,17 +262,15 @@ class _NfcWriteScreenState extends ConsumerState<NfcWriteScreen> {
                                 )
                               : const Icon(Icons.nfc_rounded),
                           label: Text(_isWriting
-                              ? 'Waiting for Tag...'
-                              : 'Write NFC Tag'),
+                              ? context.l10n.nfcWaitingForTag
+                              : context.l10n.nfcWriteNfcTag),
                         ),
                       ),
                     ],
                   ),
                 ),
               ),
-
               const SizedBox(height: 16),
-
               Card(
                 child: Padding(
                   padding: const EdgeInsets.all(16),
@@ -275,31 +278,33 @@ class _NfcWriteScreenState extends ConsumerState<NfcWriteScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Compatible Tags (NTAG213 / NTAG215)',
+                        context.l10n.nfcCompatibleTagsNtag213Ntag215,
                         style: theme.textTheme.titleSmall?.copyWith(
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                       const SizedBox(height: 8),
-                      const Wrap(
+                      Wrap(
                         spacing: 8,
                         runSpacing: 8,
                         children: [
                           Chip(
-                            avatar: Icon(Icons.watch_rounded, size: 16),
-                            label: Text('Wristband'),
+                            avatar: const Icon(Icons.watch_rounded, size: 16),
+                            label: Text(context.l10n.nfcWristband),
                           ),
                           Chip(
-                            avatar: Icon(Icons.credit_card_rounded, size: 16),
-                            label: Text('Wallet Card'),
+                            avatar:
+                                const Icon(Icons.credit_card_rounded, size: 16),
+                            label: Text(context.l10n.nfcWalletCard),
                           ),
                           Chip(
-                            avatar: Icon(Icons.vpn_key_rounded, size: 16),
-                            label: Text('Keychain'),
+                            avatar: const Icon(Icons.vpn_key_rounded, size: 16),
+                            label: Text(context.l10n.nfcKeychain),
                           ),
                           Chip(
-                            avatar: Icon(Icons.sports_motorsports_rounded, size: 16),
-                            label: Text('Helmet Sticker'),
+                            avatar: const Icon(Icons.sports_motorsports_rounded,
+                                size: 16),
+                            label: Text(context.l10n.nfcHelmetSticker),
                           ),
                         ],
                       ),

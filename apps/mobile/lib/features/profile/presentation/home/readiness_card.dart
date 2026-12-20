@@ -6,6 +6,7 @@ import '../../../../core/localization/l10n.dart';
 import '../../../../shared/widgets/widgets.dart';
 import '../../data/profile_models.dart';
 import '../../domain/profile_provider.dart';
+import '../widgets/profile_labels.dart';
 
 /// The hero card on Home: who the responder will see, how complete the
 /// emergency profile is, whether the QR tag is live, and the two things
@@ -40,7 +41,8 @@ class ReadinessCard extends ConsumerWidget {
         StatusPill(
             label: l.homeAgeYears(p!.age!), type: StatusPillType.neutral),
       if (p?.gender != null)
-        StatusPill(label: p!.gender!, type: StatusPillType.neutral),
+        StatusPill(
+            label: genderLabel(l, p!.gender!), type: StatusPillType.neutral),
     ];
 
     return AppCard(
@@ -184,7 +186,7 @@ class _ReadinessMeter extends StatelessWidget {
             const SizedBox(height: AppSpacing.sm),
             Text(
               l.homeMissing(
-                  missing.map((m) => m.replaceAll('_', ' ')).join(', ')),
+                  missing.map((m) => missingFieldLabel(l, m)).join(', ')),
               style: context.text.bodySmall,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,

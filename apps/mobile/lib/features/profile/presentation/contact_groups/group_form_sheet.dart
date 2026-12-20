@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../data/profile_models.dart';
 import '../../domain/profile_provider.dart';
+import '../../../../core/localization/l10n.dart';
 
 /// Opens the sheet to create a safety group, or edit [group] when given.
 Future<void> showGroupFormSheet(BuildContext context, {ContactGroup? group}) {
@@ -40,6 +41,7 @@ class _GroupFormSheetState extends ConsumerState<_GroupFormSheet> {
   }
 
   Future<void> _save() async {
+    final l = context.l10n;
     if (!_formKey.currentState!.validate()) return;
     final messenger = ScaffoldMessenger.of(context);
     final notifier = ref.read(profileNotifierProvider.notifier);
@@ -55,8 +57,8 @@ class _GroupFormSheetState extends ConsumerState<_GroupFormSheet> {
     messenger.showSnackBar(
       SnackBar(
         content: Text(ok
-            ? (_isEditing ? 'Group updated' : 'Group created')
-            : 'Failed to save group'),
+            ? (_isEditing ? l.groupUpdated : l.groupCreated)
+            : l.profileFailedToSaveGroup),
         backgroundColor: ok ? AppColors.success : AppColors.error,
       ),
     );
@@ -83,7 +85,9 @@ class _GroupFormSheetState extends ConsumerState<_GroupFormSheet> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    _isEditing ? 'Edit Safety Group' : 'New Safety Group',
+                    _isEditing
+                        ? context.l10n.profileEditSafetyGroup
+                        : context.l10n.profileNewSafetyGroup,
                     style: theme.textTheme.titleLarge
                         ?.copyWith(fontWeight: FontWeight.bold),
                   ),
@@ -99,22 +103,22 @@ class _GroupFormSheetState extends ConsumerState<_GroupFormSheet> {
               TextFormField(
                 controller: _name,
                 textCapitalization: TextCapitalization.words,
-                decoration: const InputDecoration(
-                  labelText: 'Group Name *',
-                  hintText: 'e.g. Family, Workplace, Neighbors',
-                  prefixIcon: Icon(Icons.group_work_rounded),
+                decoration: InputDecoration(
+                  labelText: context.l10n.profileGroupName,
+                  hintText: context.l10n.profileEGFamilyWorkplaceNeighbors,
+                  prefixIcon: const Icon(Icons.group_work_rounded),
                 ),
                 validator: (v) => (v == null || v.trim().isEmpty)
-                    ? 'Please enter a group name'
+                    ? context.l10n.groupNameRequired
                     : null,
               ),
               const SizedBox(height: 16),
               TextFormField(
                 controller: _description,
-                decoration: const InputDecoration(
-                  labelText: 'Description (Optional)',
-                  hintText: 'e.g. Primary family contacts for emergencies',
-                  prefixIcon: Icon(Icons.notes_rounded),
+                decoration: InputDecoration(
+                  labelText: context.l10n.profileDescriptionOptional,
+                  hintText: context.l10n.profileEGPrimaryFamilyContacts,
+                  prefixIcon: const Icon(Icons.notes_rounded),
                 ),
                 maxLines: 2,
               ),
@@ -129,7 +133,9 @@ class _GroupFormSheetState extends ConsumerState<_GroupFormSheet> {
                         borderRadius: BorderRadius.circular(12)),
                   ),
                   icon: const Icon(Icons.check_rounded),
-                  label: Text(_isEditing ? 'Save Changes' : 'Create Group'),
+                  label: Text(_isEditing
+                      ? context.l10n.profileSaveChanges
+                      : context.l10n.profileCreateGroup),
                   onPressed: _save,
                 ),
               ),

@@ -5,6 +5,7 @@ import 'package:nfc_manager/nfc_manager.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../qr/domain/qr_provider.dart';
 import '../data/nfc_service.dart';
+import '../../../core/localization/l10n.dart';
 
 class NfcReadScreen extends ConsumerStatefulWidget {
   const NfcReadScreen({super.key});
@@ -40,8 +41,8 @@ class _NfcReadScreenState extends ConsumerState<NfcReadScreen> {
     });
 
     try {
-      final result = await _nfcService
-          .readAndVerifyTag(expectedQrUid: expectedUid);
+      final result =
+          await _nfcService.readAndVerifyTag(expectedQrUid: expectedUid);
       if (!mounted) return;
       setState(() {
         _isReading = false;
@@ -68,7 +69,7 @@ class _NfcReadScreenState extends ConsumerState<NfcReadScreen> {
     final isEnabled = _availability == NfcAvailability.enabled;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Verify NFC Tag')),
+      appBar: AppBar(title: Text(context.l10n.nfcVerifyNfcTag)),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(20),
@@ -86,9 +87,9 @@ class _NfcReadScreenState extends ConsumerState<NfcReadScreen> {
                         color: AppColors.primary,
                       ),
                       const SizedBox(height: 12),
-                      const Text(
-                        'Tap NFC Tag to Verify Link',
-                        style: TextStyle(
+                      Text(
+                        context.l10n.nfcTapNfcTagToVerify,
+                        style: const TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 16,
                         ),
@@ -96,8 +97,9 @@ class _NfcReadScreenState extends ConsumerState<NfcReadScreen> {
                       const SizedBox(height: 6),
                       Text(
                         expectedUid != null
-                            ? 'Expected profile UID: $expectedUid'
-                            : 'Scan tag to inspect stored emergency link',
+                            ? context.l10n
+                                .nfcExpectedProfileUidExpecteduid(expectedUid)
+                            : context.l10n.nfcScanTagToInspectStored,
                         style: const TextStyle(fontSize: 13),
                       ),
                       const SizedBox(height: 16),
@@ -107,7 +109,9 @@ class _NfcReadScreenState extends ConsumerState<NfcReadScreen> {
                             ? null
                             : () => _scanTag(expectedUid),
                         icon: const Icon(Icons.search_rounded),
-                        label: Text(_isReading ? 'Scanning...' : 'Scan NFC Tag'),
+                        label: Text(_isReading
+                            ? context.l10n.nfcScanning
+                            : context.l10n.nfcScanNfcTag),
                       ),
                     ],
                   ),
@@ -144,15 +148,18 @@ class _NfcReadScreenState extends ConsumerState<NfcReadScreen> {
                             const SizedBox(width: 8),
                             Text(
                               _result!.matchesProfile
-                                  ? 'Verified: Matches Your Profile'
-                                  : 'Scanned URL Does Not Match',
-                              style: const TextStyle(fontWeight: FontWeight.bold),
+                                  ? context.l10n.nfcVerifiedMatchesYourProfile
+                                  : context.l10n.nfcScannedUrlDoesNotMatch,
+                              style:
+                                  const TextStyle(fontWeight: FontWeight.bold),
                             ),
                           ],
                         ),
                         const SizedBox(height: 8),
-                        Text('Stored URL: ${_result!.url ?? 'None'}'),
-                        Text('Detected UID: ${_result!.qrUid ?? 'N/A'}'),
+                        Text(context.l10n.nfcStoredUrl(
+                            _result!.url ?? context.l10n.commonNone)),
+                        Text(context.l10n.nfcDetectedUid(
+                            _result!.qrUid ?? context.l10n.commonNotAvailable)),
                       ],
                     ),
                   ),

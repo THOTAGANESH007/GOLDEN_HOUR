@@ -5,6 +5,7 @@ import '../../../../core/services/analytics_service.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../data/profile_models.dart';
 import '../../domain/profile_provider.dart';
+import '../../../../core/localization/l10n.dart';
 
 /// Opens the emergency broadcast sheet for [targetGroup], or for all
 /// contacts when it is null.
@@ -68,7 +69,8 @@ class _BroadcastSheetState extends ConsumerState<_BroadcastSheet> {
       messenger.showSnackBar(
         SnackBar(
           content: Text(
-            'Broadcast sent! (${res.whatsappSentCount} WhatsApp, ${res.fcmSentCount} Push)',
+            context.l10n.profileBroadcastSentResWhatsappsentcountWhatsapp(
+                res.whatsappSentCount, res.fcmSentCount),
           ),
           backgroundColor: AppColors.success,
         ),
@@ -77,7 +79,7 @@ class _BroadcastSheetState extends ConsumerState<_BroadcastSheet> {
       final err = ref.read(profileNotifierProvider).errorMessage;
       messenger.showSnackBar(
         SnackBar(
-          content: Text(err ?? 'Broadcast failed'),
+          content: Text(err ?? context.l10n.profileBroadcastFailed),
           backgroundColor: AppColors.error,
         ),
       );
@@ -89,8 +91,8 @@ class _BroadcastSheetState extends ConsumerState<_BroadcastSheet> {
     final theme = Theme.of(context);
     final group = widget.targetGroup;
     final title = group != null
-        ? 'Broadcast to "${group.name}"'
-        : 'Broadcast to All Contacts';
+        ? context.l10n.broadcastToGroup(group.name)
+        : context.l10n.broadcastToAll;
 
     return Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
@@ -134,27 +136,27 @@ class _BroadcastSheetState extends ConsumerState<_BroadcastSheet> {
             ),
             const SizedBox(height: 12),
             Text(
-              'Sends an automated emergency safety notification via WhatsApp and Push Notification to members of this group.',
+              context.l10n.profileSendsAnAutomatedEmergencySafety,
               style: theme.textTheme.bodySmall?.copyWith(
                   color: theme.colorScheme.onSurface.withValues(alpha: 0.7)),
             ),
             const SizedBox(height: 16),
             TextField(
               controller: _note,
-              decoration: const InputDecoration(
-                labelText: 'Emergency Note (Optional)',
-                hintText: 'e.g. Minor vehicle mishap, feeling dizzy',
-                prefixIcon: Icon(Icons.edit_note_rounded),
+              decoration: InputDecoration(
+                labelText: context.l10n.profileEmergencyNoteOptional,
+                hintText: context.l10n.profileEGMinorVehicleMishap,
+                prefixIcon: const Icon(Icons.edit_note_rounded),
               ),
               maxLines: 2,
             ),
             const SizedBox(height: 12),
             TextField(
               controller: _address,
-              decoration: const InputDecoration(
-                labelText: 'Current Location / Landmark (Optional)',
-                hintText: 'e.g. Near Metro Station Gate 2, Jubilee Hills',
-                prefixIcon: Icon(Icons.place_outlined),
+              decoration: InputDecoration(
+                labelText: context.l10n.profileCurrentLocationLandmarkOptional,
+                hintText: context.l10n.profileEGNearMetroStation,
+                prefixIcon: const Icon(Icons.place_outlined),
               ),
             ),
             const SizedBox(height: 24),
@@ -175,8 +177,9 @@ class _BroadcastSheetState extends ConsumerState<_BroadcastSheet> {
                             strokeWidth: 2, color: Colors.white),
                       )
                     : const Icon(Icons.send_rounded),
-                label: Text(
-                    _sending ? 'Broadcasting...' : 'Send Emergency Broadcast'),
+                label: Text(_sending
+                    ? context.l10n.profileBroadcasting
+                    : context.l10n.profileSendEmergencyBroadcast),
                 onPressed: _sending ? null : _send,
               ),
             ),

@@ -1045,4 +1045,801 @@ class AppLocalizationsEs extends AppLocalizations {
   String authResendCodeIn(String seconds) {
     return 'Reenviar código en $seconds s';
   }
+
+  @override
+  String get appEmergencyAlert => 'Alerta de emergencia';
+
+  @override
+  String get appYourQrWasScanned => 'Han escaneado tu QR.';
+
+  @override
+  String get appView => 'VER';
+
+  @override
+  String get idCardEmergencyIdCardSavedAs =>
+      'Tarjeta de ID de emergencia guardada como PNG';
+
+  @override
+  String idCardExportFailedE(String error) {
+    return 'Error al exportar: $error';
+  }
+
+  @override
+  String idCardShareFailedE(String error) {
+    return 'Error al compartir: $error';
+  }
+
+  @override
+  String get idCardDigitalEmergencyIdCard =>
+      'Tarjeta digital de ID de emergencia';
+
+  @override
+  String get idCardEditInsurance => 'Editar seguro';
+
+  @override
+  String get idCardGoldenHourEmergencyId => 'ID DE EMERGENCIA GOLDEN HOUR';
+
+  @override
+  String get idCardBlood => 'Sangre: --';
+
+  @override
+  String get idCardPatientProfile => 'Perfil del paciente';
+
+  @override
+  String get idCardInsuranceNotConfigured => 'Seguro: no configurado';
+
+  @override
+  String get idCardDownloadIdCard => 'Descargar tarjeta de ID';
+
+  @override
+  String get idCardShareCard => 'Compartir tarjeta';
+
+  @override
+  String get idCardAddToGoogleWalletComing =>
+      'Añadir a Google Wallet (próximamente)';
+
+  @override
+  String get idCardDownloadAsPngNowTo =>
+      'Descárgala ahora en PNG para tener una copia rápida en la pantalla de bloqueo o en la cartera.';
+
+  @override
+  String get insuranceHealthInsuranceOptional => 'Seguro médico (opcional)';
+
+  @override
+  String get insuranceHelpsHospitalsInitiateCashlessEmergency =>
+      'Ayuda a los hospitales a tramitar más rápido ingresos de urgencia sin pago anticipado.';
+
+  @override
+  String get insuranceInsuranceProvider => 'Aseguradora';
+
+  @override
+  String get insuranceEGStarHealthInsurance => 'p. ej. Star Health Insurance';
+
+  @override
+  String get insurancePolicyNumber => 'Número de póliza';
+
+  @override
+  String get insuranceEGSh88429910 => 'p. ej. SH-8842-9910';
+
+  @override
+  String get insuranceGroupNumberOptional => 'Número de grupo (opcional)';
+
+  @override
+  String get insuranceEGCorp42 => 'p. ej. CORP-42';
+
+  @override
+  String get insuranceValidUntilOptional => 'Válido hasta (opcional)';
+
+  @override
+  String get insuranceYyyyMmDdOrMm => 'AAAA-MM-DD o MM/AAAA';
+
+  @override
+  String get insurancePolicyHolderNameOptional =>
+      'Titular de la póliza (opcional)';
+
+  @override
+  String get insuranceInsuranceDetailsSaved => 'Datos del seguro guardados';
+
+  @override
+  String get insuranceHealthInsurance => 'Seguro médico';
+
+  @override
+  String get insuranceInsuranceProvider2 => 'Aseguradora *';
+
+  @override
+  String get insurancePolicyNumber2 => 'Número de póliza *';
+
+  @override
+  String get insuranceSaving => 'Guardando...';
+
+  @override
+  String get insuranceSaveInsurance => 'Guardar seguro';
+
+  @override
+  String get nfcVerifyNfcTag => 'Verificar etiqueta NFC';
+
+  @override
+  String get nfcTapNfcTagToVerify =>
+      'Acerca la etiqueta NFC para verificar el enlace';
+
+  @override
+  String nfcExpectedProfileUidExpecteduid(String uid) {
+    return 'UID de perfil esperado: $uid';
+  }
+
+  @override
+  String get nfcScanTagToInspectStored =>
+      'Escanea la etiqueta para ver el enlace de emergencia guardado';
+
+  @override
+  String get nfcScanning => 'Escaneando...';
+
+  @override
+  String get nfcScanNfcTag => 'Escanear etiqueta NFC';
+
+  @override
+  String get nfcVerifiedMatchesYourProfile =>
+      'Verificado: coincide con tu perfil';
+
+  @override
+  String get nfcScannedUrlDoesNotMatch => 'La URL escaneada no coincide';
+
+  @override
+  String get nfcNfcTagReady => '¡Etiqueta NFC lista!';
+
+  @override
+  String get nfcYourGoldenHourEmergencyProfile =>
+      'El enlace de tu perfil de emergencia de Golden Hour ya está guardado en la etiqueta NFC:';
+
+  @override
+  String get nfcDone => 'Listo';
+
+  @override
+  String get nfcVerifyTag => 'Verificar etiqueta';
+
+  @override
+  String get nfcWriteNfcEmergencyTag => 'Grabar etiqueta NFC de emergencia';
+
+  @override
+  String get nfcReadVerifyTag => 'Leer y verificar etiqueta';
+
+  @override
+  String get nfcNfcIsTurnedOffOn =>
+      'El NFC está desactivado en este dispositivo. Actívalo en Ajustes para grabar etiquetas.';
+
+  @override
+  String get nfcNfcHardwareIsNotSupported =>
+      'Este dispositivo no es compatible con NFC.';
+
+  @override
+  String get nfcProgramEmergencyTag => 'Programar etiqueta de emergencia';
+
+  @override
+  String nfcEncodesNfcserviceBuildtagurlQruidInto(String url) {
+    return 'Graba $url en un registro NDEF.';
+  }
+
+  @override
+  String get nfcGenerateYourQrCodeFirst =>
+      'Genera tu código QR antes de grabar una etiqueta NFC.';
+
+  @override
+  String get nfcWaitingForTag => 'Esperando la etiqueta...';
+
+  @override
+  String get nfcWriteNfcTag => 'Grabar etiqueta NFC';
+
+  @override
+  String get nfcCompatibleTagsNtag213Ntag215 =>
+      'Etiquetas compatibles (NTAG213 / NTAG215)';
+
+  @override
+  String get nfcWristband => 'Pulsera';
+
+  @override
+  String get nfcWalletCard => 'Tarjeta para cartera';
+
+  @override
+  String get nfcKeychain => 'Llavero';
+
+  @override
+  String get nfcHelmetSticker => 'Pegatina para casco';
+
+  @override
+  String profileBroadcastSentResWhatsappsentcountWhatsapp(
+      int whatsapp, int push) {
+    return '¡Aviso enviado! ($whatsapp WhatsApp, $push push)';
+  }
+
+  @override
+  String get profileBroadcastFailed => 'No se pudo enviar el aviso';
+
+  @override
+  String get profileSendsAnAutomatedEmergencySafety =>
+      'Envía un aviso de seguridad automático por WhatsApp y notificación push a los miembros de este grupo.';
+
+  @override
+  String get profileEmergencyNoteOptional => 'Nota de emergencia (opcional)';
+
+  @override
+  String get profileEGMinorVehicleMishap =>
+      'p. ej. pequeño accidente de tráfico, mareo';
+
+  @override
+  String get profileCurrentLocationLandmarkOptional =>
+      'Ubicación actual / punto de referencia (opcional)';
+
+  @override
+  String get profileEGNearMetroStation =>
+      'p. ej. junto a la puerta 2 de la estación de metro, Jubilee Hills';
+
+  @override
+  String get profileBroadcasting => 'Enviando...';
+
+  @override
+  String get profileSendEmergencyBroadcast => 'Enviar aviso de emergencia';
+
+  @override
+  String get profileNoMembersAssignedYet => 'Aún no hay miembros';
+
+  @override
+  String profileMembersGroupContactsLength(int count) {
+    return 'Miembros ($count)';
+  }
+
+  @override
+  String get profileBroadcast => 'Enviar aviso';
+
+  @override
+  String get profileDeleteGroup => '¿Eliminar grupo?';
+
+  @override
+  String profileAreYouSureYouWant(String name) {
+    return '¿Seguro que quieres eliminar el grupo \"$name\"? Los contactos del grupo no se eliminarán.';
+  }
+
+  @override
+  String get profileGroupDeleted => 'Grupo eliminado';
+
+  @override
+  String get profileFailedToDeleteGroup => 'No se pudo eliminar el grupo';
+
+  @override
+  String get profileAddGroup => 'Añadir grupo';
+
+  @override
+  String profileOrganizedSafetyGroupsGroupsLength(int count) {
+    return 'Grupos de seguridad ($count)';
+  }
+
+  @override
+  String get profileNewGroup => 'Nuevo grupo';
+
+  @override
+  String get profileNoContactGroupsCreated => 'No hay grupos de contactos';
+
+  @override
+  String get profileGroupContactsIntoFamilyWorkplace =>
+      'Agrupa tus contactos en \"Familia\", \"Trabajo\" o \"Vecinos\" para enviar avisos de emergencia dirigidos.';
+
+  @override
+  String get profileCreateFirstGroup => 'Crear el primer grupo';
+
+  @override
+  String get profileInstantEmergencyAlert => 'Aviso de emergencia inmediato';
+
+  @override
+  String get profileBroadcastAnAlertToAll =>
+      'Envía un aviso a todos tus contactos con un toque';
+
+  @override
+  String get profileFailedToSaveGroup => 'No se pudo guardar el grupo';
+
+  @override
+  String get profileEditSafetyGroup => 'Editar grupo de seguridad';
+
+  @override
+  String get profileNewSafetyGroup => 'Nuevo grupo de seguridad';
+
+  @override
+  String get profileGroupName => 'Nombre del grupo *';
+
+  @override
+  String get profileEGFamilyWorkplaceNeighbors =>
+      'p. ej. Familia, Trabajo, Vecinos';
+
+  @override
+  String get profileDescriptionOptional => 'Descripción (opcional)';
+
+  @override
+  String get profileEGPrimaryFamilyContacts =>
+      'p. ej. contactos familiares principales para emergencias';
+
+  @override
+  String get profileSaveChanges => 'Guardar cambios';
+
+  @override
+  String get profileCreateGroup => 'Crear grupo';
+
+  @override
+  String profileManageGroupNameMembers(String name) {
+    return 'Gestionar miembros de \"$name\"';
+  }
+
+  @override
+  String get profileSelectContactsThatBelongTo =>
+      'Elige los contactos de este grupo de seguridad:';
+
+  @override
+  String get profileNoEmergencyContactsFoundAdd =>
+      'No hay contactos de emergencia. Añade contactos primero.';
+
+  @override
+  String get profileRegisteredOrganDonor => 'Donante de órganos registrado';
+
+  @override
+  String get profileDisplaysVerifiedDonorStatusOn =>
+      'Muestra tu condición de donante verificada al escanear';
+
+  @override
+  String get profileCropProfilePhoto => 'Recortar foto de perfil';
+
+  @override
+  String get profileProfilePhotoUpdatedSuccessfully =>
+      '¡Foto de perfil actualizada!';
+
+  @override
+  String profileErrorSelectingImageE(String error) {
+    return 'Error al seleccionar la imagen: $error';
+  }
+
+  @override
+  String get profileProfilePhoto => 'Foto de perfil';
+
+  @override
+  String get profileTakeAPhoto => 'Hacer una foto';
+
+  @override
+  String get profileUseDeviceCamera => 'Usar la cámara';
+
+  @override
+  String get profileChooseFromGallery => 'Elegir de la galería';
+
+  @override
+  String get profileSelectExistingPhoto => 'Elegir una foto existente';
+
+  @override
+  String get profileRemovePhoto => 'Quitar foto';
+
+  @override
+  String get profileRevertToDefaultInitials => 'Volver a mostrar las iniciales';
+
+  @override
+  String get profileChangeProfilePhoto => 'Cambiar foto de perfil';
+
+  @override
+  String get profileAddProfilePhoto => 'Añadir foto de perfil';
+
+  @override
+  String get profileProfileUpdatedSuccessfully => '¡Perfil actualizado!';
+
+  @override
+  String get profileEditPatientProfile => 'Editar perfil del paciente';
+
+  @override
+  String get profilePersonalInformation => 'Datos personales';
+
+  @override
+  String get profileFullLegalName => 'Nombre legal completo';
+
+  @override
+  String get profileAgeYears => 'Edad (años)';
+
+  @override
+  String get profileGender => 'Género';
+
+  @override
+  String get profileEmergencyMedicalInfo => 'Información médica de emergencia';
+
+  @override
+  String get profileSurgicalHistoryImplants =>
+      'Historial quirúrgico e implantes';
+
+  @override
+  String get profilePastMajorSurgeries => 'Cirugías mayores previas';
+
+  @override
+  String get profileMedicalImplantsDevices =>
+      'Implantes / dispositivos médicos';
+
+  @override
+  String get profilePrimaryPhysician => 'Médico de cabecera';
+
+  @override
+  String get profileDoctorClinicName => 'Médico / clínica';
+
+  @override
+  String get profileDoctorContactNumber => 'Teléfono del médico';
+
+  @override
+  String get profileSaveAllChanges => 'Guardar todos los cambios';
+
+  @override
+  String profileReportSavedInCacheFile(String file) {
+    return 'Informe guardado en caché: $file';
+  }
+
+  @override
+  String profileCouldNotSavePdfE(String error) {
+    return 'No se pudo guardar el PDF: $error';
+  }
+
+  @override
+  String profileCouldNotSharePdfE(String error) {
+    return 'No se pudo compartir el PDF: $error';
+  }
+
+  @override
+  String get profileHealthReportPdf => 'Informe de salud (PDF)';
+
+  @override
+  String get profileSaveToCache => 'Guardar en caché';
+
+  @override
+  String get profileSharePdf => 'Compartir PDF';
+
+  @override
+  String get profileSavePdf => 'Guardar PDF';
+
+  @override
+  String get profileShareEmail => 'Compartir / correo';
+
+  @override
+  String get profilePrivacyVisibilityControls =>
+      'Controles de privacidad y visibilidad';
+
+  @override
+  String get profileDpdpa2023Compliant => 'Conforme a DPDPA 2023';
+
+  @override
+  String get profileControlExactlyWhatInformationIs =>
+      'Decide exactamente qué información ven los socorristas cuando escanean tu código QR o tu etiqueta médica.';
+
+  @override
+  String get profilePublicQrScanFieldVisibility =>
+      'Datos visibles al escanear el QR';
+
+  @override
+  String get profileShowFullLegalName => 'Mostrar nombre legal completo';
+
+  @override
+  String get profileAllowsRespondersToAddressYou =>
+      'Permite a los socorristas llamarte por tu nombre y verificar tu identidad en el hospital.';
+
+  @override
+  String get profileShowAge => 'Mostrar edad';
+
+  @override
+  String get profileHelpsParamedicsKnowPatientAge =>
+      'Ayuda a los paramédicos a ajustar dosis pediátricas o geriátricas.';
+
+  @override
+  String get profileShowProfilePhoto => 'Mostrar foto de perfil';
+
+  @override
+  String get profileProvidesVisualPhotoVerificationFor =>
+      'Permite identificar con foto a pacientes inconscientes.';
+
+  @override
+  String get profileShowInsuranceInformation => 'Mostrar datos del seguro';
+
+  @override
+  String get profileSharesYourInsuranceProviderAnd =>
+      'Muestra tu aseguradora y número de póliza al escanear el QR de emergencia.';
+
+  @override
+  String get profileAlwaysVisibleDuringEmergencyScans =>
+      'Siempre visible en escaneos de emergencia:';
+
+  @override
+  String get profileBloodGroupRhType => 'Grupo sanguíneo y Rh';
+
+  @override
+  String get profileSevereDrugFoodAllergies =>
+      'Alergias graves a fármacos y alimentos';
+
+  @override
+  String get profileChangesAreSavedInstantlyTo =>
+      'Los cambios se guardan al instante en tu perfil seguro en la nube.';
+
+  @override
+  String qrIdQruid(String id) {
+    return 'ID: $id';
+  }
+
+  @override
+  String get qrScanForEmergencyMedicalProfile =>
+      'ESCANEA PARA VER EL PERFIL MÉDICO DE EMERGENCIA';
+
+  @override
+  String get qrPersonalizedQrCardSavedAs =>
+      'Tarjeta QR personalizada guardada como PNG';
+
+  @override
+  String qrFailedToDownloadQrCard(String error) {
+    return 'No se pudo descargar la tarjeta QR: $error';
+  }
+
+  @override
+  String get qrRegenerateQrCode => '¿Regenerar código QR?';
+
+  @override
+  String get qrThisWillPermanentlyDeactivateYour =>
+      'Esto desactivará para siempre tu código QR actual. Las pegatinas, tarjetas o llaveros con el QR anterior dejarán de funcionar de inmediato.';
+
+  @override
+  String get qrYesRegenerate => 'Sí, regenerar';
+
+  @override
+  String get qrNewQrCodeGeneratedOld =>
+      '¡Nuevo código QR generado! El anterior ya no es válido.';
+
+  @override
+  String get qrEmergencyQrCode => 'Código QR de emergencia';
+
+  @override
+  String get qrPreviewResponderPage =>
+      'Vista previa de la página del socorrista';
+
+  @override
+  String get qrShareQr => 'Compartir QR';
+
+  @override
+  String get qrViewingOfflineCachedQrCode =>
+      'Estás viendo el QR guardado sin conexión. Funciona sin internet.';
+
+  @override
+  String get qrQrTagIsCurrentlyDeactivated =>
+      'La etiqueta QR está DESACTIVADA. Al escanearla, los socorristas verán un aviso de desactivación.';
+
+  @override
+  String get qrShareSave => 'Compartir / guardar';
+
+  @override
+  String get qrPreviewPage => 'Vista previa';
+
+  @override
+  String get qrGeneratingPng => 'Generando PNG...';
+
+  @override
+  String get qrDownloadQrCard => 'Descargar tarjeta QR';
+
+  @override
+  String get qrRegenerating => 'Regenerando...';
+
+  @override
+  String get qrRegenerateQrCode2 => 'Regenerar código QR';
+
+  @override
+  String get qrResponderPagePreview => 'Vista previa para socorristas';
+
+  @override
+  String get qrReload => 'Recargar';
+
+  @override
+  String get qrOpenInBrowser => 'Abrir en el navegador';
+
+  @override
+  String get qrUnableToLoadResponderPreview =>
+      'No se pudo cargar la vista previa';
+
+  @override
+  String qrTargetTargeturlNpleaseVerifyYour(String url) {
+    return 'Destino: $url\nComprueba tu conexión a internet o ábrelo en el navegador.';
+  }
+
+  @override
+  String get qrRetry => 'Reintentar';
+
+  @override
+  String get qrQrCodeSavedToPhoto => '✅ ¡Código QR guardado en la galería!';
+
+  @override
+  String qrFailedToSaveETostring(String error) {
+    return 'No se pudo guardar: $error';
+  }
+
+  @override
+  String qrHereIsMyGoldenHour(String url) {
+    return 'Este es mi código QR médico de emergencia de Golden Hour. En una emergencia, los socorristas pueden escanearlo para ver mi perfil médico: $url';
+  }
+
+  @override
+  String qrFailedToShareETostring(String error) {
+    return 'No se pudo compartir: $error';
+  }
+
+  @override
+  String get qrShareEmergencyQr => 'Compartir QR de emergencia';
+
+  @override
+  String get qrEmergencyMedicalId => 'ID MÉDICA DE EMERGENCIA';
+
+  @override
+  String get qrNoQrData => 'Sin datos QR';
+
+  @override
+  String get qrBloodGroup => 'GRUPO SANGUÍNEO';
+
+  @override
+  String get qrScanWithAnySmartphoneCamera =>
+      'Escanéalo con la cámara de cualquier móvil';
+
+  @override
+  String get qrSaveQrCardToGallery => 'Guardar tarjeta QR en la galería (PNG)';
+
+  @override
+  String get qrShareQrImageToFamily =>
+      'Compartir imagen QR con familia / médico';
+
+  @override
+  String get qrCopySharePublicLink => 'Copiar y compartir enlace público';
+
+  @override
+  String get qrEmergencyQrCode2 => 'Código QR de emergencia';
+
+  @override
+  String get qrQrCodeNotGeneratedYet => 'Aún no se ha generado el código QR';
+
+  @override
+  String get genderMale => 'Hombre';
+
+  @override
+  String get genderFemale => 'Mujer';
+
+  @override
+  String get genderNonBinary => 'No binario';
+
+  @override
+  String get genderPreferNotToSay => 'Prefiero no decirlo';
+
+  @override
+  String get missingFieldAge => 'Edad';
+
+  @override
+  String get insuranceProviderRequired =>
+      'El nombre de la aseguradora es obligatorio';
+
+  @override
+  String get insurancePolicyRequired => 'El número de póliza es obligatorio';
+
+  @override
+  String get groupMenuManageMembers => 'Gestionar miembros';
+
+  @override
+  String get groupMenuEdit => 'Editar grupo';
+
+  @override
+  String get groupMenuDelete => 'Eliminar grupo';
+
+  @override
+  String get groupUpdated => 'Grupo actualizado';
+
+  @override
+  String get groupCreated => 'Grupo creado';
+
+  @override
+  String get groupNameRequired => 'Introduce un nombre para el grupo';
+
+  @override
+  String get commonNone => 'Ninguno';
+
+  @override
+  String get commonNotAvailable => 'N/D';
+
+  @override
+  String get commonPatient => 'Paciente';
+
+  @override
+  String nfcStoredUrl(String url) {
+    return 'URL guardada: $url';
+  }
+
+  @override
+  String nfcDetectedUid(String uid) {
+    return 'UID detectado: $uid';
+  }
+
+  @override
+  String get nfcHoldTag =>
+      'Acerca una etiqueta NTAG213 / NTAG215 a la parte trasera del móvil...';
+
+  @override
+  String get nfcTagWritten => '¡Etiqueta grabada correctamente!';
+
+  @override
+  String get profilePhotoUploadFailed => 'No se pudo subir la foto';
+
+  @override
+  String get profileUpdateFailed => 'No se pudo actualizar el perfil';
+
+  @override
+  String get profileFullNameRequired => 'El nombre completo es obligatorio';
+
+  @override
+  String get profileValidAge => 'Edad válida 0-130';
+
+  @override
+  String get profileAgeHint => 'p. ej. 28';
+
+  @override
+  String get profileSurgeriesHint => 'p. ej. apendicectomía, bypass coronario';
+
+  @override
+  String get profileImplantsHint => 'p. ej. placa de titanio, marcapasos';
+
+  @override
+  String get idCardShareSubject => 'Tarjeta de ID de emergencia de Golden Hour';
+
+  @override
+  String idCardAllergiesLine(String list) {
+    return 'Alergias: $list';
+  }
+
+  @override
+  String get idCardNoneListed => 'Ninguna registrada';
+
+  @override
+  String idCardContactsLine(String list) {
+    return 'Contactos: $list';
+  }
+
+  @override
+  String idCardInsuranceLine(String provider, String policy) {
+    return 'Seguro: $provider • Póliza $policy';
+  }
+
+  @override
+  String idCardInsuranceExpiry(String date) {
+    return ' • Vence $date';
+  }
+
+  @override
+  String broadcastToGroup(String name) {
+    return 'Enviar aviso a \"$name\"';
+  }
+
+  @override
+  String get broadcastToAll => 'Enviar aviso a todos los contactos';
+
+  @override
+  String get privacyBloodGroupHint =>
+      'Dato de identificación vital para los equipos de cuidados críticos';
+
+  @override
+  String get privacyAllergiesHint =>
+      'Avisa a los socorristas de sensibilidades graves a sustancias y alimentos';
+
+  @override
+  String get privacyContactsHint =>
+      'Esencial para avisar a tus seres queridos y familiares';
+
+  @override
+  String qrUidLabel(String uid) {
+    return 'UID: $uid';
+  }
+
+  @override
+  String get qrShareImageSubject => 'Mi código QR de emergencia de Golden Hour';
+
+  @override
+  String qrShareLinkText(String url) {
+    return 'Este es mi enlace médico de emergencia de Golden Hour: $url';
+  }
+
+  @override
+  String get qrShareLinkSubject => 'Perfil médico de emergencia';
+
+  @override
+  String get qrRegenerateFailed => 'No se pudo regenerar el código QR.';
 }

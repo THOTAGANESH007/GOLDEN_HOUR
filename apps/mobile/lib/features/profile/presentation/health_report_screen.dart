@@ -9,6 +9,7 @@ import '../../../core/services/pdf_report_service.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../profile/data/profile_models.dart';
 import '../../profile/domain/profile_provider.dart';
+import '../../../core/localization/l10n.dart';
 
 class HealthReportScreen extends ConsumerStatefulWidget {
   final Widget Function(
@@ -57,7 +58,8 @@ class _HealthReportScreenState extends ConsumerState<HealthReportScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Report saved in cache: ${file.uri.pathSegments.last}'),
+          content: Text(context.l10n
+              .profileReportSavedInCacheFile(file.uri.pathSegments.last)),
           backgroundColor: AppColors.success,
         ),
       );
@@ -65,7 +67,7 @@ class _HealthReportScreenState extends ConsumerState<HealthReportScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Could not save PDF: $e'),
+          content: Text(context.l10n.profileCouldNotSavePdfE('$e')),
           backgroundColor: AppColors.error,
         ),
       );
@@ -90,7 +92,7 @@ class _HealthReportScreenState extends ConsumerState<HealthReportScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Could not share PDF: $e'),
+          content: Text(context.l10n.profileCouldNotSharePdfE('$e')),
           backgroundColor: AppColors.error,
         ),
       );
@@ -111,16 +113,16 @@ class _HealthReportScreenState extends ConsumerState<HealthReportScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Health Report (PDF)'),
+        title: Text(context.l10n.profileHealthReportPdf),
         actions: [
           IconButton(
             icon: const Icon(Icons.download_outlined),
-            tooltip: 'Save to Cache',
+            tooltip: context.l10n.profileSaveToCache,
             onPressed: _isBusy ? null : () => _saveToCache(profile, contacts),
           ),
           IconButton(
             icon: const Icon(Icons.share_outlined),
-            tooltip: 'Share PDF',
+            tooltip: context.l10n.profileSharePdf,
             onPressed: _isBusy ? null : () => _shareReport(profile, contacts),
           ),
         ],
@@ -149,7 +151,8 @@ class _HealthReportScreenState extends ConsumerState<HealthReportScreen> {
                 color: Theme.of(context).colorScheme.surface,
                 border: Border(
                   top: BorderSide(
-                    color: Theme.of(context).dividerColor.withValues(alpha: 0.3),
+                    color:
+                        Theme.of(context).dividerColor.withValues(alpha: 0.3),
                   ),
                 ),
               ),
@@ -157,19 +160,21 @@ class _HealthReportScreenState extends ConsumerState<HealthReportScreen> {
                 children: [
                   Expanded(
                     child: OutlinedButton.icon(
-                      onPressed:
-                          _isBusy ? null : () => _saveToCache(profile, contacts),
+                      onPressed: _isBusy
+                          ? null
+                          : () => _saveToCache(profile, contacts),
                       icon: const Icon(Icons.save_alt_rounded, size: 18),
-                      label: const Text('Save PDF'),
+                      label: Text(context.l10n.profileSavePdf),
                     ),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
                     child: ElevatedButton.icon(
-                      onPressed:
-                          _isBusy ? null : () => _shareReport(profile, contacts),
+                      onPressed: _isBusy
+                          ? null
+                          : () => _shareReport(profile, contacts),
                       icon: const Icon(Icons.ios_share_rounded, size: 18),
-                      label: const Text('Share / Email'),
+                      label: Text(context.l10n.profileShareEmail),
                     ),
                   ),
                 ],
@@ -181,4 +186,3 @@ class _HealthReportScreenState extends ConsumerState<HealthReportScreen> {
     );
   }
 }
-

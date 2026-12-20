@@ -13,6 +13,7 @@ import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../profile/domain/profile_provider.dart';
+import '../../../core/localization/l10n.dart';
 
 class EmergencyIdCardScreen extends ConsumerStatefulWidget {
   final Future<void> Function(Uint8List pngBytes)? onDownloadedPng;
@@ -58,8 +59,8 @@ class _EmergencyIdCardScreenState extends ConsumerState<EmergencyIdCardScreen> {
       }
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Emergency ID Card saved as PNG'),
+          SnackBar(
+            content: Text(context.l10n.idCardEmergencyIdCardSavedAs),
             backgroundColor: AppColors.success,
           ),
         );
@@ -67,7 +68,7 @@ class _EmergencyIdCardScreenState extends ConsumerState<EmergencyIdCardScreen> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Export failed: $e')),
+          SnackBar(content: Text(context.l10n.idCardExportFailedE('$e'))),
         );
       }
     } finally {
@@ -76,6 +77,7 @@ class _EmergencyIdCardScreenState extends ConsumerState<EmergencyIdCardScreen> {
   }
 
   Future<void> _shareCard() async {
+    final l = context.l10n;
     setState(() => _isExporting = true);
     try {
       final bytes = await _captureCardPng();
@@ -90,13 +92,13 @@ class _EmergencyIdCardScreenState extends ConsumerState<EmergencyIdCardScreen> {
         await file.writeAsBytes(bytes);
         await Share.shareXFiles(
           [XFile(file.path)],
-          subject: 'Golden Hour Emergency ID Card',
+          subject: l.idCardShareSubject,
         );
       }
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Share failed: $e')),
+          SnackBar(content: Text(l.idCardShareFailedE('$e'))),
         );
       }
     } finally {
@@ -116,10 +118,10 @@ class _EmergencyIdCardScreenState extends ConsumerState<EmergencyIdCardScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Digital Emergency ID Card'),
+        title: Text(context.l10n.idCardDigitalEmergencyIdCard),
         actions: [
           IconButton(
-            tooltip: 'Edit Insurance',
+            tooltip: context.l10n.idCardEditInsurance,
             icon: const Icon(Icons.edit_note_rounded),
             onPressed: () => context.push('/profile/insurance'),
           ),
@@ -163,10 +165,10 @@ class _EmergencyIdCardScreenState extends ConsumerState<EmergencyIdCardScreen> {
                             size: 26,
                           ),
                           const SizedBox(width: 8),
-                          const Expanded(
+                          Expanded(
                             child: Text(
-                              'GOLDEN HOUR EMERGENCY ID',
-                              style: TextStyle(
+                              context.l10n.idCardGoldenHourEmergencyId,
+                              style: const TextStyle(
                                 color: Colors.white,
                                 fontWeight: FontWeight.bold,
                                 letterSpacing: 0.8,
@@ -184,7 +186,7 @@ class _EmergencyIdCardScreenState extends ConsumerState<EmergencyIdCardScreen> {
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: Text(
-                              profile?.bloodGroup ?? 'Blood: --',
+                              profile?.bloodGroup ?? context.l10n.idCardBlood,
                               style: const TextStyle(
                                 color: Color(0xFFB71C1C),
                                 fontWeight: FontWeight.bold,
@@ -205,7 +207,8 @@ class _EmergencyIdCardScreenState extends ConsumerState<EmergencyIdCardScreen> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  profile?.fullName ?? 'Patient Profile',
+                                  profile?.fullName ??
+                                      context.l10n.idCardPatientProfile,
                                   style: const TextStyle(
                                     color: Colors.white,
                                     fontSize: 20,
@@ -214,7 +217,10 @@ class _EmergencyIdCardScreenState extends ConsumerState<EmergencyIdCardScreen> {
                                 ),
                                 const SizedBox(height: 6),
                                 Text(
-                                  'Allergies: ${(profile?.allergies ?? []).isEmpty ? 'None listed' : profile!.allergies.join(', ')}',
+                                  context.l10n.idCardAllergiesLine(
+                                      (profile?.allergies ?? []).isEmpty
+                                          ? context.l10n.idCardNoneListed
+                                          : profile!.allergies.join(', ')),
                                   style: const TextStyle(
                                     color: Colors.white,
                                     fontSize: 12,
@@ -222,7 +228,13 @@ class _EmergencyIdCardScreenState extends ConsumerState<EmergencyIdCardScreen> {
                                 ),
                                 const SizedBox(height: 4),
                                 Text(
-                                  'Contacts: ${contacts.isEmpty ? 'None' : contacts.take(2).map((c) => '${c.name} (${c.phone})').join(', ')}',
+                                  context.l10n.idCardContactsLine(contacts
+                                          .isEmpty
+                                      ? context.l10n.commonNone
+                                      : contacts
+                                          .take(2)
+                                          .map((c) => '${c.name} (${c.phone})')
+                                          .join(', ')),
                                   style: const TextStyle(
                                     color: Colors.white70,
                                     fontSize: 11,
@@ -251,9 +263,13 @@ class _EmergencyIdCardScreenState extends ConsumerState<EmergencyIdCardScreen> {
                       // Insurance strip inside Wallet ID Card
                       Text(
                         ins == null
-                            ? 'Insurance: Not configured'
-                            : 'Insurance: ${ins.providerName} • Policy ${ins.policyNumber}'
-                                '${ins.validUntil != null ? ' • Exp ${ins.validUntil}' : ''}',
+                            ? context.l10n.idCardInsuranceNotConfigured
+                            : context.l10n.idCardInsuranceLine(
+                                    ins.providerName, ins.policyNumber) +
+                                (ins.validUntil != null
+                                    ? context.l10n.idCardInsuranceExpiry(
+                                        '${ins.validUntil}')
+                                    : ''),
                         style: const TextStyle(
                           color: Colors.white,
                           fontSize: 12,
@@ -265,7 +281,6 @@ class _EmergencyIdCardScreenState extends ConsumerState<EmergencyIdCardScreen> {
                 ),
               ),
               const SizedBox(height: 20),
-
               Row(
                 children: [
                   Expanded(
@@ -273,7 +288,7 @@ class _EmergencyIdCardScreenState extends ConsumerState<EmergencyIdCardScreen> {
                       key: const Key('download_id_card_button'),
                       onPressed: _isExporting ? null : _downloadCard,
                       icon: const Icon(Icons.download_rounded),
-                      label: const Text('Download ID Card'),
+                      label: Text(context.l10n.idCardDownloadIdCard),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -282,19 +297,19 @@ class _EmergencyIdCardScreenState extends ConsumerState<EmergencyIdCardScreen> {
                       key: const Key('share_id_card_button'),
                       onPressed: _isExporting ? null : _shareCard,
                       icon: const Icon(Icons.share_rounded),
-                      label: const Text('Share Card'),
+                      label: Text(context.l10n.idCardShareCard),
                     ),
                   ),
                 ],
               ),
               const SizedBox(height: 14),
-              const Card(
+              Card(
                 child: ListTile(
-                  leading: Icon(Icons.account_balance_wallet_outlined),
-                  title: Text('Add to Google Wallet (Coming Soon)'),
+                  leading: const Icon(Icons.account_balance_wallet_outlined),
+                  title: Text(context.l10n.idCardAddToGoogleWalletComing),
                   subtitle: Text(
-                    'Download as PNG now to keep a quick-access lockscreen or wallet pass copy.',
-                    style: TextStyle(fontSize: 12),
+                    context.l10n.idCardDownloadAsPngNowTo,
+                    style: const TextStyle(fontSize: 12),
                   ),
                 ),
               ),

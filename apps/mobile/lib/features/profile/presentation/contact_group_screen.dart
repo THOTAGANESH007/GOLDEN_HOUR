@@ -9,6 +9,7 @@ import 'contact_groups/broadcast_sheet.dart';
 import 'contact_groups/contact_group_card.dart';
 import 'contact_groups/group_form_sheet.dart';
 import 'contact_groups/group_members_sheet.dart';
+import '../../../core/localization/l10n.dart';
 
 /// Safety contact groups (Family, Workplace…) with one-tap emergency
 /// broadcasts to everyone or to a single group.
@@ -32,19 +33,19 @@ class _ContactGroupScreenState extends ConsumerState<ContactGroupScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Delete Group?'),
+        title: Text(context.l10n.profileDeleteGroup),
         content: Text(
-          'Are you sure you want to delete the "${group.name}" group? Contacts in this group will not be deleted.',
+          context.l10n.profileAreYouSureYouWant(group.name),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.contactsCancel),
           ),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: AppColors.error),
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text('Delete'),
+            child: Text(context.l10n.delete),
           ),
         ],
       ),
@@ -57,7 +58,9 @@ class _ContactGroupScreenState extends ConsumerState<ContactGroupScreen> {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(ok ? 'Group deleted' : 'Failed to delete group'),
+        content: Text(ok
+            ? context.l10n.profileGroupDeleted
+            : context.l10n.profileFailedToDeleteGroup),
         backgroundColor: ok ? AppColors.success : AppColors.error,
       ),
     );
@@ -73,10 +76,10 @@ class _ContactGroupScreenState extends ConsumerState<ContactGroupScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Safety Contact Groups'),
+        title: Text(context.l10n.safetyContactGroups),
         actions: [
           IconButton(
-            tooltip: 'Add Group',
+            tooltip: context.l10n.profileAddGroup,
             icon: const Icon(Icons.add_circle_outline_rounded),
             onPressed: () => showGroupFormSheet(context),
           ),
@@ -100,14 +103,15 @@ class _ContactGroupScreenState extends ConsumerState<ContactGroupScreen> {
                     children: [
                       Flexible(
                         child: Text(
-                          'Organized Safety Groups (${groups.length})',
+                          context.l10n.profileOrganizedSafetyGroupsGroupsLength(
+                              groups.length),
                           style: theme.textTheme.titleMedium
                               ?.copyWith(fontWeight: FontWeight.bold),
                         ),
                       ),
                       TextButton.icon(
                         icon: const Icon(Icons.add_rounded, size: 18),
-                        label: const Text('New Group'),
+                        label: Text(context.l10n.profileNewGroup),
                         onPressed: () => showGroupFormSheet(context),
                       ),
                     ],
@@ -116,10 +120,10 @@ class _ContactGroupScreenState extends ConsumerState<ContactGroupScreen> {
                   if (groups.isEmpty)
                     EmptyStateWidget(
                       icon: Icons.groups_outlined,
-                      title: 'No Contact Groups Created',
+                      title: context.l10n.profileNoContactGroupsCreated,
                       description:
-                          'Group contacts into "Family", "Workplace", or "Neighbors" for targeted emergency broadcasts.',
-                      buttonLabel: 'Create First Group',
+                          context.l10n.profileGroupContactsIntoFamilyWorkplace,
+                      buttonLabel: context.l10n.profileCreateFirstGroup,
                       buttonIcon: Icons.add_rounded,
                       onButtonPressed: () => showGroupFormSheet(context),
                     )
@@ -170,13 +174,13 @@ class _BroadcastAllBanner extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Instant Emergency Alert',
+                  context.l10n.profileInstantEmergencyAlert,
                   style: theme.textTheme.titleSmall
                       ?.copyWith(fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  'Broadcast an alert to all contacts in 1 tap',
+                  context.l10n.profileBroadcastAnAlertToAll,
                   style: theme.textTheme.bodySmall,
                 ),
               ],
@@ -190,7 +194,7 @@ class _BroadcastAllBanner extends StatelessWidget {
               minimumSize: const Size(48, 40),
             ),
             onPressed: onBroadcast,
-            child: const Text('Broadcast'),
+            child: Text(context.l10n.profileBroadcast),
           ),
         ],
       ),
