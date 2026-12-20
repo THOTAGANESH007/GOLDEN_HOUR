@@ -28,7 +28,8 @@ final authRepositoryProvider = Provider<AuthRepository>((ref) {
   );
 });
 
-final authNotifierProvider = StateNotifierProvider<AuthNotifier, AuthState>((ref) {
+final authNotifierProvider =
+    StateNotifierProvider<AuthNotifier, AuthState>((ref) {
   return AuthNotifier(ref.watch(authRepositoryProvider), ref);
 });
 
@@ -156,7 +157,8 @@ class AuthNotifier extends StateNotifier<AuthState> {
 
     try {
       final googleSignIn = GoogleSignIn(
-        serverClientId: '226834628996-j852ld7lg3j4hf0m7cvc5fh2ccf1rnor.apps.googleusercontent.com',
+        serverClientId:
+            '226834628996-j852ld7lg3j4hf0m7cvc5fh2ccf1rnor.apps.googleusercontent.com',
         scopes: ['email', 'profile'],
       );
       final googleAccount = await googleSignIn.signIn();

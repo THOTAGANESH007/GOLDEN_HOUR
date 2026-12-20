@@ -6,6 +6,7 @@ import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../domain/auth_provider.dart';
+import '../../../core/localization/l10n.dart';
 
 class PhoneInputScreen extends ConsumerStatefulWidget {
   const PhoneInputScreen({super.key});
@@ -30,8 +31,8 @@ class _PhoneInputScreenState extends ConsumerState<PhoneInputScreen> {
 
     if (!_consentGiven) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Please accept the DPDPA 2023 privacy consent to proceed.'),
+        SnackBar(
+          content: Text(context.l10n.authPleaseAcceptTheDpdpa2023),
           backgroundColor: AppColors.error,
         ),
       );
@@ -54,15 +55,16 @@ class _PhoneInputScreenState extends ConsumerState<PhoneInputScreen> {
   Future<void> _handleGoogleSignIn() async {
     if (!_consentGiven) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Please accept the DPDPA 2023 privacy consent below to proceed.'),
+        SnackBar(
+          content: Text(context.l10n.authPleaseAcceptTheDpdpa20232),
           backgroundColor: AppColors.error,
         ),
       );
       return;
     }
 
-    final success = await ref.read(authNotifierProvider.notifier).signInWithGoogle();
+    final success =
+        await ref.read(authNotifierProvider.notifier).signInWithGoogle();
     if (success && mounted) {
       context.go('/home');
     }
@@ -93,7 +95,9 @@ class _PhoneInputScreenState extends ConsumerState<PhoneInputScreen> {
                     decoration: BoxDecoration(
                       color: AppColors.primaryLight,
                       shape: BoxShape.circle,
-                      border: Border.all(color: AppColors.primary.withValues(alpha: 0.2), width: 1.5),
+                      border: Border.all(
+                          color: AppColors.primary.withValues(alpha: 0.2),
+                          width: 1.5),
                     ),
                     child: const Icon(
                       Icons.emergency_rounded,
@@ -105,11 +109,11 @@ class _PhoneInputScreenState extends ConsumerState<PhoneInputScreen> {
                 const SizedBox(height: 24),
 
                 // Title & Subtitle
-                const Center(
+                Center(
                   child: Text(
-                    'Welcome to Golden Hour',
+                    context.l10n.authWelcomeToGoldenHour,
                     textAlign: TextAlign.center,
-                    style: TextStyle(
+                    style: const TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.w800,
                       letterSpacing: -0.4,
@@ -119,11 +123,14 @@ class _PhoneInputScreenState extends ConsumerState<PhoneInputScreen> {
                 const SizedBox(height: 8),
                 Center(
                   child: Text(
-                    'Enter your mobile number to receive a 6-digit emergency verification code.',
+                    context.l10n.authEnterYourMobileNumberTo,
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 14,
-                      color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
+                      color: Theme.of(context)
+                          .colorScheme
+                          .onSurface
+                          .withValues(alpha: 0.7),
                       height: 1.4,
                     ),
                   ),
@@ -137,14 +144,16 @@ class _PhoneInputScreenState extends ConsumerState<PhoneInputScreen> {
                   child: OutlinedButton(
                     onPressed: isLoading ? null : _handleGoogleSignIn,
                     style: OutlinedButton.styleFrom(
-                      backgroundColor: Theme.of(context).cardTheme.color ?? Colors.white,
+                      backgroundColor:
+                          Theme.of(context).cardTheme.color ?? Colors.white,
                       foregroundColor: Theme.of(context).colorScheme.onSurface,
                       side: BorderSide(
                         color: AppColors.border.withValues(alpha: 0.9),
                         width: 1.2,
                       ),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+                        borderRadius:
+                            BorderRadius.circular(AppSpacing.radiusMd),
                       ),
                       elevation: 0,
                     ),
@@ -153,9 +162,9 @@ class _PhoneInputScreenState extends ConsumerState<PhoneInputScreen> {
                       children: [
                         _buildGoogleIcon(),
                         const SizedBox(width: 12),
-                        const Text(
-                          'Continue with Google',
-                          style: TextStyle(
+                        Text(
+                          context.l10n.authContinueWithGoogle,
+                          style: const TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.w700,
                             letterSpacing: 0.1,
@@ -170,20 +179,27 @@ class _PhoneInputScreenState extends ConsumerState<PhoneInputScreen> {
                 // Divider OR
                 Row(
                   children: [
-                    Expanded(child: Divider(color: AppColors.border.withValues(alpha: 0.7))),
+                    Expanded(
+                        child: Divider(
+                            color: AppColors.border.withValues(alpha: 0.7))),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                       child: Text(
-                        'OR CONTINUE WITH PHONE',
+                        context.l10n.authOrContinueWithPhone,
                         style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w700,
                           letterSpacing: 0.8,
-                          color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
+                          color: Theme.of(context)
+                              .colorScheme
+                              .onSurface
+                              .withValues(alpha: 0.5),
                         ),
                       ),
                     ),
-                    Expanded(child: Divider(color: AppColors.border.withValues(alpha: 0.7))),
+                    Expanded(
+                        child: Divider(
+                            color: AppColors.border.withValues(alpha: 0.7))),
                   ],
                 ),
                 const SizedBox(height: 24),
@@ -195,11 +211,13 @@ class _PhoneInputScreenState extends ConsumerState<PhoneInputScreen> {
                     decoration: BoxDecoration(
                       color: AppColors.primaryLight,
                       borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-                      border: Border.all(color: AppColors.error.withValues(alpha: 0.3)),
+                      border: Border.all(
+                          color: AppColors.error.withValues(alpha: 0.3)),
                     ),
                     child: Row(
                       children: [
-                        const Icon(Icons.error_outline, color: AppColors.error, size: 20),
+                        const Icon(Icons.error_outline,
+                            color: AppColors.error, size: 20),
                         const SizedBox(width: 10),
                         Expanded(
                           child: Text(
@@ -218,9 +236,9 @@ class _PhoneInputScreenState extends ConsumerState<PhoneInputScreen> {
                 ],
 
                 // Mobile Number Label
-                const Text(
-                  'Mobile Number',
-                  style: TextStyle(
+                Text(
+                  context.l10n.authMobileNumber,
+                  style: const TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 0.3,
@@ -243,7 +261,8 @@ class _PhoneInputScreenState extends ConsumerState<PhoneInputScreen> {
                       margin: const EdgeInsets.only(right: 12),
                       decoration: const BoxDecoration(
                         border: Border(
-                          right: BorderSide(color: AppColors.border, width: 1.5),
+                          right:
+                              BorderSide(color: AppColors.border, width: 1.5),
                         ),
                       ),
                       child: const Row(
@@ -264,10 +283,10 @@ class _PhoneInputScreenState extends ConsumerState<PhoneInputScreen> {
                   ),
                   validator: (value) {
                     if (value == null || value.trim().isEmpty) {
-                      return 'Please enter your mobile number';
+                      return context.l10n.authPleaseEnterYourMobileNumber;
                     }
                     if (value.trim().length != 10) {
-                      return 'Please enter a valid 10-digit mobile number';
+                      return context.l10n.authPleaseEnterAValid10;
                     }
                     return null;
                   },
@@ -281,7 +300,8 @@ class _PhoneInputScreenState extends ConsumerState<PhoneInputScreen> {
                     color: Theme.of(context).cardTheme.color,
                     borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
                     border: Border.all(
-                      color: _consentGiven ? AppColors.primary : AppColors.border,
+                      color:
+                          _consentGiven ? AppColors.primary : AppColors.border,
                       width: _consentGiven ? 1.5 : 1.0,
                     ),
                   ),
@@ -312,7 +332,10 @@ class _PhoneInputScreenState extends ConsumerState<PhoneInputScreen> {
                             AppConstants.dpdpaConsentText,
                             style: TextStyle(
                               fontSize: 12,
-                              color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.8),
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .onSurface
+                                  .withValues(alpha: 0.8),
                               height: 1.45,
                             ),
                           ),
@@ -335,12 +358,13 @@ class _PhoneInputScreenState extends ConsumerState<PhoneInputScreen> {
                             height: 22,
                             child: CircularProgressIndicator(
                               strokeWidth: 2.5,
-                              valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                              valueColor:
+                                  AlwaysStoppedAnimation<Color>(Colors.white),
                             ),
                           )
-                        : const Text(
-                            'Get Verification Code',
-                            style: TextStyle(
+                        : Text(
+                            context.l10n.authGetVerificationCode,
+                            style: const TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w700,
                             ),
@@ -357,14 +381,20 @@ class _PhoneInputScreenState extends ConsumerState<PhoneInputScreen> {
                       Icon(
                         Icons.lock_outline_rounded,
                         size: 16,
-                        color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
+                        color: Theme.of(context)
+                            .colorScheme
+                            .onSurface
+                            .withValues(alpha: 0.5),
                       ),
                       const SizedBox(width: 6),
                       Text(
-                        'End-to-end encrypted medical profile',
+                        context.l10n.authEndToEndEncryptedMedical,
                         style: TextStyle(
                           fontSize: 12,
-                          color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
+                          color: Theme.of(context)
+                              .colorScheme
+                              .onSurface
+                              .withValues(alpha: 0.5),
                         ),
                       ),
                     ],
@@ -400,4 +430,3 @@ class _PhoneInputScreenState extends ConsumerState<PhoneInputScreen> {
     );
   }
 }
-

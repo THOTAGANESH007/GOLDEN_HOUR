@@ -6,6 +6,7 @@ import '../../../core/services/secure_storage_service.dart';
 import '../../../core/theme/app_colors.dart';
 import '../domain/auth_provider.dart';
 import '../domain/auth_state.dart';
+import '../../../core/localization/l10n.dart';
 
 class SplashScreen extends ConsumerStatefulWidget {
   const SplashScreen({super.key});
@@ -146,7 +147,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Universal Emergency Medical ID',
+                  context.l10n.authUniversalEmergencyMedicalId,
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.9),
                     fontSize: 14,

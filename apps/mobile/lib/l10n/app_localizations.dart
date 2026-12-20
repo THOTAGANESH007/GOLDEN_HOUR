@@ -1401,6 +1401,516 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Golden Hour Terms of Service:\n\n1. Accuracy of Information: The patient is responsible for keeping their blood group, allergies, medications, and emergency contacts accurate and updated.\n\n2. Availability: While Golden Hour strives for 99.9% uptime, network dispatches depend on cellular carrier gateways (SMS/WhatsApp) and device internet connectivity.\n\n3. Emergency Services: Always dial 112 or 108 in India immediately in life-threatening trauma situations.'**
   String get legalTermsBody;
+
+  /// No description provided for @authPleaseEnterAll6Digits.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter all 6 digits of the OTP.'**
+  String get authPleaseEnterAll6Digits;
+
+  /// No description provided for @authEnterVerificationCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Verification Code'**
+  String get authEnterVerificationCode;
+
+  /// No description provided for @authSent6DigitCodeTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent 6-digit code to '**
+  String get authSent6DigitCodeTo;
+
+  /// No description provided for @authVerifyProceed.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify & Proceed'**
+  String get authVerifyProceed;
+
+  /// No description provided for @authANewOtpHasBeen.
+  ///
+  /// In en, this message translates to:
+  /// **'A new OTP has been sent.'**
+  String get authANewOtpHasBeen;
+
+  /// No description provided for @authResendOtpCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend OTP Code'**
+  String get authResendOtpCode;
+
+  /// No description provided for @authPleaseAcceptTheDpdpa2023.
+  ///
+  /// In en, this message translates to:
+  /// **'Please accept the DPDPA 2023 privacy consent to proceed.'**
+  String get authPleaseAcceptTheDpdpa2023;
+
+  /// No description provided for @authPleaseAcceptTheDpdpa20232.
+  ///
+  /// In en, this message translates to:
+  /// **'Please accept the DPDPA 2023 privacy consent below to proceed.'**
+  String get authPleaseAcceptTheDpdpa20232;
+
+  /// No description provided for @authWelcomeToGoldenHour.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Golden Hour'**
+  String get authWelcomeToGoldenHour;
+
+  /// No description provided for @authEnterYourMobileNumberTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your mobile number to receive a 6-digit emergency verification code.'**
+  String get authEnterYourMobileNumberTo;
+
+  /// No description provided for @authContinueWithGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get authContinueWithGoogle;
+
+  /// No description provided for @authOrContinueWithPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'OR CONTINUE WITH PHONE'**
+  String get authOrContinueWithPhone;
+
+  /// No description provided for @authMobileNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile Number'**
+  String get authMobileNumber;
+
+  /// No description provided for @authPleaseEnterYourMobileNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your mobile number'**
+  String get authPleaseEnterYourMobileNumber;
+
+  /// No description provided for @authPleaseEnterAValid10.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid 10-digit mobile number'**
+  String get authPleaseEnterAValid10;
+
+  /// No description provided for @authGetVerificationCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Verification Code'**
+  String get authGetVerificationCode;
+
+  /// No description provided for @authEndToEndEncryptedMedical.
+  ///
+  /// In en, this message translates to:
+  /// **'End-to-end encrypted medical profile'**
+  String get authEndToEndEncryptedMedical;
+
+  /// No description provided for @authUniversalEmergencyMedicalId.
+  ///
+  /// In en, this message translates to:
+  /// **'Universal Emergency Medical ID'**
+  String get authUniversalEmergencyMedicalId;
+
+  /// No description provided for @onboardingUniversalEmergencySafetyQr.
+  ///
+  /// In en, this message translates to:
+  /// **'Universal Emergency Safety QR'**
+  String get onboardingUniversalEmergencySafetyQr;
+
+  /// No description provided for @onboardingGenerateAnEncryptedEmergencySafety.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate an encrypted emergency safety QR code for your helmet, vehicle, backpack, or phone lock screen in seconds.'**
+  String get onboardingGenerateAnEncryptedEmergencySafety;
+
+  /// No description provided for @onboardingAutomatedFamilyAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Automated Family Alerts'**
+  String get onboardingAutomatedFamilyAlerts;
+
+  /// No description provided for @onboardingWhenScannedByBystandersOr.
+  ///
+  /// In en, this message translates to:
+  /// **'When scanned by bystanders or first responders, your emergency contacts instantly receive real-time notifications with scene map location.'**
+  String get onboardingWhenScannedByBystandersOr;
+
+  /// No description provided for @onboardingAccessLifeSavingStepBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Access life-saving step-by-step emergency response instructions, CPR workflows, and first responder checklists anywhere without internet.'**
+  String get onboardingAccessLifeSavingStepBy;
+
+  /// No description provided for @onboardingPrivacyFirstDpdpa2023Compliant.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy-First & DPDPA 2023 Compliant'**
+  String get onboardingPrivacyFirstDpdpa2023Compliant;
+
+  /// No description provided for @onboardingYouControlWhichDetailsAre.
+  ///
+  /// In en, this message translates to:
+  /// **'You control which details are publicly visible during scans. Data is secured with AES-256 and subject to instant Right to Erasure.'**
+  String get onboardingYouControlWhichDetailsAre;
+
+  /// No description provided for @onboardingSkipOnboarding.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip onboarding'**
+  String get onboardingSkipOnboarding;
+
+  /// No description provided for @onboardingSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get onboardingSkip;
+
+  /// No description provided for @onboardingGetStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Started'**
+  String get onboardingGetStarted;
+
+  /// No description provided for @onboardingContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get onboardingContinue;
+
+  /// No description provided for @profileEmergencyProfileSavedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'🎉 Emergency Profile saved successfully!'**
+  String get profileEmergencyProfileSavedSuccessfully;
+
+  /// No description provided for @profileFailedToSaveProfilePlease.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to save profile. Please try again.'**
+  String get profileFailedToSaveProfilePlease;
+
+  /// No description provided for @profileMedicalSetupChecklist.
+  ///
+  /// In en, this message translates to:
+  /// **'Medical Setup Checklist'**
+  String get profileMedicalSetupChecklist;
+
+  /// No description provided for @profileStepCurrentstep1Of5.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of 5: {title}'**
+  String profileStepCurrentstep1Of5(int step, String title);
+
+  /// No description provided for @profileNextStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Next Step'**
+  String get profileNextStep;
+
+  /// No description provided for @profileSavingProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving Profile...'**
+  String get profileSavingProfile;
+
+  /// No description provided for @profileCompleteSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete & Save'**
+  String get profileCompleteSave;
+
+  /// No description provided for @profileSelectBloodGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Blood Group'**
+  String get profileSelectBloodGroup;
+
+  /// No description provided for @profileCrucialForEmergencyRespondersAnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Crucial for emergency responders and critical care identification'**
+  String get profileCrucialForEmergencyRespondersAnd;
+
+  /// No description provided for @profileIfYouAreUncertainOf.
+  ///
+  /// In en, this message translates to:
+  /// **'If you are uncertain of your exact Rh type, select \"Unknown\". You can update this anytime after lab verification.'**
+  String get profileIfYouAreUncertainOf;
+
+  /// No description provided for @profileAllergiesReactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Allergies & Reactions'**
+  String get profileAllergiesReactions;
+
+  /// No description provided for @profileAlertsFirstRespondersToCritical.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts first responders to critical substance and environmental sensitivities'**
+  String get profileAlertsFirstRespondersToCritical;
+
+  /// No description provided for @profileNoKnownDrugFoodAllergies.
+  ///
+  /// In en, this message translates to:
+  /// **'No Known Drug / Food Allergies (NKDA)'**
+  String get profileNoKnownDrugFoodAllergies;
+
+  /// No description provided for @profileAddCustomAllergyEG.
+  ///
+  /// In en, this message translates to:
+  /// **'Add custom allergy (e.g. Ciprofloxacin)'**
+  String get profileAddCustomAllergyEG;
+
+  /// No description provided for @profileAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get profileAdd;
+
+  /// No description provided for @profileCommonHighRiskAllergies.
+  ///
+  /// In en, this message translates to:
+  /// **'Common High-Risk Allergies:'**
+  String get profileCommonHighRiskAllergies;
+
+  /// No description provided for @profileSelectedAllergiesWidgetSelectedallergiesLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected Allergies ({count}):'**
+  String profileSelectedAllergiesWidgetSelectedallergiesLength(int count);
+
+  /// No description provided for @profileChronicConditions.
+  ///
+  /// In en, this message translates to:
+  /// **'Chronic Conditions'**
+  String get profileChronicConditions;
+
+  /// No description provided for @profileHelpsEmergencyDoctorsRuleOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Helps emergency doctors rule out hypoglycemic or cardiac shock'**
+  String get profileHelpsEmergencyDoctorsRuleOut;
+
+  /// No description provided for @profileNoPreExistingChronicConditions.
+  ///
+  /// In en, this message translates to:
+  /// **'No Pre-existing Chronic Conditions'**
+  String get profileNoPreExistingChronicConditions;
+
+  /// No description provided for @profileAddCustomConditionEG.
+  ///
+  /// In en, this message translates to:
+  /// **'Add custom condition (e.g. Lupus)'**
+  String get profileAddCustomConditionEG;
+
+  /// No description provided for @profileCommonChronicMedicalConditions.
+  ///
+  /// In en, this message translates to:
+  /// **'Common Chronic Medical Conditions:'**
+  String get profileCommonChronicMedicalConditions;
+
+  /// No description provided for @profileSelectedConditionsWidgetSelectedconditionsLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected Conditions ({count}):'**
+  String profileSelectedConditionsWidgetSelectedconditionsLength(int count);
+
+  /// No description provided for @profileCurrentMedications.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Medications'**
+  String get profileCurrentMedications;
+
+  /// No description provided for @profileCriticalToPreventDrugDrug.
+  ///
+  /// In en, this message translates to:
+  /// **'Critical to prevent drug-drug interactions (e.g. Blood Thinners, Insulin)'**
+  String get profileCriticalToPreventDrugDrug;
+
+  /// No description provided for @profileNotTakingAnyRegularMedications.
+  ///
+  /// In en, this message translates to:
+  /// **'Not Taking Any Regular Medications'**
+  String get profileNotTakingAnyRegularMedications;
+
+  /// No description provided for @profileAddMedication.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Medication'**
+  String get profileAddMedication;
+
+  /// No description provided for @profileMedicationName.
+  ///
+  /// In en, this message translates to:
+  /// **'Medication Name'**
+  String get profileMedicationName;
+
+  /// No description provided for @profileEGMetforminWarfarinAspirin.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Metformin, Warfarin, Aspirin'**
+  String get profileEGMetforminWarfarinAspirin;
+
+  /// No description provided for @profileDosage.
+  ///
+  /// In en, this message translates to:
+  /// **'Dosage'**
+  String get profileDosage;
+
+  /// No description provided for @profileEG500mg10ml.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 500mg, 10ml'**
+  String get profileEG500mg10ml;
+
+  /// No description provided for @profileFrequency.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequency'**
+  String get profileFrequency;
+
+  /// No description provided for @profileAddMedicationToList.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Medication to List'**
+  String get profileAddMedicationToList;
+
+  /// No description provided for @profileActiveMedicationsWidgetMedicationsLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Active Medications ({count}):'**
+  String profileActiveMedicationsWidgetMedicationsLength(int count);
+
+  /// No description provided for @profileScheduleReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule Reminder'**
+  String get profileScheduleReminder;
+
+  /// No description provided for @profileMaximum5EmergencyContactsAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum 5 emergency contacts allowed'**
+  String get profileMaximum5EmergencyContactsAllowed;
+
+  /// No description provided for @profilePleaseEnterContactNameAnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter contact name and phone number'**
+  String get profilePleaseEnterContactNameAnd;
+
+  /// No description provided for @profileNotifiedImmediatelyWithGpsWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'Notified immediately with GPS when your QR code is scanned'**
+  String get profileNotifiedImmediatelyWithGpsWhen;
+
+  /// No description provided for @profileAddEmergencyContactWidgetContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Emergency Contact ({count}/5)'**
+  String profileAddEmergencyContactWidgetContacts(int count);
+
+  /// No description provided for @profileContactName.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact Name'**
+  String get profileContactName;
+
+  /// No description provided for @profilePhoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone Number'**
+  String get profilePhoneNumber;
+
+  /// No description provided for @profileWhatsappNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp Notifications'**
+  String get profileWhatsappNotifications;
+
+  /// No description provided for @profileSendLocationHospitalAlertsVia.
+  ///
+  /// In en, this message translates to:
+  /// **'Send location & hospital alerts via WhatsApp'**
+  String get profileSendLocationHospitalAlertsVia;
+
+  /// No description provided for @profileNotifyImmediatelyOnScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Notify Immediately on Scan'**
+  String get profileNotifyImmediatelyOnScan;
+
+  /// No description provided for @profileTriggerSmsAndWhatsappAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'Trigger SMS and WhatsApp alert when responder scans QR'**
+  String get profileTriggerSmsAndWhatsappAlert;
+
+  /// No description provided for @profileAddContactToProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Contact to Profile'**
+  String get profileAddContactToProfile;
+
+  /// No description provided for @profileMaximumLimitReached5Contacts.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum limit reached (5 contacts). You can remove an existing contact to add a new one.'**
+  String get profileMaximumLimitReached5Contacts;
+
+  /// No description provided for @profileAddedContactsWidgetContactsLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Added Contacts ({count}):'**
+  String profileAddedContactsWidgetContactsLength(int count);
+
+  /// No description provided for @profileScanAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan Alerts'**
+  String get profileScanAlerts;
+
+  /// No description provided for @onboardingTagInstantId.
+  ///
+  /// In en, this message translates to:
+  /// **'INSTANT IDENTIFICATION'**
+  String get onboardingTagInstantId;
+
+  /// No description provided for @onboardingTagZeroDelay.
+  ///
+  /// In en, this message translates to:
+  /// **'ZERO-DELAY NOTIFICATIONS'**
+  String get onboardingTagZeroDelay;
+
+  /// No description provided for @onboardingTagOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'OFFLINE READINESS'**
+  String get onboardingTagOffline;
+
+  /// No description provided for @onboardingTagLegal.
+  ///
+  /// In en, this message translates to:
+  /// **'LEGAL & ENCRYPTED'**
+  String get onboardingTagLegal;
+
+  /// No description provided for @wizardStepBloodGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Blood Group'**
+  String get wizardStepBloodGroup;
+
+  /// No description provided for @wizardStepInsurance.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance'**
+  String get wizardStepInsurance;
+
+  /// No description provided for @authResendCodeIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend code in {seconds}s'**
+  String authResendCodeIn(String seconds);
 }
 
 class _AppLocalizationsDelegate

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/services/secure_storage_service.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/localization/l10n.dart';
 
 class OnboardingSlide {
   final String title;
@@ -32,40 +33,38 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   final PageController _pageController = PageController();
   int _currentPage = 0;
 
-  static const List<OnboardingSlide> _slides = [
-    OnboardingSlide(
-      title: 'Universal Emergency Safety QR',
-      description:
-          'Generate an encrypted emergency safety QR code for your helmet, vehicle, backpack, or phone lock screen in seconds.',
-      icon: Icons.qr_code_2_rounded,
-      accentColor: AppColors.primary,
-      tag: 'INSTANT IDENTIFICATION',
-    ),
-    OnboardingSlide(
-      title: 'Automated Family Alerts',
-      description:
-          'When scanned by bystanders or first responders, your emergency contacts instantly receive real-time notifications with scene map location.',
-      icon: Icons.notifications_active_rounded,
-      accentColor: AppColors.secondary,
-      tag: 'ZERO-DELAY NOTIFICATIONS',
-    ),
-    OnboardingSlide(
-      title: 'Offline Emergency Safety Guides',
-      description:
-          'Access life-saving step-by-step emergency response instructions, CPR workflows, and first responder checklists anywhere without internet.',
-      icon: Icons.menu_book_rounded,
-      accentColor: AppColors.info,
-      tag: 'OFFLINE READINESS',
-    ),
-    OnboardingSlide(
-      title: 'Privacy-First & DPDPA 2023 Compliant',
-      description:
-          'You control which details are publicly visible during scans. Data is secured with AES-256 and subject to instant Right to Erasure.',
-      icon: Icons.shield_rounded,
-      accentColor: AppColors.success,
-      tag: 'LEGAL & ENCRYPTED',
-    ),
-  ];
+  static const _slideCount = 4;
+
+  static List<OnboardingSlide> _slidesFor(AppLocalizations l) => [
+        OnboardingSlide(
+          title: l.onboardingUniversalEmergencySafetyQr,
+          description: l.onboardingGenerateAnEncryptedEmergencySafety,
+          icon: Icons.qr_code_2_rounded,
+          accentColor: AppColors.primary,
+          tag: l.onboardingTagInstantId,
+        ),
+        OnboardingSlide(
+          title: l.onboardingAutomatedFamilyAlerts,
+          description: l.onboardingWhenScannedByBystandersOr,
+          icon: Icons.notifications_active_rounded,
+          accentColor: AppColors.secondary,
+          tag: l.onboardingTagZeroDelay,
+        ),
+        OnboardingSlide(
+          title: l.offlineSafetyGuides,
+          description: l.onboardingAccessLifeSavingStepBy,
+          icon: Icons.menu_book_rounded,
+          accentColor: AppColors.info,
+          tag: l.onboardingTagOffline,
+        ),
+        OnboardingSlide(
+          title: l.onboardingPrivacyFirstDpdpa2023Compliant,
+          description: l.onboardingYouControlWhichDetailsAre,
+          icon: Icons.shield_rounded,
+          accentColor: AppColors.success,
+          tag: l.onboardingTagLegal,
+        ),
+      ];
 
   Future<void> _completeOnboarding() async {
     final storage = ref.read(secureStorageServiceProvider);
@@ -76,7 +75,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   }
 
   void _onNext() {
-    if (_currentPage < _slides.length - 1) {
+    if (_currentPage < _slideCount - 1) {
       _pageController.nextPage(
         duration: const Duration(milliseconds: 320),
         curve: Curves.easeInOutCubic,
@@ -95,8 +94,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final activeSlide = _slides[_currentPage];
-    final isLastSlide = _currentPage == _slides.length - 1;
+    final l = context.l10n;
+    final slides = _slidesFor(l);
+    final activeSlide = slides[_currentPage];
+    final isLastSlide = _currentPage == _slideCount - 1;
 
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
@@ -138,7 +139,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   // Skip Button
                   if (!isLastSlide)
                     Semantics(
-                      label: 'Skip onboarding',
+                      label: l.onboardingSkipOnboarding,
                       button: true,
                       child: TextButton(
                         onPressed: _completeOnboarding,
@@ -146,7 +147,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                           minimumSize: const Size(60, 48),
                         ),
                         child: Text(
-                          'Skip',
+                          l.onboardingSkip,
                           style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
@@ -166,12 +167,12 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             Expanded(
               child: PageView.builder(
                 controller: _pageController,
-                itemCount: _slides.length,
+                itemCount: _slideCount,
                 onPageChanged: (index) {
                   setState(() => _currentPage = index);
                 },
                 itemBuilder: (context, index) {
-                  final slide = _slides[index];
+                  final slide = slides[index];
                   return Center(
                     child: SingleChildScrollView(
                       physics: const BouncingScrollPhysics(),
@@ -187,7 +188,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                               color: slide.accentColor.withValues(alpha: 0.1),
                               shape: BoxShape.circle,
                               border: Border.all(
-                                color: slide.accentColor.withValues(alpha: 0.25),
+                                color:
+                                    slide.accentColor.withValues(alpha: 0.25),
                                 width: 2,
                               ),
                             ),
@@ -196,7 +198,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                                 width: 120,
                                 height: 120,
                                 decoration: BoxDecoration(
-                                  color: slide.accentColor.withValues(alpha: 0.18),
+                                  color:
+                                      slide.accentColor.withValues(alpha: 0.18),
                                   shape: BoxShape.circle,
                                 ),
                                 child: Icon(
@@ -270,7 +273,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: List.generate(
-                      _slides.length,
+                      _slideCount,
                       (index) {
                         final isSelected = index == _currentPage;
                         return AnimatedContainer(
@@ -302,14 +305,17 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                         backgroundColor: activeSlide.accentColor,
                         foregroundColor: Colors.white,
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+                          borderRadius:
+                              BorderRadius.circular(AppSpacing.radiusMd),
                         ),
                       ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
-                            isLastSlide ? 'Get Started' : 'Continue',
+                            isLastSlide
+                                ? l.onboardingGetStarted
+                                : l.onboardingContinue,
                             style: const TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
@@ -335,4 +341,3 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     );
   }
 }
-

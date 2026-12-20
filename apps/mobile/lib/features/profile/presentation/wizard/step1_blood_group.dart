@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/localization/l10n.dart';
 
 class Step1BloodGroup extends StatelessWidget {
   final String? selectedBloodGroup;
@@ -53,16 +54,17 @@ class Step1BloodGroup extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Select Blood Group',
+                      context.l10n.profileSelectBloodGroup,
                       style: theme.textTheme.titleLarge?.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      'Crucial for emergency responders and critical care identification',
+                      context.l10n.profileCrucialForEmergencyRespondersAnd,
                       style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
+                        color:
+                            theme.colorScheme.onSurface.withValues(alpha: 0.7),
                       ),
                     ),
                   ],
@@ -160,7 +162,7 @@ class Step1BloodGroup extends StatelessWidget {
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
-                    'If you are uncertain of your exact Rh type, select "Unknown". You can update this anytime after lab verification.',
+                    context.l10n.profileIfYouAreUncertainOf,
                     style: theme.textTheme.bodySmall?.copyWith(height: 1.4),
                   ),
                 ),

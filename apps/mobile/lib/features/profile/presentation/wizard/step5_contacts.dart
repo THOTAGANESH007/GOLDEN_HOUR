@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../data/profile_models.dart';
+import '../../../../core/localization/l10n.dart';
+import '../widgets/add_contact_sheet.dart' show relationLabel;
 
 class Step5Contacts extends StatefulWidget {
   final List<EmergencyContact> contacts;
@@ -45,8 +47,8 @@ class _Step5ContactsState extends State<Step5Contacts> {
   void _addContact() {
     if (widget.contacts.length >= 5) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Maximum 5 emergency contacts allowed'),
+        SnackBar(
+          content: Text(context.l10n.profileMaximum5EmergencyContactsAllowed),
           backgroundColor: AppColors.error,
         ),
       );
@@ -58,7 +60,7 @@ class _Step5ContactsState extends State<Step5Contacts> {
 
     if (name.isEmpty || rawPhone.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please enter contact name and phone number')),
+        SnackBar(content: Text(context.l10n.profilePleaseEnterContactNameAnd)),
       );
       return;
     }
@@ -78,8 +80,8 @@ class _Step5ContactsState extends State<Step5Contacts> {
       formattedPhone = '+$digits';
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Please enter a valid 10-digit mobile number'),
+        SnackBar(
+          content: Text(context.l10n.authPleaseEnterAValid10),
           backgroundColor: AppColors.error,
         ),
       );
@@ -104,7 +106,8 @@ class _Step5ContactsState extends State<Step5Contacts> {
 
   void _removeContact(int index) {
     setState(() {
-      final updated = List<EmergencyContact>.from(widget.contacts)..removeAt(index);
+      final updated = List<EmergencyContact>.from(widget.contacts)
+        ..removeAt(index);
       widget.onChanged(updated);
     });
   }
@@ -139,16 +142,17 @@ class _Step5ContactsState extends State<Step5Contacts> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Emergency Contacts',
+                      context.l10n.emergencyContacts,
                       style: theme.textTheme.titleLarge?.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      'Notified immediately with GPS when your QR code is scanned',
+                      context.l10n.profileNotifiedImmediatelyWithGpsWhen,
                       style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
+                        color:
+                            theme.colorScheme.onSurface.withValues(alpha: 0.7),
                       ),
                     ),
                   ],
@@ -173,7 +177,8 @@ class _Step5ContactsState extends State<Step5Contacts> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Add Emergency Contact (${widget.contacts.length}/5)',
+                      context.l10n.profileAddEmergencyContactWidgetContacts(
+                          widget.contacts.length),
                       style: theme.textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
@@ -181,9 +186,9 @@ class _Step5ContactsState extends State<Step5Contacts> {
                     const SizedBox(height: 12),
                     TextField(
                       controller: _nameController,
-                      decoration: const InputDecoration(
-                        labelText: 'Contact Name',
-                        prefixIcon: Icon(Icons.person_outline),
+                      decoration: InputDecoration(
+                        labelText: context.l10n.profileContactName,
+                        prefixIcon: const Icon(Icons.person_outline),
                       ),
                     ),
                     const SizedBox(height: 12),
@@ -192,12 +197,14 @@ class _Step5ContactsState extends State<Step5Contacts> {
                         Expanded(
                           child: DropdownButtonFormField<String>(
                             initialValue: _selectedRelation,
-                            decoration: const InputDecoration(
-                              labelText: 'Relationship',
-                              prefixIcon: Icon(Icons.people_outline),
+                            decoration: InputDecoration(
+                              labelText: context.l10n.addContactRelation,
+                              prefixIcon: const Icon(Icons.people_outline),
                             ),
                             items: relationOptions.map((r) {
-                              return DropdownMenuItem(value: r, child: Text(r));
+                              return DropdownMenuItem(
+                                  value: r,
+                                  child: Text(relationLabel(context.l10n, r)));
                             }).toList(),
                             onChanged: (val) {
                               if (val != null) {
@@ -211,10 +218,10 @@ class _Step5ContactsState extends State<Step5Contacts> {
                           child: TextField(
                             controller: _phoneController,
                             keyboardType: TextInputType.phone,
-                            decoration: const InputDecoration(
-                              labelText: 'Phone Number',
+                            decoration: InputDecoration(
+                              labelText: context.l10n.profilePhoneNumber,
                               hintText: '+919876543210',
-                              prefixIcon: Icon(Icons.phone_outlined),
+                              prefixIcon: const Icon(Icons.phone_outlined),
                             ),
                           ),
                         ),
@@ -225,22 +232,23 @@ class _Step5ContactsState extends State<Step5Contacts> {
                     // Toggles
                     SwitchListTile(
                       contentPadding: EdgeInsets.zero,
-                      title: const Text('WhatsApp Notifications',
-                          style: TextStyle(fontSize: 14)),
-                      subtitle: const Text(
-                        'Send location & hospital alerts via WhatsApp',
-                        style: TextStyle(fontSize: 12),
+                      title: Text(context.l10n.profileWhatsappNotifications,
+                          style: const TextStyle(fontSize: 14)),
+                      subtitle: Text(
+                        context.l10n.profileSendLocationHospitalAlertsVia,
+                        style: const TextStyle(fontSize: 12),
                       ),
                       value: _whatsappEnabled,
-                      onChanged: (val) => setState(() => _whatsappEnabled = val),
+                      onChanged: (val) =>
+                          setState(() => _whatsappEnabled = val),
                     ),
                     SwitchListTile(
                       contentPadding: EdgeInsets.zero,
-                      title: const Text('Notify Immediately on Scan',
-                          style: TextStyle(fontSize: 14)),
-                      subtitle: const Text(
-                        'Trigger SMS and WhatsApp alert when responder scans QR',
-                        style: TextStyle(fontSize: 12),
+                      title: Text(context.l10n.profileNotifyImmediatelyOnScan,
+                          style: const TextStyle(fontSize: 14)),
+                      subtitle: Text(
+                        context.l10n.profileTriggerSmsAndWhatsappAlert,
+                        style: const TextStyle(fontSize: 12),
                       ),
                       value: _notifyOnScan,
                       onChanged: (val) => setState(() => _notifyOnScan = val),
@@ -250,7 +258,7 @@ class _Step5ContactsState extends State<Step5Contacts> {
                     FilledButton.icon(
                       onPressed: _addContact,
                       icon: const Icon(Icons.person_add_rounded),
-                      label: const Text('Add Contact to Profile'),
+                      label: Text(context.l10n.profileAddContactToProfile),
                       style: FilledButton.styleFrom(
                         minimumSize: const Size.fromHeight(46),
                       ),
@@ -265,17 +273,17 @@ class _Step5ContactsState extends State<Step5Contacts> {
               decoration: BoxDecoration(
                 color: AppColors.warning.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(
-                    color: AppColors.warning.withValues(alpha: 0.3)),
+                border:
+                    Border.all(color: AppColors.warning.withValues(alpha: 0.3)),
               ),
-              child: const Row(
+              child: Row(
                 children: [
-                  Icon(Icons.info_outline, color: AppColors.warning),
-                  SizedBox(width: 12),
+                  const Icon(Icons.info_outline, color: AppColors.warning),
+                  const SizedBox(width: 12),
                   Expanded(
                     child: Text(
-                      'Maximum limit reached (5 contacts). You can remove an existing contact to add a new one.',
-                      style: TextStyle(fontSize: 13),
+                      context.l10n.profileMaximumLimitReached5Contacts,
+                      style: const TextStyle(fontSize: 13),
                     ),
                   ),
                 ],
@@ -286,7 +294,8 @@ class _Step5ContactsState extends State<Step5Contacts> {
 
           if (widget.contacts.isNotEmpty) ...[
             Text(
-              'Added Contacts (${widget.contacts.length}):',
+              context.l10n.profileAddedContactsWidgetContactsLength(
+                  widget.contacts.length),
               style: theme.textTheme.labelLarge?.copyWith(
                 fontWeight: FontWeight.w600,
               ),
@@ -303,7 +312,8 @@ class _Step5ContactsState extends State<Step5Contacts> {
                   margin: EdgeInsets.zero,
                   child: ListTile(
                     leading: CircleAvatar(
-                      backgroundColor: AppColors.primary.withValues(alpha: 0.12),
+                      backgroundColor:
+                          AppColors.primary.withValues(alpha: 0.12),
                       child: Text(
                         c.name.isNotEmpty ? c.name[0].toUpperCase() : '?',
                         style: const TextStyle(
@@ -327,7 +337,7 @@ class _Step5ContactsState extends State<Step5Contacts> {
                             borderRadius: BorderRadius.circular(6),
                           ),
                           child: Text(
-                            c.relation,
+                            relationLabel(context.l10n, c.relation),
                             style: TextStyle(
                               fontSize: 11,
                               color: theme.colorScheme.onSurface,
@@ -345,28 +355,30 @@ class _Step5ContactsState extends State<Step5Contacts> {
                         Row(
                           children: [
                             if (c.whatsappEnabled)
-                              const Padding(
-                                padding: EdgeInsets.only(right: 8),
+                              Padding(
+                                padding: const EdgeInsets.only(right: 8),
                                 child: Row(
                                   children: [
-                                    Icon(Icons.chat_bubble_outline,
+                                    const Icon(Icons.chat_bubble_outline,
                                         size: 14, color: AppColors.success),
-                                    SizedBox(width: 2),
-                                    Text('WhatsApp',
-                                        style: TextStyle(
+                                    const SizedBox(width: 2),
+                                    Text(context.l10n.contactsWhatsApp,
+                                        style: const TextStyle(
                                             fontSize: 11,
                                             color: AppColors.success)),
                                   ],
                                 ),
                               ),
                             if (c.notifyOnScan)
-                              const Row(
+                              Row(
                                 children: [
-                                  Icon(Icons.notifications_active_outlined,
-                                      size: 14, color: AppColors.primary),
-                                  SizedBox(width: 2),
-                                  Text('Scan Alerts',
-                                      style: TextStyle(
+                                  const Icon(
+                                      Icons.notifications_active_outlined,
+                                      size: 14,
+                                      color: AppColors.primary),
+                                  const SizedBox(width: 2),
+                                  Text(context.l10n.profileScanAlerts,
+                                      style: const TextStyle(
                                           fontSize: 11,
                                           color: AppColors.primary)),
                                 ],

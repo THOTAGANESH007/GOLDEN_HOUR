@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/localization/l10n.dart';
 
 class Step3Conditions extends StatefulWidget {
   final List<String> selectedConditions;
@@ -97,16 +98,17 @@ class _Step3ConditionsState extends State<Step3Conditions> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Chronic Conditions',
+                      context.l10n.profileChronicConditions,
                       style: theme.textTheme.titleLarge?.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      'Helps emergency doctors rule out hypoglycemic or cardiac shock',
+                      context.l10n.profileHelpsEmergencyDoctorsRuleOut,
                       style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
+                        color:
+                            theme.colorScheme.onSurface.withValues(alpha: 0.7),
                       ),
                     ),
                   ],
@@ -123,9 +125,8 @@ class _Step3ConditionsState extends State<Step3Conditions> {
               final Color activeBg = isDark
                   ? AppColors.success.withValues(alpha: 0.2)
                   : AppColors.successLight;
-              final Color activeText = isDark
-                  ? const Color(0xFF4ADE80)
-                  : const Color(0xFF15803D);
+              final Color activeText =
+                  isDark ? const Color(0xFF4ADE80) : const Color(0xFF15803D);
 
               return OutlinedButton.icon(
                 onPressed: _setNone,
@@ -138,7 +139,7 @@ class _Step3ConditionsState extends State<Step3Conditions> {
                       : null,
                 ),
                 label: Text(
-                  'No Pre-existing Chronic Conditions',
+                  context.l10n.profileNoPreExistingChronicConditions,
                   style: TextStyle(
                     color: hasNone ? activeText : null,
                     fontWeight: hasNone ? FontWeight.bold : FontWeight.w500,
@@ -149,9 +150,7 @@ class _Step3ConditionsState extends State<Step3Conditions> {
                   backgroundColor: hasNone ? activeBg : null,
                   side: BorderSide(
                     color: hasNone
-                        ? (isDark
-                            ? const Color(0xFF22C55E)
-                            : AppColors.success)
+                        ? (isDark ? const Color(0xFF22C55E) : AppColors.success)
                         : theme.colorScheme.outline.withValues(alpha: 0.3),
                     width: hasNone ? 1.5 : 1.0,
                   ),
@@ -167,11 +166,11 @@ class _Step3ConditionsState extends State<Step3Conditions> {
               Expanded(
                 child: TextField(
                   controller: _customController,
-                  decoration: const InputDecoration(
-                    hintText: 'Add custom condition (e.g. Lupus)',
-                    prefixIcon: Icon(Icons.add_circle_outline),
-                    contentPadding:
-                        EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  decoration: InputDecoration(
+                    hintText: context.l10n.profileAddCustomConditionEG,
+                    prefixIcon: const Icon(Icons.add_circle_outline),
+                    contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 16, vertical: 12),
                   ),
                   onSubmitted: (_) => _addCustomCondition(),
                 ),
@@ -179,14 +178,14 @@ class _Step3ConditionsState extends State<Step3Conditions> {
               const SizedBox(width: 8),
               FilledButton(
                 onPressed: _addCustomCondition,
-                child: const Text('Add'),
+                child: Text(context.l10n.profileAdd),
               ),
             ],
           ),
           const SizedBox(height: 24),
 
           Text(
-            'Common Chronic Medical Conditions:',
+            context.l10n.profileCommonChronicMedicalConditions,
             style: theme.textTheme.labelLarge?.copyWith(
               fontWeight: FontWeight.w600,
             ),
@@ -217,7 +216,9 @@ class _Step3ConditionsState extends State<Step3Conditions> {
           if (widget.selectedConditions.isNotEmpty && !hasNone) ...[
             const SizedBox(height: 24),
             Text(
-              'Selected Conditions (${widget.selectedConditions.length}):',
+              context.l10n
+                  .profileSelectedConditionsWidgetSelectedconditionsLength(
+                      widget.selectedConditions.length),
               style: theme.textTheme.labelLarge?.copyWith(
                 fontWeight: FontWeight.w600,
               ),

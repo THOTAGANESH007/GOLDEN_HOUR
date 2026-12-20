@@ -734,4 +734,303 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get legalTermsBody =>
       'Golden Hour सेवा की शर्तें:\n\n1. जानकारी की सटीकता: अपना ब्लड ग्रुप, एलर्जी, दवाइयाँ और आपातकालीन संपर्क सही और अपडेट रखना मरीज़ की ज़िम्मेदारी है।\n\n2. उपलब्धता: Golden Hour 99.9% अपटाइम का प्रयास करता है, फिर भी सूचनाएँ मोबाइल नेटवर्क (SMS/WhatsApp) और डिवाइस के इंटरनेट कनेक्शन पर निर्भर करती हैं।\n\n3. आपातकालीन सेवाएँ: जानलेवा स्थिति में भारत में तुरंत 112 या 108 पर कॉल करें।';
+
+  @override
+  String get authPleaseEnterAll6Digits => 'कृपया OTP के सभी 6 अंक दर्ज करें।';
+
+  @override
+  String get authEnterVerificationCode => 'सत्यापन कोड दर्ज करें';
+
+  @override
+  String get authSent6DigitCodeTo => '6 अंकों का कोड भेजा गया: ';
+
+  @override
+  String get authVerifyProceed => 'सत्यापित करें और आगे बढ़ें';
+
+  @override
+  String get authANewOtpHasBeen => 'नया OTP भेज दिया गया है।';
+
+  @override
+  String get authResendOtpCode => 'OTP फिर से भेजें';
+
+  @override
+  String get authPleaseAcceptTheDpdpa2023 =>
+      'आगे बढ़ने के लिए कृपया DPDPA 2023 गोपनीयता सहमति स्वीकार करें।';
+
+  @override
+  String get authPleaseAcceptTheDpdpa20232 =>
+      'आगे बढ़ने के लिए कृपया नीचे दी गई DPDPA 2023 गोपनीयता सहमति स्वीकार करें।';
+
+  @override
+  String get authWelcomeToGoldenHour => 'Golden Hour में आपका स्वागत है';
+
+  @override
+  String get authEnterYourMobileNumberTo =>
+      '6 अंकों का आपातकालीन सत्यापन कोड पाने के लिए अपना मोबाइल नंबर दर्ज करें।';
+
+  @override
+  String get authContinueWithGoogle => 'Google के साथ जारी रखें';
+
+  @override
+  String get authOrContinueWithPhone => 'या फ़ोन से जारी रखें';
+
+  @override
+  String get authMobileNumber => 'मोबाइल नंबर';
+
+  @override
+  String get authPleaseEnterYourMobileNumber =>
+      'कृपया अपना मोबाइल नंबर दर्ज करें';
+
+  @override
+  String get authPleaseEnterAValid10 =>
+      'कृपया सही 10 अंकों का मोबाइल नंबर दर्ज करें';
+
+  @override
+  String get authGetVerificationCode => 'सत्यापन कोड पाएँ';
+
+  @override
+  String get authEndToEndEncryptedMedical =>
+      'एंड-टू-एंड एन्क्रिप्टेड चिकित्सा प्रोफ़ाइल';
+
+  @override
+  String get authUniversalEmergencyMedicalId =>
+      'सार्वभौमिक आपातकालीन मेडिकल आईडी';
+
+  @override
+  String get onboardingUniversalEmergencySafetyQr =>
+      'सार्वभौमिक आपातकालीन सुरक्षा QR';
+
+  @override
+  String get onboardingGenerateAnEncryptedEmergencySafety =>
+      'अपने हेलमेट, वाहन, बैग या फ़ोन की लॉक स्क्रीन के लिए कुछ ही सेकंड में एन्क्रिप्टेड आपातकालीन सुरक्षा QR कोड बनाएँ।';
+
+  @override
+  String get onboardingAutomatedFamilyAlerts => 'परिवार को स्वचालित अलर्ट';
+
+  @override
+  String get onboardingWhenScannedByBystandersOr =>
+      'जब कोई राहगीर या बचावकर्मी इसे स्कैन करता है, तो आपके आपातकालीन संपर्कों को घटनास्थल के नक्शे के साथ तुरंत सूचना मिलती है।';
+
+  @override
+  String get onboardingAccessLifeSavingStepBy =>
+      'बिना इंटरनेट के कहीं भी जीवन बचाने वाले चरण-दर-चरण आपातकालीन निर्देश, CPR प्रक्रिया और बचावकर्मी चेकलिस्ट देखें।';
+
+  @override
+  String get onboardingPrivacyFirstDpdpa2023Compliant =>
+      'गोपनीयता सबसे पहले और DPDPA 2023 अनुरूप';
+
+  @override
+  String get onboardingYouControlWhichDetailsAre =>
+      'स्कैन के दौरान कौन-सी जानकारी दिखे, यह आप तय करते हैं। डेटा AES-256 से सुरक्षित है और आप उसे कभी भी तुरंत मिटवा सकते हैं।';
+
+  @override
+  String get onboardingSkipOnboarding => 'परिचय छोड़ें';
+
+  @override
+  String get onboardingSkip => 'छोड़ें';
+
+  @override
+  String get onboardingGetStarted => 'शुरू करें';
+
+  @override
+  String get onboardingContinue => 'जारी रखें';
+
+  @override
+  String get profileEmergencyProfileSavedSuccessfully =>
+      '🎉 आपातकालीन प्रोफ़ाइल सेव हो गई!';
+
+  @override
+  String get profileFailedToSaveProfilePlease =>
+      'प्रोफ़ाइल सेव नहीं हो सकी। कृपया फिर कोशिश करें।';
+
+  @override
+  String get profileMedicalSetupChecklist => 'मेडिकल सेटअप चेकलिस्ट';
+
+  @override
+  String profileStepCurrentstep1Of5(int step, String title) {
+    return 'चरण $step/5: $title';
+  }
+
+  @override
+  String get profileNextStep => 'अगला चरण';
+
+  @override
+  String get profileSavingProfile => 'प्रोफ़ाइल सेव हो रही है...';
+
+  @override
+  String get profileCompleteSave => 'पूरा करें और सेव करें';
+
+  @override
+  String get profileSelectBloodGroup => 'ब्लड ग्रुप चुनें';
+
+  @override
+  String get profileCrucialForEmergencyRespondersAnd =>
+      'बचावकर्मियों और गंभीर देखभाल में पहचान के लिए बहुत ज़रूरी';
+
+  @override
+  String get profileIfYouAreUncertainOf =>
+      'अगर आपको अपना सही Rh प्रकार पता नहीं है, तो \"Unknown\" चुनें। लैब जाँच के बाद आप इसे कभी भी बदल सकते हैं।';
+
+  @override
+  String get profileAllergiesReactions => 'एलर्जी और प्रतिक्रियाएँ';
+
+  @override
+  String get profileAlertsFirstRespondersToCritical =>
+      'बचावकर्मियों को गंभीर दवा और पर्यावरणीय संवेदनशीलता के बारे में सचेत करता है';
+
+  @override
+  String get profileNoKnownDrugFoodAllergies =>
+      'कोई ज्ञात दवा / भोजन एलर्जी नहीं (NKDA)';
+
+  @override
+  String get profileAddCustomAllergyEG =>
+      'अपनी एलर्जी जोड़ें (जैसे Ciprofloxacin)';
+
+  @override
+  String get profileAdd => 'जोड़ें';
+
+  @override
+  String get profileCommonHighRiskAllergies => 'आम गंभीर एलर्जी:';
+
+  @override
+  String profileSelectedAllergiesWidgetSelectedallergiesLength(int count) {
+    return 'चुनी गई एलर्जी ($count):';
+  }
+
+  @override
+  String get profileChronicConditions => 'पुरानी बीमारियाँ';
+
+  @override
+  String get profileHelpsEmergencyDoctorsRuleOut =>
+      'आपातकालीन डॉक्टरों को हाइपोग्लाइसीमिया या कार्डियक शॉक की संभावना जाँचने में मदद करता है';
+
+  @override
+  String get profileNoPreExistingChronicConditions => 'कोई पुरानी बीमारी नहीं';
+
+  @override
+  String get profileAddCustomConditionEG => 'अपनी बीमारी जोड़ें (जैसे Lupus)';
+
+  @override
+  String get profileCommonChronicMedicalConditions => 'आम पुरानी बीमारियाँ:';
+
+  @override
+  String profileSelectedConditionsWidgetSelectedconditionsLength(int count) {
+    return 'चुनी गई बीमारियाँ ($count):';
+  }
+
+  @override
+  String get profileCurrentMedications => 'वर्तमान दवाइयाँ';
+
+  @override
+  String get profileCriticalToPreventDrugDrug =>
+      'दवाओं के आपसी दुष्प्रभाव रोकने के लिए ज़रूरी (जैसे खून पतला करने की दवा, इंसुलिन)';
+
+  @override
+  String get profileNotTakingAnyRegularMedications =>
+      'कोई नियमित दवा नहीं लेते';
+
+  @override
+  String get profileAddMedication => 'दवा जोड़ें';
+
+  @override
+  String get profileMedicationName => 'दवा का नाम';
+
+  @override
+  String get profileEGMetforminWarfarinAspirin =>
+      'जैसे Metformin, Warfarin, Aspirin';
+
+  @override
+  String get profileDosage => 'खुराक';
+
+  @override
+  String get profileEG500mg10ml => 'जैसे 500mg, 10ml';
+
+  @override
+  String get profileFrequency => 'कितनी बार';
+
+  @override
+  String get profileAddMedicationToList => 'सूची में दवा जोड़ें';
+
+  @override
+  String profileActiveMedicationsWidgetMedicationsLength(int count) {
+    return 'चालू दवाइयाँ ($count):';
+  }
+
+  @override
+  String get profileScheduleReminder => 'रिमाइंडर सेट करें';
+
+  @override
+  String get profileMaximum5EmergencyContactsAllowed =>
+      'अधिकतम 5 आपातकालीन संपर्क जोड़े जा सकते हैं';
+
+  @override
+  String get profilePleaseEnterContactNameAnd =>
+      'कृपया संपर्क का नाम और फ़ोन नंबर दर्ज करें';
+
+  @override
+  String get profileNotifiedImmediatelyWithGpsWhen =>
+      'आपका QR स्कैन होते ही GPS के साथ तुरंत सूचना मिलती है';
+
+  @override
+  String profileAddEmergencyContactWidgetContacts(int count) {
+    return 'आपातकालीन संपर्क जोड़ें ($count/5)';
+  }
+
+  @override
+  String get profileContactName => 'संपर्क का नाम';
+
+  @override
+  String get profilePhoneNumber => 'फ़ोन नंबर';
+
+  @override
+  String get profileWhatsappNotifications => 'WhatsApp सूचनाएँ';
+
+  @override
+  String get profileSendLocationHospitalAlertsVia =>
+      'WhatsApp पर लोकेशन और अस्पताल अलर्ट भेजें';
+
+  @override
+  String get profileNotifyImmediatelyOnScan => 'स्कैन होते ही सूचित करें';
+
+  @override
+  String get profileTriggerSmsAndWhatsappAlert =>
+      'बचावकर्मी के QR स्कैन करने पर SMS और WhatsApp अलर्ट भेजें';
+
+  @override
+  String get profileAddContactToProfile => 'प्रोफ़ाइल में संपर्क जोड़ें';
+
+  @override
+  String get profileMaximumLimitReached5Contacts =>
+      'अधिकतम सीमा पूरी (5 संपर्क)। नया जोड़ने के लिए कोई मौजूदा संपर्क हटाएँ।';
+
+  @override
+  String profileAddedContactsWidgetContactsLength(int count) {
+    return 'जोड़े गए संपर्क ($count):';
+  }
+
+  @override
+  String get profileScanAlerts => 'स्कैन अलर्ट';
+
+  @override
+  String get onboardingTagInstantId => 'तुरंत पहचान';
+
+  @override
+  String get onboardingTagZeroDelay => 'बिना देरी की सूचनाएँ';
+
+  @override
+  String get onboardingTagOffline => 'ऑफ़लाइन तैयारी';
+
+  @override
+  String get onboardingTagLegal => 'कानूनी और एन्क्रिप्टेड';
+
+  @override
+  String get wizardStepBloodGroup => 'ब्लड ग्रुप';
+
+  @override
+  String get wizardStepInsurance => 'बीमा';
+
+  @override
+  String authResendCodeIn(String seconds) {
+    return '$seconds सेकंड में कोड फिर भेजें';
+  }
 }

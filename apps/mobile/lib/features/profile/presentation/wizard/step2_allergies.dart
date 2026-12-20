@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/localization/l10n.dart';
 
 class Step2Allergies extends StatefulWidget {
   final List<String> selectedAllergies;
@@ -98,16 +99,17 @@ class _Step2AllergiesState extends State<Step2Allergies> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Allergies & Reactions',
+                      context.l10n.profileAllergiesReactions,
                       style: theme.textTheme.titleLarge?.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      'Alerts first responders to critical substance and environmental sensitivities',
+                      context.l10n.profileAlertsFirstRespondersToCritical,
                       style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
+                        color:
+                            theme.colorScheme.onSurface.withValues(alpha: 0.7),
                       ),
                     ),
                   ],
@@ -124,9 +126,8 @@ class _Step2AllergiesState extends State<Step2Allergies> {
               final Color activeBg = isDark
                   ? AppColors.success.withValues(alpha: 0.2)
                   : AppColors.successLight;
-              final Color activeText = isDark
-                  ? const Color(0xFF4ADE80)
-                  : const Color(0xFF15803D);
+              final Color activeText =
+                  isDark ? const Color(0xFF4ADE80) : const Color(0xFF15803D);
 
               return OutlinedButton.icon(
                 onPressed: _setNoKnownAllergies,
@@ -139,7 +140,7 @@ class _Step2AllergiesState extends State<Step2Allergies> {
                       : null,
                 ),
                 label: Text(
-                  'No Known Drug / Food Allergies (NKDA)',
+                  context.l10n.profileNoKnownDrugFoodAllergies,
                   style: TextStyle(
                     color: hasNoAllergies ? activeText : null,
                     fontWeight:
@@ -151,9 +152,7 @@ class _Step2AllergiesState extends State<Step2Allergies> {
                   backgroundColor: hasNoAllergies ? activeBg : null,
                   side: BorderSide(
                     color: hasNoAllergies
-                        ? (isDark
-                            ? const Color(0xFF22C55E)
-                            : AppColors.success)
+                        ? (isDark ? const Color(0xFF22C55E) : AppColors.success)
                         : theme.colorScheme.outline.withValues(alpha: 0.3),
                     width: hasNoAllergies ? 1.5 : 1.0,
                   ),
@@ -169,11 +168,11 @@ class _Step2AllergiesState extends State<Step2Allergies> {
               Expanded(
                 child: TextField(
                   controller: _customController,
-                  decoration: const InputDecoration(
-                    hintText: 'Add custom allergy (e.g. Ciprofloxacin)',
-                    prefixIcon: Icon(Icons.add_circle_outline),
-                    contentPadding:
-                        EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  decoration: InputDecoration(
+                    hintText: context.l10n.profileAddCustomAllergyEG,
+                    prefixIcon: const Icon(Icons.add_circle_outline),
+                    contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 16, vertical: 12),
                   ),
                   onSubmitted: (_) => _addCustomAllergy(),
                 ),
@@ -181,14 +180,14 @@ class _Step2AllergiesState extends State<Step2Allergies> {
               const SizedBox(width: 8),
               FilledButton(
                 onPressed: _addCustomAllergy,
-                child: const Text('Add'),
+                child: Text(context.l10n.profileAdd),
               ),
             ],
           ),
           const SizedBox(height: 24),
 
           Text(
-            'Common High-Risk Allergies:',
+            context.l10n.profileCommonHighRiskAllergies,
             style: theme.textTheme.labelLarge?.copyWith(
               fontWeight: FontWeight.w600,
             ),
@@ -232,7 +231,9 @@ class _Step2AllergiesState extends State<Step2Allergies> {
           if (widget.selectedAllergies.isNotEmpty && !hasNoAllergies) ...[
             const SizedBox(height: 24),
             Text(
-              'Selected Allergies (${widget.selectedAllergies.length}):',
+              context.l10n
+                  .profileSelectedAllergiesWidgetSelectedallergiesLength(
+                      widget.selectedAllergies.length),
               style: theme.textTheme.labelLarge?.copyWith(
                 fontWeight: FontWeight.w600,
               ),

@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../data/profile_models.dart';
+import '../../../../core/localization/l10n.dart';
 
 class Step4Medications extends StatefulWidget {
   final List<MedicationItem> medications;
@@ -61,7 +62,8 @@ class _Step4MedicationsState extends State<Step4Medications> {
   }
 
   void _removeMedication(int index) {
-    final updated = List<MedicationItem>.from(widget.medications)..removeAt(index);
+    final updated = List<MedicationItem>.from(widget.medications)
+      ..removeAt(index);
     widget.onChanged(updated);
   }
 
@@ -98,16 +100,17 @@ class _Step4MedicationsState extends State<Step4Medications> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Current Medications',
+                      context.l10n.profileCurrentMedications,
                       style: theme.textTheme.titleLarge?.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      'Critical to prevent drug-drug interactions (e.g. Blood Thinners, Insulin)',
+                      context.l10n.profileCriticalToPreventDrugDrug,
                       style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
+                        color:
+                            theme.colorScheme.onSurface.withValues(alpha: 0.7),
                       ),
                     ),
                   ],
@@ -125,9 +128,8 @@ class _Step4MedicationsState extends State<Step4Medications> {
               final Color activeBg = isDark
                   ? AppColors.success.withValues(alpha: 0.2)
                   : AppColors.successLight;
-              final Color activeText = isDark
-                  ? const Color(0xFF4ADE80)
-                  : const Color(0xFF15803D);
+              final Color activeText =
+                  isDark ? const Color(0xFF4ADE80) : const Color(0xFF15803D);
 
               return OutlinedButton.icon(
                 onPressed: _setNoMedications,
@@ -140,7 +142,7 @@ class _Step4MedicationsState extends State<Step4Medications> {
                       : null,
                 ),
                 label: Text(
-                  'Not Taking Any Regular Medications',
+                  context.l10n.profileNotTakingAnyRegularMedications,
                   style: TextStyle(
                     color: hasNoMeds ? activeText : null,
                     fontWeight: hasNoMeds ? FontWeight.bold : FontWeight.w500,
@@ -151,9 +153,7 @@ class _Step4MedicationsState extends State<Step4Medications> {
                   backgroundColor: hasNoMeds ? activeBg : null,
                   side: BorderSide(
                     color: hasNoMeds
-                        ? (isDark
-                            ? const Color(0xFF22C55E)
-                            : AppColors.success)
+                        ? (isDark ? const Color(0xFF22C55E) : AppColors.success)
                         : theme.colorScheme.outline.withValues(alpha: 0.3),
                     width: hasNoMeds ? 1.5 : 1.0,
                   ),
@@ -177,7 +177,7 @@ class _Step4MedicationsState extends State<Step4Medications> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Add Medication',
+                    context.l10n.profileAddMedication,
                     style: theme.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
@@ -185,10 +185,10 @@ class _Step4MedicationsState extends State<Step4Medications> {
                   const SizedBox(height: 12),
                   TextField(
                     controller: _nameController,
-                    decoration: const InputDecoration(
-                      labelText: 'Medication Name',
-                      hintText: 'e.g. Metformin, Warfarin, Aspirin',
-                      prefixIcon: Icon(Icons.medication_outlined),
+                    decoration: InputDecoration(
+                      labelText: context.l10n.profileMedicationName,
+                      hintText: context.l10n.profileEGMetforminWarfarinAspirin,
+                      prefixIcon: const Icon(Icons.medication_outlined),
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -197,10 +197,10 @@ class _Step4MedicationsState extends State<Step4Medications> {
                       Expanded(
                         child: TextField(
                           controller: _dosageController,
-                          decoration: const InputDecoration(
-                            labelText: 'Dosage',
-                            hintText: 'e.g. 500mg, 10ml',
-                            prefixIcon: Icon(Icons.scale_rounded),
+                          decoration: InputDecoration(
+                            labelText: context.l10n.profileDosage,
+                            hintText: context.l10n.profileEG500mg10ml,
+                            prefixIcon: const Icon(Icons.scale_rounded),
                           ),
                         ),
                       ),
@@ -209,9 +209,9 @@ class _Step4MedicationsState extends State<Step4Medications> {
                         child: DropdownButtonFormField<String>(
                           initialValue: _selectedFrequency,
                           isExpanded: true,
-                          decoration: const InputDecoration(
-                            labelText: 'Frequency',
-                            prefixIcon: Icon(Icons.schedule_rounded),
+                          decoration: InputDecoration(
+                            labelText: context.l10n.profileFrequency,
+                            prefixIcon: const Icon(Icons.schedule_rounded),
                           ),
                           items: frequencyOptions.map((f) {
                             return DropdownMenuItem(
@@ -232,7 +232,7 @@ class _Step4MedicationsState extends State<Step4Medications> {
                   FilledButton.icon(
                     onPressed: _addMedication,
                     icon: const Icon(Icons.add_rounded),
-                    label: const Text('Add Medication to List'),
+                    label: Text(context.l10n.profileAddMedicationToList),
                     style: FilledButton.styleFrom(
                       minimumSize: const Size.fromHeight(46),
                     ),
@@ -246,7 +246,8 @@ class _Step4MedicationsState extends State<Step4Medications> {
 
           if (widget.medications.isNotEmpty) ...[
             Text(
-              'Active Medications (${widget.medications.length}):',
+              context.l10n.profileActiveMedicationsWidgetMedicationsLength(
+                  widget.medications.length),
               style: theme.textTheme.labelLarge?.copyWith(
                 fontWeight: FontWeight.w600,
               ),
@@ -264,7 +265,8 @@ class _Step4MedicationsState extends State<Step4Medications> {
                   child: ListTile(
                     leading: const CircleAvatar(
                       backgroundColor: AppColors.infoLight,
-                      child: Icon(Icons.medication_rounded, color: AppColors.info),
+                      child:
+                          Icon(Icons.medication_rounded, color: AppColors.info),
                     ),
                     title: Text(
                       med.name,
@@ -275,7 +277,7 @@ class _Step4MedicationsState extends State<Step4Medications> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         IconButton(
-                          tooltip: 'Schedule Reminder',
+                          tooltip: context.l10n.profileScheduleReminder,
                           icon: const Icon(Icons.alarm_add_rounded,
                               color: AppColors.info),
                           onPressed: () =>

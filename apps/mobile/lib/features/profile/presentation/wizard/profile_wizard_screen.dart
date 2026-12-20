@@ -10,6 +10,7 @@ import 'step1_blood_group.dart';
 import 'step2_allergies.dart';
 import 'step3_conditions.dart';
 import 'step4_medications.dart';
+import '../../../../core/localization/l10n.dart';
 
 class ProfileWizardScreen extends ConsumerStatefulWidget {
   const ProfileWizardScreen({super.key});
@@ -66,9 +67,8 @@ class _ProfileWizardScreenState extends ConsumerState<ProfileWizardScreen> {
 
   Future<void> _submitWizard() async {
     final currentProfile = ref.read(profileNotifierProvider).profile;
-    final updatedProfile = (currentProfile ??
-            const PatientProfile(id: '', userId: ''))
-        .copyWith(
+    final updatedProfile =
+        (currentProfile ?? const PatientProfile(id: '', userId: '')).copyWith(
       bloodGroup: _bloodGroup,
       allergies: _allergies,
       chronicConditions: _conditions,
@@ -87,8 +87,8 @@ class _ProfileWizardScreenState extends ConsumerState<ProfileWizardScreen> {
 
     if (success) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('🎉 Emergency Profile saved successfully!'),
+        SnackBar(
+          content: Text(context.l10n.profileEmergencyProfileSavedSuccessfully),
           backgroundColor: AppColors.success,
         ),
       );
@@ -97,20 +97,21 @@ class _ProfileWizardScreenState extends ConsumerState<ProfileWizardScreen> {
       final error = ref.read(profileNotifierProvider).errorMessage;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(error ?? 'Failed to save profile. Please try again.'),
+          content: Text(error ?? context.l10n.profileFailedToSaveProfilePlease),
           backgroundColor: AppColors.error,
         ),
       );
     }
   }
 
-  static const List<String> stepTitles = [
-    'Blood Group',
-    'Allergies',
-    'Conditions',
-    'Medications',
-    'Insurance',
-  ];
+  /// Step names shown in the header ("Step 2 of 5: Allergies").
+  static List<String> _stepTitles(AppLocalizations l) => [
+        l.wizardStepBloodGroup,
+        l.homeAllergies,
+        l.homeConditions,
+        l.homeMedications,
+        l.wizardStepInsurance,
+      ];
 
   @override
   Widget build(BuildContext context) {
@@ -120,7 +121,7 @@ class _ProfileWizardScreenState extends ConsumerState<ProfileWizardScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Medical Setup Checklist'),
+        title: Text(context.l10n.profileMedicalSetupChecklist),
         leading: IconButton(
           icon: const Icon(Icons.close_rounded),
           onPressed: () => context.go('/home'),
@@ -140,7 +141,9 @@ class _ProfileWizardScreenState extends ConsumerState<ProfileWizardScreen> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        'Step ${_currentStep + 1} of 5: ${stepTitles[_currentStep]}',
+                        context.l10n.profileStepCurrentstep1Of5(
+                            _currentStep + 1,
+                            _stepTitles(context.l10n)[_currentStep]),
                         style: const TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 14,
@@ -164,8 +167,8 @@ class _ProfileWizardScreenState extends ConsumerState<ProfileWizardScreen> {
                       minHeight: 6,
                       backgroundColor:
                           theme.colorScheme.outline.withValues(alpha: 0.15),
-                      valueColor:
-                          const AlwaysStoppedAnimation<Color>(AppColors.primary),
+                      valueColor: const AlwaysStoppedAnimation<Color>(
+                          AppColors.primary),
                     ),
                   ),
                 ],
@@ -217,9 +220,10 @@ class _ProfileWizardScreenState extends ConsumerState<ProfileWizardScreen> {
                 children: [
                   if (_currentStep > 0)
                     OutlinedButton.icon(
-                      onPressed: isSaving ? null : () => _goToStep(_currentStep - 1),
+                      onPressed:
+                          isSaving ? null : () => _goToStep(_currentStep - 1),
                       icon: const Icon(Icons.arrow_back_rounded, size: 18),
-                      label: const Text('Back'),
+                      label: Text(context.l10n.settingsBack),
                       style: OutlinedButton.styleFrom(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 16, vertical: 12),
@@ -232,7 +236,7 @@ class _ProfileWizardScreenState extends ConsumerState<ProfileWizardScreen> {
                     FilledButton.icon(
                       onPressed: () => _goToStep(_currentStep + 1),
                       icon: const Icon(Icons.arrow_forward_rounded, size: 18),
-                      label: const Text('Next Step'),
+                      label: Text(context.l10n.profileNextStep),
                       style: FilledButton.styleFrom(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 24, vertical: 12),
@@ -251,8 +255,9 @@ class _ProfileWizardScreenState extends ConsumerState<ProfileWizardScreen> {
                               ),
                             )
                           : const Icon(Icons.check_rounded, size: 18),
-                      label: Text(
-                          isSaving ? 'Saving Profile...' : 'Complete & Save'),
+                      label: Text(isSaving
+                          ? context.l10n.profileSavingProfile
+                          : context.l10n.profileCompleteSave),
                       style: FilledButton.styleFrom(
                         backgroundColor: AppColors.success,
                         padding: const EdgeInsets.symmetric(

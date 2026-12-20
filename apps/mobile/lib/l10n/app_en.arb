@@ -341,5 +341,142 @@
   "settingsWearOsCompanionSubtitle": "Pair smartwatch, wrist QR display & SOS trigger",
   "legalPrivacyPolicyBody": "Golden Hour complies with the Digital Personal Data Protection Act, 2023 (DPDPA):\n\n1. Purpose Limitation: Personal and medical data is collected strictly for emergency triage and trauma response identification.\n\n2. Lawful Consent: All data processing is rooted in explicit, unbundled affirmative consent captured during onboarding.\n\n3. Right to Erasure: Patients have an absolute right to wipe their entire data record at any time via the Delete Account button.\n\n4. Data Localization & Security: Sensitive health records are stored encrypted at rest with strict Row Level Security (RLS).",
   "legalResponderDisclaimerBody": "IMPORTANT MEDICAL TRIAGE ADVISORY:\n\n• Golden Hour is an emergency identification and first-aid advisory platform, not a substitute for clinical diagnostics.\n\n• Paramedics and responders must exercise independent clinical discretion.\n\n• Responders and Good Samaritans assisting the patient are protected under the Supreme Court of India Good Samaritan Guidelines and Motor Vehicles (Amendment) Act 2019 Section 134A.",
-  "legalTermsBody": "Golden Hour Terms of Service:\n\n1. Accuracy of Information: The patient is responsible for keeping their blood group, allergies, medications, and emergency contacts accurate and updated.\n\n2. Availability: While Golden Hour strives for 99.9% uptime, network dispatches depend on cellular carrier gateways (SMS/WhatsApp) and device internet connectivity.\n\n3. Emergency Services: Always dial 112 or 108 in India immediately in life-threatening trauma situations."
+  "legalTermsBody": "Golden Hour Terms of Service:\n\n1. Accuracy of Information: The patient is responsible for keeping their blood group, allergies, medications, and emergency contacts accurate and updated.\n\n2. Availability: While Golden Hour strives for 99.9% uptime, network dispatches depend on cellular carrier gateways (SMS/WhatsApp) and device internet connectivity.\n\n3. Emergency Services: Always dial 112 or 108 in India immediately in life-threatening trauma situations.",
+  "authPleaseEnterAll6Digits": "Please enter all 6 digits of the OTP.",
+  "authEnterVerificationCode": "Enter Verification Code",
+  "authSent6DigitCodeTo": "Sent 6-digit code to ",
+  "authVerifyProceed": "Verify & Proceed",
+  "authANewOtpHasBeen": "A new OTP has been sent.",
+  "authResendOtpCode": "Resend OTP Code",
+  "authPleaseAcceptTheDpdpa2023": "Please accept the DPDPA 2023 privacy consent to proceed.",
+  "authPleaseAcceptTheDpdpa20232": "Please accept the DPDPA 2023 privacy consent below to proceed.",
+  "authWelcomeToGoldenHour": "Welcome to Golden Hour",
+  "authEnterYourMobileNumberTo": "Enter your mobile number to receive a 6-digit emergency verification code.",
+  "authContinueWithGoogle": "Continue with Google",
+  "authOrContinueWithPhone": "OR CONTINUE WITH PHONE",
+  "authMobileNumber": "Mobile Number",
+  "authPleaseEnterYourMobileNumber": "Please enter your mobile number",
+  "authPleaseEnterAValid10": "Please enter a valid 10-digit mobile number",
+  "authGetVerificationCode": "Get Verification Code",
+  "authEndToEndEncryptedMedical": "End-to-end encrypted medical profile",
+  "authUniversalEmergencyMedicalId": "Universal Emergency Medical ID",
+  "onboardingUniversalEmergencySafetyQr": "Universal Emergency Safety QR",
+  "onboardingGenerateAnEncryptedEmergencySafety": "Generate an encrypted emergency safety QR code for your helmet, vehicle, backpack, or phone lock screen in seconds.",
+  "onboardingAutomatedFamilyAlerts": "Automated Family Alerts",
+  "onboardingWhenScannedByBystandersOr": "When scanned by bystanders or first responders, your emergency contacts instantly receive real-time notifications with scene map location.",
+  "onboardingAccessLifeSavingStepBy": "Access life-saving step-by-step emergency response instructions, CPR workflows, and first responder checklists anywhere without internet.",
+  "onboardingPrivacyFirstDpdpa2023Compliant": "Privacy-First & DPDPA 2023 Compliant",
+  "onboardingYouControlWhichDetailsAre": "You control which details are publicly visible during scans. Data is secured with AES-256 and subject to instant Right to Erasure.",
+  "onboardingSkipOnboarding": "Skip onboarding",
+  "onboardingSkip": "Skip",
+  "onboardingGetStarted": "Get Started",
+  "onboardingContinue": "Continue",
+  "profileEmergencyProfileSavedSuccessfully": "🎉 Emergency Profile saved successfully!",
+  "profileFailedToSaveProfilePlease": "Failed to save profile. Please try again.",
+  "profileMedicalSetupChecklist": "Medical Setup Checklist",
+  "profileStepCurrentstep1Of5": "Step {step} of 5: {title}",
+  "@profileStepCurrentstep1Of5": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "profileNextStep": "Next Step",
+  "profileSavingProfile": "Saving Profile...",
+  "profileCompleteSave": "Complete & Save",
+  "profileSelectBloodGroup": "Select Blood Group",
+  "profileCrucialForEmergencyRespondersAnd": "Crucial for emergency responders and critical care identification",
+  "profileIfYouAreUncertainOf": "If you are uncertain of your exact Rh type, select \"Unknown\". You can update this anytime after lab verification.",
+  "profileAllergiesReactions": "Allergies & Reactions",
+  "profileAlertsFirstRespondersToCritical": "Alerts first responders to critical substance and environmental sensitivities",
+  "profileNoKnownDrugFoodAllergies": "No Known Drug / Food Allergies (NKDA)",
+  "profileAddCustomAllergyEG": "Add custom allergy (e.g. Ciprofloxacin)",
+  "profileAdd": "Add",
+  "profileCommonHighRiskAllergies": "Common High-Risk Allergies:",
+  "profileSelectedAllergiesWidgetSelectedallergiesLength": "Selected Allergies ({count}):",
+  "@profileSelectedAllergiesWidgetSelectedallergiesLength": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profileChronicConditions": "Chronic Conditions",
+  "profileHelpsEmergencyDoctorsRuleOut": "Helps emergency doctors rule out hypoglycemic or cardiac shock",
+  "profileNoPreExistingChronicConditions": "No Pre-existing Chronic Conditions",
+  "profileAddCustomConditionEG": "Add custom condition (e.g. Lupus)",
+  "profileCommonChronicMedicalConditions": "Common Chronic Medical Conditions:",
+  "profileSelectedConditionsWidgetSelectedconditionsLength": "Selected Conditions ({count}):",
+  "@profileSelectedConditionsWidgetSelectedconditionsLength": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profileCurrentMedications": "Current Medications",
+  "profileCriticalToPreventDrugDrug": "Critical to prevent drug-drug interactions (e.g. Blood Thinners, Insulin)",
+  "profileNotTakingAnyRegularMedications": "Not Taking Any Regular Medications",
+  "profileAddMedication": "Add Medication",
+  "profileMedicationName": "Medication Name",
+  "profileEGMetforminWarfarinAspirin": "e.g. Metformin, Warfarin, Aspirin",
+  "profileDosage": "Dosage",
+  "profileEG500mg10ml": "e.g. 500mg, 10ml",
+  "profileFrequency": "Frequency",
+  "profileAddMedicationToList": "Add Medication to List",
+  "profileActiveMedicationsWidgetMedicationsLength": "Active Medications ({count}):",
+  "@profileActiveMedicationsWidgetMedicationsLength": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profileScheduleReminder": "Schedule Reminder",
+  "profileMaximum5EmergencyContactsAllowed": "Maximum 5 emergency contacts allowed",
+  "profilePleaseEnterContactNameAnd": "Please enter contact name and phone number",
+  "profileNotifiedImmediatelyWithGpsWhen": "Notified immediately with GPS when your QR code is scanned",
+  "profileAddEmergencyContactWidgetContacts": "Add Emergency Contact ({count}/5)",
+  "@profileAddEmergencyContactWidgetContacts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profileContactName": "Contact Name",
+  "profilePhoneNumber": "Phone Number",
+  "profileWhatsappNotifications": "WhatsApp Notifications",
+  "profileSendLocationHospitalAlertsVia": "Send location & hospital alerts via WhatsApp",
+  "profileNotifyImmediatelyOnScan": "Notify Immediately on Scan",
+  "profileTriggerSmsAndWhatsappAlert": "Trigger SMS and WhatsApp alert when responder scans QR",
+  "profileAddContactToProfile": "Add Contact to Profile",
+  "profileMaximumLimitReached5Contacts": "Maximum limit reached (5 contacts). You can remove an existing contact to add a new one.",
+  "profileAddedContactsWidgetContactsLength": "Added Contacts ({count}):",
+  "@profileAddedContactsWidgetContactsLength": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profileScanAlerts": "Scan Alerts",
+  "onboardingTagInstantId": "INSTANT IDENTIFICATION",
+  "onboardingTagZeroDelay": "ZERO-DELAY NOTIFICATIONS",
+  "onboardingTagOffline": "OFFLINE READINESS",
+  "onboardingTagLegal": "LEGAL & ENCRYPTED",
+  "wizardStepBloodGroup": "Blood Group",
+  "wizardStepInsurance": "Insurance",
+  "authResendCodeIn": "Resend code in {seconds}s",
+  "@authResendCodeIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  }
 }

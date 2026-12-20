@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../domain/auth_provider.dart';
+import '../../../core/localization/l10n.dart';
 
 class OtpVerifyScreen extends ConsumerStatefulWidget {
   const OtpVerifyScreen({super.key});
@@ -39,8 +40,8 @@ class _OtpVerifyScreenState extends ConsumerState<OtpVerifyScreen> {
     final otp = _currentOtp;
     if (otp.length != 6) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Please enter all 6 digits of the OTP.'),
+        SnackBar(
+          content: Text(context.l10n.authPleaseEnterAll6Digits),
           backgroundColor: AppColors.error,
         ),
       );
@@ -91,9 +92,9 @@ class _OtpVerifyScreenState extends ConsumerState<OtpVerifyScreen> {
               const SizedBox(height: 12),
 
               // Title
-              const Text(
-                'Enter Verification Code',
-                style: TextStyle(
+              Text(
+                context.l10n.authEnterVerificationCode,
+                style: const TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.w800,
                   letterSpacing: -0.4,
@@ -105,10 +106,13 @@ class _OtpVerifyScreenState extends ConsumerState<OtpVerifyScreen> {
               Row(
                 children: [
                   Text(
-                    'Sent 6-digit code to ',
+                    context.l10n.authSent6DigitCodeTo,
                     style: TextStyle(
                       fontSize: 14,
-                      color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
+                      color: Theme.of(context)
+                          .colorScheme
+                          .onSurface
+                          .withValues(alpha: 0.7),
                     ),
                   ),
                   Flexible(
@@ -139,11 +143,13 @@ class _OtpVerifyScreenState extends ConsumerState<OtpVerifyScreen> {
                   decoration: BoxDecoration(
                     color: AppColors.primaryLight,
                     borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-                    border: Border.all(color: AppColors.error.withValues(alpha: 0.3)),
+                    border: Border.all(
+                        color: AppColors.error.withValues(alpha: 0.3)),
                   ),
                   child: Row(
                     children: [
-                      const Icon(Icons.error_outline, color: AppColors.error, size: 20),
+                      const Icon(Icons.error_outline,
+                          color: AppColors.error, size: 20),
                       const SizedBox(width: 10),
                       Expanded(
                         child: Text(
@@ -185,7 +191,8 @@ class _OtpVerifyScreenState extends ConsumerState<OtpVerifyScreen> {
                         contentPadding: EdgeInsets.zero,
                         counterText: '',
                         enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+                          borderRadius:
+                              BorderRadius.circular(AppSpacing.radiusMd),
                           borderSide: BorderSide(
                             color: _controllers[index].text.isNotEmpty
                                 ? AppColors.primary
@@ -194,7 +201,8 @@ class _OtpVerifyScreenState extends ConsumerState<OtpVerifyScreen> {
                           ),
                         ),
                         focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+                          borderRadius:
+                              BorderRadius.circular(AppSpacing.radiusMd),
                           borderSide: const BorderSide(
                             color: AppColors.primary,
                             width: 2.0,
@@ -225,19 +233,21 @@ class _OtpVerifyScreenState extends ConsumerState<OtpVerifyScreen> {
                 width: double.infinity,
                 height: 52,
                 child: ElevatedButton(
-                  onPressed: (isLoading || _isSubmitting) ? null : _handleVerify,
+                  onPressed:
+                      (isLoading || _isSubmitting) ? null : _handleVerify,
                   child: isLoading
                       ? const SizedBox(
                           width: 22,
                           height: 22,
                           child: CircularProgressIndicator(
                             strokeWidth: 2.5,
-                            valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                            valueColor:
+                                AlwaysStoppedAnimation<Color>(Colors.white),
                           ),
                         )
-                      : const Text(
-                          'Verify & Proceed',
-                          style: TextStyle(
+                      : Text(
+                          context.l10n.authVerifyProceed,
+                          style: const TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.w700,
                           ),
@@ -255,14 +265,21 @@ class _OtpVerifyScreenState extends ConsumerState<OtpVerifyScreen> {
                           Icon(
                             Icons.timer_outlined,
                             size: 18,
-                            color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
+                            color: Theme.of(context)
+                                .colorScheme
+                                .onSurface
+                                .withValues(alpha: 0.6),
                           ),
                           const SizedBox(width: 6),
                           Text(
-                            'Resend code in ${countdown.toString().padLeft(2, '0')}s',
+                            context.l10n.authResendCodeIn(
+                                countdown.toString().padLeft(2, '0')),
                             style: TextStyle(
                               fontSize: 14,
-                              color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .onSurface
+                                  .withValues(alpha: 0.6),
                               fontWeight: FontWeight.w600,
                             ),
                           ),
@@ -273,21 +290,23 @@ class _OtpVerifyScreenState extends ConsumerState<OtpVerifyScreen> {
                             ? null
                             : () async {
                                 final messenger = ScaffoldMessenger.of(context);
+                                final sentMessage =
+                                    context.l10n.authANewOtpHasBeen;
                                 final resent = await ref
                                     .read(authNotifierProvider.notifier)
                                     .resendOtp();
                                 if (resent && mounted) {
                                   messenger.showSnackBar(
-                                    const SnackBar(
-                                      content: Text('A new OTP has been sent.'),
+                                    SnackBar(
+                                      content: Text(sentMessage),
                                       backgroundColor: AppColors.success,
                                     ),
                                   );
                                 }
                               },
-                        child: const Text(
-                          'Resend OTP Code',
-                          style: TextStyle(
+                        child: Text(
+                          context.l10n.authResendOtpCode,
+                          style: const TextStyle(
                             color: AppColors.primary,
                             fontSize: 15,
                             fontWeight: FontWeight.w700,
