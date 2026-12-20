@@ -399,6 +399,17 @@ jobs:
             echo "KEYSTORE_BASE64 secret not set; build will use fallback debug signing."
           fi
 
+      - name: Write Firebase Config (google-services.json)
+        working-directory: apps/mobile
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -n "$GOOGLE_SERVICES_JSON" ]; then
+            printf '%s' "$GOOGLE_SERVICES_JSON" > android/app/google-services.json
+          else
+            echo "::warning::GOOGLE_SERVICES_JSON secret not set; APK is a compile check without Firebase config."
+          fi
+
       - name: Write App Config (.env)
         working-directory: apps/mobile
         env:
