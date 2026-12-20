@@ -1,0 +1,15 @@
+{
+  // Admin panel: static Vite build served by a Cloudflare Worker (same setup
+  // as apps/responder-web). VITE_API_URL is set as a build variable in the
+  // Cloudflare dashboard, not committed here.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "goldenhr-admin",
+  "compatibility_date": "2026-12-01",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "dist",
+    "not_found_handling": "single-page-application"
+  }
+}
