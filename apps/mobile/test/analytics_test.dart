@@ -184,13 +184,13 @@ void main() {
     test('LocaleNotifier triggers language_changed event on locale switch', () async {
       final notifier = LocaleNotifier(storage, analytics: analytics);
 
-      await notifier.setLocale('es');
-      expect(notifier.state, const Locale('es'));
+      await notifier.setLocale('te');
+      expect(notifier.state, const Locale('te'));
 
       expect(analytics.loggedEvents.length, 1);
       final event = analytics.loggedEvents.first;
       expect(event['name'], 'language_changed');
-      expect(event['parameters']['language_code'], 'es');
+      expect(event['parameters']['language_code'], 'te');
     });
   });
 }

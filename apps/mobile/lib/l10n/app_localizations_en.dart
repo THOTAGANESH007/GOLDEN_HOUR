@@ -57,7 +57,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hindi => 'Hindi (हिंदी)';
 
   @override
-  String get spanish => 'Spanish (Español)';
+  String get telugu => 'Telugu (తెలుగు)';
 
   @override
   String get emergencySafetyProtocols => 'EMERGENCY SAFETY PROTOCOLS';

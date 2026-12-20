@@ -56,30 +56,30 @@ void main() {
     test('All ARB files exist and contain identical translation keys', () {
       final enFile = File('lib/l10n/app_en.arb');
       final hiFile = File('lib/l10n/app_hi.arb');
-      final esFile = File('lib/l10n/app_es.arb');
+      final teFile = File('lib/l10n/app_te.arb');
 
       expect(enFile.existsSync(), isTrue);
       expect(hiFile.existsSync(), isTrue);
-      expect(esFile.existsSync(), isTrue);
+      expect(teFile.existsSync(), isTrue);
 
       final enMap = jsonDecode(enFile.readAsStringSync()) as Map<String, dynamic>;
       final hiMap = jsonDecode(hiFile.readAsStringSync()) as Map<String, dynamic>;
-      final esMap = jsonDecode(esFile.readAsStringSync()) as Map<String, dynamic>;
+      final teMap = jsonDecode(teFile.readAsStringSync()) as Map<String, dynamic>;
 
       final enKeys = enMap.keys.where((k) => !k.startsWith('@')).toSet();
       final hiKeys = hiMap.keys.where((k) => !k.startsWith('@')).toSet();
-      final esKeys = esMap.keys.where((k) => !k.startsWith('@')).toSet();
+      final teKeys = teMap.keys.where((k) => !k.startsWith('@')).toSet();
 
       expect(enKeys.isNotEmpty, isTrue);
       expect(hiKeys, equals(enKeys),
           reason: 'Hindi translations must match all English keys');
-      expect(esKeys, equals(enKeys),
-          reason: 'Spanish translations must match all English keys');
+      expect(teKeys, equals(enKeys),
+          reason: 'Telugu translations must match all English keys');
     });
   });
 
   group('Locale Notifier & AppLocales Unit Tests', () {
-    test('AppLocales lists English, Hindi, and Spanish', () {
+    test('AppLocales lists English, Hindi, and Telugu', () {
       expect(AppLocales.supportedLanguages.length, 3);
       expect(AppLocales.defaultLocale, const Locale('en'));
 
@@ -88,10 +88,13 @@ void main() {
       expect(hi.nativeName, 'हिन्दी');
       expect(hi.flag, '🇮🇳');
 
-      final es = AppLocales.fromCode('es');
-      expect(es.code, 'es');
-      expect(es.nativeName, 'Español');
-      expect(es.flag, '🇪🇸');
+      final te = AppLocales.fromCode('te');
+      expect(te.code, 'te');
+      expect(te.nativeName, 'తెలుగు');
+      expect(te.flag, '🇮🇳');
+
+      // A saved Spanish choice from older builds falls back to English.
+      expect(AppLocales.fromCode('es').code, 'en');
 
       final unknown = AppLocales.fromCode('de');
       expect(unknown.code, 'en');
@@ -107,9 +110,9 @@ void main() {
       expect(notifier.state, const Locale('hi'));
       expect(await fakeStorage.getLocale(), 'hi');
 
-      await notifier.setLocale('es');
-      expect(notifier.state, const Locale('es'));
-      expect(await fakeStorage.getLocale(), 'es');
+      await notifier.setLocale('te');
+      expect(notifier.state, const Locale('te'));
+      expect(await fakeStorage.getLocale(), 'te');
 
       await notifier.setLocale('en');
       expect(notifier.state, const Locale('en'));
@@ -127,10 +130,10 @@ void main() {
       expect(hi.emergencySos, 'आपातकालीन एसओएस');
       expect(hi.language, 'भाषा');
 
-      final es = await AppLocalizations.delegate.load(const Locale('es'));
-      expect(es.appTitle, 'Golden Hour');
-      expect(es.emergencySos, 'SOS de emergencia');
-      expect(es.language, 'Idioma');
+      final te = await AppLocalizations.delegate.load(const Locale('te'));
+      expect(te.appTitle, 'Golden Hour');
+      expect(te.emergencySos, 'అత్యవసర SOS');
+      expect(te.language, 'భాష');
     });
   });
 
@@ -187,9 +190,9 @@ void main() {
       expect(find.text('Language'), findsOneWidget);
       expect(find.byKey(const ValueKey('language_en')), findsOneWidget);
       expect(find.byKey(const ValueKey('language_hi')), findsOneWidget);
-      expect(find.byKey(const ValueKey('language_es')), findsOneWidget);
+      expect(find.byKey(const ValueKey('language_te')), findsOneWidget);
       expect(find.text('हिन्दी'), findsOneWidget);
-      expect(find.text('Español'), findsOneWidget);
+      expect(find.text('తెలుగు'), findsOneWidget);
 
       // Tap Hindi option
       final hiChip = find.byKey(const ValueKey('language_hi'));
@@ -199,13 +202,13 @@ void main() {
 
       expect(await fakeStorage.getLocale(), 'hi');
 
-      // Tap Spanish option
-      final esChip = find.byKey(const ValueKey('language_es'));
-      expect(esChip, findsOneWidget);
-      await tester.tap(esChip);
+      // Tap Telugu option
+      final teChip = find.byKey(const ValueKey('language_te'));
+      expect(teChip, findsOneWidget);
+      await tester.tap(teChip);
       await tester.pumpAndSettle();
 
-      expect(await fakeStorage.getLocale(), 'es');
+      expect(await fakeStorage.getLocale(), 'te');
     });
   });
 }

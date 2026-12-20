@@ -42,10 +42,10 @@ class AppLocales {
       flag: '🇮🇳',
     ),
     LanguageOption(
-      code: 'es',
-      name: 'Spanish',
-      nativeName: 'Español',
-      flag: '🇪🇸',
+      code: 'te',
+      name: 'Telugu',
+      nativeName: 'తెలుగు',
+      flag: '🇮🇳',
     ),
   ];
 

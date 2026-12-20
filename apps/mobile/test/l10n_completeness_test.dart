@@ -35,7 +35,7 @@ Set<String> _placeholders(String message) {
 void main() {
   final en = _arb('en');
 
-  for (final lang in ['hi', 'es']) {
+  for (final lang in ['hi', 'te']) {
     group('$lang translations', () {
       final other = _arb(lang);
 
@@ -67,15 +67,15 @@ void main() {
 
   test('plurals pick the right form', () {
     final enL = lookupAppLocalizations(const Locale('en'));
-    final esL = lookupAppLocalizations(const Locale('es'));
+    final teL = lookupAppLocalizations(const Locale('te'));
     final hiL = lookupAppLocalizations(const Locale('hi'));
 
     expect(enL.syncPendingTooltip('Synced', 1),
         'Synced • 1 pending change (tap to sync)');
     expect(enL.syncPendingTooltip('Synced', 3),
         'Synced • 3 pending changes (tap to sync)');
-    expect(esL.remindersDosesTaken(1), '1 dosis tomada');
-    expect(esL.remindersDosesTaken(2), '2 dosis tomadas');
+    expect(teL.remindersDosesTaken(1), '1 మోతాదు తీసుకున్నారు');
+    expect(teL.remindersDosesTaken(2), '2 మోతాదులు తీసుకున్నారు');
     expect(hiL.remindersDosesTaken(2), '2 खुराक ली गई');
   });
 }

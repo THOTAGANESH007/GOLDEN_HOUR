@@ -80,7 +80,7 @@ class _ShellPreviewAppState extends State<ShellPreviewApp> {
 
   void cycleLocale() => setState(() => _locale = switch (_locale.languageCode) {
         'en' => const Locale('hi'),
-        'hi' => const Locale('es'),
+        'hi' => const Locale('te'),
         _ => const Locale('en'),
       });
 
@@ -140,7 +140,7 @@ class _PreviewControls extends StatelessWidget {
             onPressed: app.toggleTheme,
           ),
           IconButton(
-            tooltip: 'Switch language (EN → HI → ES)',
+            tooltip: 'Switch language (EN → HI → TE)',
             icon: const Icon(Icons.translate_rounded, color: Colors.white),
             onPressed: app.cycleLocale,
           ),
