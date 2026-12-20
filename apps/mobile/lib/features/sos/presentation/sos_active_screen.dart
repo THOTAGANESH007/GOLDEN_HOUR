@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../domain/sos_provider.dart';
+import '../../../core/localization/l10n.dart';
 
 class SosActiveScreen extends ConsumerStatefulWidget {
   const SosActiveScreen({super.key});
@@ -54,9 +55,9 @@ class _SosActiveScreenState extends ConsumerState<SosActiveScreen>
         backgroundColor: Colors.transparent,
         foregroundColor: Colors.white,
         elevation: 0,
-        title: const Text(
-          'SOS EMERGENCY ACTIVE',
-          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+        title: Text(
+          context.l10n.sosSosEmergencyActive,
+          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
         ),
       ),
       body: SafeArea(
@@ -93,8 +94,8 @@ class _SosActiveScreenState extends ConsumerState<SosActiveScreen>
                   const SizedBox(height: 24),
                   Text(
                     isCancelled
-                        ? 'SOS Cancelled (False Alarm)'
-                        : 'Emergency Contacts Notified',
+                        ? context.l10n.sosSosCancelledFalseAlarm
+                        : context.l10n.sosEmergencyContactsNotified,
                     textAlign: TextAlign.center,
                     style: const TextStyle(
                       color: Colors.white,
@@ -104,7 +105,9 @@ class _SosActiveScreenState extends ConsumerState<SosActiveScreen>
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Active duration: ${_formatDuration(sosState.elapsedSeconds)}',
+                    context.l10n
+                        .sosActiveDurationFormatdurationSosstateElapsedseconds(
+                            _formatDuration(sosState.elapsedSeconds)),
                     key: const Key('sos_live_timer'),
                     style: const TextStyle(
                       color: Colors.white70,
@@ -139,7 +142,8 @@ class _SosActiveScreenState extends ConsumerState<SosActiveScreen>
                                 activeEvent?.lat != null &&
                                         activeEvent?.lon != null
                                     ? 'GPS: ${activeEvent!.lat!.toStringAsFixed(4)}, ${activeEvent.lon!.toStringAsFixed(4)}'
-                                    : 'GPS location dispatched with alert',
+                                    : context
+                                        .l10n.sosGpsLocationDispatchedWithAlert,
                                 style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 13,
@@ -161,8 +165,8 @@ class _SosActiveScreenState extends ConsumerState<SosActiveScreen>
                             const SizedBox(width: 8),
                             Text(
                               sosState.isAlarmPlaying
-                                  ? 'Loud SOS beacon alarm active'
-                                  : 'Alarm muted',
+                                  ? context.l10n.sosLoudSosBeaconAlarmActive
+                                  : context.l10n.sosAlarmMuted,
                               style: const TextStyle(
                                 color: Colors.white70,
                                 fontSize: 13,
@@ -198,7 +202,7 @@ class _SosActiveScreenState extends ConsumerState<SosActiveScreen>
                             .read(sosNotifierProvider.notifier)
                             .stopAlarmSound(),
                         icon: const Icon(Icons.volume_off_rounded),
-                        label: const Text('Mute Alarm Sound'),
+                        label: Text(context.l10n.sosMuteAlarmSound),
                       ),
                     ),
                   ElevatedButton.icon(
@@ -216,9 +220,9 @@ class _SosActiveScreenState extends ConsumerState<SosActiveScreen>
                                 .cancelSos();
                             if (ok && context.mounted) {
                               ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
+                                SnackBar(
                                   content: Text(
-                                    'SOS cancelled — false alarm sent to contacts',
+                                    context.l10n.sosSosCancelledFalseAlarmSent,
                                   ),
                                 ),
                               );
@@ -231,8 +235,10 @@ class _SosActiveScreenState extends ConsumerState<SosActiveScreen>
                     icon: const Icon(Icons.cancel_rounded),
                     label: Text(
                       sosState.canCancelWithinGrace
-                          ? 'Cancel SOS (${sosState.graceSecondsRemaining}s left)'
-                          : 'Grace Window Closed — Help En Route',
+                          ? context.l10n
+                              .sosCancelSosSosstateGracesecondsremainingS(
+                                  sosState.graceSecondsRemaining)
+                          : context.l10n.sosGraceWindowClosedHelpEn,
                       style: const TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 15,
@@ -248,4 +254,3 @@ class _SosActiveScreenState extends ConsumerState<SosActiveScreen>
     );
   }
 }
-

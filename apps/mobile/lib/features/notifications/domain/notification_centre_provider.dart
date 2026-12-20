@@ -48,8 +48,9 @@ class NotificationCentreState {
   }
 }
 
-final notificationCentreProvider = StateNotifierProvider<
-    NotificationCentreNotifier, NotificationCentreState>((ref) {
+final notificationCentreProvider =
+    StateNotifierProvider<NotificationCentreNotifier, NotificationCentreState>(
+        (ref) {
   return NotificationCentreNotifier(
     ref.watch(notificationInboxRepositoryProvider),
   );
@@ -118,8 +119,7 @@ class NotificationCentreNotifier
 
   Future<void> markAsRead(String notificationId) async {
     final targetIdx = state.items.indexWhere((i) => i.id == notificationId);
-    final wasUnread =
-        targetIdx != -1 && !state.items[targetIdx].read;
+    final wasUnread = targetIdx != -1 && !state.items[targetIdx].read;
 
     final updatedList = state.unreadOnly
         ? state.items.where((i) => i.id != notificationId).toList()

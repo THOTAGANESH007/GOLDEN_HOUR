@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../data/notification_models.dart';
 import '../../domain/notification_provider.dart';
+import '../../../../core/localization/l10n.dart';
 
 /// Opens the sheet to compose and send a test FCM push notification.
 Future<void> showComposePushSheet(BuildContext context) {
@@ -32,12 +33,22 @@ class _ComposePushSheetState extends ConsumerState<_ComposePushSheet> {
     (NotificationCategory.appUpdate, '📢 App Update'),
   ];
 
-  final _title =
-      TextEditingController(text: '🚨 Emergency Alert — Immediate Action');
-  final _body = TextEditingController(
-      text: 'Safety profile was accessed. Tap to review scene coordinates.');
+  final _title = TextEditingController();
+  final _body = TextEditingController();
+  bool _defaultsFilled = false;
   String _category = NotificationCategory.emergencySos;
   bool _dataOnly = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Example title and body in the user's language.
+    if (!_defaultsFilled) {
+      _title.text = context.l10n.notificationsEmergencyAlertImmediateAction;
+      _body.text = context.l10n.notificationsSafetyProfileWasAccessedTap;
+      _defaultsFilled = true;
+    }
+  }
 
   @override
   void dispose() {
@@ -47,6 +58,7 @@ class _ComposePushSheetState extends ConsumerState<_ComposePushSheet> {
   }
 
   Future<void> _send() async {
+    final l = context.l10n;
     final messenger = ScaffoldMessenger.of(context);
     final notifier = ref.read(notificationNotifierProvider.notifier);
     final title = _title.text.trim();
@@ -62,7 +74,8 @@ class _ComposePushSheetState extends ConsumerState<_ComposePushSheet> {
     if (res != null) {
       messenger.showSnackBar(
         SnackBar(
-            content: Text('Push dispatched! (${res.successCount} delivered)')),
+            content: Text(l.notificationsPushDispatchedResSuccesscountDelivered(
+                res.successCount))),
       );
     }
   }
@@ -84,10 +97,11 @@ class _ComposePushSheetState extends ConsumerState<_ComposePushSheet> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Flexible(
+                Flexible(
                   child: Text(
-                    'Compose Push Notification',
-                    style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
+                    context.l10n.notificationsComposePushNotification,
+                    style: const TextStyle(
+                        fontSize: 17, fontWeight: FontWeight.bold),
                   ),
                 ),
                 IconButton(
@@ -98,8 +112,9 @@ class _ComposePushSheetState extends ConsumerState<_ComposePushSheet> {
               ],
             ),
             const SizedBox(height: 12),
-            const Text('Notification Category:',
-                style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
+            Text(context.l10n.notificationsNotificationCategory,
+                style:
+                    const TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
             const SizedBox(height: 6),
             Wrap(
               spacing: 8,
@@ -117,28 +132,30 @@ class _ComposePushSheetState extends ConsumerState<_ComposePushSheet> {
             const SizedBox(height: 16),
             TextField(
               controller: _title,
-              decoration: const InputDecoration(
-                labelText: 'Title',
-                border: OutlineInputBorder(),
+              decoration: InputDecoration(
+                labelText: context.l10n.notificationsTitle,
+                border: const OutlineInputBorder(),
               ),
             ),
             const SizedBox(height: 12),
             TextField(
               controller: _body,
               maxLines: 2,
-              decoration: const InputDecoration(
-                labelText: 'Message Body',
-                border: OutlineInputBorder(),
+              decoration: InputDecoration(
+                labelText: context.l10n.notificationsMessageBody,
+                border: const OutlineInputBorder(),
               ),
             ),
             const SizedBox(height: 12),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
-              title: const Text('Data-Only (Silent Background Sync)',
-                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
-              subtitle: const Text(
-                'Routes data packet directly to background handler without top banner.',
-                style: TextStyle(fontSize: 11),
+              title: Text(
+                  context.l10n.notificationsDataOnlySilentBackgroundSync,
+                  style: const TextStyle(
+                      fontSize: 13, fontWeight: FontWeight.w600)),
+              subtitle: Text(
+                context.l10n.notificationsRoutesDataPacketDirectlyTo,
+                style: const TextStyle(fontSize: 11),
               ),
               value: _dataOnly,
               onChanged: (v) => setState(() => _dataOnly = v),
@@ -156,7 +173,7 @@ class _ComposePushSheetState extends ConsumerState<_ComposePushSheet> {
                 ),
                 onPressed: _send,
                 icon: const Icon(Icons.send_rounded, size: 18),
-                label: const Text('Dispatch Push Notification'),
+                label: Text(context.l10n.notificationsDispatchPushNotification),
               ),
             ),
           ],

@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../domain/sos_provider.dart';
+import '../../../core/localization/l10n.dart';
 
 class SosButtonWidget extends ConsumerStatefulWidget {
   final Duration holdDuration;
@@ -92,9 +93,9 @@ class _SosButtonWidgetState extends ConsumerState<SosButtonWidget> {
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
         ..showSnackBar(
-          const SnackBar(
-            content: Text('Hold SOS button for 3 seconds to activate emergency alert'),
-            duration: Duration(seconds: 2),
+          SnackBar(
+            content: Text(context.l10n.sosHoldSosButtonFor3),
+            duration: const Duration(seconds: 2),
           ),
         );
     }
@@ -113,7 +114,7 @@ class _SosButtonWidgetState extends ConsumerState<SosButtonWidget> {
       final err = ref.read(sosNotifierProvider).errorMessage;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(err ?? 'Failed to trigger SOS alert'),
+          content: Text(err ?? context.l10n.sosFailedToTriggerSosAlert),
           backgroundColor: AppColors.error,
         ),
       );
@@ -160,7 +161,7 @@ class _SosButtonWidgetState extends ConsumerState<SosButtonWidget> {
               ],
             ),
             child: Text(
-              'Activating SOS in ${countdownSec}s...',
+              context.l10n.sosActivatingSosInCountdownsecS(countdownSec),
               style: const TextStyle(
                 color: Colors.white,
                 fontWeight: FontWeight.bold,
@@ -170,7 +171,7 @@ class _SosButtonWidgetState extends ConsumerState<SosButtonWidget> {
           ),
         Semantics(
           button: true,
-          label: 'Emergency SOS panic button. Hold for 3 seconds to activate.',
+          label: context.l10n.sosEmergencySosPanicButtonHold,
           child: Listener(
             key: const Key('sos_panic_button'),
             onPointerDown: (_) => _startHold(),
@@ -209,17 +210,17 @@ class _SosButtonWidgetState extends ConsumerState<SosButtonWidget> {
                         ),
                       )
                     else
-                      const Column(
+                      Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(
+                          const Icon(
                             Icons.sos_rounded,
                             color: Colors.white,
                             size: 28,
                           ),
                           Text(
-                            'HOLD 3s',
-                            style: TextStyle(
+                            context.l10n.sosHold3s,
+                            style: const TextStyle(
                               color: Colors.white,
                               fontSize: 9,
                               fontWeight: FontWeight.w800,
@@ -238,4 +239,3 @@ class _SosButtonWidgetState extends ConsumerState<SosButtonWidget> {
     );
   }
 }
-

@@ -8,6 +8,7 @@ import '../data/notification_models.dart';
 import '../domain/notification_provider.dart';
 import 'widgets/compose_push_sheet.dart';
 import 'widgets/scan_alert_card.dart';
+import '../../../core/localization/l10n.dart';
 
 /// Alert history: every QR scan and which notification channels fired.
 class NotificationsScreen extends ConsumerWidget {
@@ -18,18 +19,18 @@ class NotificationsScreen extends ConsumerWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Mark as False Alarm?'),
-        content: const Text(
-          'This informs emergency contacts that this scan was not an actual trauma incident.',
+        title: Text(context.l10n.notificationsMarkAsFalseAlarm),
+        content: Text(
+          context.l10n.notificationsThisInformsEmergencyContactsThat,
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.contactsCancel),
           ),
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Confirm'),
+            child: Text(context.l10n.notificationsConfirm),
           ),
         ],
       ),
@@ -48,7 +49,7 @@ class NotificationsScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Notifications & Alerts'),
+        title: Text(context.l10n.notificationsNotificationsAlerts),
         leading: IconButton(
           tooltip: MaterialLocalizations.of(context).backButtonTooltip,
           icon: const Icon(Icons.arrow_back_rounded),
@@ -57,7 +58,7 @@ class NotificationsScreen extends ConsumerWidget {
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh_rounded),
-            tooltip: 'Refresh',
+            tooltip: context.l10n.nearbyRefresh,
             onPressed: reload,
           ),
         ],
@@ -74,7 +75,7 @@ class NotificationsScreen extends ConsumerWidget {
               OutlinedButton.icon(
                 onPressed: () => showComposePushSheet(context),
                 icon: const Icon(Icons.send_rounded, size: 18),
-                label: const Text('Compose & Send FCM Push Alert'),
+                label: Text(context.l10n.notificationsComposeSendFcmPushAlert),
                 style: OutlinedButton.styleFrom(
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12)),
@@ -86,7 +87,8 @@ class NotificationsScreen extends ConsumerWidget {
                 children: [
                   Flexible(
                     child: Text(
-                      'Emergency Scan Log (${state.events.length})',
+                      context.l10n.notificationsEmergencyScanLogStateEvents(
+                          state.events.length),
                       style: theme.textTheme.titleMedium
                           ?.copyWith(fontWeight: FontWeight.bold),
                     ),
@@ -148,13 +150,14 @@ class _ChannelsActiveBanner extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Instant Emergency Alerting',
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+                Text(
+                  context.l10n.notificationsInstantEmergencyAlerting,
+                  style: const TextStyle(
+                      fontWeight: FontWeight.bold, fontSize: 15),
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  'FCM Push and WhatsApp channels are active for all emergency tag scans.',
+                  context.l10n.notificationsFcmPushAndWhatsappChannels,
                   style: TextStyle(
                       fontSize: 12, color: onSurface.withValues(alpha: 0.75)),
                 ),
@@ -181,13 +184,13 @@ class _NoScansCard extends StatelessWidget {
             Icon(Icons.history_toggle_off_rounded,
                 size: 44, color: onSurface.withValues(alpha: 0.4)),
             const SizedBox(height: 12),
-            const Text(
-              'No Emergency Scans Recorded',
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+            Text(
+              context.l10n.notificationsNoEmergencyScansRecorded,
+              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
             ),
             const SizedBox(height: 4),
             Text(
-              'When first responders or bystanders scan your QR code, real-time alerts and scene details will appear here.',
+              context.l10n.notificationsWhenFirstRespondersOrBystanders,
               textAlign: TextAlign.center,
               style: TextStyle(
                   fontSize: 12, color: onSurface.withValues(alpha: 0.65)),

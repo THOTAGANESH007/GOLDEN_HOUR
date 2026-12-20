@@ -8,6 +8,7 @@ import '../../../core/services/wearable_service.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../domain/wearable_provider.dart';
+import '../../../core/localization/l10n.dart';
 
 /// Wear OS Companion & Watch Face Screen (Phase 1):
 /// - Connection status indicator (Connected / Disconnected)
@@ -25,8 +26,20 @@ class WearableWatchScreen extends ConsumerStatefulWidget {
 class _WearableWatchScreenState extends ConsumerState<WearableWatchScreen> {
   final _focusNode = FocusNode();
   final _tokenController = TextEditingController();
-  final _deviceNameController = TextEditingController(text: 'Wear OS Watch');
+  final _deviceNameController = TextEditingController();
+  bool _defaultsFilled = false;
   String _selectedPlatform = 'wear_os';
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Default device name in the user's language (needs the locale, so it
+    // can't be set in the field initializer or initState).
+    if (!_defaultsFilled) {
+      _deviceNameController.text = context.l10n.wearableWearOsWatch;
+      _defaultsFilled = true;
+    }
+  }
 
   @override
   void initState() {
@@ -53,7 +66,8 @@ class _WearableWatchScreenState extends ConsumerState<WearableWatchScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            'Wearable SOS sent to ${result.notifiedContacts} emergency contact(s).',
+            context.l10n
+                .wearableWearableSosSentToResult(result.notifiedContacts),
           ),
           backgroundColor: AppColors.error,
         ),
@@ -75,33 +89,36 @@ class _WearableWatchScreenState extends ConsumerState<WearableWatchScreen> {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (context, setDialogState) => AlertDialog(
-          title: const Text('Pair Wearable Device'),
+          title: Text(context.l10n.wearablePairWearableDevice),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               TextField(
                 controller: _deviceNameController,
-                decoration: const InputDecoration(
-                  labelText: 'Watch Name',
-                  hintText: 'e.g. Pixel Watch 3',
+                decoration: InputDecoration(
+                  labelText: context.l10n.wearableWatchName,
+                  hintText: context.l10n.wearableEGPixelWatch3,
                 ),
               ),
               const SizedBox(height: 12),
               TextField(
                 controller: _tokenController,
-                decoration: const InputDecoration(
-                  labelText: 'Device Push Token',
+                decoration: InputDecoration(
+                  labelText: context.l10n.wearableDevicePushToken,
                 ),
               ),
               const SizedBox(height: 12),
               DropdownButtonFormField<String>(
                 initialValue: _selectedPlatform,
-                decoration: const InputDecoration(labelText: 'Platform'),
-                items: const [
-                  DropdownMenuItem(value: 'wear_os', child: Text('Wear OS')),
+                decoration:
+                    InputDecoration(labelText: context.l10n.wearablePlatform),
+                items: [
+                  DropdownMenuItem(
+                      value: 'wear_os',
+                      child: Text(context.l10n.wearableWearOs)),
                   DropdownMenuItem(
                     value: 'watch_os',
-                    child: Text('Apple Watch (watchOS)'),
+                    child: Text(context.l10n.wearableAppleWatchWatchos),
                   ),
                 ],
                 onChanged: (val) {
@@ -115,11 +132,11 @@ class _WearableWatchScreenState extends ConsumerState<WearableWatchScreen> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('Cancel'),
+              child: Text(context.l10n.contactsCancel),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('Register Watch'),
+              child: Text(context.l10n.wearableRegisterWatch),
             ),
           ],
         ),
@@ -127,15 +144,16 @@ class _WearableWatchScreenState extends ConsumerState<WearableWatchScreen> {
     );
 
     if (confirmed == true && mounted) {
-      final ok = await ref.read(wearableNotifierProvider.notifier).registerWatch(
-            token: _tokenController.text.trim(),
-            platform: _selectedPlatform,
-            deviceName: _deviceNameController.text.trim(),
-          );
+      final ok =
+          await ref.read(wearableNotifierProvider.notifier).registerWatch(
+                token: _tokenController.text.trim(),
+                platform: _selectedPlatform,
+                deviceName: _deviceNameController.text.trim(),
+              );
       if (mounted && ok) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Wearable paired and synced with Golden Hour.'),
+          SnackBar(
+            content: Text(context.l10n.wearableWearablePairedAndSyncedWith),
             backgroundColor: AppColors.success,
           ),
         );
@@ -159,14 +177,14 @@ class _WearableWatchScreenState extends ConsumerState<WearableWatchScreen> {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('Wearable & Watch Sync'),
+          title: Text(context.l10n.wearableWearableWatchSync),
           leading: IconButton(
             icon: const Icon(Icons.arrow_back_rounded),
             onPressed: () => context.pop(),
           ),
           actions: [
             IconButton(
-              tooltip: 'Pair Watch',
+              tooltip: context.l10n.wearablePairWatch,
               icon: const Icon(Icons.watch_rounded),
               onPressed: _showPairDialog,
             ),
@@ -200,7 +218,9 @@ class _WearableWatchScreenState extends ConsumerState<WearableWatchScreen> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            'Paired Wearables (${state.devices.length})',
+                            context.l10n
+                                .wearablePairedWearablesStateDevicesLength(
+                                    state.devices.length),
                             style: theme.textTheme.titleMedium?.copyWith(
                               fontWeight: FontWeight.bold,
                             ),
@@ -208,7 +228,7 @@ class _WearableWatchScreenState extends ConsumerState<WearableWatchScreen> {
                           FilledButton.tonalIcon(
                             onPressed: _showPairDialog,
                             icon: const Icon(Icons.add_rounded, size: 18),
-                            label: const Text('Pair Watch'),
+                            label: Text(context.l10n.wearablePairWatch),
                           ),
                         ],
                       ),
@@ -218,7 +238,7 @@ class _WearableWatchScreenState extends ConsumerState<WearableWatchScreen> {
                           child: Padding(
                             padding: const EdgeInsets.all(16),
                             child: Text(
-                              'No Wear OS watch paired yet. Tap "Pair Watch" to link a watch for instant wrist QR display and hardware-button SOS alerts.',
+                              context.l10n.wearableNoWearOsWatchPaired,
                               style: theme.textTheme.bodySmall,
                             ),
                           ),
@@ -237,7 +257,8 @@ class _WearableWatchScreenState extends ConsumerState<WearableWatchScreen> {
                                 ),
                               ),
                               title: Text(
-                                device.deviceName ?? 'Wear OS Device',
+                                device.deviceName ??
+                                    context.l10n.wearableWearOsDevice,
                                 style: const TextStyle(
                                   fontWeight: FontWeight.bold,
                                 ),
@@ -251,7 +272,7 @@ class _WearableWatchScreenState extends ConsumerState<WearableWatchScreen> {
                                   Icons.delete_outline_rounded,
                                   color: AppColors.error,
                                 ),
-                                tooltip: 'Unpair Device',
+                                tooltip: context.l10n.wearableUnpairDevice,
                                 onPressed: () => ref
                                     .read(wearableNotifierProvider.notifier)
                                     .removeDevice(device.id),
@@ -288,8 +309,10 @@ class _ConnectionStatusBanner extends StatelessWidget {
         ? AppColors.success
         : (isConnecting ? AppColors.secondary : AppColors.error);
     final label = isConnected
-        ? 'Watch Connected ($deviceCount active)'
-        : (isConnecting ? 'Connecting to Watch…' : 'Watch Disconnected');
+        ? context.l10n.wearableConnected(deviceCount)
+        : (isConnecting
+            ? context.l10n.wearableConnecting
+            : context.l10n.wearableDisconnected);
 
     return Card(
       child: Padding(
@@ -317,7 +340,7 @@ class _ConnectionStatusBanner extends StatelessWidget {
             if (!isConnected)
               TextButton(
                 onPressed: onPairTap,
-                child: const Text('Connect'),
+                child: Text(context.l10n.wearableConnect),
               ),
           ],
         ),
@@ -395,7 +418,7 @@ class MinimalWatchFaceWidget extends StatelessWidget {
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Text(
-                    'BLOOD: $bloodGroup',
+                    context.l10n.wearableBloodBloodgroup(bloodGroup),
                     style: const TextStyle(
                       color: Colors.white,
                       fontSize: 11,
@@ -437,9 +460,9 @@ class MinimalWatchFaceWidget extends StatelessWidget {
                         ),
                       )
                     : const Icon(Icons.sos_rounded, size: 18),
-                label: const Text(
-                  'SOS ALERT',
-                  style: TextStyle(
+                label: Text(
+                  context.l10n.wearableSosAlert,
+                  style: const TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.bold,
                   ),

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../domain/notification_centre_provider.dart';
+import '../../../core/localization/l10n.dart';
 
 class NotificationBellButton extends ConsumerWidget {
   const NotificationBellButton({super.key});
@@ -16,7 +17,7 @@ class NotificationBellButton extends ConsumerWidget {
 
     return IconButton(
       key: const Key('notification_bell_button'),
-      tooltip: 'Notification Centre',
+      tooltip: context.l10n.notificationsNotificationCentre,
       icon: Badge(
         key: const Key('inbox_unread_badge'),
         isLabelVisible: unreadCount > 0,

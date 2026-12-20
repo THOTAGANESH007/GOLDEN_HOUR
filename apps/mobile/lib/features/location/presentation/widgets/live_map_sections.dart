@@ -5,9 +5,11 @@ import '../../../../core/services/geofence_service.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../data/location_models.dart';
 import 'radar_map_painter.dart';
+import '../../../../core/localization/l10n.dart';
 
 /// Opens a point in the device's maps app (falls back to Google Maps web).
 Future<void> openInMaps(BuildContext context, double lat, double lon) async {
+  final l = context.l10n;
   final messenger = ScaffoldMessenger.of(context);
   final geoUri = Uri.parse('geo:$lat,$lon?q=$lat,$lon(Emergency Responder)');
   final webUri =
@@ -19,7 +21,8 @@ Future<void> openInMaps(BuildContext context, double lat, double lon) async {
       await launchUrl(webUri, mode: LaunchMode.externalApplication);
     }
   } catch (e) {
-    messenger.showSnackBar(SnackBar(content: Text('Could not open map: $e')));
+    messenger.showSnackBar(
+        SnackBar(content: Text(l.locationCouldNotOpenMapE('$e'))));
   }
 }
 
@@ -64,15 +67,18 @@ class SharingStatusCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    isSharing ? 'Live Radar Active' : 'Location Sharing Paused',
+                    isSharing
+                        ? context.l10n.locationLiveRadarActive
+                        : context.l10n.locationLocationSharingPaused,
                     style: theme.textTheme.titleMedium
                         ?.copyWith(fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 2),
                   Text(
                     isSharing
-                        ? 'Streaming encrypted coordinates to responders'
-                        : 'Enable to view nearby peers & monitor safe zone',
+                        ? context.l10n
+                            .locationStreamingEncryptedCoordinatesToResponders
+                        : context.l10n.locationEnableToViewNearbyPeers,
                     style: theme.textTheme.bodySmall?.copyWith(
                         color:
                             theme.colorScheme.onSurface.withValues(alpha: 0.7)),
@@ -214,7 +220,7 @@ class _RadarMapCardState extends State<RadarMapCard>
                     Text(
                       loc != null
                           ? '${loc.latitude.toStringAsFixed(4)}°, ${loc.longitude.toStringAsFixed(4)}°'
-                          : 'Acquiring GPS fix...',
+                          : context.l10n.locationAcquiringGpsFix,
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 11,
@@ -232,7 +238,7 @@ class _RadarMapCardState extends State<RadarMapCard>
               child: _Readout(
                 border: Colors.cyanAccent.withValues(alpha: 0.5),
                 child: Text(
-                  'Safe Zone: ${radius}m',
+                  context.l10n.locationSafeZoneRadiusM(radius),
                   style: const TextStyle(
                     color: Colors.cyanAccent,
                     fontSize: 11,
@@ -246,7 +252,7 @@ class _RadarMapCardState extends State<RadarMapCard>
               right: 12,
               child: FloatingActionButton.small(
                 heroTag: 'center_radar_btn',
-                tooltip: 'Open my location in Maps',
+                tooltip: context.l10n.locationOpenMyLocationInMaps,
                 backgroundColor: AppColors.primary,
                 onPressed: loc == null
                     ? null
@@ -318,7 +324,7 @@ class SafeZoneCard extends StatelessWidget {
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    'Emergency Safe-Zone Perimeter',
+                    context.l10n.locationEmergencySafeZonePerimeter,
                     style: theme.textTheme.titleMedium
                         ?.copyWith(fontWeight: FontWeight.bold),
                   ),
@@ -327,7 +333,7 @@ class SafeZoneCard extends StatelessWidget {
             ),
             const SizedBox(height: 6),
             Text(
-              'Select boundary distance. You will receive real-time breach alerts if you move outside this perimeter.',
+              context.l10n.locationSelectBoundaryDistanceYouWill,
               style: theme.textTheme.bodySmall?.copyWith(
                   color: theme.colorScheme.onSurface.withValues(alpha: 0.7)),
             ),
@@ -359,7 +365,7 @@ class SafeZoneCard extends StatelessWidget {
             OutlinedButton.icon(
               onPressed: loc == null ? null : () => onAnchor(loc),
               icon: const Icon(Icons.pin_drop_rounded, size: 18),
-              label: const Text('Anchor Safe-Zone Center to Current Position'),
+              label: Text(context.l10n.locationAnchorSafeZoneCenterTo),
               style: OutlinedButton.styleFrom(
                 minimumSize: const Size(double.infinity, 44),
                 shape: RoundedRectangleBorder(
@@ -392,7 +398,7 @@ class NearbyRespondersSection extends StatelessWidget {
           children: [
             Flexible(
               child: Text(
-                'Nearby Emergency Responders',
+                context.l10n.locationNearbyEmergencyResponders,
                 style: theme.textTheme.titleMedium
                     ?.copyWith(fontWeight: FontWeight.bold),
               ),
@@ -406,7 +412,7 @@ class NearbyRespondersSection extends StatelessWidget {
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Text(
-                '${peers.length} active',
+                context.l10n.locationPeersLengthActive(peers.length),
                 style: TextStyle(
                   color: any ? AppColors.success : theme.hintColor,
                   fontSize: 12,
@@ -433,13 +439,13 @@ class NearbyRespondersSection extends StatelessWidget {
                     size: 36, color: theme.hintColor),
                 const SizedBox(height: 8),
                 Text(
-                  'No active responders within 10 km',
+                  context.l10n.locationNoActiveRespondersWithin10,
                   style: TextStyle(
                       color: theme.hintColor, fontWeight: FontWeight.w600),
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Responders within range will automatically appear here on your live radar.',
+                  context.l10n.locationRespondersWithinRangeWillAutomatically,
                   textAlign: TextAlign.center,
                   style: theme.textTheme.bodySmall?.copyWith(
                       color:
@@ -464,14 +470,16 @@ class NearbyRespondersSection extends StatelessWidget {
                     style: const TextStyle(fontWeight: FontWeight.bold)),
                 subtitle: Text(
                   peer.distanceMeters != null
-                      ? '${peer.distanceMeters!.toStringAsFixed(0)} meters away • Live'
-                      : 'Active',
+                      ? context.l10n
+                          .locationPeerDistancemetersTostringasfixed0Meters(
+                              peer.distanceMeters!.toStringAsFixed(0))
+                      : context.l10n.locationActive,
                   style: const TextStyle(fontSize: 12),
                 ),
                 trailing: IconButton(
                   icon: const Icon(Icons.navigation_rounded,
                       color: AppColors.primary),
-                  tooltip: 'Navigate to Responder',
+                  tooltip: context.l10n.locationNavigateToResponder,
                   onPressed: () =>
                       openInMaps(context, peer.latitude, peer.longitude),
                 ),

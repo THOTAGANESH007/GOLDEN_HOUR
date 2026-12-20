@@ -1819,4 +1819,657 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get qrRegenerateFailed => 'Failed to regenerate QR code.';
+
+  @override
+  String get aiGuidanceAiEmergencyGuidance => 'AI Emergency Guidance';
+
+  @override
+  String get aiGuidanceEmergencySafetyDisclaimer =>
+      'EMERGENCY SAFETY DISCLAIMER';
+
+  @override
+  String get aiGuidanceCall112 => 'Call 112';
+
+  @override
+  String get aiGuidanceAiSuggestionsProvideFirstAid =>
+      'AI suggestions provide first-aid support only and do not replace professional medical diagnosis or clinical care. Call 112 or 108 immediately in life-threatening emergencies.';
+
+  @override
+  String get aiGuidanceDescribeTheEmergencySituation =>
+      'Describe the emergency situation';
+
+  @override
+  String get aiGuidanceEGMotorbikeFallDeep =>
+      'e.g. Motorbike fall, deep cut on arm with steady bleeding...';
+
+  @override
+  String get aiGuidanceGeneratingSafetySteps => 'Generating Safety Steps...';
+
+  @override
+  String get aiGuidanceGetEmergencyGuidance => 'Get Emergency Guidance';
+
+  @override
+  String get aiGuidanceAnalyzingEmergencySituationSafely =>
+      'Analyzing emergency situation safely...';
+
+  @override
+  String get aiGuidanceSituationalSummary => 'Situational Summary';
+
+  @override
+  String get aiGuidanceOfflineProtocol => 'Offline Protocol';
+
+  @override
+  String get aiGuidanceImmediateFirstAidSteps => 'Immediate First-Aid Steps';
+
+  @override
+  String get aiGuidanceWarningSignsToWatch => 'Warning Signs to Watch';
+
+  @override
+  String get locationLiveEmergencyRadar => 'Live Emergency Radar';
+
+  @override
+  String get locationRefreshNearbyResponders => 'Refresh Nearby Responders';
+
+  @override
+  String get locationBroadcastGpsCoordinates => 'Broadcast GPS Coordinates';
+
+  @override
+  String get locationSafeZoneCenterAnchoredTo =>
+      'Safe-zone center anchored to your current location!';
+
+  @override
+  String locationCouldNotOpenMapE(String error) {
+    return 'Could not open map: $error';
+  }
+
+  @override
+  String get locationLiveRadarActive => 'Live Radar Active';
+
+  @override
+  String get locationLocationSharingPaused => 'Location Sharing Paused';
+
+  @override
+  String get locationStreamingEncryptedCoordinatesToResponders =>
+      'Streaming encrypted coordinates to responders';
+
+  @override
+  String get locationEnableToViewNearbyPeers =>
+      'Enable to view nearby peers & monitor safe zone';
+
+  @override
+  String get locationAcquiringGpsFix => 'Acquiring GPS fix...';
+
+  @override
+  String locationSafeZoneRadiusM(String radius) {
+    return 'Safe Zone: ${radius}m';
+  }
+
+  @override
+  String get locationOpenMyLocationInMaps => 'Open my location in Maps';
+
+  @override
+  String get locationEmergencySafeZonePerimeter =>
+      'Emergency Safe-Zone Perimeter';
+
+  @override
+  String get locationSelectBoundaryDistanceYouWill =>
+      'Select boundary distance. You will receive real-time breach alerts if you move outside this perimeter.';
+
+  @override
+  String get locationAnchorSafeZoneCenterTo =>
+      'Anchor Safe-Zone Center to Current Position';
+
+  @override
+  String get locationNearbyEmergencyResponders => 'Nearby Emergency Responders';
+
+  @override
+  String locationPeersLengthActive(int count) {
+    return '$count active';
+  }
+
+  @override
+  String get locationNoActiveRespondersWithin10 =>
+      'No active responders within 10 km';
+
+  @override
+  String get locationRespondersWithinRangeWillAutomatically =>
+      'Responders within range will automatically appear here on your live radar.';
+
+  @override
+  String locationPeerDistancemetersTostringasfixed0Meters(String meters) {
+    return '$meters meters away • Live';
+  }
+
+  @override
+  String get locationActive => 'Active';
+
+  @override
+  String get locationNavigateToResponder => 'Navigate to Responder';
+
+  @override
+  String get nearbyNearbyEmergencyCare => 'Nearby Emergency Care';
+
+  @override
+  String get nearbyListOnly => 'List Only';
+
+  @override
+  String get nearbyShowMap => 'Show Map';
+
+  @override
+  String get nearbyRefresh => 'Refresh';
+
+  @override
+  String get nearbyRadius => 'Radius: ';
+
+  @override
+  String get nearbyNoFacilitiesFoundWithinSelected =>
+      'No facilities found within selected radius.';
+
+  @override
+  String nearbyPlacesLengthNearbyRadiusmeters1000(int count, int km) {
+    return '$count nearby • $km km';
+  }
+
+  @override
+  String nearbyCouldNotOpenUri(String target) {
+    return 'Could not open $target';
+  }
+
+  @override
+  String get nearbyClosed => 'Closed';
+
+  @override
+  String get nearbyCall => 'Call';
+
+  @override
+  String get nearbyGetDirections => 'Get Directions';
+
+  @override
+  String get notificationsNotificationCentre => 'Notification Centre';
+
+  @override
+  String get notificationsMarkAllRead => 'Mark All Read';
+
+  @override
+  String get notificationsAll => 'All';
+
+  @override
+  String notificationsUnreadStateUnreadcount(int count) {
+    return 'Unread ($count)';
+  }
+
+  @override
+  String get notificationsYouAreAllCaughtUp => 'You are all caught up!';
+
+  @override
+  String get notificationsMarkRead => 'Mark Read';
+
+  @override
+  String get notificationsMarkAsFalseAlarm => 'Mark as False Alarm?';
+
+  @override
+  String get notificationsThisInformsEmergencyContactsThat =>
+      'This informs emergency contacts that this scan was not an actual trauma incident.';
+
+  @override
+  String get notificationsConfirm => 'Confirm';
+
+  @override
+  String get notificationsNotificationsAlerts => 'Notifications & Alerts';
+
+  @override
+  String get notificationsComposeSendFcmPushAlert =>
+      'Compose & Send FCM Push Alert';
+
+  @override
+  String notificationsEmergencyScanLogStateEvents(int count) {
+    return 'Emergency Scan Log ($count)';
+  }
+
+  @override
+  String get notificationsInstantEmergencyAlerting =>
+      'Instant Emergency Alerting';
+
+  @override
+  String get notificationsFcmPushAndWhatsappChannels =>
+      'FCM Push and WhatsApp channels are active for all emergency tag scans.';
+
+  @override
+  String get notificationsNoEmergencyScansRecorded =>
+      'No Emergency Scans Recorded';
+
+  @override
+  String get notificationsWhenFirstRespondersOrBystanders =>
+      'When first responders or bystanders scan your QR code, real-time alerts and scene details will appear here.';
+
+  @override
+  String get notificationsEmergencyAlertImmediateAction =>
+      '🚨 Emergency Alert — Immediate Action';
+
+  @override
+  String get notificationsSafetyProfileWasAccessedTap =>
+      'Safety profile was accessed. Tap to review scene coordinates.';
+
+  @override
+  String notificationsPushDispatchedResSuccesscountDelivered(int count) {
+    return 'Push dispatched! ($count delivered)';
+  }
+
+  @override
+  String get notificationsComposePushNotification =>
+      'Compose Push Notification';
+
+  @override
+  String get notificationsNotificationCategory => 'Notification Category:';
+
+  @override
+  String get notificationsTitle => 'Title';
+
+  @override
+  String get notificationsMessageBody => 'Message Body';
+
+  @override
+  String get notificationsDataOnlySilentBackgroundSync =>
+      'Data-Only (Silent Background Sync)';
+
+  @override
+  String get notificationsRoutesDataPacketDirectlyTo =>
+      'Routes data packet directly to background handler without top banner.';
+
+  @override
+  String get notificationsDispatchPushNotification =>
+      'Dispatch Push Notification';
+
+  @override
+  String get notificationsScanEventFalseAlarm => 'Scan Event (False Alarm)';
+
+  @override
+  String get notificationsEmergencyQrScanned => 'Emergency QR Scanned';
+
+  @override
+  String get notificationsFalseAlarm => 'False Alarm';
+
+  @override
+  String get notificationsViewGpsLocationOnGoogle =>
+      'View GPS Location on Google Maps';
+
+  @override
+  String get notificationsFalseAlarm2 => 'False Alarm?';
+
+  @override
+  String get offlineGuidesCouldNotOpenPhoneDialer =>
+      'Could not open phone dialer for 112.';
+
+  @override
+  String get offlineGuidesEmergencyGuide => 'Emergency Guide';
+
+  @override
+  String get offlineGuidesShareGuide => 'Share Guide';
+
+  @override
+  String get offlineGuidesBackToGuides => 'Back to Guides';
+
+  @override
+  String offlineGuidesGuideReadtimeminutesMinRead(int minutes) {
+    return '$minutes min read';
+  }
+
+  @override
+  String get offlineGuidesEmergencyNoticeIfThisIs =>
+      'EMERGENCY NOTICE: If this is an active life-threatening crisis, call emergency services (112 / 911 / 108) immediately. Follow these instructions as bystander guidance while help is en route.';
+
+  @override
+  String get offlineGuidesEmergencySafetyGuides => 'Emergency Safety Guides';
+
+  @override
+  String get offlineGuides100Offline => '100% Offline';
+
+  @override
+  String get offlineGuidesSearchGuidesEGCpr =>
+      'Search guides (e.g. CPR, bleeding, burns)...';
+
+  @override
+  String get offlineGuidesNoGuidesFound => 'No guides found';
+
+  @override
+  String offlineGuidesNoEmergencyGuidesMatchSearchcontroller(String query) {
+    return 'No emergency guides match \"$query\".';
+  }
+
+  @override
+  String get offlineGuidesNoGuidesAvailableInThis =>
+      'No guides available in this category.';
+
+  @override
+  String get offlineGuidesResetFilters => 'Reset Filters';
+
+  @override
+  String get scanHistoryScanEventNotFound => 'Scan event not found';
+
+  @override
+  String get scanHistoryScanEventDetails => 'Scan Event Details';
+
+  @override
+  String get scanHistoryEmergencyScanHistory => 'Emergency Scan History';
+
+  @override
+  String scanHistoryAllActivityStateTotalcount(int count) {
+    return 'All Activity ($count)';
+  }
+
+  @override
+  String get scanHistoryNoEmergencyScansYet => 'No Emergency Scans Yet';
+
+  @override
+  String get scanHistoryYourEmergencyQrCodeHas =>
+      'Your emergency QR code has not been scanned yet. When paramedics or first responders scan your code, their GPS location and emergency notification logs will appear here.';
+
+  @override
+  String get scanHistoryViewMyEmergencyQr => 'View My Emergency QR';
+
+  @override
+  String get scanHistoryThisWillFlagTheScan =>
+      'This will flag the scan event as accidental or non-emergency. Your emergency contacts and audit log will record that no medical trauma response was required.';
+
+  @override
+  String get scanHistoryMarkFalseAlarm => 'Mark False Alarm';
+
+  @override
+  String get scanHistoryScanEventSuccessfullyMarkedAs =>
+      'Scan event successfully marked as false alarm.';
+
+  @override
+  String get scanHistoryMarkedAsFalseAlarm => 'Marked as False Alarm';
+
+  @override
+  String scanHistoryFalseAlarmAvailableInSecondsremaining(int seconds) {
+    return 'False Alarm (Available in ${seconds}s)';
+  }
+
+  @override
+  String get scanHistoryMarkAsFalseAlarm => 'Mark as False Alarm';
+
+  @override
+  String get scanHistorySecurityCooldownFalseAlarmButton =>
+      'Security Cooldown: False alarm button unlocks 60s after scan to protect ongoing trauma triage.';
+
+  @override
+  String get scanHistoryTapToMarkThisScan =>
+      'Tap to mark this scan as accidental or non-emergency.';
+
+  @override
+  String get scanHistoryFalseAlarmReported => 'False Alarm Reported';
+
+  @override
+  String get scanHistoryEmergencyQrScanEvent => 'Emergency QR Scan Event';
+
+  @override
+  String scanHistoryScannedEventRelativetimeEventFormatteddate(
+      String when, String date) {
+    return 'Scanned $when ($date)';
+  }
+
+  @override
+  String scanHistoryQrUidEventQruid(String uid) {
+    return 'QR UID: $uid';
+  }
+
+  @override
+  String get scanHistoryResponderIdentification => 'Responder Identification';
+
+  @override
+  String get scanHistoryResponderName => 'Responder Name';
+
+  @override
+  String get scanHistoryHospitalStation => 'Hospital / Station';
+
+  @override
+  String get scanHistoryScannerDevice => 'Scanner Device';
+
+  @override
+  String get scanHistoryCouldNotLaunchMapsApplication =>
+      'Could not launch maps application';
+
+  @override
+  String get scanHistoryGpsCoordinatesCopiedToClipboard =>
+      'GPS coordinates copied to clipboard';
+
+  @override
+  String get scanHistoryIncidentLocation => 'Incident Location';
+
+  @override
+  String get scanHistoryAreaLocality => 'Area / Locality';
+
+  @override
+  String get scanHistoryExactCoordinates => 'Exact Coordinates';
+
+  @override
+  String get scanHistoryCopyCoordinates => 'Copy Coordinates';
+
+  @override
+  String get scanHistoryOpenInGoogleMaps => 'Open in Google Maps';
+
+  @override
+  String get scanHistoryEmergencyAlertBroadcasts =>
+      'Emergency Alert Broadcasts';
+
+  @override
+  String get scanHistoryLiveLocationMapTraumaAlert =>
+      'Live location map & trauma alert sent to contacts';
+
+  @override
+  String get scanHistoryHighPriorityScanAlertDispatched =>
+      'High-priority scan alert dispatched to device';
+
+  @override
+  String get scanHistoryRepeatedScanWithin5Minutes =>
+      'Repeated scan within 5 minutes: Notifications were suppressed to prevent duplicate alert spam.';
+
+  @override
+  String get scanHistoryDelivered => 'DELIVERED';
+
+  @override
+  String get scanHistoryNotTriggered => 'NOT TRIGGERED';
+
+  @override
+  String get scanHistoryResponderScanAudit => 'Responder Scan Audit';
+
+  @override
+  String get scanHistoryEveryTimeAParamedicOr =>
+      'Every time a paramedic or good samaritan scans your Golden Hour QR code, the incident location, device, and contact alert records are logged here.';
+
+  @override
+  String get scanHistoryTotalScans => 'Total Scans';
+
+  @override
+  String get scanHistoryEmergencies => 'Emergencies';
+
+  @override
+  String get scanHistoryFalseAlarms => 'False Alarms';
+
+  @override
+  String get scanHistoryFalseAlarm => 'FALSE ALARM';
+
+  @override
+  String get scanHistoryDetails => 'Details';
+
+  @override
+  String get sosSosEmergencyActive => 'SOS EMERGENCY ACTIVE';
+
+  @override
+  String get sosSosCancelledFalseAlarm => 'SOS Cancelled (False Alarm)';
+
+  @override
+  String get sosEmergencyContactsNotified => 'Emergency Contacts Notified';
+
+  @override
+  String sosActiveDurationFormatdurationSosstateElapsedseconds(
+      String duration) {
+    return 'Active duration: $duration';
+  }
+
+  @override
+  String get sosGpsLocationDispatchedWithAlert =>
+      'GPS location dispatched with alert';
+
+  @override
+  String get sosLoudSosBeaconAlarmActive => 'Loud SOS beacon alarm active';
+
+  @override
+  String get sosAlarmMuted => 'Alarm muted';
+
+  @override
+  String get sosMuteAlarmSound => 'Mute Alarm Sound';
+
+  @override
+  String get sosSosCancelledFalseAlarmSent =>
+      'SOS cancelled — false alarm sent to contacts';
+
+  @override
+  String sosCancelSosSosstateGracesecondsremainingS(int seconds) {
+    return 'Cancel SOS (${seconds}s left)';
+  }
+
+  @override
+  String get sosGraceWindowClosedHelpEn =>
+      'Grace Window Closed — Help En Route';
+
+  @override
+  String get sosHoldSosButtonFor3 =>
+      'Hold SOS button for 3 seconds to activate emergency alert';
+
+  @override
+  String get sosFailedToTriggerSosAlert => 'Failed to trigger SOS alert';
+
+  @override
+  String sosActivatingSosInCountdownsecS(int seconds) {
+    return 'Activating SOS in ${seconds}s...';
+  }
+
+  @override
+  String get sosEmergencySosPanicButtonHold =>
+      'Emergency SOS panic button. Hold for 3 seconds to activate.';
+
+  @override
+  String get sosHold3s => 'HOLD 3s';
+
+  @override
+  String get wearableWearOsWatch => 'Wear OS Watch';
+
+  @override
+  String wearableWearableSosSentToResult(int count) {
+    return 'Wearable SOS sent to $count emergency contact(s).';
+  }
+
+  @override
+  String get wearablePairWearableDevice => 'Pair Wearable Device';
+
+  @override
+  String get wearableWatchName => 'Watch Name';
+
+  @override
+  String get wearableEGPixelWatch3 => 'e.g. Pixel Watch 3';
+
+  @override
+  String get wearableDevicePushToken => 'Device Push Token';
+
+  @override
+  String get wearablePlatform => 'Platform';
+
+  @override
+  String get wearableWearOs => 'Wear OS';
+
+  @override
+  String get wearableAppleWatchWatchos => 'Apple Watch (watchOS)';
+
+  @override
+  String get wearableRegisterWatch => 'Register Watch';
+
+  @override
+  String get wearableWearablePairedAndSyncedWith =>
+      'Wearable paired and synced with Golden Hour.';
+
+  @override
+  String get wearableWearableWatchSync => 'Wearable & Watch Sync';
+
+  @override
+  String get wearablePairWatch => 'Pair Watch';
+
+  @override
+  String wearablePairedWearablesStateDevicesLength(int count) {
+    return 'Paired Wearables ($count)';
+  }
+
+  @override
+  String get wearableNoWearOsWatchPaired =>
+      'No Wear OS watch paired yet. Tap \"Pair Watch\" to link a watch for instant wrist QR display and hardware-button SOS alerts.';
+
+  @override
+  String get wearableWearOsDevice => 'Wear OS Device';
+
+  @override
+  String get wearableUnpairDevice => 'Unpair Device';
+
+  @override
+  String get wearableConnect => 'Connect';
+
+  @override
+  String wearableBloodBloodgroup(String group) {
+    return 'BLOOD: $group';
+  }
+
+  @override
+  String get wearableSosAlert => 'SOS ALERT';
+
+  @override
+  String locationShareMessage(String lat, String lon, String url) {
+    return '🚨 EMERGENCY SOS LOCATION ALERT!\nMy current live GPS coordinates are:\nLat: $lat, Lon: $lon\nMap: $url\nSent via Golden Hour Safety App.';
+  }
+
+  @override
+  String get locationShareSubject => '🚨 Emergency Location Alert';
+
+  @override
+  String get nearbyOpenNow => 'Open Now';
+
+  @override
+  String get guidesGuideNotFound => 'Guide not found';
+
+  @override
+  String get scanHistoryUpdateFailed => 'Failed to update scan event.';
+
+  @override
+  String get scanHistoryResponderAnonymous => 'Not disclosed / Anonymous';
+
+  @override
+  String get scanHistoryNotRecorded => 'Not recorded';
+
+  @override
+  String get scanHistoryWebBrowser => 'Standard Web Browser';
+
+  @override
+  String get scanHistoryPushChannel => 'FCM Push Notification';
+
+  @override
+  String wearableConnected(int count) {
+    return 'Watch Connected ($count active)';
+  }
+
+  @override
+  String get wearableConnecting => 'Connecting to Watch…';
+
+  @override
+  String get wearableDisconnected => 'Watch Disconnected';
+
+  @override
+  String get aiPromptBleeding => 'Deep cut with heavy bleeding';
+
+  @override
+  String get aiPromptBurn => 'Hot oil burn on hand';
+
+  @override
+  String get aiPromptChoking => 'Person choking and unable to speak';
+
+  @override
+  String get aiPromptFainted => 'Someone fainted and is unresponsive';
 }

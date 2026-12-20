@@ -3,6 +3,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../data/nearby_models.dart';
+import '../../../core/localization/l10n.dart';
 
 class PlaceDetailCard extends StatelessWidget {
   final NearbyPlace place;
@@ -28,7 +29,7 @@ class PlaceDetailCard extends StatelessWidget {
     } catch (e) {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Could not open $uri')),
+          SnackBar(content: Text(context.l10n.nearbyCouldNotOpenUri('$uri'))),
         );
       }
     }
@@ -121,8 +122,8 @@ class PlaceDetailCard extends StatelessWidget {
                       ),
                       child: Text(
                         place.openNow!
-                            ? (place.openingHours ?? 'Open Now')
-                            : 'Closed',
+                            ? (place.openingHours ?? context.l10n.nearbyOpenNow)
+                            : context.l10n.nearbyClosed,
                         style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w600,
@@ -160,7 +161,7 @@ class PlaceDetailCard extends StatelessWidget {
                       onPressed: () =>
                           _launch(context, Uri.parse('tel:${place.phone}')),
                       icon: const Icon(Icons.call_rounded, size: 16),
-                      label: const Text('Call'),
+                      label: Text(context.l10n.nearbyCall),
                     ),
                     const SizedBox(width: 8),
                   ],
@@ -168,7 +169,7 @@ class PlaceDetailCard extends StatelessWidget {
                     key: Key('directions_place_${place.placeId}'),
                     onPressed: () => _launch(context, place.directionsUri),
                     icon: const Icon(Icons.directions_rounded, size: 16),
-                    label: const Text('Get Directions'),
+                    label: Text(context.l10n.nearbyGetDirections),
                   ),
                 ],
               ),

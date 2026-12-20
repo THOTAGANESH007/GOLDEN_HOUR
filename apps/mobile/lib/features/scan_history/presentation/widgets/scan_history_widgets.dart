@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../data/scan_models.dart';
 import '../../domain/scan_history_state.dart';
+import '../../../../core/localization/l10n.dart';
 
 /// Explains the audit log and shows total / emergency / false-alarm counts.
 class ScanSummaryCard extends StatelessWidget {
@@ -29,7 +30,7 @@ class ScanSummaryCard extends StatelessWidget {
                   color: AppColors.primary, size: 20),
               const SizedBox(width: 8),
               Text(
-                'Responder Scan Audit',
+                context.l10n.scanHistoryResponderScanAudit,
                 style: theme.textTheme.titleSmall?.copyWith(
                   fontWeight: FontWeight.bold,
                   color: AppColors.primary,
@@ -39,8 +40,7 @@ class ScanSummaryCard extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            'Every time a paramedic or good samaritan scans your Golden Hour QR code, '
-            'the incident location, device, and contact alert records are logged here.',
+            context.l10n.scanHistoryEveryTimeAParamedicOr,
             style: TextStyle(
               fontSize: 12,
               height: 1.4,
@@ -52,7 +52,7 @@ class ScanSummaryCard extends StatelessWidget {
             children: [
               Expanded(
                 child: _MetricTile(
-                  label: 'Total Scans',
+                  label: context.l10n.scanHistoryTotalScans,
                   value: state.totalCount,
                   icon: Icons.qr_code_scanner_rounded,
                   color: AppColors.primary,
@@ -61,7 +61,7 @@ class ScanSummaryCard extends StatelessWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: _MetricTile(
-                  label: 'Emergencies',
+                  label: context.l10n.scanHistoryEmergencies,
                   value: state.activeScanCount,
                   icon: Icons.emergency_rounded,
                   color: AppColors.secondary,
@@ -70,7 +70,7 @@ class ScanSummaryCard extends StatelessWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: _MetricTile(
-                  label: 'False Alarms',
+                  label: context.l10n.scanHistoryFalseAlarms,
                   value: state.falseAlarmCount,
                   icon: Icons.check_circle_outline_rounded,
                   color: AppColors.warning,
@@ -217,9 +217,9 @@ class ScanHistoryCard extends StatelessWidget {
                         border: Border.all(
                             color: AppColors.warning.withValues(alpha: 0.5)),
                       ),
-                      child: const Text(
-                        'FALSE ALARM',
-                        style: TextStyle(
+                      child: Text(
+                        context.l10n.scanHistoryFalseAlarm,
+                        style: const TextStyle(
                           fontSize: 10,
                           fontWeight: FontWeight.bold,
                           color: AppColors.warning,
@@ -259,7 +259,7 @@ class ScanHistoryCard extends StatelessWidget {
                 children: [
                   _ChannelBadge(
                     icon: Icons.chat_bubble_outline_rounded,
-                    label: 'WhatsApp',
+                    label: context.l10n.contactsWhatsApp,
                     sent: item.whatsappSent,
                   ),
                   const SizedBox(width: 8),
@@ -269,9 +269,9 @@ class ScanHistoryCard extends StatelessWidget {
                     sent: item.fcmSent,
                   ),
                   const Spacer(),
-                  const Text(
-                    'Details',
-                    style: TextStyle(
+                  Text(
+                    context.l10n.scanHistoryDetails,
+                    style: const TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
                       color: AppColors.primary,

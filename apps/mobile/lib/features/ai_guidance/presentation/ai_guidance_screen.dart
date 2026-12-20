@@ -7,6 +7,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../data/guidance_models.dart';
 import '../domain/guidance_provider.dart';
+import '../../../core/localization/l10n.dart';
 
 class AiGuidanceScreen extends ConsumerStatefulWidget {
   const AiGuidanceScreen({super.key});
@@ -18,12 +19,13 @@ class AiGuidanceScreen extends ConsumerStatefulWidget {
 class _AiGuidanceScreenState extends ConsumerState<AiGuidanceScreen> {
   final _controller = TextEditingController();
 
-  static const _quickSituations = [
-    'Deep cut with heavy bleeding',
-    'Hot oil burn on hand',
-    'Person choking and unable to speak',
-    'Someone fainted and is unresponsive',
-  ];
+  /// Example situations the user can tap to fill the prompt.
+  static List<String> _quickSituations(AppLocalizations l) => [
+        l.aiPromptBleeding,
+        l.aiPromptBurn,
+        l.aiPromptChoking,
+        l.aiPromptFainted,
+      ];
 
   @override
   void dispose() {
@@ -50,7 +52,7 @@ class _AiGuidanceScreenState extends ConsumerState<AiGuidanceScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('AI Emergency Guidance'),
+        title: Text(context.l10n.aiGuidanceAiEmergencyGuidance),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_rounded),
           onPressed: () => context.pop(),
@@ -85,7 +87,7 @@ class _AiGuidanceScreenState extends ConsumerState<AiGuidanceScreen> {
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
-                            'EMERGENCY SAFETY DISCLAIMER',
+                            context.l10n.aiGuidanceEmergencySafetyDisclaimer,
                             style: theme.textTheme.labelLarge?.copyWith(
                               color: AppColors.error,
                               fontWeight: FontWeight.w800,
@@ -95,7 +97,7 @@ class _AiGuidanceScreenState extends ConsumerState<AiGuidanceScreen> {
                         TextButton.icon(
                           onPressed: _callEmergency,
                           icon: const Icon(Icons.call_rounded, size: 16),
-                          label: const Text('Call 112'),
+                          label: Text(context.l10n.aiGuidanceCall112),
                           style: TextButton.styleFrom(
                             foregroundColor: AppColors.error,
                             padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -106,7 +108,7 @@ class _AiGuidanceScreenState extends ConsumerState<AiGuidanceScreen> {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      'AI suggestions provide first-aid support only and do not replace professional medical diagnosis or clinical care. Call 112 or 108 immediately in life-threatening emergencies.',
+                      context.l10n.aiGuidanceAiSuggestionsProvideFirstAid,
                       style: theme.textTheme.bodySmall?.copyWith(height: 1.4),
                     ),
                   ],
@@ -115,7 +117,7 @@ class _AiGuidanceScreenState extends ConsumerState<AiGuidanceScreen> {
               const SizedBox(height: 18),
 
               Text(
-                'Describe the emergency situation',
+                context.l10n.aiGuidanceDescribeTheEmergencySituation,
                 style: theme.textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
@@ -126,17 +128,16 @@ class _AiGuidanceScreenState extends ConsumerState<AiGuidanceScreen> {
                 maxLines: 3,
                 maxLength: 1000,
                 textInputAction: TextInputAction.done,
-                decoration: const InputDecoration(
-                  hintText:
-                      'e.g. Motorbike fall, deep cut on arm with steady bleeding...',
-                  border: OutlineInputBorder(),
+                decoration: InputDecoration(
+                  hintText: context.l10n.aiGuidanceEGMotorbikeFallDeep,
+                  border: const OutlineInputBorder(),
                 ),
               ),
               const SizedBox(height: 8),
               Wrap(
                 spacing: 8,
                 runSpacing: 6,
-                children: _quickSituations.map((preset) {
+                children: _quickSituations(context.l10n).map((preset) {
                   return ActionChip(
                     label: Text(preset, style: const TextStyle(fontSize: 12)),
                     onPressed: state.isLoading
@@ -162,8 +163,8 @@ class _AiGuidanceScreenState extends ConsumerState<AiGuidanceScreen> {
                     : const Icon(Icons.auto_awesome_rounded),
                 label: Text(
                   state.isLoading
-                      ? 'Generating Safety Steps...'
-                      : 'Get Emergency Guidance',
+                      ? context.l10n.aiGuidanceGeneratingSafetySteps
+                      : context.l10n.aiGuidanceGetEmergencyGuidance,
                 ),
                 style: FilledButton.styleFrom(
                   minimumSize: const Size.fromHeight(48),
@@ -172,14 +173,15 @@ class _AiGuidanceScreenState extends ConsumerState<AiGuidanceScreen> {
 
               if (state.isLoading) ...[
                 const SizedBox(height: 20),
-                const Card(
+                Card(
                   child: Padding(
-                    padding: EdgeInsets.all(20),
+                    padding: const EdgeInsets.all(20),
                     child: Column(
                       children: [
-                        CircularProgressIndicator(),
-                        SizedBox(height: 12),
-                        Text('Analyzing emergency situation safely...'),
+                        const CircularProgressIndicator(),
+                        const SizedBox(height: 12),
+                        Text(context
+                            .l10n.aiGuidanceAnalyzingEmergencySituationSafely),
                       ],
                     ),
                   ),
@@ -240,7 +242,7 @@ class _GuidanceResultsView extends StatelessWidget {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        'Situational Summary',
+                        context.l10n.aiGuidanceSituationalSummary,
                         style: theme.textTheme.titleSmall?.copyWith(
                           fontWeight: FontWeight.bold,
                         ),
@@ -248,7 +250,9 @@ class _GuidanceResultsView extends StatelessWidget {
                     ),
                     Chip(
                       label: Text(
-                        guidance.isFallback ? 'Offline Protocol' : 'Gemini AI',
+                        guidance.isFallback
+                            ? context.l10n.aiGuidanceOfflineProtocol
+                            : 'Gemini AI',
                         style: const TextStyle(fontSize: 11),
                       ),
                       visualDensity: VisualDensity.compact,
@@ -269,7 +273,7 @@ class _GuidanceResultsView extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Immediate First-Aid Steps',
+                  context.l10n.aiGuidanceImmediateFirstAidSteps,
                   style: theme.textTheme.titleSmall?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
@@ -317,7 +321,7 @@ class _GuidanceResultsView extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Warning Signs to Watch',
+                    context.l10n.aiGuidanceWarningSignsToWatch,
                     style: theme.textTheme.titleSmall?.copyWith(
                       fontWeight: FontWeight.bold,
                       color: AppColors.error,
@@ -330,7 +334,8 @@ class _GuidanceResultsView extends StatelessWidget {
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text('• ', style: TextStyle(color: AppColors.error)),
+                          const Text('• ',
+                              style: TextStyle(color: AppColors.error)),
                           Expanded(child: Text(sign)),
                         ],
                       ),
@@ -345,4 +350,3 @@ class _GuidanceResultsView extends StatelessWidget {
     );
   }
 }
-

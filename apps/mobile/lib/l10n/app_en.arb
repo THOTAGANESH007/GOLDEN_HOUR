@@ -909,5 +909,363 @@
     }
   },
   "qrShareLinkSubject": "Emergency Medical Profile",
-  "qrRegenerateFailed": "Failed to regenerate QR code."
+  "qrRegenerateFailed": "Failed to regenerate QR code.",
+  "aiGuidanceAiEmergencyGuidance": "AI Emergency Guidance",
+  "aiGuidanceEmergencySafetyDisclaimer": "EMERGENCY SAFETY DISCLAIMER",
+  "aiGuidanceCall112": "Call 112",
+  "aiGuidanceAiSuggestionsProvideFirstAid": "AI suggestions provide first-aid support only and do not replace professional medical diagnosis or clinical care. Call 112 or 108 immediately in life-threatening emergencies.",
+  "aiGuidanceDescribeTheEmergencySituation": "Describe the emergency situation",
+  "aiGuidanceEGMotorbikeFallDeep": "e.g. Motorbike fall, deep cut on arm with steady bleeding...",
+  "aiGuidanceGeneratingSafetySteps": "Generating Safety Steps...",
+  "aiGuidanceGetEmergencyGuidance": "Get Emergency Guidance",
+  "aiGuidanceAnalyzingEmergencySituationSafely": "Analyzing emergency situation safely...",
+  "aiGuidanceSituationalSummary": "Situational Summary",
+  "aiGuidanceOfflineProtocol": "Offline Protocol",
+  "aiGuidanceImmediateFirstAidSteps": "Immediate First-Aid Steps",
+  "aiGuidanceWarningSignsToWatch": "Warning Signs to Watch",
+  "locationLiveEmergencyRadar": "Live Emergency Radar",
+  "locationRefreshNearbyResponders": "Refresh Nearby Responders",
+  "locationBroadcastGpsCoordinates": "Broadcast GPS Coordinates",
+  "locationSafeZoneCenterAnchoredTo": "Safe-zone center anchored to your current location!",
+  "locationCouldNotOpenMapE": "Could not open map: {error}",
+  "@locationCouldNotOpenMapE": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "locationLiveRadarActive": "Live Radar Active",
+  "locationLocationSharingPaused": "Location Sharing Paused",
+  "locationStreamingEncryptedCoordinatesToResponders": "Streaming encrypted coordinates to responders",
+  "locationEnableToViewNearbyPeers": "Enable to view nearby peers & monitor safe zone",
+  "locationAcquiringGpsFix": "Acquiring GPS fix...",
+  "locationSafeZoneRadiusM": "Safe Zone: {radius}m",
+  "@locationSafeZoneRadiusM": {
+    "placeholders": {
+      "radius": {
+        "type": "String"
+      }
+    }
+  },
+  "locationOpenMyLocationInMaps": "Open my location in Maps",
+  "locationEmergencySafeZonePerimeter": "Emergency Safe-Zone Perimeter",
+  "locationSelectBoundaryDistanceYouWill": "Select boundary distance. You will receive real-time breach alerts if you move outside this perimeter.",
+  "locationAnchorSafeZoneCenterTo": "Anchor Safe-Zone Center to Current Position",
+  "locationNearbyEmergencyResponders": "Nearby Emergency Responders",
+  "locationPeersLengthActive": "{count} active",
+  "@locationPeersLengthActive": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "locationNoActiveRespondersWithin10": "No active responders within 10 km",
+  "locationRespondersWithinRangeWillAutomatically": "Responders within range will automatically appear here on your live radar.",
+  "locationPeerDistancemetersTostringasfixed0Meters": "{meters} meters away • Live",
+  "@locationPeerDistancemetersTostringasfixed0Meters": {
+    "placeholders": {
+      "meters": {
+        "type": "String"
+      }
+    }
+  },
+  "locationActive": "Active",
+  "locationNavigateToResponder": "Navigate to Responder",
+  "nearbyNearbyEmergencyCare": "Nearby Emergency Care",
+  "nearbyListOnly": "List Only",
+  "nearbyShowMap": "Show Map",
+  "nearbyRefresh": "Refresh",
+  "nearbyRadius": "Radius: ",
+  "nearbyNoFacilitiesFoundWithinSelected": "No facilities found within selected radius.",
+  "nearbyPlacesLengthNearbyRadiusmeters1000": "{count} nearby • {km} km",
+  "@nearbyPlacesLengthNearbyRadiusmeters1000": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "km": {
+        "type": "int"
+      }
+    }
+  },
+  "nearbyCouldNotOpenUri": "Could not open {target}",
+  "@nearbyCouldNotOpenUri": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "nearbyClosed": "Closed",
+  "nearbyCall": "Call",
+  "nearbyGetDirections": "Get Directions",
+  "notificationsNotificationCentre": "Notification Centre",
+  "notificationsMarkAllRead": "Mark All Read",
+  "notificationsAll": "All",
+  "notificationsUnreadStateUnreadcount": "Unread ({count})",
+  "@notificationsUnreadStateUnreadcount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsYouAreAllCaughtUp": "You are all caught up!",
+  "notificationsMarkRead": "Mark Read",
+  "notificationsMarkAsFalseAlarm": "Mark as False Alarm?",
+  "notificationsThisInformsEmergencyContactsThat": "This informs emergency contacts that this scan was not an actual trauma incident.",
+  "notificationsConfirm": "Confirm",
+  "notificationsNotificationsAlerts": "Notifications & Alerts",
+  "notificationsComposeSendFcmPushAlert": "Compose & Send FCM Push Alert",
+  "notificationsEmergencyScanLogStateEvents": "Emergency Scan Log ({count})",
+  "@notificationsEmergencyScanLogStateEvents": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsInstantEmergencyAlerting": "Instant Emergency Alerting",
+  "notificationsFcmPushAndWhatsappChannels": "FCM Push and WhatsApp channels are active for all emergency tag scans.",
+  "notificationsNoEmergencyScansRecorded": "No Emergency Scans Recorded",
+  "notificationsWhenFirstRespondersOrBystanders": "When first responders or bystanders scan your QR code, real-time alerts and scene details will appear here.",
+  "notificationsEmergencyAlertImmediateAction": "🚨 Emergency Alert — Immediate Action",
+  "notificationsSafetyProfileWasAccessedTap": "Safety profile was accessed. Tap to review scene coordinates.",
+  "notificationsPushDispatchedResSuccesscountDelivered": "Push dispatched! ({count} delivered)",
+  "@notificationsPushDispatchedResSuccesscountDelivered": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsComposePushNotification": "Compose Push Notification",
+  "notificationsNotificationCategory": "Notification Category:",
+  "notificationsTitle": "Title",
+  "notificationsMessageBody": "Message Body",
+  "notificationsDataOnlySilentBackgroundSync": "Data-Only (Silent Background Sync)",
+  "notificationsRoutesDataPacketDirectlyTo": "Routes data packet directly to background handler without top banner.",
+  "notificationsDispatchPushNotification": "Dispatch Push Notification",
+  "notificationsScanEventFalseAlarm": "Scan Event (False Alarm)",
+  "notificationsEmergencyQrScanned": "Emergency QR Scanned",
+  "notificationsFalseAlarm": "False Alarm",
+  "notificationsViewGpsLocationOnGoogle": "View GPS Location on Google Maps",
+  "notificationsFalseAlarm2": "False Alarm?",
+  "offlineGuidesCouldNotOpenPhoneDialer": "Could not open phone dialer for 112.",
+  "offlineGuidesEmergencyGuide": "Emergency Guide",
+  "offlineGuidesShareGuide": "Share Guide",
+  "offlineGuidesBackToGuides": "Back to Guides",
+  "offlineGuidesGuideReadtimeminutesMinRead": "{minutes} min read",
+  "@offlineGuidesGuideReadtimeminutesMinRead": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "offlineGuidesEmergencyNoticeIfThisIs": "EMERGENCY NOTICE: If this is an active life-threatening crisis, call emergency services (112 / 911 / 108) immediately. Follow these instructions as bystander guidance while help is en route.",
+  "offlineGuidesEmergencySafetyGuides": "Emergency Safety Guides",
+  "offlineGuides100Offline": "100% Offline",
+  "offlineGuidesSearchGuidesEGCpr": "Search guides (e.g. CPR, bleeding, burns)...",
+  "offlineGuidesNoGuidesFound": "No guides found",
+  "offlineGuidesNoEmergencyGuidesMatchSearchcontroller": "No emergency guides match \"{query}\".",
+  "@offlineGuidesNoEmergencyGuidesMatchSearchcontroller": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "offlineGuidesNoGuidesAvailableInThis": "No guides available in this category.",
+  "offlineGuidesResetFilters": "Reset Filters",
+  "scanHistoryScanEventNotFound": "Scan event not found",
+  "scanHistoryScanEventDetails": "Scan Event Details",
+  "scanHistoryEmergencyScanHistory": "Emergency Scan History",
+  "scanHistoryAllActivityStateTotalcount": "All Activity ({count})",
+  "@scanHistoryAllActivityStateTotalcount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scanHistoryNoEmergencyScansYet": "No Emergency Scans Yet",
+  "scanHistoryYourEmergencyQrCodeHas": "Your emergency QR code has not been scanned yet. When paramedics or first responders scan your code, their GPS location and emergency notification logs will appear here.",
+  "scanHistoryViewMyEmergencyQr": "View My Emergency QR",
+  "scanHistoryThisWillFlagTheScan": "This will flag the scan event as accidental or non-emergency. Your emergency contacts and audit log will record that no medical trauma response was required.",
+  "scanHistoryMarkFalseAlarm": "Mark False Alarm",
+  "scanHistoryScanEventSuccessfullyMarkedAs": "Scan event successfully marked as false alarm.",
+  "scanHistoryMarkedAsFalseAlarm": "Marked as False Alarm",
+  "scanHistoryFalseAlarmAvailableInSecondsremaining": "False Alarm (Available in {seconds}s)",
+  "@scanHistoryFalseAlarmAvailableInSecondsremaining": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "scanHistoryMarkAsFalseAlarm": "Mark as False Alarm",
+  "scanHistorySecurityCooldownFalseAlarmButton": "Security Cooldown: False alarm button unlocks 60s after scan to protect ongoing trauma triage.",
+  "scanHistoryTapToMarkThisScan": "Tap to mark this scan as accidental or non-emergency.",
+  "scanHistoryFalseAlarmReported": "False Alarm Reported",
+  "scanHistoryEmergencyQrScanEvent": "Emergency QR Scan Event",
+  "scanHistoryScannedEventRelativetimeEventFormatteddate": "Scanned {when} ({date})",
+  "@scanHistoryScannedEventRelativetimeEventFormatteddate": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "scanHistoryQrUidEventQruid": "QR UID: {uid}",
+  "@scanHistoryQrUidEventQruid": {
+    "placeholders": {
+      "uid": {
+        "type": "String"
+      }
+    }
+  },
+  "scanHistoryResponderIdentification": "Responder Identification",
+  "scanHistoryResponderName": "Responder Name",
+  "scanHistoryHospitalStation": "Hospital / Station",
+  "scanHistoryScannerDevice": "Scanner Device",
+  "scanHistoryCouldNotLaunchMapsApplication": "Could not launch maps application",
+  "scanHistoryGpsCoordinatesCopiedToClipboard": "GPS coordinates copied to clipboard",
+  "scanHistoryIncidentLocation": "Incident Location",
+  "scanHistoryAreaLocality": "Area / Locality",
+  "scanHistoryExactCoordinates": "Exact Coordinates",
+  "scanHistoryCopyCoordinates": "Copy Coordinates",
+  "scanHistoryOpenInGoogleMaps": "Open in Google Maps",
+  "scanHistoryEmergencyAlertBroadcasts": "Emergency Alert Broadcasts",
+  "scanHistoryLiveLocationMapTraumaAlert": "Live location map & trauma alert sent to contacts",
+  "scanHistoryHighPriorityScanAlertDispatched": "High-priority scan alert dispatched to device",
+  "scanHistoryRepeatedScanWithin5Minutes": "Repeated scan within 5 minutes: Notifications were suppressed to prevent duplicate alert spam.",
+  "scanHistoryDelivered": "DELIVERED",
+  "scanHistoryNotTriggered": "NOT TRIGGERED",
+  "scanHistoryResponderScanAudit": "Responder Scan Audit",
+  "scanHistoryEveryTimeAParamedicOr": "Every time a paramedic or good samaritan scans your Golden Hour QR code, the incident location, device, and contact alert records are logged here.",
+  "scanHistoryTotalScans": "Total Scans",
+  "scanHistoryEmergencies": "Emergencies",
+  "scanHistoryFalseAlarms": "False Alarms",
+  "scanHistoryFalseAlarm": "FALSE ALARM",
+  "scanHistoryDetails": "Details",
+  "sosSosEmergencyActive": "SOS EMERGENCY ACTIVE",
+  "sosSosCancelledFalseAlarm": "SOS Cancelled (False Alarm)",
+  "sosEmergencyContactsNotified": "Emergency Contacts Notified",
+  "sosActiveDurationFormatdurationSosstateElapsedseconds": "Active duration: {duration}",
+  "@sosActiveDurationFormatdurationSosstateElapsedseconds": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "sosGpsLocationDispatchedWithAlert": "GPS location dispatched with alert",
+  "sosLoudSosBeaconAlarmActive": "Loud SOS beacon alarm active",
+  "sosAlarmMuted": "Alarm muted",
+  "sosMuteAlarmSound": "Mute Alarm Sound",
+  "sosSosCancelledFalseAlarmSent": "SOS cancelled — false alarm sent to contacts",
+  "sosCancelSosSosstateGracesecondsremainingS": "Cancel SOS ({seconds}s left)",
+  "@sosCancelSosSosstateGracesecondsremainingS": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "sosGraceWindowClosedHelpEn": "Grace Window Closed — Help En Route",
+  "sosHoldSosButtonFor3": "Hold SOS button for 3 seconds to activate emergency alert",
+  "sosFailedToTriggerSosAlert": "Failed to trigger SOS alert",
+  "sosActivatingSosInCountdownsecS": "Activating SOS in {seconds}s...",
+  "@sosActivatingSosInCountdownsecS": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "sosEmergencySosPanicButtonHold": "Emergency SOS panic button. Hold for 3 seconds to activate.",
+  "sosHold3s": "HOLD 3s",
+  "wearableWearOsWatch": "Wear OS Watch",
+  "wearableWearableSosSentToResult": "Wearable SOS sent to {count} emergency contact(s).",
+  "@wearableWearableSosSentToResult": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wearablePairWearableDevice": "Pair Wearable Device",
+  "wearableWatchName": "Watch Name",
+  "wearableEGPixelWatch3": "e.g. Pixel Watch 3",
+  "wearableDevicePushToken": "Device Push Token",
+  "wearablePlatform": "Platform",
+  "wearableWearOs": "Wear OS",
+  "wearableAppleWatchWatchos": "Apple Watch (watchOS)",
+  "wearableRegisterWatch": "Register Watch",
+  "wearableWearablePairedAndSyncedWith": "Wearable paired and synced with Golden Hour.",
+  "wearableWearableWatchSync": "Wearable & Watch Sync",
+  "wearablePairWatch": "Pair Watch",
+  "wearablePairedWearablesStateDevicesLength": "Paired Wearables ({count})",
+  "@wearablePairedWearablesStateDevicesLength": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wearableNoWearOsWatchPaired": "No Wear OS watch paired yet. Tap \"Pair Watch\" to link a watch for instant wrist QR display and hardware-button SOS alerts.",
+  "wearableWearOsDevice": "Wear OS Device",
+  "wearableUnpairDevice": "Unpair Device",
+  "wearableConnect": "Connect",
+  "wearableBloodBloodgroup": "BLOOD: {group}",
+  "@wearableBloodBloodgroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "wearableSosAlert": "SOS ALERT",
+  "locationShareMessage": "🚨 EMERGENCY SOS LOCATION ALERT!\nMy current live GPS coordinates are:\nLat: {lat}, Lon: {lon}\nMap: {url}\nSent via Golden Hour Safety App.",
+  "@locationShareMessage": {
+    "placeholders": {
+      "lat": {
+        "type": "String"
+      },
+      "lon": {
+        "type": "String"
+      },
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "locationShareSubject": "🚨 Emergency Location Alert",
+  "nearbyOpenNow": "Open Now",
+  "guidesGuideNotFound": "Guide not found",
+  "scanHistoryUpdateFailed": "Failed to update scan event.",
+  "scanHistoryResponderAnonymous": "Not disclosed / Anonymous",
+  "scanHistoryNotRecorded": "Not recorded",
+  "scanHistoryWebBrowser": "Standard Web Browser",
+  "scanHistoryPushChannel": "FCM Push Notification",
+  "wearableConnected": "Watch Connected ({count} active)",
+  "@wearableConnected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wearableConnecting": "Connecting to Watch…",
+  "wearableDisconnected": "Watch Disconnected",
+  "aiPromptBleeding": "Deep cut with heavy bleeding",
+  "aiPromptBurn": "Hot oil burn on hand",
+  "aiPromptChoking": "Person choking and unable to speak",
+  "aiPromptFainted": "Someone fainted and is unresponsive"
 }

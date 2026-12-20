@@ -7,6 +7,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../data/notification_inbox_models.dart';
 import '../domain/notification_centre_provider.dart';
+import '../../../core/localization/l10n.dart';
 
 class NotificationCentreScreen extends ConsumerStatefulWidget {
   final ValueChanged<String>? onNavigateRoute;
@@ -84,14 +85,14 @@ class _NotificationCentreScreenState
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Notification Centre'),
+        title: Text(context.l10n.notificationsNotificationCentre),
         actions: [
           if (state.unreadCount > 0)
             TextButton.icon(
               key: const Key('mark_all_read_button'),
               onPressed: notifier.markAllRead,
               icon: const Icon(Icons.done_all_rounded, size: 18),
-              label: const Text('Mark All Read'),
+              label: Text(context.l10n.notificationsMarkAllRead),
             ),
         ],
       ),
@@ -104,14 +105,16 @@ class _NotificationCentreScreenState
                 children: [
                   FilterChip(
                     key: const Key('inbox_filter_all'),
-                    label: const Text('All'),
+                    label: Text(context.l10n.notificationsAll),
                     selected: !state.unreadOnly,
                     onSelected: (_) => notifier.setUnreadOnly(false),
                   ),
                   const SizedBox(width: 8),
                   FilterChip(
                     key: const Key('inbox_filter_unread'),
-                    label: Text('Unread (${state.unreadCount})'),
+                    label: Text(context.l10n
+                        .notificationsUnreadStateUnreadcount(
+                            state.unreadCount)),
                     selected: state.unreadOnly,
                     onSelected: (_) => notifier.setUnreadOnly(true),
                   ),
@@ -126,18 +129,18 @@ class _NotificationCentreScreenState
                     : state.items.isEmpty
                         ? ListView(
                             padding: AppSpacing.screenPadding,
-                            children: const [
-                              SizedBox(height: 64),
-                              Icon(
+                            children: [
+                              const SizedBox(height: 64),
+                              const Icon(
                                 Icons.notifications_none_rounded,
                                 size: 60,
                                 color: AppColors.primary,
                               ),
-                              SizedBox(height: 12),
+                              const SizedBox(height: 12),
                               Text(
-                                'You are all caught up!',
+                                context.l10n.notificationsYouAreAllCaughtUp,
                                 textAlign: TextAlign.center,
-                                style: TextStyle(
+                                style: const TextStyle(
                                   fontWeight: FontWeight.bold,
                                   fontSize: 16,
                                 ),
@@ -183,15 +186,15 @@ class _NotificationCentreScreenState
                                     color: AppColors.success,
                                     borderRadius: BorderRadius.circular(12),
                                   ),
-                                  child: const Row(
+                                  child: Row(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
-                                      Icon(Icons.done_rounded,
+                                      const Icon(Icons.done_rounded,
                                           color: Colors.white),
-                                      SizedBox(width: 6),
+                                      const SizedBox(width: 6),
                                       Text(
-                                        'Mark Read',
-                                        style: TextStyle(
+                                        context.l10n.notificationsMarkRead,
+                                        style: const TextStyle(
                                           color: Colors.white,
                                           fontWeight: FontWeight.bold,
                                         ),

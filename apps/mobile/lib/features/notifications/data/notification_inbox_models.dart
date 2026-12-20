@@ -3,10 +3,14 @@ import 'package:flutter/material.dart';
 
 enum InboxCategory {
   sosAlert('sos_alert', 'SOS Alert', Icons.emergency_rounded, '/sos-active'),
-  scanEvent('scan_event', 'QR Scan', Icons.qr_code_scanner_rounded, '/scan-history'),
-  medicationReminder('medication_reminder', 'Medication', Icons.medication_rounded, '/reminders'),
-  systemUpdate('system_update', 'System', Icons.system_update_rounded, '/settings'),
-  profileNudge('profile_nudge', 'Profile Nudge', Icons.tips_and_updates_rounded, '/profile/edit');
+  scanEvent(
+      'scan_event', 'QR Scan', Icons.qr_code_scanner_rounded, '/scan-history'),
+  medicationReminder('medication_reminder', 'Medication',
+      Icons.medication_rounded, '/reminders'),
+  systemUpdate(
+      'system_update', 'System', Icons.system_update_rounded, '/settings'),
+  profileNudge('profile_nudge', 'Profile Nudge', Icons.tips_and_updates_rounded,
+      '/profile/edit');
 
   final String apiValue;
   final String label;

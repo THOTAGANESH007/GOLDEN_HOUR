@@ -4,6 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../data/notification_models.dart';
+import '../../../../core/localization/l10n.dart';
 
 /// One QR scan in the alert log: when, who responded, where, which
 /// channels fired, and a "False Alarm?" action for real alerts.
@@ -58,8 +59,8 @@ class ScanAlertCard extends StatelessWidget {
                     children: [
                       Text(
                         isFalse
-                            ? 'Scan Event (False Alarm)'
-                            : 'Emergency QR Scanned',
+                            ? context.l10n.notificationsScanEventFalseAlarm
+                            : context.l10n.notificationsEmergencyQrScanned,
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 14,
@@ -87,8 +88,8 @@ class ScanAlertCard extends StatelessWidget {
                       color: theme.colorScheme.surfaceContainerHighest,
                       borderRadius: BorderRadius.circular(6),
                     ),
-                    child: const Text('False Alarm',
-                        style: TextStyle(fontSize: 11)),
+                    child: Text(context.l10n.notificationsFalseAlarm,
+                        style: const TextStyle(fontSize: 11)),
                   ),
               ],
             ),
@@ -121,7 +122,7 @@ class ScanAlertCard extends StatelessWidget {
                     Flexible(
                       child: Text(
                         event.locationArea ??
-                            'View GPS Location on Google Maps',
+                            context.l10n.notificationsViewGpsLocationOnGoogle,
                         style: const TextStyle(
                           fontSize: 12,
                           color: AppColors.info,
@@ -149,7 +150,7 @@ class ScanAlertCard extends StatelessWidget {
                           sent: event.smsSent),
                       _ChannelBadge(
                           icon: Icons.chat_bubble_outline,
-                          label: 'WhatsApp',
+                          label: context.l10n.contactsWhatsApp,
                           sent: event.whatsappSent),
                       _ChannelBadge(
                           icon: Icons.notifications_none,
@@ -165,9 +166,10 @@ class ScanAlertCard extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 8),
                       minimumSize: const Size(48, 40),
                     ),
-                    child: const Text(
-                      'False Alarm?',
-                      style: TextStyle(fontSize: 12, color: AppColors.warning),
+                    child: Text(
+                      context.l10n.notificationsFalseAlarm2,
+                      style: const TextStyle(
+                          fontSize: 12, color: AppColors.warning),
                     ),
                   ),
               ],

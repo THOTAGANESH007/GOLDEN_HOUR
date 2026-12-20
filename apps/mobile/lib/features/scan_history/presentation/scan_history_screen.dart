@@ -7,6 +7,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../shared/widgets/empty_state_widget.dart';
 import '../domain/scan_history_provider.dart';
 import 'widgets/scan_history_widgets.dart';
+import '../../../core/localization/l10n.dart';
 
 /// Every time the user's QR was scanned, newest first, loaded page by page.
 class ScanHistoryScreen extends ConsumerStatefulWidget {
@@ -48,7 +49,7 @@ class _ScanHistoryScreenState extends ConsumerState<ScanHistoryScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Emergency Scan History'),
+        title: Text(context.l10n.scanHistoryEmergencyScanHistory),
         leading: IconButton(
           tooltip: MaterialLocalizations.of(context).backButtonTooltip,
           icon: const Icon(Icons.arrow_back_rounded),
@@ -57,7 +58,7 @@ class _ScanHistoryScreenState extends ConsumerState<ScanHistoryScreen> {
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh_rounded),
-            tooltip: 'Refresh',
+            tooltip: context.l10n.nearbyRefresh,
             onPressed: _refresh,
           ),
         ],
@@ -83,7 +84,8 @@ class _ScanHistoryScreenState extends ConsumerState<ScanHistoryScreen> {
                               size: 18, color: AppColors.primary),
                           const SizedBox(width: 6),
                           Text(
-                            'All Activity (${state.totalCount})',
+                            context.l10n.scanHistoryAllActivityStateTotalcount(
+                                state.totalCount),
                             style: const TextStyle(
                                 fontWeight: FontWeight.bold, fontSize: 14),
                           ),
@@ -104,10 +106,9 @@ class _ScanHistoryScreenState extends ConsumerState<ScanHistoryScreen> {
                   hasScrollBody: false,
                   child: EmptyStateWidget(
                     icon: Icons.qr_code_2_rounded,
-                    title: 'No Emergency Scans Yet',
-                    description:
-                        'Your emergency QR code has not been scanned yet. When paramedics or first responders scan your code, their GPS location and emergency notification logs will appear here.',
-                    buttonLabel: 'View My Emergency QR',
+                    title: context.l10n.scanHistoryNoEmergencyScansYet,
+                    description: context.l10n.scanHistoryYourEmergencyQrCodeHas,
+                    buttonLabel: context.l10n.scanHistoryViewMyEmergencyQr,
                     buttonIcon: Icons.qr_code_rounded,
                     onButtonPressed: () => context.push('/qr'),
                   ),

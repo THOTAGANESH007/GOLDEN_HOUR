@@ -3286,6 +3286,1117 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Failed to regenerate QR code.'**
   String get qrRegenerateFailed;
+
+  /// No description provided for @aiGuidanceAiEmergencyGuidance.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Emergency Guidance'**
+  String get aiGuidanceAiEmergencyGuidance;
+
+  /// No description provided for @aiGuidanceEmergencySafetyDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'EMERGENCY SAFETY DISCLAIMER'**
+  String get aiGuidanceEmergencySafetyDisclaimer;
+
+  /// No description provided for @aiGuidanceCall112.
+  ///
+  /// In en, this message translates to:
+  /// **'Call 112'**
+  String get aiGuidanceCall112;
+
+  /// No description provided for @aiGuidanceAiSuggestionsProvideFirstAid.
+  ///
+  /// In en, this message translates to:
+  /// **'AI suggestions provide first-aid support only and do not replace professional medical diagnosis or clinical care. Call 112 or 108 immediately in life-threatening emergencies.'**
+  String get aiGuidanceAiSuggestionsProvideFirstAid;
+
+  /// No description provided for @aiGuidanceDescribeTheEmergencySituation.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe the emergency situation'**
+  String get aiGuidanceDescribeTheEmergencySituation;
+
+  /// No description provided for @aiGuidanceEGMotorbikeFallDeep.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Motorbike fall, deep cut on arm with steady bleeding...'**
+  String get aiGuidanceEGMotorbikeFallDeep;
+
+  /// No description provided for @aiGuidanceGeneratingSafetySteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Generating Safety Steps...'**
+  String get aiGuidanceGeneratingSafetySteps;
+
+  /// No description provided for @aiGuidanceGetEmergencyGuidance.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Emergency Guidance'**
+  String get aiGuidanceGetEmergencyGuidance;
+
+  /// No description provided for @aiGuidanceAnalyzingEmergencySituationSafely.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyzing emergency situation safely...'**
+  String get aiGuidanceAnalyzingEmergencySituationSafely;
+
+  /// No description provided for @aiGuidanceSituationalSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Situational Summary'**
+  String get aiGuidanceSituationalSummary;
+
+  /// No description provided for @aiGuidanceOfflineProtocol.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline Protocol'**
+  String get aiGuidanceOfflineProtocol;
+
+  /// No description provided for @aiGuidanceImmediateFirstAidSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Immediate First-Aid Steps'**
+  String get aiGuidanceImmediateFirstAidSteps;
+
+  /// No description provided for @aiGuidanceWarningSignsToWatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Warning Signs to Watch'**
+  String get aiGuidanceWarningSignsToWatch;
+
+  /// No description provided for @locationLiveEmergencyRadar.
+  ///
+  /// In en, this message translates to:
+  /// **'Live Emergency Radar'**
+  String get locationLiveEmergencyRadar;
+
+  /// No description provided for @locationRefreshNearbyResponders.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh Nearby Responders'**
+  String get locationRefreshNearbyResponders;
+
+  /// No description provided for @locationBroadcastGpsCoordinates.
+  ///
+  /// In en, this message translates to:
+  /// **'Broadcast GPS Coordinates'**
+  String get locationBroadcastGpsCoordinates;
+
+  /// No description provided for @locationSafeZoneCenterAnchoredTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Safe-zone center anchored to your current location!'**
+  String get locationSafeZoneCenterAnchoredTo;
+
+  /// No description provided for @locationCouldNotOpenMapE.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open map: {error}'**
+  String locationCouldNotOpenMapE(String error);
+
+  /// No description provided for @locationLiveRadarActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Live Radar Active'**
+  String get locationLiveRadarActive;
+
+  /// No description provided for @locationLocationSharingPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Location Sharing Paused'**
+  String get locationLocationSharingPaused;
+
+  /// No description provided for @locationStreamingEncryptedCoordinatesToResponders.
+  ///
+  /// In en, this message translates to:
+  /// **'Streaming encrypted coordinates to responders'**
+  String get locationStreamingEncryptedCoordinatesToResponders;
+
+  /// No description provided for @locationEnableToViewNearbyPeers.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable to view nearby peers & monitor safe zone'**
+  String get locationEnableToViewNearbyPeers;
+
+  /// No description provided for @locationAcquiringGpsFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Acquiring GPS fix...'**
+  String get locationAcquiringGpsFix;
+
+  /// No description provided for @locationSafeZoneRadiusM.
+  ///
+  /// In en, this message translates to:
+  /// **'Safe Zone: {radius}m'**
+  String locationSafeZoneRadiusM(String radius);
+
+  /// No description provided for @locationOpenMyLocationInMaps.
+  ///
+  /// In en, this message translates to:
+  /// **'Open my location in Maps'**
+  String get locationOpenMyLocationInMaps;
+
+  /// No description provided for @locationEmergencySafeZonePerimeter.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency Safe-Zone Perimeter'**
+  String get locationEmergencySafeZonePerimeter;
+
+  /// No description provided for @locationSelectBoundaryDistanceYouWill.
+  ///
+  /// In en, this message translates to:
+  /// **'Select boundary distance. You will receive real-time breach alerts if you move outside this perimeter.'**
+  String get locationSelectBoundaryDistanceYouWill;
+
+  /// No description provided for @locationAnchorSafeZoneCenterTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Anchor Safe-Zone Center to Current Position'**
+  String get locationAnchorSafeZoneCenterTo;
+
+  /// No description provided for @locationNearbyEmergencyResponders.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearby Emergency Responders'**
+  String get locationNearbyEmergencyResponders;
+
+  /// No description provided for @locationPeersLengthActive.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} active'**
+  String locationPeersLengthActive(int count);
+
+  /// No description provided for @locationNoActiveRespondersWithin10.
+  ///
+  /// In en, this message translates to:
+  /// **'No active responders within 10 km'**
+  String get locationNoActiveRespondersWithin10;
+
+  /// No description provided for @locationRespondersWithinRangeWillAutomatically.
+  ///
+  /// In en, this message translates to:
+  /// **'Responders within range will automatically appear here on your live radar.'**
+  String get locationRespondersWithinRangeWillAutomatically;
+
+  /// No description provided for @locationPeerDistancemetersTostringasfixed0Meters.
+  ///
+  /// In en, this message translates to:
+  /// **'{meters} meters away • Live'**
+  String locationPeerDistancemetersTostringasfixed0Meters(String meters);
+
+  /// No description provided for @locationActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get locationActive;
+
+  /// No description provided for @locationNavigateToResponder.
+  ///
+  /// In en, this message translates to:
+  /// **'Navigate to Responder'**
+  String get locationNavigateToResponder;
+
+  /// No description provided for @nearbyNearbyEmergencyCare.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearby Emergency Care'**
+  String get nearbyNearbyEmergencyCare;
+
+  /// No description provided for @nearbyListOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'List Only'**
+  String get nearbyListOnly;
+
+  /// No description provided for @nearbyShowMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Show Map'**
+  String get nearbyShowMap;
+
+  /// No description provided for @nearbyRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get nearbyRefresh;
+
+  /// No description provided for @nearbyRadius.
+  ///
+  /// In en, this message translates to:
+  /// **'Radius: '**
+  String get nearbyRadius;
+
+  /// No description provided for @nearbyNoFacilitiesFoundWithinSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'No facilities found within selected radius.'**
+  String get nearbyNoFacilitiesFoundWithinSelected;
+
+  /// No description provided for @nearbyPlacesLengthNearbyRadiusmeters1000.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} nearby • {km} km'**
+  String nearbyPlacesLengthNearbyRadiusmeters1000(int count, int km);
+
+  /// No description provided for @nearbyCouldNotOpenUri.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open {target}'**
+  String nearbyCouldNotOpenUri(String target);
+
+  /// No description provided for @nearbyClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get nearbyClosed;
+
+  /// No description provided for @nearbyCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get nearbyCall;
+
+  /// No description provided for @nearbyGetDirections.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Directions'**
+  String get nearbyGetDirections;
+
+  /// No description provided for @notificationsNotificationCentre.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification Centre'**
+  String get notificationsNotificationCentre;
+
+  /// No description provided for @notificationsMarkAllRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark All Read'**
+  String get notificationsMarkAllRead;
+
+  /// No description provided for @notificationsAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get notificationsAll;
+
+  /// No description provided for @notificationsUnreadStateUnreadcount.
+  ///
+  /// In en, this message translates to:
+  /// **'Unread ({count})'**
+  String notificationsUnreadStateUnreadcount(int count);
+
+  /// No description provided for @notificationsYouAreAllCaughtUp.
+  ///
+  /// In en, this message translates to:
+  /// **'You are all caught up!'**
+  String get notificationsYouAreAllCaughtUp;
+
+  /// No description provided for @notificationsMarkRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark Read'**
+  String get notificationsMarkRead;
+
+  /// No description provided for @notificationsMarkAsFalseAlarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as False Alarm?'**
+  String get notificationsMarkAsFalseAlarm;
+
+  /// No description provided for @notificationsThisInformsEmergencyContactsThat.
+  ///
+  /// In en, this message translates to:
+  /// **'This informs emergency contacts that this scan was not an actual trauma incident.'**
+  String get notificationsThisInformsEmergencyContactsThat;
+
+  /// No description provided for @notificationsConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get notificationsConfirm;
+
+  /// No description provided for @notificationsNotificationsAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications & Alerts'**
+  String get notificationsNotificationsAlerts;
+
+  /// No description provided for @notificationsComposeSendFcmPushAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'Compose & Send FCM Push Alert'**
+  String get notificationsComposeSendFcmPushAlert;
+
+  /// No description provided for @notificationsEmergencyScanLogStateEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency Scan Log ({count})'**
+  String notificationsEmergencyScanLogStateEvents(int count);
+
+  /// No description provided for @notificationsInstantEmergencyAlerting.
+  ///
+  /// In en, this message translates to:
+  /// **'Instant Emergency Alerting'**
+  String get notificationsInstantEmergencyAlerting;
+
+  /// No description provided for @notificationsFcmPushAndWhatsappChannels.
+  ///
+  /// In en, this message translates to:
+  /// **'FCM Push and WhatsApp channels are active for all emergency tag scans.'**
+  String get notificationsFcmPushAndWhatsappChannels;
+
+  /// No description provided for @notificationsNoEmergencyScansRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'No Emergency Scans Recorded'**
+  String get notificationsNoEmergencyScansRecorded;
+
+  /// No description provided for @notificationsWhenFirstRespondersOrBystanders.
+  ///
+  /// In en, this message translates to:
+  /// **'When first responders or bystanders scan your QR code, real-time alerts and scene details will appear here.'**
+  String get notificationsWhenFirstRespondersOrBystanders;
+
+  /// No description provided for @notificationsEmergencyAlertImmediateAction.
+  ///
+  /// In en, this message translates to:
+  /// **'🚨 Emergency Alert — Immediate Action'**
+  String get notificationsEmergencyAlertImmediateAction;
+
+  /// No description provided for @notificationsSafetyProfileWasAccessedTap.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety profile was accessed. Tap to review scene coordinates.'**
+  String get notificationsSafetyProfileWasAccessedTap;
+
+  /// No description provided for @notificationsPushDispatchedResSuccesscountDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Push dispatched! ({count} delivered)'**
+  String notificationsPushDispatchedResSuccesscountDelivered(int count);
+
+  /// No description provided for @notificationsComposePushNotification.
+  ///
+  /// In en, this message translates to:
+  /// **'Compose Push Notification'**
+  String get notificationsComposePushNotification;
+
+  /// No description provided for @notificationsNotificationCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification Category:'**
+  String get notificationsNotificationCategory;
+
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get notificationsTitle;
+
+  /// No description provided for @notificationsMessageBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Message Body'**
+  String get notificationsMessageBody;
+
+  /// No description provided for @notificationsDataOnlySilentBackgroundSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Data-Only (Silent Background Sync)'**
+  String get notificationsDataOnlySilentBackgroundSync;
+
+  /// No description provided for @notificationsRoutesDataPacketDirectlyTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Routes data packet directly to background handler without top banner.'**
+  String get notificationsRoutesDataPacketDirectlyTo;
+
+  /// No description provided for @notificationsDispatchPushNotification.
+  ///
+  /// In en, this message translates to:
+  /// **'Dispatch Push Notification'**
+  String get notificationsDispatchPushNotification;
+
+  /// No description provided for @notificationsScanEventFalseAlarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan Event (False Alarm)'**
+  String get notificationsScanEventFalseAlarm;
+
+  /// No description provided for @notificationsEmergencyQrScanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency QR Scanned'**
+  String get notificationsEmergencyQrScanned;
+
+  /// No description provided for @notificationsFalseAlarm.
+  ///
+  /// In en, this message translates to:
+  /// **'False Alarm'**
+  String get notificationsFalseAlarm;
+
+  /// No description provided for @notificationsViewGpsLocationOnGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'View GPS Location on Google Maps'**
+  String get notificationsViewGpsLocationOnGoogle;
+
+  /// No description provided for @notificationsFalseAlarm2.
+  ///
+  /// In en, this message translates to:
+  /// **'False Alarm?'**
+  String get notificationsFalseAlarm2;
+
+  /// No description provided for @offlineGuidesCouldNotOpenPhoneDialer.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open phone dialer for 112.'**
+  String get offlineGuidesCouldNotOpenPhoneDialer;
+
+  /// No description provided for @offlineGuidesEmergencyGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency Guide'**
+  String get offlineGuidesEmergencyGuide;
+
+  /// No description provided for @offlineGuidesShareGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Guide'**
+  String get offlineGuidesShareGuide;
+
+  /// No description provided for @offlineGuidesBackToGuides.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Guides'**
+  String get offlineGuidesBackToGuides;
+
+  /// No description provided for @offlineGuidesGuideReadtimeminutesMinRead.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min read'**
+  String offlineGuidesGuideReadtimeminutesMinRead(int minutes);
+
+  /// No description provided for @offlineGuidesEmergencyNoticeIfThisIs.
+  ///
+  /// In en, this message translates to:
+  /// **'EMERGENCY NOTICE: If this is an active life-threatening crisis, call emergency services (112 / 911 / 108) immediately. Follow these instructions as bystander guidance while help is en route.'**
+  String get offlineGuidesEmergencyNoticeIfThisIs;
+
+  /// No description provided for @offlineGuidesEmergencySafetyGuides.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency Safety Guides'**
+  String get offlineGuidesEmergencySafetyGuides;
+
+  /// No description provided for @offlineGuides100Offline.
+  ///
+  /// In en, this message translates to:
+  /// **'100% Offline'**
+  String get offlineGuides100Offline;
+
+  /// No description provided for @offlineGuidesSearchGuidesEGCpr.
+  ///
+  /// In en, this message translates to:
+  /// **'Search guides (e.g. CPR, bleeding, burns)...'**
+  String get offlineGuidesSearchGuidesEGCpr;
+
+  /// No description provided for @offlineGuidesNoGuidesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No guides found'**
+  String get offlineGuidesNoGuidesFound;
+
+  /// No description provided for @offlineGuidesNoEmergencyGuidesMatchSearchcontroller.
+  ///
+  /// In en, this message translates to:
+  /// **'No emergency guides match \"{query}\".'**
+  String offlineGuidesNoEmergencyGuidesMatchSearchcontroller(String query);
+
+  /// No description provided for @offlineGuidesNoGuidesAvailableInThis.
+  ///
+  /// In en, this message translates to:
+  /// **'No guides available in this category.'**
+  String get offlineGuidesNoGuidesAvailableInThis;
+
+  /// No description provided for @offlineGuidesResetFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset Filters'**
+  String get offlineGuidesResetFilters;
+
+  /// No description provided for @scanHistoryScanEventNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan event not found'**
+  String get scanHistoryScanEventNotFound;
+
+  /// No description provided for @scanHistoryScanEventDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan Event Details'**
+  String get scanHistoryScanEventDetails;
+
+  /// No description provided for @scanHistoryEmergencyScanHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency Scan History'**
+  String get scanHistoryEmergencyScanHistory;
+
+  /// No description provided for @scanHistoryAllActivityStateTotalcount.
+  ///
+  /// In en, this message translates to:
+  /// **'All Activity ({count})'**
+  String scanHistoryAllActivityStateTotalcount(int count);
+
+  /// No description provided for @scanHistoryNoEmergencyScansYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No Emergency Scans Yet'**
+  String get scanHistoryNoEmergencyScansYet;
+
+  /// No description provided for @scanHistoryYourEmergencyQrCodeHas.
+  ///
+  /// In en, this message translates to:
+  /// **'Your emergency QR code has not been scanned yet. When paramedics or first responders scan your code, their GPS location and emergency notification logs will appear here.'**
+  String get scanHistoryYourEmergencyQrCodeHas;
+
+  /// No description provided for @scanHistoryViewMyEmergencyQr.
+  ///
+  /// In en, this message translates to:
+  /// **'View My Emergency QR'**
+  String get scanHistoryViewMyEmergencyQr;
+
+  /// No description provided for @scanHistoryThisWillFlagTheScan.
+  ///
+  /// In en, this message translates to:
+  /// **'This will flag the scan event as accidental or non-emergency. Your emergency contacts and audit log will record that no medical trauma response was required.'**
+  String get scanHistoryThisWillFlagTheScan;
+
+  /// No description provided for @scanHistoryMarkFalseAlarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark False Alarm'**
+  String get scanHistoryMarkFalseAlarm;
+
+  /// No description provided for @scanHistoryScanEventSuccessfullyMarkedAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan event successfully marked as false alarm.'**
+  String get scanHistoryScanEventSuccessfullyMarkedAs;
+
+  /// No description provided for @scanHistoryMarkedAsFalseAlarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as False Alarm'**
+  String get scanHistoryMarkedAsFalseAlarm;
+
+  /// No description provided for @scanHistoryFalseAlarmAvailableInSecondsremaining.
+  ///
+  /// In en, this message translates to:
+  /// **'False Alarm (Available in {seconds}s)'**
+  String scanHistoryFalseAlarmAvailableInSecondsremaining(int seconds);
+
+  /// No description provided for @scanHistoryMarkAsFalseAlarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as False Alarm'**
+  String get scanHistoryMarkAsFalseAlarm;
+
+  /// No description provided for @scanHistorySecurityCooldownFalseAlarmButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Security Cooldown: False alarm button unlocks 60s after scan to protect ongoing trauma triage.'**
+  String get scanHistorySecurityCooldownFalseAlarmButton;
+
+  /// No description provided for @scanHistoryTapToMarkThisScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to mark this scan as accidental or non-emergency.'**
+  String get scanHistoryTapToMarkThisScan;
+
+  /// No description provided for @scanHistoryFalseAlarmReported.
+  ///
+  /// In en, this message translates to:
+  /// **'False Alarm Reported'**
+  String get scanHistoryFalseAlarmReported;
+
+  /// No description provided for @scanHistoryEmergencyQrScanEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency QR Scan Event'**
+  String get scanHistoryEmergencyQrScanEvent;
+
+  /// No description provided for @scanHistoryScannedEventRelativetimeEventFormatteddate.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanned {when} ({date})'**
+  String scanHistoryScannedEventRelativetimeEventFormatteddate(
+      String when, String date);
+
+  /// No description provided for @scanHistoryQrUidEventQruid.
+  ///
+  /// In en, this message translates to:
+  /// **'QR UID: {uid}'**
+  String scanHistoryQrUidEventQruid(String uid);
+
+  /// No description provided for @scanHistoryResponderIdentification.
+  ///
+  /// In en, this message translates to:
+  /// **'Responder Identification'**
+  String get scanHistoryResponderIdentification;
+
+  /// No description provided for @scanHistoryResponderName.
+  ///
+  /// In en, this message translates to:
+  /// **'Responder Name'**
+  String get scanHistoryResponderName;
+
+  /// No description provided for @scanHistoryHospitalStation.
+  ///
+  /// In en, this message translates to:
+  /// **'Hospital / Station'**
+  String get scanHistoryHospitalStation;
+
+  /// No description provided for @scanHistoryScannerDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanner Device'**
+  String get scanHistoryScannerDevice;
+
+  /// No description provided for @scanHistoryCouldNotLaunchMapsApplication.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not launch maps application'**
+  String get scanHistoryCouldNotLaunchMapsApplication;
+
+  /// No description provided for @scanHistoryGpsCoordinatesCopiedToClipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'GPS coordinates copied to clipboard'**
+  String get scanHistoryGpsCoordinatesCopiedToClipboard;
+
+  /// No description provided for @scanHistoryIncidentLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Incident Location'**
+  String get scanHistoryIncidentLocation;
+
+  /// No description provided for @scanHistoryAreaLocality.
+  ///
+  /// In en, this message translates to:
+  /// **'Area / Locality'**
+  String get scanHistoryAreaLocality;
+
+  /// No description provided for @scanHistoryExactCoordinates.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact Coordinates'**
+  String get scanHistoryExactCoordinates;
+
+  /// No description provided for @scanHistoryCopyCoordinates.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy Coordinates'**
+  String get scanHistoryCopyCoordinates;
+
+  /// No description provided for @scanHistoryOpenInGoogleMaps.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in Google Maps'**
+  String get scanHistoryOpenInGoogleMaps;
+
+  /// No description provided for @scanHistoryEmergencyAlertBroadcasts.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency Alert Broadcasts'**
+  String get scanHistoryEmergencyAlertBroadcasts;
+
+  /// No description provided for @scanHistoryLiveLocationMapTraumaAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'Live location map & trauma alert sent to contacts'**
+  String get scanHistoryLiveLocationMapTraumaAlert;
+
+  /// No description provided for @scanHistoryHighPriorityScanAlertDispatched.
+  ///
+  /// In en, this message translates to:
+  /// **'High-priority scan alert dispatched to device'**
+  String get scanHistoryHighPriorityScanAlertDispatched;
+
+  /// No description provided for @scanHistoryRepeatedScanWithin5Minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeated scan within 5 minutes: Notifications were suppressed to prevent duplicate alert spam.'**
+  String get scanHistoryRepeatedScanWithin5Minutes;
+
+  /// No description provided for @scanHistoryDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'DELIVERED'**
+  String get scanHistoryDelivered;
+
+  /// No description provided for @scanHistoryNotTriggered.
+  ///
+  /// In en, this message translates to:
+  /// **'NOT TRIGGERED'**
+  String get scanHistoryNotTriggered;
+
+  /// No description provided for @scanHistoryResponderScanAudit.
+  ///
+  /// In en, this message translates to:
+  /// **'Responder Scan Audit'**
+  String get scanHistoryResponderScanAudit;
+
+  /// No description provided for @scanHistoryEveryTimeAParamedicOr.
+  ///
+  /// In en, this message translates to:
+  /// **'Every time a paramedic or good samaritan scans your Golden Hour QR code, the incident location, device, and contact alert records are logged here.'**
+  String get scanHistoryEveryTimeAParamedicOr;
+
+  /// No description provided for @scanHistoryTotalScans.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Scans'**
+  String get scanHistoryTotalScans;
+
+  /// No description provided for @scanHistoryEmergencies.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergencies'**
+  String get scanHistoryEmergencies;
+
+  /// No description provided for @scanHistoryFalseAlarms.
+  ///
+  /// In en, this message translates to:
+  /// **'False Alarms'**
+  String get scanHistoryFalseAlarms;
+
+  /// No description provided for @scanHistoryFalseAlarm.
+  ///
+  /// In en, this message translates to:
+  /// **'FALSE ALARM'**
+  String get scanHistoryFalseAlarm;
+
+  /// No description provided for @scanHistoryDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get scanHistoryDetails;
+
+  /// No description provided for @sosSosEmergencyActive.
+  ///
+  /// In en, this message translates to:
+  /// **'SOS EMERGENCY ACTIVE'**
+  String get sosSosEmergencyActive;
+
+  /// No description provided for @sosSosCancelledFalseAlarm.
+  ///
+  /// In en, this message translates to:
+  /// **'SOS Cancelled (False Alarm)'**
+  String get sosSosCancelledFalseAlarm;
+
+  /// No description provided for @sosEmergencyContactsNotified.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency Contacts Notified'**
+  String get sosEmergencyContactsNotified;
+
+  /// No description provided for @sosActiveDurationFormatdurationSosstateElapsedseconds.
+  ///
+  /// In en, this message translates to:
+  /// **'Active duration: {duration}'**
+  String sosActiveDurationFormatdurationSosstateElapsedseconds(String duration);
+
+  /// No description provided for @sosGpsLocationDispatchedWithAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'GPS location dispatched with alert'**
+  String get sosGpsLocationDispatchedWithAlert;
+
+  /// No description provided for @sosLoudSosBeaconAlarmActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Loud SOS beacon alarm active'**
+  String get sosLoudSosBeaconAlarmActive;
+
+  /// No description provided for @sosAlarmMuted.
+  ///
+  /// In en, this message translates to:
+  /// **'Alarm muted'**
+  String get sosAlarmMuted;
+
+  /// No description provided for @sosMuteAlarmSound.
+  ///
+  /// In en, this message translates to:
+  /// **'Mute Alarm Sound'**
+  String get sosMuteAlarmSound;
+
+  /// No description provided for @sosSosCancelledFalseAlarmSent.
+  ///
+  /// In en, this message translates to:
+  /// **'SOS cancelled — false alarm sent to contacts'**
+  String get sosSosCancelledFalseAlarmSent;
+
+  /// No description provided for @sosCancelSosSosstateGracesecondsremainingS.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel SOS ({seconds}s left)'**
+  String sosCancelSosSosstateGracesecondsremainingS(int seconds);
+
+  /// No description provided for @sosGraceWindowClosedHelpEn.
+  ///
+  /// In en, this message translates to:
+  /// **'Grace Window Closed — Help En Route'**
+  String get sosGraceWindowClosedHelpEn;
+
+  /// No description provided for @sosHoldSosButtonFor3.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold SOS button for 3 seconds to activate emergency alert'**
+  String get sosHoldSosButtonFor3;
+
+  /// No description provided for @sosFailedToTriggerSosAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to trigger SOS alert'**
+  String get sosFailedToTriggerSosAlert;
+
+  /// No description provided for @sosActivatingSosInCountdownsecS.
+  ///
+  /// In en, this message translates to:
+  /// **'Activating SOS in {seconds}s...'**
+  String sosActivatingSosInCountdownsecS(int seconds);
+
+  /// No description provided for @sosEmergencySosPanicButtonHold.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency SOS panic button. Hold for 3 seconds to activate.'**
+  String get sosEmergencySosPanicButtonHold;
+
+  /// No description provided for @sosHold3s.
+  ///
+  /// In en, this message translates to:
+  /// **'HOLD 3s'**
+  String get sosHold3s;
+
+  /// No description provided for @wearableWearOsWatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Wear OS Watch'**
+  String get wearableWearOsWatch;
+
+  /// No description provided for @wearableWearableSosSentToResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Wearable SOS sent to {count} emergency contact(s).'**
+  String wearableWearableSosSentToResult(int count);
+
+  /// No description provided for @wearablePairWearableDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Pair Wearable Device'**
+  String get wearablePairWearableDevice;
+
+  /// No description provided for @wearableWatchName.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch Name'**
+  String get wearableWatchName;
+
+  /// No description provided for @wearableEGPixelWatch3.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Pixel Watch 3'**
+  String get wearableEGPixelWatch3;
+
+  /// No description provided for @wearableDevicePushToken.
+  ///
+  /// In en, this message translates to:
+  /// **'Device Push Token'**
+  String get wearableDevicePushToken;
+
+  /// No description provided for @wearablePlatform.
+  ///
+  /// In en, this message translates to:
+  /// **'Platform'**
+  String get wearablePlatform;
+
+  /// No description provided for @wearableWearOs.
+  ///
+  /// In en, this message translates to:
+  /// **'Wear OS'**
+  String get wearableWearOs;
+
+  /// No description provided for @wearableAppleWatchWatchos.
+  ///
+  /// In en, this message translates to:
+  /// **'Apple Watch (watchOS)'**
+  String get wearableAppleWatchWatchos;
+
+  /// No description provided for @wearableRegisterWatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Register Watch'**
+  String get wearableRegisterWatch;
+
+  /// No description provided for @wearableWearablePairedAndSyncedWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Wearable paired and synced with Golden Hour.'**
+  String get wearableWearablePairedAndSyncedWith;
+
+  /// No description provided for @wearableWearableWatchSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Wearable & Watch Sync'**
+  String get wearableWearableWatchSync;
+
+  /// No description provided for @wearablePairWatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Pair Watch'**
+  String get wearablePairWatch;
+
+  /// No description provided for @wearablePairedWearablesStateDevicesLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Paired Wearables ({count})'**
+  String wearablePairedWearablesStateDevicesLength(int count);
+
+  /// No description provided for @wearableNoWearOsWatchPaired.
+  ///
+  /// In en, this message translates to:
+  /// **'No Wear OS watch paired yet. Tap \"Pair Watch\" to link a watch for instant wrist QR display and hardware-button SOS alerts.'**
+  String get wearableNoWearOsWatchPaired;
+
+  /// No description provided for @wearableWearOsDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Wear OS Device'**
+  String get wearableWearOsDevice;
+
+  /// No description provided for @wearableUnpairDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpair Device'**
+  String get wearableUnpairDevice;
+
+  /// No description provided for @wearableConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect'**
+  String get wearableConnect;
+
+  /// No description provided for @wearableBloodBloodgroup.
+  ///
+  /// In en, this message translates to:
+  /// **'BLOOD: {group}'**
+  String wearableBloodBloodgroup(String group);
+
+  /// No description provided for @wearableSosAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'SOS ALERT'**
+  String get wearableSosAlert;
+
+  /// No description provided for @locationShareMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'🚨 EMERGENCY SOS LOCATION ALERT!\nMy current live GPS coordinates are:\nLat: {lat}, Lon: {lon}\nMap: {url}\nSent via Golden Hour Safety App.'**
+  String locationShareMessage(String lat, String lon, String url);
+
+  /// No description provided for @locationShareSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'🚨 Emergency Location Alert'**
+  String get locationShareSubject;
+
+  /// No description provided for @nearbyOpenNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Now'**
+  String get nearbyOpenNow;
+
+  /// No description provided for @guidesGuideNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Guide not found'**
+  String get guidesGuideNotFound;
+
+  /// No description provided for @scanHistoryUpdateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to update scan event.'**
+  String get scanHistoryUpdateFailed;
+
+  /// No description provided for @scanHistoryResponderAnonymous.
+  ///
+  /// In en, this message translates to:
+  /// **'Not disclosed / Anonymous'**
+  String get scanHistoryResponderAnonymous;
+
+  /// No description provided for @scanHistoryNotRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Not recorded'**
+  String get scanHistoryNotRecorded;
+
+  /// No description provided for @scanHistoryWebBrowser.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard Web Browser'**
+  String get scanHistoryWebBrowser;
+
+  /// No description provided for @scanHistoryPushChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'FCM Push Notification'**
+  String get scanHistoryPushChannel;
+
+  /// No description provided for @wearableConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch Connected ({count} active)'**
+  String wearableConnected(int count);
+
+  /// No description provided for @wearableConnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting to Watch…'**
+  String get wearableConnecting;
+
+  /// No description provided for @wearableDisconnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch Disconnected'**
+  String get wearableDisconnected;
+
+  /// No description provided for @aiPromptBleeding.
+  ///
+  /// In en, this message translates to:
+  /// **'Deep cut with heavy bleeding'**
+  String get aiPromptBleeding;
+
+  /// No description provided for @aiPromptBurn.
+  ///
+  /// In en, this message translates to:
+  /// **'Hot oil burn on hand'**
+  String get aiPromptBurn;
+
+  /// No description provided for @aiPromptChoking.
+  ///
+  /// In en, this message translates to:
+  /// **'Person choking and unable to speak'**
+  String get aiPromptChoking;
+
+  /// No description provided for @aiPromptFainted.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone fainted and is unresponsive'**
+  String get aiPromptFainted;
 }
 
 class _AppLocalizationsDelegate

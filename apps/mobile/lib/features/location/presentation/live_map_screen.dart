@@ -5,6 +5,7 @@ import 'package:share_plus/share_plus.dart';
 import '../data/location_models.dart';
 import '../domain/location_provider.dart';
 import 'widgets/live_map_sections.dart';
+import '../../../core/localization/l10n.dart';
 
 // Kept for existing imports of the painter from this file.
 export 'widgets/radar_map_painter.dart' show RadarMapPainter;
@@ -32,13 +33,11 @@ class _LiveMapScreenState extends ConsumerState<LiveMapScreen> {
     if (loc == null) return;
     final mapUrl =
         'https://maps.google.com/?q=${loc.latitude},${loc.longitude}';
+    final l = context.l10n;
     Share.share(
-      '🚨 EMERGENCY SOS LOCATION ALERT!\n'
-      'My current live GPS coordinates are:\n'
-      'Lat: ${loc.latitude.toStringAsFixed(5)}, Lon: ${loc.longitude.toStringAsFixed(5)}\n'
-      'Map: $mapUrl\n'
-      'Sent via Golden Hour Safety App.',
-      subject: '🚨 Emergency Location Alert',
+      l.locationShareMessage(loc.latitude.toStringAsFixed(5),
+          loc.longitude.toStringAsFixed(5), mapUrl),
+      subject: l.locationShareSubject,
     );
   }
 
@@ -50,19 +49,19 @@ class _LiveMapScreenState extends ConsumerState<LiveMapScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'Live Emergency Radar',
-          style: TextStyle(fontWeight: FontWeight.bold),
+        title: Text(
+          context.l10n.locationLiveEmergencyRadar,
+          style: const TextStyle(fontWeight: FontWeight.bold),
         ),
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh_rounded),
-            tooltip: 'Refresh Nearby Responders',
+            tooltip: context.l10n.locationRefreshNearbyResponders,
             onPressed: notifier.refreshPeers,
           ),
           IconButton(
             icon: const Icon(Icons.share_location_rounded),
-            tooltip: 'Broadcast GPS Coordinates',
+            tooltip: context.l10n.locationBroadcastGpsCoordinates,
             onPressed: () => _shareCoordinates(state.currentLocation),
           ),
         ],
@@ -96,9 +95,9 @@ class _LiveMapScreenState extends ConsumerState<LiveMapScreen> {
                       onAnchor: (loc) {
                         notifier.setSafeZoneCenter(loc.latitude, loc.longitude);
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
+                          SnackBar(
                             content: Text(
-                                'Safe-zone center anchored to your current location!'),
+                                context.l10n.locationSafeZoneCenterAnchoredTo),
                           ),
                         );
                       },

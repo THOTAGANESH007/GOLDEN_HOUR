@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../data/scan_models.dart';
 import '../../domain/scan_history_provider.dart';
+import '../../../../core/localization/l10n.dart';
 
 /// "Mark as False Alarm" with its safety cooldown: the button stays locked
 /// until 60 s after the scan so it can't cancel an alert mid-triage.
@@ -66,20 +67,19 @@ class _FalseAlarmSectionState extends ConsumerState<FalseAlarmSection> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Mark as False Alarm?'),
-        content: const Text(
-          'This will flag the scan event as accidental or non-emergency. '
-          'Your emergency contacts and audit log will record that no medical trauma response was required.',
+        title: Text(context.l10n.notificationsMarkAsFalseAlarm),
+        content: Text(
+          context.l10n.scanHistoryThisWillFlagTheScan,
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.contactsCancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(ctx, true),
             style: FilledButton.styleFrom(backgroundColor: AppColors.warning),
-            child: const Text('Mark False Alarm'),
+            child: Text(context.l10n.scanHistoryMarkFalseAlarm),
           ),
         ],
       ),
@@ -94,8 +94,8 @@ class _FalseAlarmSectionState extends ConsumerState<FalseAlarmSection> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(ok
-            ? 'Scan event successfully marked as false alarm.'
-            : (error ?? 'Failed to update scan event.')),
+            ? context.l10n.scanHistoryScanEventSuccessfullyMarkedAs
+            : (error ?? context.l10n.scanHistoryUpdateFailed)),
         backgroundColor: ok ? AppColors.success : AppColors.error,
       ),
     );
@@ -123,7 +123,7 @@ class _FalseAlarmSectionState extends ConsumerState<FalseAlarmSection> {
             const Icon(Icons.check_circle_outline_rounded,
                 color: AppColors.success, size: 20),
             const SizedBox(width: 8),
-            Text('Marked as False Alarm',
+            Text(context.l10n.scanHistoryMarkedAsFalseAlarm,
                 style:
                     TextStyle(fontWeight: FontWeight.bold, color: onSurface)),
           ],
@@ -150,8 +150,9 @@ class _FalseAlarmSectionState extends ConsumerState<FalseAlarmSection> {
               : Icon(Icons.report_gmailerrorred_rounded, color: color),
           label: Text(
             locked
-                ? 'False Alarm (Available in ${_secondsRemaining}s)'
-                : 'Mark as False Alarm',
+                ? context.l10n.scanHistoryFalseAlarmAvailableInSecondsremaining(
+                    _secondsRemaining)
+                : context.l10n.scanHistoryMarkAsFalseAlarm,
             style: TextStyle(color: color, fontWeight: FontWeight.bold),
           ),
           style: OutlinedButton.styleFrom(
@@ -166,8 +167,8 @@ class _FalseAlarmSectionState extends ConsumerState<FalseAlarmSection> {
         const SizedBox(height: 6),
         Text(
           locked
-              ? 'Security Cooldown: False alarm button unlocks 60s after scan to protect ongoing trauma triage.'
-              : 'Tap to mark this scan as accidental or non-emergency.',
+              ? context.l10n.scanHistorySecurityCooldownFalseAlarmButton
+              : context.l10n.scanHistoryTapToMarkThisScan,
           style:
               TextStyle(fontSize: 11, color: onSurface.withValues(alpha: 0.65)),
           textAlign: TextAlign.center,

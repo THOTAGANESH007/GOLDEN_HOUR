@@ -6,6 +6,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../shared/widgets/empty_state_widget.dart';
 import '../data/guide_model.dart';
 import '../domain/guide_provider.dart';
+import '../../../core/localization/l10n.dart';
 
 IconData getGuideIcon(String iconName) {
   switch (iconName) {
@@ -70,7 +71,7 @@ class _GuidesScreenState extends ConsumerState<GuidesScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Emergency Safety Guides'),
+        title: Text(context.l10n.offlineGuidesEmergencySafetyGuides),
         actions: [
           Container(
             margin: const EdgeInsets.only(right: 16),
@@ -78,16 +79,18 @@ class _GuidesScreenState extends ConsumerState<GuidesScreen> {
             decoration: BoxDecoration(
               color: AppColors.successLight,
               borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: AppColors.success.withValues(alpha: 0.3)),
+              border:
+                  Border.all(color: AppColors.success.withValues(alpha: 0.3)),
             ),
-            child: const Row(
+            child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.offline_pin_rounded, color: AppColors.success, size: 14),
-                SizedBox(width: 4),
+                const Icon(Icons.offline_pin_rounded,
+                    color: AppColors.success, size: 14),
+                const SizedBox(width: 4),
                 Text(
-                  '100% Offline',
-                  style: TextStyle(
+                  context.l10n.offlineGuides100Offline,
+                  style: const TextStyle(
                     color: AppColors.success,
                     fontWeight: FontWeight.bold,
                     fontSize: 11,
@@ -112,7 +115,7 @@ class _GuidesScreenState extends ConsumerState<GuidesScreen> {
                       ref.read(guideNotifierProvider.notifier).search(val);
                     },
                     decoration: InputDecoration(
-                      hintText: 'Search guides (e.g. CPR, bleeding, burns)...',
+                      hintText: context.l10n.offlineGuidesSearchGuidesEGCpr,
                       prefixIcon: const Icon(Icons.search_rounded),
                       suffixIcon: _searchController.text.isNotEmpty
                           ? IconButton(
@@ -134,13 +137,15 @@ class _GuidesScreenState extends ConsumerState<GuidesScreen> {
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
                         borderSide: BorderSide(
-                          color: isDark ? AppColors.borderDark : AppColors.border,
+                          color:
+                              isDark ? AppColors.borderDark : AppColors.border,
                         ),
                       ),
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
                         borderSide: BorderSide(
-                          color: isDark ? AppColors.borderDark : AppColors.border,
+                          color:
+                              isDark ? AppColors.borderDark : AppColors.border,
                         ),
                       ),
                     ),
@@ -161,7 +166,9 @@ class _GuidesScreenState extends ConsumerState<GuidesScreen> {
                           label: Text(cat),
                           labelStyle: TextStyle(
                             fontSize: 12,
-                            fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                            fontWeight: isSelected
+                                ? FontWeight.bold
+                                : FontWeight.normal,
                             color: isSelected
                                 ? Colors.white
                                 : (isDark
@@ -201,11 +208,14 @@ class _GuidesScreenState extends ConsumerState<GuidesScreen> {
                   : guideState.filteredGuides.isEmpty
                       ? EmptyStateWidget(
                           icon: Icons.search_off_rounded,
-                          title: 'No guides found',
+                          title: context.l10n.offlineGuidesNoGuidesFound,
                           description: _searchController.text.isNotEmpty
-                              ? 'No emergency guides match "${_searchController.text}".'
-                              : 'No guides available in this category.',
-                          buttonLabel: 'Reset Filters',
+                              ? context.l10n
+                                  .offlineGuidesNoEmergencyGuidesMatchSearchcontroller(
+                                      _searchController.text)
+                              : context
+                                  .l10n.offlineGuidesNoGuidesAvailableInThis,
+                          buttonLabel: context.l10n.offlineGuidesResetFilters,
                           onButtonPressed: () {
                             _searchController.clear();
                             ref
@@ -219,7 +229,8 @@ class _GuidesScreenState extends ConsumerState<GuidesScreen> {
                       : ListView.separated(
                           padding: AppSpacing.screenPadding,
                           itemCount: guideState.filteredGuides.length,
-                          separatorBuilder: (_, __) => const SizedBox(height: 12),
+                          separatorBuilder: (_, __) =>
+                              const SizedBox(height: 12),
                           itemBuilder: (context, index) {
                             final guide = guideState.filteredGuides[index];
                             return _GuideCard(guide: guide);
@@ -340,7 +351,9 @@ class _GuideCard extends StatelessWidget {
                             ),
                             const SizedBox(width: 3),
                             Text(
-                              '${guide.readTimeMinutes} min read',
+                              context.l10n
+                                  .offlineGuidesGuideReadtimeminutesMinRead(
+                                      guide.readTimeMinutes),
                               style: TextStyle(
                                 fontSize: 10,
                                 color: isDark

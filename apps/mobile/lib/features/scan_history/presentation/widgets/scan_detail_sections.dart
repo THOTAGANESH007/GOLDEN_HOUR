@@ -4,6 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../data/scan_models.dart';
+import '../../../../core/localization/l10n.dart';
 
 /// Header card: real emergency vs false alarm, when it happened and the
 /// QR that was scanned.
@@ -48,7 +49,9 @@ class ScanStatusBanner extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  isFalse ? 'False Alarm Reported' : 'Emergency QR Scan Event',
+                  isFalse
+                      ? context.l10n.scanHistoryFalseAlarmReported
+                      : context.l10n.scanHistoryEmergencyQrScanEvent,
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
                     fontSize: 15,
@@ -59,7 +62,9 @@ class ScanStatusBanner extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Scanned ${event.relativeTime} (${event.formattedDate})',
+                  context.l10n
+                      .scanHistoryScannedEventRelativetimeEventFormatteddate(
+                          event.relativeTime, event.formattedDate),
                   style: TextStyle(
                     fontSize: 12,
                     color: theme.colorScheme.onSurface.withValues(alpha: 0.8),
@@ -78,7 +83,7 @@ class ScanStatusBanner extends StatelessWidget {
                             theme.colorScheme.outline.withValues(alpha: 0.25)),
                   ),
                   child: Text(
-                    'QR UID: ${event.qrUid}',
+                    context.l10n.scanHistoryQrUidEventQruid(event.qrUid),
                     style: TextStyle(
                       fontFamily: 'monospace',
                       fontWeight: FontWeight.w700,
@@ -107,24 +112,25 @@ class ResponderInfoCard extends StatelessWidget {
     return _SectionCard(
       icon: Icons.badge_rounded,
       iconColor: AppColors.primary,
-      title: 'Responder Identification',
+      title: context.l10n.scanHistoryResponderIdentification,
       children: [
         _DetailRow(
           icon: Icons.person_outline_rounded,
-          label: 'Responder Name',
-          value: event.responderName ?? 'Not disclosed / Anonymous',
+          label: context.l10n.scanHistoryResponderName,
+          value:
+              event.responderName ?? context.l10n.scanHistoryResponderAnonymous,
         ),
         const SizedBox(height: 10),
         _DetailRow(
           icon: Icons.local_hospital_outlined,
-          label: 'Hospital / Station',
-          value: event.responderHospital ?? 'Not recorded',
+          label: context.l10n.scanHistoryHospitalStation,
+          value: event.responderHospital ?? context.l10n.scanHistoryNotRecorded,
         ),
         const SizedBox(height: 10),
         _DetailRow(
           icon: Icons.devices_rounded,
-          label: 'Scanner Device',
-          value: event.deviceType ?? 'Standard Web Browser',
+          label: context.l10n.scanHistoryScannerDevice,
+          value: event.deviceType ?? context.l10n.scanHistoryWebBrowser,
         ),
       ],
     );
@@ -138,6 +144,7 @@ class IncidentLocationCard extends StatelessWidget {
   final ScanHistoryItem event;
 
   Future<void> _openMaps(BuildContext context, String mapsUrl) async {
+    final l = context.l10n;
     if (mapsUrl.isEmpty) return;
     final messenger = ScaffoldMessenger.of(context);
     final uri = Uri.parse(mapsUrl);
@@ -145,16 +152,17 @@ class IncidentLocationCard extends StatelessWidget {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
     } else {
       messenger.showSnackBar(
-        const SnackBar(content: Text('Could not launch maps application')),
+        SnackBar(content: Text(l.scanHistoryCouldNotLaunchMapsApplication)),
       );
     }
   }
 
   Future<void> _copy(BuildContext context, String text) async {
+    final l = context.l10n;
     final messenger = ScaffoldMessenger.of(context);
     await Clipboard.setData(ClipboardData(text: text));
     messenger.showSnackBar(
-      const SnackBar(content: Text('GPS coordinates copied to clipboard')),
+      SnackBar(content: Text(l.scanHistoryGpsCoordinatesCopiedToClipboard)),
     );
   }
 
@@ -166,22 +174,22 @@ class IncidentLocationCard extends StatelessWidget {
     return _SectionCard(
       icon: Icons.location_on_rounded,
       iconColor: AppColors.secondary,
-      title: 'Incident Location',
+      title: context.l10n.scanHistoryIncidentLocation,
       children: [
         _DetailRow(
           icon: Icons.place_rounded,
-          label: 'Area / Locality',
+          label: context.l10n.scanHistoryAreaLocality,
           value: event.displayLocation,
         ),
         if (lat != null && lng != null) ...[
           const SizedBox(height: 10),
           _DetailRow(
             icon: Icons.pin_drop_outlined,
-            label: 'Exact Coordinates',
+            label: context.l10n.scanHistoryExactCoordinates,
             value: '${lat.toStringAsFixed(5)}, ${lng.toStringAsFixed(5)}',
             trailing: IconButton(
               icon: const Icon(Icons.copy_rounded, size: 16),
-              tooltip: 'Copy Coordinates',
+              tooltip: context.l10n.scanHistoryCopyCoordinates,
               onPressed: () => _copy(context, '$lat,$lng'),
             ),
           ),
@@ -191,7 +199,7 @@ class IncidentLocationCard extends StatelessWidget {
             child: FilledButton.tonalIcon(
               onPressed: () => _openMaps(context, event.resolvedMapsUrl),
               icon: const Icon(Icons.navigation_rounded),
-              label: const Text('Open in Google Maps'),
+              label: Text(context.l10n.scanHistoryOpenInGoogleMaps),
               style: FilledButton.styleFrom(
                 backgroundColor: AppColors.secondary.withValues(alpha: 0.15),
                 foregroundColor: AppColors.secondary,
@@ -216,20 +224,20 @@ class DispatchStatusCard extends StatelessWidget {
     return _SectionCard(
       icon: Icons.cell_tower_rounded,
       iconColor: AppColors.info,
-      title: 'Emergency Alert Broadcasts',
+      title: context.l10n.scanHistoryEmergencyAlertBroadcasts,
       children: [
         _ChannelStatusRow(
           channel: 'WhatsApp',
           sent: event.whatsappSent,
           icon: Icons.chat_bubble_outline_rounded,
-          description: 'Live location map & trauma alert sent to contacts',
+          description: context.l10n.scanHistoryLiveLocationMapTraumaAlert,
         ),
         const SizedBox(height: 12),
         _ChannelStatusRow(
-          channel: 'FCM Push Notification',
+          channel: context.l10n.scanHistoryPushChannel,
           sent: event.fcmSent,
           icon: Icons.notifications_active_outlined,
-          description: 'High-priority scan alert dispatched to device',
+          description: context.l10n.scanHistoryHighPriorityScanAlertDispatched,
         ),
         if (event.notificationSuppressed) ...[
           const SizedBox(height: 14),
@@ -248,7 +256,7 @@ class DispatchStatusCard extends StatelessWidget {
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    'Repeated scan within 5 minutes: Notifications were suppressed to prevent duplicate alert spam.',
+                    context.l10n.scanHistoryRepeatedScanWithin5Minutes,
                     style: TextStyle(
                       fontSize: 11,
                       color:
@@ -422,7 +430,9 @@ class _ChannelStatusRow extends StatelessWidget {
             ),
           ),
           child: Text(
-            sent ? 'DELIVERED' : 'NOT TRIGGERED',
+            sent
+                ? context.l10n.scanHistoryDelivered
+                : context.l10n.scanHistoryNotTriggered,
             style: TextStyle(
               fontSize: 10,
               fontWeight: FontWeight.bold,

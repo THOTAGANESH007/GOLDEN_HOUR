@@ -10,6 +10,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../data/guide_model.dart';
 import '../domain/guide_provider.dart';
 import 'guides_screen.dart';
+import '../../../core/localization/l10n.dart';
 
 class GuideDetailScreen extends ConsumerStatefulWidget {
   final String guideId;
@@ -49,7 +50,7 @@ class _GuideDetailScreenState extends ConsumerState<GuideDetailScreen> {
         _guide = guide;
         _isLoading = false;
         if (guide == null) {
-          _errorMessage = 'Guide not found';
+          _errorMessage = context.l10n.guidesGuideNotFound;
         } else {
           ref.read(analyticsServiceProvider).logGuideViewed(
                 guideId: guide.id,
@@ -72,8 +73,8 @@ class _GuideDetailScreenState extends ConsumerState<GuideDetailScreen> {
     } else {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Could not open phone dialer for 112.'),
+          SnackBar(
+            content: Text(context.l10n.offlineGuidesCouldNotOpenPhoneDialer),
           ),
         );
       }
@@ -95,7 +96,7 @@ class _GuideDetailScreenState extends ConsumerState<GuideDetailScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          _guide?.title ?? 'Emergency Guide',
+          _guide?.title ?? context.l10n.offlineGuidesEmergencyGuide,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),
@@ -103,7 +104,7 @@ class _GuideDetailScreenState extends ConsumerState<GuideDetailScreen> {
           if (_guide != null)
             IconButton(
               icon: const Icon(Icons.share_outlined),
-              tooltip: 'Share Guide',
+              tooltip: context.l10n.offlineGuidesShareGuide,
               onPressed: _shareGuide,
             ),
         ],
@@ -125,7 +126,7 @@ class _GuideDetailScreenState extends ConsumerState<GuideDetailScreen> {
                 child: OutlinedButton.icon(
                   onPressed: () => context.pop(),
                   icon: const Icon(Icons.arrow_back_rounded, size: 18),
-                  label: const Text('Back to Guides'),
+                  label: Text(context.l10n.offlineGuidesBackToGuides),
                   style: OutlinedButton.styleFrom(
                     padding: const EdgeInsets.symmetric(vertical: 12),
                     shape: RoundedRectangleBorder(
@@ -139,7 +140,7 @@ class _GuideDetailScreenState extends ConsumerState<GuideDetailScreen> {
                 child: FilledButton.icon(
                   onPressed: _callEmergency,
                   icon: const Icon(Icons.phone_in_talk_rounded, size: 18),
-                  label: const Text('Call 112'),
+                  label: Text(context.l10n.aiGuidanceCall112),
                   style: FilledButton.styleFrom(
                     backgroundColor: AppColors.primary,
                     padding: const EdgeInsets.symmetric(vertical: 12),
@@ -178,7 +179,7 @@ class _GuideDetailScreenState extends ConsumerState<GuideDetailScreen> {
                         const SizedBox(height: 16),
                         FilledButton(
                           onPressed: _loadGuide,
-                          child: const Text('Retry'),
+                          child: Text(context.l10n.qrRetry),
                         ),
                       ],
                     ),
@@ -198,7 +199,8 @@ class _GuideDetailScreenState extends ConsumerState<GuideDetailScreen> {
                       const SizedBox(height: 16),
 
                       // Markdown Guide Content
-                      _buildMarkdownRenderer(context, _guide!.content ?? '', isDark),
+                      _buildMarkdownRenderer(
+                          context, _guide!.content ?? '', isDark),
                       const SizedBox(height: 32),
                     ],
                   ),
@@ -283,7 +285,8 @@ class _GuideDetailScreenState extends ConsumerState<GuideDetailScreen> {
                     ),
                     const SizedBox(width: 4),
                     Text(
-                      '${guide.readTimeMinutes} min read',
+                      context.l10n.offlineGuidesGuideReadtimeminutesMinRead(
+                          guide.readTimeMinutes),
                       style: TextStyle(
                         fontSize: 11,
                         color: isDark
@@ -313,19 +316,19 @@ class _GuideDetailScreenState extends ConsumerState<GuideDetailScreen> {
           color: AppColors.primary.withValues(alpha: 0.35),
         ),
       ),
-      child: const Row(
+      child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(
+          const Icon(
             Icons.warning_amber_rounded,
             color: AppColors.primary,
             size: 22,
           ),
-          SizedBox(width: 10),
+          const SizedBox(width: 10),
           Expanded(
             child: Text(
-              'EMERGENCY NOTICE: If this is an active life-threatening crisis, call emergency services (112 / 911 / 108) immediately. Follow these instructions as bystander guidance while help is en route.',
-              style: TextStyle(
+              context.l10n.offlineGuidesEmergencyNoticeIfThisIs,
+              style: const TextStyle(
                 fontSize: 12,
                 height: 1.4,
                 fontWeight: FontWeight.w600,
@@ -344,7 +347,8 @@ class _GuideDetailScreenState extends ConsumerState<GuideDetailScreen> {
     bool isDark,
   ) {
     final textTheme = Theme.of(context).textTheme;
-    final primaryColor = isDark ? AppColors.textPrimaryDark : AppColors.textPrimary;
+    final primaryColor =
+        isDark ? AppColors.textPrimaryDark : AppColors.textPrimary;
     final secondaryColor =
         isDark ? AppColors.textSecondaryDark : AppColors.textSecondary;
 
@@ -427,4 +431,3 @@ class _GuideDetailScreenState extends ConsumerState<GuideDetailScreen> {
     );
   }
 }
-

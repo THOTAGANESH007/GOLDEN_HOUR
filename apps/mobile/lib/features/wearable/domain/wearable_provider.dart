@@ -103,7 +103,8 @@ class WearableNotifier extends StateNotifier<WearableState> {
       );
       final updatedList = [
         created,
-        ...state.devices.where((d) => d.id != created.id && d.token != created.token),
+        ...state.devices
+            .where((d) => d.id != created.id && d.token != created.token),
       ];
       state = state.copyWith(
         isLoading: false,

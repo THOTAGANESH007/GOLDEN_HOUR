@@ -50,8 +50,7 @@ class ScanEventItem {
       whatsappSent: json['whatsapp_sent'] as bool? ?? false,
       fcmSent: json['fcm_sent'] as bool? ?? false,
       emailSent: json['email_sent'] as bool? ?? false,
-      notificationSuppressed:
-          json['notification_suppressed'] as bool? ?? false,
+      notificationSuppressed: json['notification_suppressed'] as bool? ?? false,
       isFalseAlarm: json['is_false_alarm'] as bool? ?? false,
       scannedAt: json['scanned_at'] != null
           ? DateTime.tryParse(json['scanned_at'].toString()) ?? DateTime.now()
@@ -186,9 +185,8 @@ class NotificationPayload {
     String? notificationBody,
     required Map<String, dynamic> data,
   }) {
-    final title = notificationTitle ??
-        data['title'] as String? ??
-        '🚨 Emergency Alert';
+    final title =
+        notificationTitle ?? data['title'] as String? ?? '🚨 Emergency Alert';
     final body = notificationBody ??
         data['body'] as String? ??
         'Incident update received';
@@ -204,7 +202,8 @@ class NotificationPayload {
       data: data,
       isDataOnly: isDataOnly,
       scanId: data['scan_id'] as String? ?? data['id'] as String?,
-      mapsUrl: data['maps_url'] as String? ?? data['google_maps_url'] as String?,
+      mapsUrl:
+          data['maps_url'] as String? ?? data['google_maps_url'] as String?,
       locationArea: data['location_area'] as String?,
       timestamp: DateTime.now(),
     );
@@ -287,7 +286,8 @@ class PushNotificationSendResponse {
         message: json['message'] as String? ?? '',
         successCount: (json['success_count'] as num?)?.toInt() ?? 0,
         failureCount: (json['failure_count'] as num?)?.toInt() ?? 0,
-        category: json['category'] as String? ?? NotificationCategory.emergencySos,
+        category:
+            json['category'] as String? ?? NotificationCategory.emergencySos,
         isDataOnly: json['is_data_only'] as bool? ?? false,
         analyticsEvent:
             json['analytics_event'] as String? ?? 'notification_sent',

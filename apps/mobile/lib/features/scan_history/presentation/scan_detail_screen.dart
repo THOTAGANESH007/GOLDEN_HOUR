@@ -7,6 +7,7 @@ import '../data/scan_models.dart';
 import '../domain/scan_history_provider.dart';
 import 'widgets/false_alarm_section.dart';
 import 'widgets/scan_detail_sections.dart';
+import '../../../core/localization/l10n.dart';
 
 /// One emergency QR scan: status, responder, location, which alerts were
 /// sent, and the false-alarm action.
@@ -50,7 +51,8 @@ class _ScanDetailScreenState extends ConsumerState<ScanDetailScreen> {
       body = state.isLoadingDetail
           ? const Center(child: CircularProgressIndicator())
           : ErrorViewWidget(
-              message: state.errorMessage ?? 'Scan event not found',
+              message: state.errorMessage ??
+                  context.l10n.scanHistoryScanEventNotFound,
               onRetry: _reload,
             );
     } else {
@@ -76,7 +78,7 @@ class _ScanDetailScreenState extends ConsumerState<ScanDetailScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Scan Event Details'),
+        title: Text(context.l10n.scanHistoryScanEventDetails),
         leading: IconButton(
           tooltip: MaterialLocalizations.of(context).backButtonTooltip,
           icon: const Icon(Icons.arrow_back_rounded),
@@ -85,7 +87,7 @@ class _ScanDetailScreenState extends ConsumerState<ScanDetailScreen> {
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh_rounded),
-            tooltip: 'Refresh',
+            tooltip: context.l10n.nearbyRefresh,
             onPressed: _reload,
           ),
         ],

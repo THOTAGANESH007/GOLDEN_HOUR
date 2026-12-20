@@ -8,6 +8,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../data/nearby_models.dart';
 import '../domain/nearby_provider.dart';
 import 'place_detail_card.dart';
+import '../../../core/localization/l10n.dart';
 
 class NearbyScreen extends ConsumerStatefulWidget {
   final Future<void> Function(Uri uri)? onLaunchUri;
@@ -36,18 +37,20 @@ class _NearbyScreenState extends ConsumerState<NearbyScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Nearby Emergency Care'),
+        title: Text(context.l10n.nearbyNearbyEmergencyCare),
         actions: [
           IconButton(
             key: const Key('toggle_map_list_button'),
-            tooltip: state.showMap ? 'List Only' : 'Show Map',
+            tooltip: state.showMap
+                ? context.l10n.nearbyListOnly
+                : context.l10n.nearbyShowMap,
             icon: Icon(
               state.showMap ? Icons.view_list_rounded : Icons.map_rounded,
             ),
             onPressed: notifier.toggleMapView,
           ),
           IconButton(
-            tooltip: 'Refresh',
+            tooltip: context.l10n.nearbyRefresh,
             icon: const Icon(Icons.refresh_rounded),
             onPressed: notifier.loadNearby,
           ),
@@ -82,9 +85,10 @@ class _NearbyScreenState extends ConsumerState<NearbyScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
               child: Row(
                 children: [
-                  const Text(
-                    'Radius: ',
-                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+                  Text(
+                    context.l10n.nearbyRadius,
+                    style: const TextStyle(
+                        fontSize: 12, fontWeight: FontWeight.w600),
                   ),
                   ..._radiusOptionsMeters.map((r) {
                     final km = r ~/ 1000;
@@ -120,7 +124,8 @@ class _NearbyScreenState extends ConsumerState<NearbyScreen> {
             // Error banner
             if (state.errorMessage != null)
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
                 child: Container(
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
@@ -129,7 +134,8 @@ class _NearbyScreenState extends ConsumerState<NearbyScreen> {
                   ),
                   child: Text(
                     state.errorMessage!,
-                    style: const TextStyle(color: AppColors.error, fontSize: 12),
+                    style:
+                        const TextStyle(color: AppColors.error, fontSize: 12),
                   ),
                 ),
               ),
@@ -139,9 +145,9 @@ class _NearbyScreenState extends ConsumerState<NearbyScreen> {
               child: state.isLoading && state.places.isEmpty
                   ? const Center(child: CircularProgressIndicator())
                   : state.places.isEmpty
-                      ? const Center(
+                      ? Center(
                           child: Text(
-                            'No facilities found within selected radius.',
+                            context.l10n.nearbyNoFacilitiesFoundWithinSelected,
                           ),
                         )
                       : ListView.builder(
@@ -248,9 +254,8 @@ class _NearbyPinMap extends StatelessWidget {
                         Icon(
                           Icons.location_on_rounded,
                           size: isSelected ? 32 : 26,
-                          color: isSelected
-                              ? AppColors.primary
-                              : AppColors.error,
+                          color:
+                              isSelected ? AppColors.primary : AppColors.error,
                         ),
                       ],
                     ),
@@ -270,7 +275,8 @@ class _NearbyPinMap extends StatelessWidget {
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
-                    '${places.length} nearby • ${radiusMeters ~/ 1000} km',
+                    context.l10n.nearbyPlacesLengthNearbyRadiusmeters1000(
+                        places.length, radiusMeters ~/ 1000),
                     style: const TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w600,

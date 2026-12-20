@@ -1820,4 +1820,656 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get qrRegenerateFailed => 'QR कोड फिर से नहीं बन सका।';
+
+  @override
+  String get aiGuidanceAiEmergencyGuidance => 'AI आपातकालीन मार्गदर्शन';
+
+  @override
+  String get aiGuidanceEmergencySafetyDisclaimer =>
+      'आपातकालीन सुरक्षा अस्वीकरण';
+
+  @override
+  String get aiGuidanceCall112 => '112 पर कॉल करें';
+
+  @override
+  String get aiGuidanceAiSuggestionsProvideFirstAid =>
+      'AI सुझाव केवल प्राथमिक उपचार में मदद करते हैं, ये डॉक्टर की जाँच या इलाज की जगह नहीं लेते। जानलेवा स्थिति में तुरंत 112 या 108 पर कॉल करें।';
+
+  @override
+  String get aiGuidanceDescribeTheEmergencySituation =>
+      'आपात स्थिति का वर्णन करें';
+
+  @override
+  String get aiGuidanceEGMotorbikeFallDeep =>
+      'जैसे बाइक से गिरना, हाथ पर गहरा कट और लगातार खून बहना...';
+
+  @override
+  String get aiGuidanceGeneratingSafetySteps =>
+      'सुरक्षा कदम तैयार हो रहे हैं...';
+
+  @override
+  String get aiGuidanceGetEmergencyGuidance => 'आपातकालीन मार्गदर्शन पाएँ';
+
+  @override
+  String get aiGuidanceAnalyzingEmergencySituationSafely =>
+      'आपात स्थिति का सुरक्षित विश्लेषण हो रहा है...';
+
+  @override
+  String get aiGuidanceSituationalSummary => 'स्थिति का सारांश';
+
+  @override
+  String get aiGuidanceOfflineProtocol => 'ऑफ़लाइन प्रोटोकॉल';
+
+  @override
+  String get aiGuidanceImmediateFirstAidSteps => 'तुरंत प्राथमिक उपचार के कदम';
+
+  @override
+  String get aiGuidanceWarningSignsToWatch => 'इन चेतावनी संकेतों पर ध्यान दें';
+
+  @override
+  String get locationLiveEmergencyRadar => 'लाइव आपातकालीन रडार';
+
+  @override
+  String get locationRefreshNearbyResponders => 'पास के बचावकर्मी फिर से देखें';
+
+  @override
+  String get locationBroadcastGpsCoordinates => 'GPS लोकेशन भेजें';
+
+  @override
+  String get locationSafeZoneCenterAnchoredTo =>
+      'सुरक्षित क्षेत्र का केंद्र आपकी वर्तमान लोकेशन पर सेट हो गया!';
+
+  @override
+  String locationCouldNotOpenMapE(String error) {
+    return 'नक्शा नहीं खुल सका: $error';
+  }
+
+  @override
+  String get locationLiveRadarActive => 'लाइव रडार चालू है';
+
+  @override
+  String get locationLocationSharingPaused => 'लोकेशन शेयरिंग रुकी हुई है';
+
+  @override
+  String get locationStreamingEncryptedCoordinatesToResponders =>
+      'बचावकर्मियों को एन्क्रिप्टेड लोकेशन भेजी जा रही है';
+
+  @override
+  String get locationEnableToViewNearbyPeers =>
+      'पास के लोगों को देखने और सुरक्षित क्षेत्र पर नज़र रखने के लिए चालू करें';
+
+  @override
+  String get locationAcquiringGpsFix => 'GPS लोकेशन ढूँढ रहे हैं...';
+
+  @override
+  String locationSafeZoneRadiusM(String radius) {
+    return 'सुरक्षित क्षेत्र: $radius मी';
+  }
+
+  @override
+  String get locationOpenMyLocationInMaps => 'मेरी लोकेशन मैप्स में खोलें';
+
+  @override
+  String get locationEmergencySafeZonePerimeter =>
+      'आपातकालीन सुरक्षित क्षेत्र की सीमा';
+
+  @override
+  String get locationSelectBoundaryDistanceYouWill =>
+      'सीमा की दूरी चुनें। इस सीमा से बाहर जाने पर आपको तुरंत अलर्ट मिलेगा।';
+
+  @override
+  String get locationAnchorSafeZoneCenterTo =>
+      'सुरक्षित क्षेत्र का केंद्र मेरी वर्तमान लोकेशन पर रखें';
+
+  @override
+  String get locationNearbyEmergencyResponders => 'पास के आपातकालीन बचावकर्मी';
+
+  @override
+  String locationPeersLengthActive(int count) {
+    return '$count सक्रिय';
+  }
+
+  @override
+  String get locationNoActiveRespondersWithin10 =>
+      '10 किमी के भीतर कोई सक्रिय बचावकर्मी नहीं';
+
+  @override
+  String get locationRespondersWithinRangeWillAutomatically =>
+      'दायरे में आने वाले बचावकर्मी आपके लाइव रडार पर अपने-आप दिखेंगे।';
+
+  @override
+  String locationPeerDistancemetersTostringasfixed0Meters(String meters) {
+    return '$meters मीटर दूर • लाइव';
+  }
+
+  @override
+  String get locationActive => 'सक्रिय';
+
+  @override
+  String get locationNavigateToResponder => 'बचावकर्मी तक रास्ता देखें';
+
+  @override
+  String get nearbyNearbyEmergencyCare => 'पास की आपातकालीन सेवाएँ';
+
+  @override
+  String get nearbyListOnly => 'केवल सूची';
+
+  @override
+  String get nearbyShowMap => 'नक्शा दिखाएँ';
+
+  @override
+  String get nearbyRefresh => 'रीफ़्रेश करें';
+
+  @override
+  String get nearbyRadius => 'दायरा: ';
+
+  @override
+  String get nearbyNoFacilitiesFoundWithinSelected =>
+      'चुने गए दायरे में कोई सुविधा नहीं मिली।';
+
+  @override
+  String nearbyPlacesLengthNearbyRadiusmeters1000(int count, int km) {
+    return '$count पास में • $km किमी';
+  }
+
+  @override
+  String nearbyCouldNotOpenUri(String target) {
+    return '$target नहीं खुल सका';
+  }
+
+  @override
+  String get nearbyClosed => 'बंद';
+
+  @override
+  String get nearbyCall => 'कॉल करें';
+
+  @override
+  String get nearbyGetDirections => 'रास्ता देखें';
+
+  @override
+  String get notificationsNotificationCentre => 'सूचना केंद्र';
+
+  @override
+  String get notificationsMarkAllRead => 'सभी पढ़ा हुआ करें';
+
+  @override
+  String get notificationsAll => 'सभी';
+
+  @override
+  String notificationsUnreadStateUnreadcount(int count) {
+    return 'अपठित ($count)';
+  }
+
+  @override
+  String get notificationsYouAreAllCaughtUp => 'सब पढ़ लिया गया है!';
+
+  @override
+  String get notificationsMarkRead => 'पढ़ा हुआ करें';
+
+  @override
+  String get notificationsMarkAsFalseAlarm => 'झूठा अलार्म चिह्नित करें?';
+
+  @override
+  String get notificationsThisInformsEmergencyContactsThat =>
+      'इससे आपातकालीन संपर्कों को बताया जाएगा कि यह स्कैन असली दुर्घटना नहीं थी।';
+
+  @override
+  String get notificationsConfirm => 'पुष्टि करें';
+
+  @override
+  String get notificationsNotificationsAlerts => 'सूचनाएँ और अलर्ट';
+
+  @override
+  String get notificationsComposeSendFcmPushAlert =>
+      'FCM पुश अलर्ट लिखें और भेजें';
+
+  @override
+  String notificationsEmergencyScanLogStateEvents(int count) {
+    return 'आपातकालीन स्कैन लॉग ($count)';
+  }
+
+  @override
+  String get notificationsInstantEmergencyAlerting => 'तुरंत आपातकालीन अलर्ट';
+
+  @override
+  String get notificationsFcmPushAndWhatsappChannels =>
+      'सभी आपातकालीन टैग स्कैन के लिए FCM पुश और WhatsApp चैनल चालू हैं।';
+
+  @override
+  String get notificationsNoEmergencyScansRecorded =>
+      'कोई आपातकालीन स्कैन दर्ज नहीं';
+
+  @override
+  String get notificationsWhenFirstRespondersOrBystanders =>
+      'जब बचावकर्मी या राहगीर आपका QR कोड स्कैन करेंगे, तो तुरंत अलर्ट और घटनास्थल की जानकारी यहाँ दिखेगी।';
+
+  @override
+  String get notificationsEmergencyAlertImmediateAction =>
+      '🚨 आपातकालीन अलर्ट — तुरंत कार्रवाई करें';
+
+  @override
+  String get notificationsSafetyProfileWasAccessedTap =>
+      'सुरक्षा प्रोफ़ाइल खोली गई। घटनास्थल की लोकेशन देखने के लिए टैप करें।';
+
+  @override
+  String notificationsPushDispatchedResSuccesscountDelivered(int count) {
+    return 'पुश भेजा गया! ($count पहुँचे)';
+  }
+
+  @override
+  String get notificationsComposePushNotification => 'पुश सूचना लिखें';
+
+  @override
+  String get notificationsNotificationCategory => 'सूचना की श्रेणी:';
+
+  @override
+  String get notificationsTitle => 'शीर्षक';
+
+  @override
+  String get notificationsMessageBody => 'संदेश';
+
+  @override
+  String get notificationsDataOnlySilentBackgroundSync =>
+      'केवल डेटा (चुपचाप बैकग्राउंड सिंक)';
+
+  @override
+  String get notificationsRoutesDataPacketDirectlyTo =>
+      'ऊपर बैनर दिखाए बिना डेटा सीधे बैकग्राउंड हैंडलर को भेजता है।';
+
+  @override
+  String get notificationsDispatchPushNotification => 'पुश सूचना भेजें';
+
+  @override
+  String get notificationsScanEventFalseAlarm => 'स्कैन (झूठा अलार्म)';
+
+  @override
+  String get notificationsEmergencyQrScanned => 'आपातकालीन QR स्कैन हुआ';
+
+  @override
+  String get notificationsFalseAlarm => 'झूठा अलार्म';
+
+  @override
+  String get notificationsViewGpsLocationOnGoogle =>
+      'Google Maps पर GPS लोकेशन देखें';
+
+  @override
+  String get notificationsFalseAlarm2 => 'झूठा अलार्म?';
+
+  @override
+  String get offlineGuidesCouldNotOpenPhoneDialer =>
+      '112 के लिए फ़ोन डायलर नहीं खुल सका।';
+
+  @override
+  String get offlineGuidesEmergencyGuide => 'आपातकालीन गाइड';
+
+  @override
+  String get offlineGuidesShareGuide => 'गाइड शेयर करें';
+
+  @override
+  String get offlineGuidesBackToGuides => 'गाइड पर वापस जाएँ';
+
+  @override
+  String offlineGuidesGuideReadtimeminutesMinRead(int minutes) {
+    return '$minutes मिनट में पढ़ें';
+  }
+
+  @override
+  String get offlineGuidesEmergencyNoticeIfThisIs =>
+      'आपातकालीन सूचना: अगर यह जानलेवा स्थिति है, तो तुरंत आपातकालीन सेवाओं (112 / 911 / 108) को कॉल करें। मदद आने तक इन निर्देशों का पालन करें।';
+
+  @override
+  String get offlineGuidesEmergencySafetyGuides => 'आपातकालीन सुरक्षा गाइड';
+
+  @override
+  String get offlineGuides100Offline => '100% ऑफ़लाइन';
+
+  @override
+  String get offlineGuidesSearchGuidesEGCpr =>
+      'गाइड खोजें (जैसे CPR, खून बहना, जलना)...';
+
+  @override
+  String get offlineGuidesNoGuidesFound => 'कोई गाइड नहीं मिली';
+
+  @override
+  String offlineGuidesNoEmergencyGuidesMatchSearchcontroller(String query) {
+    return '\"$query\" से मेल खाती कोई आपातकालीन गाइड नहीं मिली।';
+  }
+
+  @override
+  String get offlineGuidesNoGuidesAvailableInThis =>
+      'इस श्रेणी में कोई गाइड नहीं है।';
+
+  @override
+  String get offlineGuidesResetFilters => 'फ़िल्टर हटाएँ';
+
+  @override
+  String get scanHistoryScanEventNotFound => 'स्कैन नहीं मिला';
+
+  @override
+  String get scanHistoryScanEventDetails => 'स्कैन का विवरण';
+
+  @override
+  String get scanHistoryEmergencyScanHistory => 'आपातकालीन स्कैन इतिहास';
+
+  @override
+  String scanHistoryAllActivityStateTotalcount(int count) {
+    return 'सारी गतिविधि ($count)';
+  }
+
+  @override
+  String get scanHistoryNoEmergencyScansYet =>
+      'अभी तक कोई आपातकालीन स्कैन नहीं';
+
+  @override
+  String get scanHistoryYourEmergencyQrCodeHas =>
+      'आपका आपातकालीन QR कोड अभी तक स्कैन नहीं हुआ है। जब पैरामेडिक्स या बचावकर्मी इसे स्कैन करेंगे, तो उनकी GPS लोकेशन और सूचना लॉग यहाँ दिखेंगे।';
+
+  @override
+  String get scanHistoryViewMyEmergencyQr => 'मेरा आपातकालीन QR देखें';
+
+  @override
+  String get scanHistoryThisWillFlagTheScan =>
+      'इससे यह स्कैन गलती से हुआ या गैर-आपातकालीन माना जाएगा। आपके आपातकालीन संपर्कों और ऑडिट लॉग में दर्ज होगा कि चिकित्सा मदद की ज़रूरत नहीं थी।';
+
+  @override
+  String get scanHistoryMarkFalseAlarm => 'झूठा अलार्म चिह्नित करें';
+
+  @override
+  String get scanHistoryScanEventSuccessfullyMarkedAs =>
+      'स्कैन को झूठा अलार्म चिह्नित कर दिया गया।';
+
+  @override
+  String get scanHistoryMarkedAsFalseAlarm => 'झूठा अलार्म चिह्नित';
+
+  @override
+  String scanHistoryFalseAlarmAvailableInSecondsremaining(int seconds) {
+    return 'झूठा अलार्म ($seconds सेकंड में उपलब्ध)';
+  }
+
+  @override
+  String get scanHistoryMarkAsFalseAlarm => 'झूठा अलार्म चिह्नित करें';
+
+  @override
+  String get scanHistorySecurityCooldownFalseAlarmButton =>
+      'सुरक्षा प्रतीक्षा: चल रहे इलाज की सुरक्षा के लिए झूठा अलार्म बटन स्कैन के 60 सेकंड बाद खुलता है।';
+
+  @override
+  String get scanHistoryTapToMarkThisScan =>
+      'इस स्कैन को गलती से हुआ या गैर-आपातकालीन चिह्नित करने के लिए टैप करें।';
+
+  @override
+  String get scanHistoryFalseAlarmReported => 'झूठा अलार्म दर्ज';
+
+  @override
+  String get scanHistoryEmergencyQrScanEvent => 'आपातकालीन QR स्कैन';
+
+  @override
+  String scanHistoryScannedEventRelativetimeEventFormatteddate(
+      String when, String date) {
+    return 'स्कैन किया गया $when ($date)';
+  }
+
+  @override
+  String scanHistoryQrUidEventQruid(String uid) {
+    return 'QR UID: $uid';
+  }
+
+  @override
+  String get scanHistoryResponderIdentification => 'बचावकर्मी की पहचान';
+
+  @override
+  String get scanHistoryResponderName => 'बचावकर्मी का नाम';
+
+  @override
+  String get scanHistoryHospitalStation => 'अस्पताल / स्टेशन';
+
+  @override
+  String get scanHistoryScannerDevice => 'स्कैन करने वाला डिवाइस';
+
+  @override
+  String get scanHistoryCouldNotLaunchMapsApplication =>
+      'मैप्स ऐप नहीं खुल सका';
+
+  @override
+  String get scanHistoryGpsCoordinatesCopiedToClipboard =>
+      'GPS लोकेशन कॉपी हो गई';
+
+  @override
+  String get scanHistoryIncidentLocation => 'घटना का स्थान';
+
+  @override
+  String get scanHistoryAreaLocality => 'इलाका';
+
+  @override
+  String get scanHistoryExactCoordinates => 'सटीक लोकेशन';
+
+  @override
+  String get scanHistoryCopyCoordinates => 'लोकेशन कॉपी करें';
+
+  @override
+  String get scanHistoryOpenInGoogleMaps => 'Google Maps में खोलें';
+
+  @override
+  String get scanHistoryEmergencyAlertBroadcasts => 'आपातकालीन अलर्ट';
+
+  @override
+  String get scanHistoryLiveLocationMapTraumaAlert =>
+      'लाइव लोकेशन नक्शा और दुर्घटना अलर्ट संपर्कों को भेजा गया';
+
+  @override
+  String get scanHistoryHighPriorityScanAlertDispatched =>
+      'उच्च प्राथमिकता स्कैन अलर्ट डिवाइस पर भेजा गया';
+
+  @override
+  String get scanHistoryRepeatedScanWithin5Minutes =>
+      '5 मिनट के भीतर दोबारा स्कैन: बार-बार अलर्ट से बचाने के लिए सूचनाएँ नहीं भेजी गईं।';
+
+  @override
+  String get scanHistoryDelivered => 'पहुँचा';
+
+  @override
+  String get scanHistoryNotTriggered => 'नहीं भेजा गया';
+
+  @override
+  String get scanHistoryResponderScanAudit => 'बचावकर्मी स्कैन ऑडिट';
+
+  @override
+  String get scanHistoryEveryTimeAParamedicOr =>
+      'जब भी कोई पैरामेडिक या गुड समैरिटन आपका Golden Hour QR कोड स्कैन करता है, तो घटना का स्थान, डिवाइस और संपर्कों को भेजे गए अलर्ट यहाँ दर्ज होते हैं।';
+
+  @override
+  String get scanHistoryTotalScans => 'कुल स्कैन';
+
+  @override
+  String get scanHistoryEmergencies => 'आपात स्थितियाँ';
+
+  @override
+  String get scanHistoryFalseAlarms => 'झूठे अलार्म';
+
+  @override
+  String get scanHistoryFalseAlarm => 'झूठा अलार्म';
+
+  @override
+  String get scanHistoryDetails => 'विवरण';
+
+  @override
+  String get sosSosEmergencyActive => 'SOS आपातकाल चालू';
+
+  @override
+  String get sosSosCancelledFalseAlarm => 'SOS रद्द (झूठा अलार्म)';
+
+  @override
+  String get sosEmergencyContactsNotified =>
+      'आपातकालीन संपर्कों को सूचित कर दिया गया';
+
+  @override
+  String sosActiveDurationFormatdurationSosstateElapsedseconds(
+      String duration) {
+    return 'सक्रिय समय: $duration';
+  }
+
+  @override
+  String get sosGpsLocationDispatchedWithAlert =>
+      'अलर्ट के साथ GPS लोकेशन भेजी गई';
+
+  @override
+  String get sosLoudSosBeaconAlarmActive => 'तेज़ SOS अलार्म बज रहा है';
+
+  @override
+  String get sosAlarmMuted => 'अलार्म बंद है';
+
+  @override
+  String get sosMuteAlarmSound => 'अलार्म की आवाज़ बंद करें';
+
+  @override
+  String get sosSosCancelledFalseAlarmSent =>
+      'SOS रद्द — संपर्कों को झूठे अलार्म की सूचना भेजी गई';
+
+  @override
+  String sosCancelSosSosstateGracesecondsremainingS(int seconds) {
+    return 'SOS रद्द करें ($seconds सेकंड बाकी)';
+  }
+
+  @override
+  String get sosGraceWindowClosedHelpEn =>
+      'रद्द करने का समय खत्म — मदद रास्ते में है';
+
+  @override
+  String get sosHoldSosButtonFor3 =>
+      'आपातकालीन अलर्ट चालू करने के लिए SOS बटन 3 सेकंड दबाए रखें';
+
+  @override
+  String get sosFailedToTriggerSosAlert => 'SOS अलर्ट चालू नहीं हो सका';
+
+  @override
+  String sosActivatingSosInCountdownsecS(int seconds) {
+    return '$seconds सेकंड में SOS चालू होगा...';
+  }
+
+  @override
+  String get sosEmergencySosPanicButtonHold =>
+      'आपातकालीन SOS बटन। चालू करने के लिए 3 सेकंड दबाए रखें।';
+
+  @override
+  String get sosHold3s => '3 सेकंड दबाएँ';
+
+  @override
+  String get wearableWearOsWatch => 'Wear OS घड़ी';
+
+  @override
+  String wearableWearableSosSentToResult(int count) {
+    return 'घड़ी से SOS $count आपातकालीन संपर्क(ों) को भेजा गया।';
+  }
+
+  @override
+  String get wearablePairWearableDevice => 'घड़ी जोड़ें';
+
+  @override
+  String get wearableWatchName => 'घड़ी का नाम';
+
+  @override
+  String get wearableEGPixelWatch3 => 'जैसे Pixel Watch 3';
+
+  @override
+  String get wearableDevicePushToken => 'डिवाइस पुश टोकन';
+
+  @override
+  String get wearablePlatform => 'प्लेटफ़ॉर्म';
+
+  @override
+  String get wearableWearOs => 'Wear OS';
+
+  @override
+  String get wearableAppleWatchWatchos => 'Apple Watch (watchOS)';
+
+  @override
+  String get wearableRegisterWatch => 'घड़ी रजिस्टर करें';
+
+  @override
+  String get wearableWearablePairedAndSyncedWith =>
+      'घड़ी Golden Hour से जुड़ गई और सिंक हो गई।';
+
+  @override
+  String get wearableWearableWatchSync => 'घड़ी और सिंक';
+
+  @override
+  String get wearablePairWatch => 'घड़ी जोड़ें';
+
+  @override
+  String wearablePairedWearablesStateDevicesLength(int count) {
+    return 'जुड़ी घड़ियाँ ($count)';
+  }
+
+  @override
+  String get wearableNoWearOsWatchPaired =>
+      'अभी कोई Wear OS घड़ी नहीं जुड़ी है। कलाई पर QR दिखाने और बटन से SOS भेजने के लिए \"घड़ी जोड़ें\" पर टैप करें।';
+
+  @override
+  String get wearableWearOsDevice => 'Wear OS डिवाइस';
+
+  @override
+  String get wearableUnpairDevice => 'डिवाइस हटाएँ';
+
+  @override
+  String get wearableConnect => 'कनेक्ट करें';
+
+  @override
+  String wearableBloodBloodgroup(String group) {
+    return 'ब्लड: $group';
+  }
+
+  @override
+  String get wearableSosAlert => 'SOS अलर्ट';
+
+  @override
+  String locationShareMessage(String lat, String lon, String url) {
+    return '🚨 आपातकालीन SOS लोकेशन अलर्ट!\nमेरी वर्तमान लाइव GPS लोकेशन:\nअक्षांश: $lat, देशांतर: $lon\nनक्शा: $url\nGolden Hour सुरक्षा ऐप से भेजा गया।';
+  }
+
+  @override
+  String get locationShareSubject => '🚨 आपातकालीन लोकेशन अलर्ट';
+
+  @override
+  String get nearbyOpenNow => 'अभी खुला है';
+
+  @override
+  String get guidesGuideNotFound => 'गाइड नहीं मिली';
+
+  @override
+  String get scanHistoryUpdateFailed => 'स्कैन अपडेट नहीं हो सका।';
+
+  @override
+  String get scanHistoryResponderAnonymous => 'नहीं बताया / अज्ञात';
+
+  @override
+  String get scanHistoryNotRecorded => 'दर्ज नहीं';
+
+  @override
+  String get scanHistoryWebBrowser => 'सामान्य वेब ब्राउज़र';
+
+  @override
+  String get scanHistoryPushChannel => 'FCM पुश सूचना';
+
+  @override
+  String wearableConnected(int count) {
+    return 'घड़ी जुड़ी है ($count सक्रिय)';
+  }
+
+  @override
+  String get wearableConnecting => 'घड़ी से जुड़ रहे हैं…';
+
+  @override
+  String get wearableDisconnected => 'घड़ी जुड़ी नहीं है';
+
+  @override
+  String get aiPromptBleeding => 'गहरा कट और बहुत खून बहना';
+
+  @override
+  String get aiPromptBurn => 'हाथ पर गर्म तेल से जलना';
+
+  @override
+  String get aiPromptChoking => 'व्यक्ति का गला अटका है और बोल नहीं पा रहा';
+
+  @override
+  String get aiPromptFainted => 'कोई बेहोश हो गया है और जवाब नहीं दे रहा';
 }
