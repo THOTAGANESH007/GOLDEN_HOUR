@@ -16,7 +16,7 @@ class HealthTab extends StatelessWidget {
             subtitle: l.hubMedicalDetailsSubtitle,
             icon: Icons.monitor_heart_rounded,
             tone: AppTone.emergency,
-            route: '/profile/edit',
+            route: '/profile/wizard',
           ),
           HubItem(
             title: l.hubEmergencyIdCard,

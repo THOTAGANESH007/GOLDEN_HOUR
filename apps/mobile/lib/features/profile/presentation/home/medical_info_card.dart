@@ -27,7 +27,7 @@ class MedicalInfoCard extends StatelessWidget {
         SectionHeader(
           title: l.homeMedicalInfo,
           actionLabel: l.homeEdit,
-          onAction: () => context.push('/profile/edit'),
+          onAction: () => context.push('/profile/wizard'),
         ),
         AppCard(
           child: Column(

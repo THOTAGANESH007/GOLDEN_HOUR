@@ -248,6 +248,21 @@ void main() {
       expect(find.text('None recorded'), findsOneWidget); // conditions
     });
 
+    testWidgets('medical info Edit opens the wizard, which edits those lists',
+        (tester) async {
+      final n = _RecordingNotifier(const ProfileState(profile: _profile));
+      await tester.pumpWidget(_app(n));
+      await tester.pumpAndSettle();
+      final edit = find.text('Edit');
+      await tester.scrollUntilVisible(edit, 200, scrollable: _scrollable);
+      await tester.ensureVisible(edit);
+      await tester.pumpAndSettle();
+
+      await tester.tap(edit);
+      await tester.pumpAndSettle();
+      expect(find.text('opened /profile/wizard'), findsOneWidget);
+    });
+
     testWidgets('previews three contacts and links to the full list',
         (tester) async {
       final n = _RecordingNotifier(ProfileState(
