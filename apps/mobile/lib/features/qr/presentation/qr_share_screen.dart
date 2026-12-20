@@ -209,8 +209,7 @@ class _QRShareScreenState extends ConsumerState<QRShareScreen> {
                         ),
                         const SizedBox(height: 16),
 
-                        if (qrState.qrUrl != null &&
-                            qrState.qrUrl!.isNotEmpty)
+                        if (qrState.qrUrl != null && qrState.qrUrl!.isNotEmpty)
                           QrImageView(
                             data: qrState.qrUrl!,
                             version: QrVersions.auto,

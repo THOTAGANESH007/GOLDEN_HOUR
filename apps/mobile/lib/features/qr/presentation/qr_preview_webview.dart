@@ -25,9 +25,8 @@ class _QRPreviewWebviewState extends ConsumerState<QRPreviewWebview> {
   @override
   void initState() {
     super.initState();
-    final uid = widget.initialUid ??
-        ref.read(qrNotifierProvider).qrUid ??
-        'sample';
+    final uid =
+        widget.initialUid ?? ref.read(qrNotifierProvider).qrUid ?? 'sample';
     _targetUrl = '${AppConstants.defaultResponderWebUrl}/$uid';
 
     _controller = WebViewController()
