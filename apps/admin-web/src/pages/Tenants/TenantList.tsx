@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { TenantItem } from './types';
-import { API_BASE_URL } from '../../services/apiClient';
+import { API_BASE_URL, authHeaders } from '../../services/apiClient';
 
 interface TenantListProps {
   tenants?: TenantItem[];
@@ -34,7 +34,7 @@ export default function TenantList({
       setError(null);
       try {
         const res = await fetch(`${apiBaseUrl}/admin/tenants`, {
-          headers: authToken ? { Authorization: `Bearer ${authToken}` } : undefined,
+          headers: authHeaders(authToken),
         });
         if (!res.ok) {
           throw new Error(`HTTP ${res.status}`);

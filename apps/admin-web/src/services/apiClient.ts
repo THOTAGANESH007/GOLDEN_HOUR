@@ -4,6 +4,15 @@ import { AdminAuthUser, useAuthStore } from '../store/authStore';
 export const API_BASE_URL =
   import.meta.env.VITE_API_URL || 'http://localhost:8000/api/v1';
 
+/**
+ * Bearer header for pages that call the API with fetch() instead of apiClient.
+ * Uses the token passed in, or else the signed-in admin's current token.
+ */
+export function authHeaders(token?: string | null): Record<string, string> {
+  const t = token ?? useAuthStore.getState().accessToken;
+  return t ? { Authorization: `Bearer ${t}` } : {};
+}
+
 interface RetryableRequestConfig extends InternalAxiosRequestConfig {
   _retry?: boolean;
 }

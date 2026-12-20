@@ -1,6 +1,6 @@
 import { FormEvent, useState } from 'react';
 import { TenantItem, TenantStatus } from './types';
-import { API_BASE_URL } from '../../services/apiClient';
+import { API_BASE_URL, authHeaders } from '../../services/apiClient';
 
 interface TenantDetailProps {
   tenant: TenantItem;
@@ -37,7 +37,7 @@ export default function TenantDetail({
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
-          ...(authToken ? { Authorization: `Bearer ${authToken}` } : {}),
+          ...authHeaders(authToken),
         },
         body: JSON.stringify({
           name: name.trim(),

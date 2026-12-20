@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import ReactMarkdown from 'react-markdown';
 import PostEditor from '../../components/PostEditor';
-import { API_BASE_URL } from '../../services/apiClient';
+import { API_BASE_URL, authHeaders } from '../../services/apiClient';
 
 export interface ForumPostItem {
   id: string;
@@ -117,7 +117,7 @@ export default function ForumThreadDetail({
 
     const res = await fetch(`${apiBaseUrl}/forum/threads/${threadId}/posts`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...authHeaders() },
       body: JSON.stringify({ content }),
     });
     if (res.ok) {
@@ -130,7 +130,11 @@ export default function ForumThreadDetail({
     if (onDeletePost) {
       await onDeletePost(postId);
     } else {
-      await fetch(`${apiBaseUrl}/admin/forum/posts/${postId}`, { method: 'DELETE' });
+      const res = await fetch(`${apiBaseUrl}/admin/forum/posts/${postId}`, {
+        method: 'DELETE',
+        headers: authHeaders(),
+      });
+      if (!res.ok) return;
     }
     setThread((prev) =>
       prev ? { ...prev, posts: prev.posts.filter((p) => p.id !== postId) } : prev,
@@ -141,11 +145,12 @@ export default function ForumThreadDetail({
     if (onEditPost) {
       await onEditPost(postId, content);
     } else {
-      await fetch(`${apiBaseUrl}/admin/forum/posts/${postId}`, {
+      const res = await fetch(`${apiBaseUrl}/admin/forum/posts/${postId}`, {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', ...authHeaders() },
         body: JSON.stringify({ content }),
       });
+      if (!res.ok) return;
     }
     setThread((prev) =>
       prev
@@ -164,7 +169,10 @@ export default function ForumThreadDetail({
     if (onBanUser) {
       await onBanUser(userId);
     } else {
-      await fetch(`${apiBaseUrl}/admin/forum/users/${userId}/ban`, { method: 'POST' });
+      await fetch(`${apiBaseUrl}/admin/forum/users/${userId}/ban`, {
+        method: 'POST',
+        headers: authHeaders(),
+      });
     }
   };
 

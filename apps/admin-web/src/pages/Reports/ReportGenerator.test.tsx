@@ -73,7 +73,9 @@ describe('Admin Reports Components (Phase 7)', () => {
 
     expect(fetchSpy).toHaveBeenCalledWith(
       'http://localhost:8000/api/v1/admin/reports/response-times?format=xlsx&start=2026-12-01&end=2026-12-04',
-      expect.objectContaining({ headers: {} })
+      expect.objectContaining({
+        headers: { Authorization: 'Bearer test-access-token' },
+      })
     );
     expect(saveSpy).toHaveBeenCalledWith(
       mockBlob,

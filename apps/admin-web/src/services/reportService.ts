@@ -1,5 +1,5 @@
 import { saveAs } from 'file-saver';
-import { API_BASE_URL } from './apiClient';
+import { API_BASE_URL, authHeaders } from './apiClient';
 
 export type ReportType = 'sos' | 'response-times' | 'users' | 'devices';
 export type ExportFormat = 'csv' | 'xlsx';
@@ -45,10 +45,7 @@ export async function downloadAdminReport(
   options: ReportDownloadOptions
 ): Promise<string> {
   const url = buildReportUrl(options);
-  const headers: Record<string, string> = {};
-  if (options.authToken) {
-    headers.Authorization = `Bearer ${options.authToken}`;
-  }
+  const headers: Record<string, string> = authHeaders(options.authToken);
   if (options.tenantId) {
     headers['X-Tenant-ID'] = options.tenantId;
   }

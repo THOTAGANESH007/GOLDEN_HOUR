@@ -1,6 +1,6 @@
 import { FormEvent, useState } from 'react';
 import { TenantItem, TenantStatus } from './types';
-import { API_BASE_URL } from '../../services/apiClient';
+import { API_BASE_URL, authHeaders } from '../../services/apiClient';
 
 interface TenantCreateProps {
   apiBaseUrl?: string;
@@ -36,7 +36,7 @@ export default function TenantCreate({
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          ...(authToken ? { Authorization: `Bearer ${authToken}` } : {}),
+          ...authHeaders(authToken),
         },
         body: JSON.stringify({
           name: name.trim(),
